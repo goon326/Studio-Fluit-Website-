@@ -17,7 +17,7 @@ VOICE: (Engelse site) stil en zelfverzekerd: bijna geen tekst, alleen het merk e
 IDEA: Bauhaus-papierwerk: losse uitgesneden vormen die in lagen op elkaar liggen.
 PICTURE: het fluitje uit het logo, gigantisch opgebouwd uit cirkel, balk, kaart en geluidsringen, met echte schaduw en licht.
 COLOUR and TYPE: mint #C4D6C6, zwart #141414, wit, papier #F4F2ED; rood alleen op de i. Jost 500/600.
-LAYOUT: één scherm compositie, zwarte contactband, mint voetbalk.
+LAYOUT: één scherm compositie, mint fotovlak, zwarte band met contactformulier, mint voetbalk met contactgegevens.
 */
 /*FONTS*/
 :root{color-scheme:light only;--mint:#C4D6C6;--black:#141414;--paper:#F4F2ED;--red:#D2452E}
@@ -75,15 +75,28 @@ a{color:inherit}
 .disc .cr{position:absolute;margin:0;left:50%;bottom:6%;transform:translateX(-50%);color:rgba(255,255,255,.45)}
 .pr figcaption{margin-top:14px;font-size:15px;line-height:22px;font-weight:500}
 .pr figcaption span{display:block;font-weight:400;font-size:13px;line-height:20px;color:#3f4a42}
-.cw{position:relative;max-width:1120px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 48px}
-.cw h2{grid-column:1/-1;font-weight:500;font-size:24px;line-height:32px;margin:0 0 24px;padding-top:16px;border-top:2px solid #fff;color:#fff}
-.it{padding:20px 0 24px;border-bottom:1px solid #333}
-.it span{display:block;font-size:14px;color:#A9B0AB}
-.it a,.it b{font-weight:600;font-size:clamp(24px,3.2vw,40px);line-height:1.2;color:var(--mint);text-decoration:none;white-space:nowrap}
-.it a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
-
+.cw{position:relative;max-width:1120px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px clamp(32px,6vw,96px)}
+.cw h2{grid-column:1/-1;font-weight:500;font-size:24px;line-height:32px;margin:0;padding-top:16px;border-top:2px solid #fff;color:#fff}
+.lead{margin:0;font-size:17px;line-height:1.55;color:#C9CFCB;max-width:30ch}
+form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 24px}
+.f{display:flex;flex-direction:column;gap:6px}
+.f.w{grid-column:1/-1}
+.f label{font-size:13px;color:#A9B0AB}
+.f input,.f textarea{font:inherit;font-size:16px;color:#fff;background:transparent;border:0;border-bottom:1px solid #4a4d4b;border-radius:0;padding:8px 0;outline:none;transition:border-color .2s}
+.f textarea{resize:vertical;min-height:96px}
+.f input:focus,.f textarea:focus{border-bottom-color:var(--mint)}
+.hp{position:absolute;left:-9999px}
+.send{grid-column:1/-1;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.send button{font:inherit;font-weight:600;font-size:15px;color:#141414;background:var(--mint);border:0;border-radius:0;min-height:48px;padding:0 28px;cursor:pointer}
+.send button:hover{background:#d6e4d8}
+.send button:disabled{opacity:.6;cursor:default}
+.msg{font-size:14px;color:var(--mint)}
 footer{background:var(--mint);padding:24px max(6vw,20px)}
-.fw{max-width:1120px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px 32px;flex-wrap:wrap;font-size:14px}
+.fw{max-width:1120px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px 32px;flex-wrap:wrap;font-size:13px;line-height:1.6}
+.fi{display:flex;flex-direction:column;align-items:flex-end;gap:2px;text-align:right}
+.fi p{margin:0;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:0 14px}
+.fi a{text-decoration:none}.fi a:hover{text-decoration:underline}
+.fi .k{color:#3f4a42}
 footer svg{height:30px;width:auto;display:block}
 
 /* ---------- telefoon ---------- */
@@ -97,6 +110,8 @@ footer svg{height:30px;width:auto;display:block}
  .tag{--x:8;--y:128;--w:84}
  .tag p{font-size:6cqw}.tag span{font-size:max(13px,3.5cqw);white-space:nowrap}
  .cw{grid-template-columns:minmax(0,1fr)}
+ form{grid-template-columns:minmax(0,1fr)}
+ .fi{align-items:flex-start;text-align:left}.fi p{justify-content:flex-start}
  .prints{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (prefers-reduced-motion:reduce){.l>.in{animation:none;opacity:1;transform:none}}
@@ -154,9 +169,16 @@ footer svg{height:30px;width:auto;display:block}
  <section class="contact" id="contact">
   <div class="cw">
    <h2>contact</h2>
-   <div class="it"><span>Phone</span><a href="tel:+31652214177">+31 6 52 21 41 77</a></div>
-   <div class="it"><span>Email</span><a href="mailto:info@studiofluit.nl">info@studiofluit.nl</a></div>
-   <div class="it"><span>Instagram</span><a href="https://www.instagram.com/goonydestoereboy/" target="_blank" rel="noopener">@goonydestoereboy</a></div>
+   <p class="lead">Show, tour or production coming up? Send the date, venue and line-up.</p>
+   <form name="contact" method="POST" data-netlify="true" netlify-honeypot="company" id="cf">
+    <input type="hidden" name="form-name" value="contact">
+    <p class="hp"><label>Leave empty <input name="company" tabindex="-1" autocomplete="off"></label></p>
+    <div class="f"><label for="n">Name</label><input id="n" name="name" autocomplete="name" required></div>
+    <div class="f"><label for="e">Email</label><input id="e" name="email" type="email" autocomplete="email" required></div>
+    <div class="f w"><label for="d">Date and venue</label><input id="d" name="date"></div>
+    <div class="f w"><label for="m">Message</label><textarea id="m" name="message" rows="4" required></textarea></div>
+    <div class="send"><button type="submit">Send</button><span class="msg" id="msg" role="status"></span></div>
+   </form>
   </div>
  </section>
 </main>
@@ -169,11 +191,25 @@ footer svg{height:30px;width:auto;display:block}
    <text x="368.6" y="172" font-family="Jost, sans-serif" font-weight="600" font-size="100" fill="#141414">fluit</text>
    <circle cx="496.45" cy="108.2" r="8.4" fill="#D2452E"/>
   </svg>
-  <span>Studio Fluit · KvK 73168084</span>
+  <div class="fi">
+   <p><a href="tel:+31652214177">+31 6 52 21 41 77</a><a href="mailto:info@studiofluit.nl">info@studiofluit.nl</a><a href="https://www.instagram.com/goonydestoereboy/" target="_blank" rel="noopener">@goonydestoereboy</a></p>
+   <p class="k">Studio Fluit · KvK 73168084</p>
+  </div>
  </div>
 </footer>
 
 <script>
+{
+ const f=document.getElementById('cf'),msg=document.getElementById('msg');
+ f.addEventListener('submit',async e=>{
+  e.preventDefault();const b=f.querySelector('button');b.disabled=true;msg.textContent='Sending…';
+  try{
+   const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()});
+   if(!r.ok)throw 0;f.reset();msg.textContent='Thanks, I\'ll get back to you soon.';
+  }catch(_){msg.textContent='Something went wrong. Email info@studiofluit.nl instead.'}
+  b.disabled=false;
+ });
+}
 {
  const stage=document.getElementById('stage');
  const layers=[...stage.querySelectorAll('.l')].map(el=>({el,d:+el.dataset.depth,box:el.firstElementChild}));
