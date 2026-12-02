@@ -61,7 +61,8 @@ a{color:inherit}
 
 /* ---------- contact ---------- */
 .contact{position:relative;overflow:hidden;background:#141414;color:#fff;padding:clamp(64px,9vw,128px) max(6vw,20px)}
-.contact::after{content:"";position:absolute;left:-14vw;bottom:-30vw;width:44vw;aspect-ratio:1;border-radius:50%;border:2px solid #D2452E;pointer-events:none}
+.contact .rings{position:absolute;left:-18vw;bottom:-34vw;width:52vw;aspect-ratio:1;pointer-events:none}
+.contact .cw{z-index:1}
 .contact .cw{z-index:1}
 .card a.in,.disc a.in{cursor:pointer}
 /* artiesten: mint vlak met afdrukken */
@@ -101,10 +102,10 @@ form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 24p
 .msg{font-size:14px;color:var(--mint)}
 footer{background:var(--mint);padding:24px max(6vw,20px)}
 .fw{max-width:1120px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px 32px;flex-wrap:wrap;font-size:13px;line-height:1.6}
-.fi{display:flex;flex-direction:column;align-items:flex-end;gap:2px;text-align:right}
-.fi p{margin:0;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:0 14px}
-.fi a{text-decoration:none}.fi a:hover{text-decoration:underline}
-.fi .k{color:#3f4a42}
+.fi{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;list-style:none;margin:0;padding:0;color:#5C625E;font-size:13px;letter-spacing:.01em}
+.fi li{display:flex;align-items:center}
+.fi li+li::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--red);margin:0 14px}
+.fi a{text-decoration:none;color:inherit}.fi a:hover{color:#141414}
 footer svg{height:30px;width:auto;display:block}
 
 /* ---------- telefoon ---------- */
@@ -114,12 +115,12 @@ footer svg{height:30px;width:auto;display:block}
  .waves{--x:26;--y:42;--w:80}
  .card{--x:8;--y:18;--w:58}
  .ring{--x:46;--y:62;--w:40}
- .bar{--x:66;--y:62;--w:50;height:calc(40cqw*17/52)}
  .tag{--x:8;--y:128;--w:84}
  .tag p{font-size:6cqw}.tag span{font-size:max(13px,3.5cqw);white-space:nowrap}
  .cw{grid-template-columns:minmax(0,1fr)}
  form{grid-template-columns:minmax(0,1fr)}
- .fi{align-items:flex-start;text-align:left}.fi p{justify-content:flex-start}
+ .fi{flex-direction:column;align-items:flex-start;row-gap:4px}
+ .fi li::before,.fi li+li::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--red);margin:0 10px 0 0}
  .prints{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (prefers-reduced-motion:reduce){.l>.in{animation:none;opacity:1;transform:none}}
@@ -135,8 +136,8 @@ footer svg{height:30px;width:auto;display:block}
    <div class="l waves" data-depth=".45"><div class="in">
     <svg viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="#141414">
      <circle cx="50" cy="50" r="30" stroke-width=".35" opacity=".55"/>
-     <circle cx="50" cy="50" r="40" stroke="#D2452E" stroke-width=".55"/>
-     <circle cx="50" cy="50" r="50" stroke-width=".25" opacity=".2"/>
+     <circle cx="50" cy="50" r="40" stroke-width=".3" opacity=".35"/>
+     <circle cx="50" cy="50" r="50" stroke="#D2452E" stroke-width=".3"/>
     </svg>
    </div></div>
 
@@ -144,14 +145,14 @@ footer svg{height:30px;width:auto;display:block}
     <svg viewBox="0 0 268.4 377.7" role="img" aria-label="studio fluit"><g transform="translate(-11.670 -29.174) scale(2.91739)"><path fill="#141414" fill-rule="evenodd" d="M4,36 A26,26 0 1 1 56,36 A26,26 0 1 1 4,36 Z M21,36 A9,9 0 1 1 39,36 A9,9 0 1 1 21,36 Z"/><rect x="30" y="10" width="66" height="17" fill="#141414"/></g><text x="-2.40" y="275.70" font-family="Jost, sans-serif" font-weight="600" font-size="100" fill="#141414">studio</text><text x="-2.40" y="375.70" font-family="Jost, sans-serif" font-weight="600" font-size="100" fill="#141414">fluit</text><circle cx="125.45" cy="311.90" r="8.40" fill="#D2452E"/></svg>
    </a></div>
 
-   <div class="l bar" data-depth="1.05"><div class="in"></div></div>
-
-   <div class="l ring" data-depth="1.3"><div class="in">
+   <div class="l ring" data-depth="1.15"><div class="in">
     <svg viewBox="0 0 52 52" aria-hidden="true">
      <defs>
       <linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#333"/><stop offset=".45" stop-color="#151515"/><stop offset="1" stop-color="#080808"/></linearGradient>
+      <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2b2b"/><stop offset=".3" stop-color="#141414"/><stop offset="1" stop-color="#0d0d0d"/></linearGradient>
       <linearGradient id="hl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
      </defs>
+     <rect x="26" y="0" width="400" height="17" fill="url(#bg)"/>
      <path fill="url(#rg)" fill-rule="evenodd" d="M0,26 A26,26 0 1 1 52,26 A26,26 0 1 1 0,26 Z M17,26 A9,9 0 1 1 35,26 A9,9 0 1 1 17,26 Z"/>
      <path fill="url(#hl)" fill-rule="evenodd" d="M0,26 A26,26 0 1 1 52,26 A26,26 0 1 1 0,26 Z M17,26 A9,9 0 1 1 35,26 A9,9 0 1 1 17,26 Z"/>
     </svg>
@@ -176,6 +177,7 @@ footer svg{height:30px;width:auto;display:block}
  </section>
 
  <section class="contact" id="contact">
+  <svg class="rings" viewBox="0 0 100 100" aria-hidden="true" fill="none"><circle cx="50" cy="50" r="22" stroke="#fff" stroke-width=".25" opacity=".18"/><circle cx="50" cy="50" r="30" stroke="#fff" stroke-width=".25" opacity=".14"/><circle cx="50" cy="50" r="38" stroke="#fff" stroke-width=".25" opacity=".1"/><circle cx="50" cy="50" r="46" stroke="#D2452E" stroke-width=".3"/></svg>
   <div class="cw">
    <h2>contact</h2>
    <p class="lead">Show, tour or production coming up? Let's grab a coffee and talk it through.</p>
@@ -199,10 +201,12 @@ footer svg{height:30px;width:auto;display:block}
    <text x="368.6" y="172" font-family="Jost, sans-serif" font-weight="600" font-size="100" fill="#141414">fluit</text>
    <circle cx="496.45" cy="108.2" r="8.4" fill="#D2452E"/>
   </svg>
-  <div class="fi">
-   <p><a href="tel:+31652214177">+31 6 52 21 41 77</a><a href="mailto:info@studiofluit.nl">info@studiofluit.nl</a><a href="https://www.instagram.com/goonydestoereboy/" target="_blank" rel="noopener">@goonydestoereboy</a></p>
-   <p class="k">Studio Fluit · KvK 73168084</p>
-  </div>
+  <ul class="fi">
+   <li><a href="tel:+31652214177">+31 6 52 21 41 77</a></li>
+   <li><a href="mailto:info@studiofluit.nl">info@studiofluit.nl</a></li>
+   <li><a href="https://www.instagram.com/goonydestoereboy/" target="_blank" rel="noopener">@goonydestoereboy</a></li>
+   <li>Studio Fluit · KvK 73168084</li>
+  </ul>
  </div>
 </footer>
 
