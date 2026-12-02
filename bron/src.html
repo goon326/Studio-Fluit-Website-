@@ -61,6 +61,9 @@ a{color:inherit}
 
 /* ---------- contact ---------- */
 .contact{position:relative;overflow:hidden;background:#141414;color:#fff;padding:clamp(64px,9vw,128px) max(6vw,20px)}
+.contact::after{content:"";position:absolute;left:-14vw;bottom:-30vw;width:44vw;aspect-ratio:1;border-radius:50%;border:2px solid #D2452E;pointer-events:none}
+.contact .cw{z-index:1}
+.card a.in,.disc a.in{cursor:pointer}
 /* artiesten: mint vlak met afdrukken */
 .artists{position:relative;overflow:hidden;background:radial-gradient(120% 120% at 15% 0%,#d3e1d5 0%,#C4D6C6 45%,#b6cab9 100%);padding:clamp(64px,9vw,128px) max(6vw,20px) clamp(80px,11vw,150px)}
 .aw{max-width:1120px;margin:0 auto}
@@ -127,19 +130,19 @@ footer svg{height:30px;width:auto;display:block}
 <main>
  <section class="hero" aria-label="Studio Fluit">
   <div class="stage" id="stage">
-   <div class="l disc" data-depth=".25"><div class="in" style="position:relative"><span class="cr">photo @arendcharlotte_</span></div></div>
+   <div class="l disc" data-depth=".25"><a class="in" href="https://www.instagram.com/goonydestoereboy/" target="_blank" rel="noopener" aria-label="Studio Fluit on Instagram" style="position:relative;display:block"><span class="cr">photo @arendcharlotte_</span></a></div>
 
    <div class="l waves" data-depth=".45"><div class="in">
     <svg viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="#141414">
      <circle cx="50" cy="50" r="30" stroke-width=".35" opacity=".55"/>
-     <circle cx="50" cy="50" r="40" stroke-width=".3" opacity=".35"/>
+     <circle cx="50" cy="50" r="40" stroke="#D2452E" stroke-width=".55"/>
      <circle cx="50" cy="50" r="50" stroke-width=".25" opacity=".2"/>
     </svg>
    </div></div>
 
-   <div class="l card" data-depth=".7"><div class="in">
+   <div class="l card" data-depth=".7"><a class="in" href="https://www.instagram.com/goonydestoereboy/" target="_blank" rel="noopener" aria-label="Studio Fluit on Instagram">
     <svg viewBox="0 0 268.4 377.7" role="img" aria-label="studio fluit"><g transform="translate(-11.670 -29.174) scale(2.91739)"><path fill="#141414" fill-rule="evenodd" d="M4,36 A26,26 0 1 1 56,36 A26,26 0 1 1 4,36 Z M21,36 A9,9 0 1 1 39,36 A9,9 0 1 1 21,36 Z"/><rect x="30" y="10" width="66" height="17" fill="#141414"/></g><text x="-2.40" y="275.70" font-family="Jost, sans-serif" font-weight="600" font-size="100" fill="#141414">studio</text><text x="-2.40" y="375.70" font-family="Jost, sans-serif" font-weight="600" font-size="100" fill="#141414">fluit</text><circle cx="125.45" cy="311.90" r="8.40" fill="#D2452E"/></svg>
-   </div></div>
+   </a></div>
 
    <div class="l bar" data-depth="1.05"><div class="in"></div></div>
 
@@ -175,13 +178,12 @@ footer svg{height:30px;width:auto;display:block}
  <section class="contact" id="contact">
   <div class="cw">
    <h2>contact</h2>
-   <p class="lead">Show, tour or production coming up? Let's grab a coffee and talk it through, no strings attached.</p>
+   <p class="lead">Show, tour or production coming up? Let's grab a coffee and talk it through.</p>
    <form name="contact" method="POST" data-netlify="true" netlify-honeypot="company" id="cf">
     <input type="hidden" name="form-name" value="contact">
     <p class="hp"><label>Leave empty <input name="company" tabindex="-1" autocomplete="off"></label></p>
     <div class="f"><label for="n">Name</label><input id="n" name="name" autocomplete="name" required></div>
     <div class="f"><label for="e">Email</label><input id="e" name="email" type="email" autocomplete="email" required></div>
-    <div class="f w"><label for="d">Date and venue</label><input id="d" name="date"></div>
     <div class="f w"><label for="m">Message</label><textarea id="m" name="message" rows="4" required></textarea></div>
     <div class="send"><button type="submit">Send</button><span class="msg" id="msg" role="status"></span></div>
    </form>
