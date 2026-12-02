@@ -65,11 +65,16 @@ a{color:inherit}
 .artists{position:relative;overflow:hidden;background:radial-gradient(120% 120% at 15% 0%,#d3e1d5 0%,#C4D6C6 45%,#b6cab9 100%);padding:clamp(64px,9vw,128px) max(6vw,20px) clamp(80px,11vw,150px)}
 .aw{max-width:1120px;margin:0 auto}
 .aw h2{font-weight:500;font-size:24px;line-height:32px;margin:0 0 clamp(32px,5vw,64px);padding-top:16px;border-top:2px solid #141414}
+.pr .ph:hover{transform:translateY(-4px)}
+.ig{display:inline-flex;align-items:center;gap:12px;margin-top:clamp(40px,6vw,72px);padding:14px 22px;background:#141414;color:#fff;text-decoration:none;font-size:16px;font-weight:500;min-height:52px}
+.ig svg{width:22px;height:22px;flex:none;color:var(--mint)}
+.ig b{font-weight:600;color:var(--mint)}
+.ig .ar{transition:transform .2s}.ig:hover .ar{transform:translateX(4px)}
 .prints{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.6vw,36px);list-style:none;margin:0;padding:0}
 .pr{margin:0}
 .pr figure{margin:0}
 .pr:nth-child(even){margin-top:clamp(32px,6vw,88px)}
-.pr .ph{position:relative;background:#fff;padding:clamp(6px,.8vw,12px);box-shadow:0 .25vw .5vw rgba(20,30,22,.12),0 1.8vw 3.5vw rgba(20,30,22,.22)}
+.pr .ph{display:block;transition:transform .25s,box-shadow .25s;position:relative;background:#fff;padding:clamp(6px,.8vw,12px);box-shadow:0 .25vw .5vw rgba(20,30,22,.12),0 1.8vw 3.5vw rgba(20,30,22,.22)}
 .pr img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
 .cr{display:block;margin-top:8px;font-size:8px;line-height:1;color:rgba(20,20,20,.38)}
 .disc .cr{position:absolute;margin:0;left:50%;bottom:6%;transform:translateX(-50%);color:rgba(255,255,255,.45)}
@@ -158,11 +163,12 @@ footer svg{height:30px;width:auto;display:block}
  <section class="artists" aria-label="Photos">
   <div class="aw">
    <ul class="prints">
-    <li class="pr"><figure><div class="ph"><img src="/*IMG_ELAINE*/" alt="Singer and band on stage"></div><span class="cr">photo @munaychaz</span></figure></li>
-    <li class="pr"><figure><div class="ph"><img src="/*IMG_SPILL*/" alt="Band on stage, drummer in the foreground"></div><span class="cr">photo @lisannelentink</span></figure></li>
-    <li class="pr"><figure><div class="ph"><img src="/*IMG_MULTI*/" alt="Band on stage in front of a projection screen"></div><span class="cr">photo @heytagmij</span></figure></li>
-    <li class="pr"><figure><div class="ph"><img src="/*IMG_GORI*/" alt="Singer in silhouette, arm raised"></div><span class="cr">photo @job.wltrs</span></figure></li>
+    <li class="pr"><figure><a class="ph" href="https://www.instagram.com/goonydestoereboy/" target="_blank" rel="noopener" aria-label="More photos on Instagram"><img src="/*IMG_ELAINE*/" alt="Singer and band on stage"></a><span class="cr">photo @munaychaz</span></figure></li>
+    <li class="pr"><figure><a class="ph" href="https://www.instagram.com/goonydestoereboy/" target="_blank" rel="noopener" aria-label="More photos on Instagram"><img src="/*IMG_SPILL*/" alt="Band on stage, drummer in the foreground"></a><span class="cr">photo @lisannelentink</span></figure></li>
+    <li class="pr"><figure><a class="ph" href="https://www.instagram.com/goonydestoereboy/" target="_blank" rel="noopener" aria-label="More photos on Instagram"><img src="/*IMG_MULTI*/" alt="Band on stage in front of a projection screen"></a><span class="cr">photo @heytagmij</span></figure></li>
+    <li class="pr"><figure><a class="ph" href="https://www.instagram.com/goonydestoereboy/" target="_blank" rel="noopener" aria-label="More photos on Instagram"><img src="/*IMG_GORI*/" alt="Singer in silhouette, arm raised"></a><span class="cr">photo @job.wltrs</span></figure></li>
    </ul>
+   <a class="ig" href="https://www.instagram.com/goonydestoereboy/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg><span>More on Instagram <b>@goonydestoereboy</b></span><span class="ar">→</span></a>
   </div>
  </section>
 
