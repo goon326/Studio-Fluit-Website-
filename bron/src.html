@@ -91,6 +91,7 @@ form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 24p
 .f{display:flex;flex-direction:column;gap:6px}
 .f.w{grid-column:1/-1}
 .f label{font-size:13px;color:#A9B0AB}
+.f .opt{color:#6f7672}
 .f input,.f textarea{font:inherit;font-size:16px;color:#fff;background:transparent;border:0;border-bottom:1px solid #4a4d4b;border-radius:0;padding:8px 0;outline:none;transition:border-color .2s}
 .f textarea{resize:vertical;min-height:96px}
 .f input:focus,.f textarea:focus{border-bottom-color:var(--mint)}
@@ -184,8 +185,9 @@ footer svg{height:30px;width:auto;display:block}
    <form name="contact" method="POST" data-netlify="true" netlify-honeypot="company" id="cf">
     <input type="hidden" name="form-name" value="contact">
     <p class="hp"><label>Leave empty <input name="company" tabindex="-1" autocomplete="off"></label></p>
-    <div class="f"><label for="n">Name</label><input id="n" name="name" autocomplete="name" required></div>
+    <div class="f w"><label for="n">Name</label><input id="n" name="name" autocomplete="name" required></div>
     <div class="f"><label for="e">Email</label><input id="e" name="email" type="email" autocomplete="email" required></div>
+    <div class="f"><label for="t">Phone <span class="opt">(optional)</span></label><input id="t" name="phone" type="tel" autocomplete="tel" inputmode="tel"></div>
     <div class="f w"><label for="m">Message</label><textarea id="m" name="message" rows="4" required></textarea></div>
     <div class="send"><button type="submit">Send</button><span class="msg" id="msg" role="status"></span></div>
    </form>
