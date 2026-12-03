@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mailhandtekening Studio Fluit</title>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: rustig, zakelijk, Bauhaus
+   IDEA: een vel papier met de handtekening erop, klaar om te kopiëren
+   PICTURE: de handtekening zelf op een wit vel met schaduw
+   COLOUR and TYPE: papier, zwart, mint, rood accent; Jost
+   LAYOUT: één kolom: handtekening, daarna stappen iPhone en Mac */
+:root{color-scheme:light dark;--bg:light-dark(#F4F2ED,#141414);--ink:light-dark(#141414,#F4F2ED);--grey:light-dark(#5C625E,#B9BEBA)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Jost,Futura,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px);max-width:760px;margin:0 auto}
+h1{font-size:clamp(30px,6vw,44px);line-height:1.05;font-weight:600;margin:0 0 8px;text-wrap:balance}
+h2{font-size:20px;font-weight:600;margin:40px 0 10px;padding-top:14px;border-top:1px solid var(--ink)}
+p.lead{color:var(--grey);margin:0 0 28px}
+.vel{background:#fff;color:#141414;padding:28px 24px;box-shadow:0 18px 40px rgba(0,0,0,.14),0 2px 6px rgba(0,0,0,.08);overflow-x:auto}
+.tip{font-size:14px;color:var(--grey);margin-top:10px}
+ol{padding-left:22px;margin:0}li{margin:6px 0}
+.dot{display:inline-block;width:8px;height:8px;background:#D2452E;border-radius:50%;margin-right:8px;vertical-align:middle}
+button{font:500 16px Jost,Arial,sans-serif;min-height:44px;padding:0 18px;border:0;background:#C4D6C6;color:#141414;cursor:pointer;margin-top:14px}
+button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+pre{background:#fff;color:#141414;padding:16px;font:15px/1.5 Jost,Arial,sans-serif;white-space:pre-wrap;margin:0;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+</style></head><body><main class="band">
+<h1>Je mailhandtekening</h1>
+<p class="lead">Kopieer het vel hieronder en plak het als handtekening in Apple Mail. Dan staat hij automatisch onder elke mail die je stuurt.</p>
+
+<div class="vel" id="sig">
+<div style="font-family:Jost,Futura,'Helvetica Neue',Arial,sans-serif;color:#141414;font-size:14px;line-height:21px"><b style="font-weight:600;font-size:16px;line-height:24px">Gonard Fluit</b><br>Audio engineer<br>+31 6 52 21 41 77 · info@studiofluit.nl<br><br><a href="https://studiofluit.nl" style="text-decoration:none;border:0"><img src="https://studiofluit.nl/mail/handtekening-balk.png" width="480" alt="Studio Fluit · Plompetorengracht 6G, 3512 CC Utrecht · KvK 73168084 · studiofluit.nl" style="display:block;border:0;width:480px;max-width:100%;height:auto"></a></div>
+</div>
+<button id="kies" type="button">Selecteer handtekening</button>
+<p class="tip">Werkt de knop niet? Houd je vinger op het vel en kies <b>Selecteer alles</b>, of sleep over de hele handtekening. Kies daarna <b>Kopieer</b>.</p>
+
+<h2>iPhone</h2>
+<ol>
+<li>Kopieer de handtekening hierboven.</li>
+<li>Ga naar <b>Instellingen → Apps → Mail → Handtekening</b>.</li>
+<li>Kies <b>Per account</b> en wis de oude tekst bij Studiofluit (meestal "Verstuurd vanaf mijn iPhone").</li>
+<li>Plak de handtekening.</li>
+<li>Is de opmaak weg na het plakken? <b>Schud je iPhone</b> en kies <b>Herstel</b> (Wijziging kenmerken ongedaan maken). Dan komt de opmaak terug.</li>
+</ol>
+<p class="tip"><span class="dot"></span>De mint balk is een plaatje, zodat hij overal precies zo strak blijft, ook in dark mode. Je nummer en mail staan erboven als echte tekst, zodat ze aan te klikken zijn.</p>
+
+<h2>MacBook</h2>
+<ol>
+<li>Open deze pagina in Safari op je Mac, selecteer de handtekening en kopieer hem.</li>
+<li>Ga in Mail naar <b>Mail → Instellingen → Handtekeningen</b>.</li>
+<li>Kies links het account <b>Studiofluit</b> en klik op <b>+</b>.</li>
+<li>Haal het vinkje weg bij <b>Gebruik altijd mijn standaardlettertype voor berichten</b>.</li>
+<li>Wis de voorbeeldtekst en plak de handtekening.</li>
+<li>Kies onderaan bij <b>Kies handtekening</b> deze handtekening.</li>
+</ol>
+
+<h2>Tekstversie (als het logo niet meekomt)</h2>
+<pre id="txt">Gonard Fluit
+Audio engineer
++31 6 52 21 41 77 · info@studiofluit.nl
+studiofluit.nl
+Studio Fluit · Plompetorengracht 6G, 3512 CC Utrecht · KvK 73168084</pre>
+<button id="kopieer" type="button">Kopieer tekstversie</button>
+</main>
+<script>{
+const sel=el=>{const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r)};
+document.getElementById('kies').addEventListener('click',()=>sel(document.getElementById('sig')));
+const k=document.getElementById('kopieer');
+k.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('txt').textContent);k.textContent='Gekopieerd'}catch(e){sel(document.getElementById('txt'));k.textContent='Geselecteerd, kies Kopieer'}});
+}</script>
+</body></html>
