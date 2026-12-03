@@ -182,9 +182,11 @@ footer svg{height:30px;width:auto;display:block}
   <div class="cw">
    <h2>contact</h2>
    <p class="lead">Show, tour or production coming up? Let's grab a coffee and talk it through.</p>
-   <form name="contact" method="POST" data-netlify="true" netlify-honeypot="company" id="cf">
-    <input type="hidden" name="form-name" value="contact">
-    <p class="hp"><label>Leave empty <input name="company" tabindex="-1" autocomplete="off"></label></p>
+   <form action="https://api.web3forms.com/submit" method="POST" id="cf">
+    <input type="hidden" name="access_key" value="WEB3FORMS_KEY">
+    <input type="hidden" name="subject" value="Nieuw bericht via studiofluit.nl">
+    <input type="hidden" name="from_name" value="studiofluit.nl">
+    <p class="hp"><label>Leave empty <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label></p>
     <div class="f w"><label for="n">Name</label><input id="n" name="name" autocomplete="name" required></div>
     <div class="f"><label for="e">Email</label><input id="e" name="email" type="email" autocomplete="email" required></div>
     <div class="f"><label for="t">Phone</label><input id="t" name="phone" type="tel" autocomplete="tel" inputmode="tel"></div>
@@ -219,8 +221,8 @@ footer svg{height:30px;width:auto;display:block}
  f.addEventListener('submit',async e=>{
   e.preventDefault();const b=f.querySelector('button');b.disabled=true;msg.textContent='Sending…';
   try{
-   const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()});
-   if(!r.ok)throw 0;f.reset();msg.textContent='Thanks, I\'ll get back to you soon.';
+   const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(f)))});
+   const j=await r.json();if(!r.ok||!j.success)throw 0;f.reset();msg.textContent='Thanks, I\'ll get back to you soon.';
   }catch(_){msg.textContent='Something went wrong. Email info@studiofluit.nl instead.'}
   b.disabled=false;
  });
