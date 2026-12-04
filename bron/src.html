@@ -208,7 +208,7 @@ footer svg{height:30px;width:auto;display:block}
   <ul class="fi">
    <li>Studio Fluit</li>
    <li><a href="tel:+31652214177">+31 6 52 21 41 77</a></li>
-   <li><a href="mailto:info@studiofluit.nl">info@studiofluit.nl</a></li>
+   <li><a class="ml" href="#contact" data-u="info" data-d="studiofluit.nl">info [at] studiofluit.nl</a></li>
    <li><a href="https://www.instagram.com/goonydestoereboy/" target="_blank" rel="noopener">@goonydestoereboy</a></li>
    <li>KvK 73168084</li>
   </ul>
@@ -223,7 +223,7 @@ footer svg{height:30px;width:auto;display:block}
   try{
    const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(f)))});
    const j=await r.json();if(!r.ok||!j.success)throw 0;f.reset();msg.textContent='Thanks, I\'ll get back to you soon.';
-  }catch(_){msg.textContent='Something went wrong. Email info@studiofluit.nl instead.'}
+  }catch(_){msg.textContent='Something went wrong. Email '+['info','studiofluit.nl'].join('@')+' instead.'}
   b.disabled=false;
  });
 }
@@ -251,5 +251,6 @@ footer svg{height:30px;width:auto;display:block}
  }
 }
 </script>
+<script>for(const a of document.querySelectorAll('a.ml')){const m=a.dataset.u+'@'+a.dataset.d;a.href='mailto:'+m;a.textContent=m}</script>
 </body>
 </html>
