@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Elettra online"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#ffffff"><meta name="robots" content="noindex,nofollow">
+<link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-180.png"><link rel="manifest" href="manifest.webmanifest">
+<title>Elettra online</title>
+<style>
+/* Online app voor de Panda Elettra (v1.40): zelfde look als de app op de auto (wit, de vier kleuren van de bestickering) */
+:root{--bg:#fff;--card:#f4f5f8;--in:#e9ebf0;--line:#e2e4ea;--fg:#16171b;--mut:#666a74;--ok:#1b8a52;--warn:#a5650c;--bad:#c9372e;
+--pink:#ec79a2;--blue:#3d8fdb;--teal:#16957f;--purp:#8a69cc;--lila:#9474d6;--slog:#2a6bc4;
+--sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}html{background:var(--bg)}
+body{margin:0;font:16px/1.45 var(--sans);background:var(--bg);color:var(--fg);-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased;overflow-x:clip}
+main{max-width:560px;margin:auto;padding:calc(10px + env(safe-area-inset-top)) 16px calc(40px + env(safe-area-inset-bottom))}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.hide{display:none!important}
+</style></head><body><main>
+
+<style>
+header{padding:0 4px 10px}
+.hero{position:relative;height:62px}
+.cf{position:absolute;inset:0;width:100%;height:100%}
+.wm{position:absolute;left:0;bottom:2px;font:italic 700 36px/1 "Futura-Bold",Futura,"Avenir Next",Poppins,"Century Gothic","Trebuchet MS",sans-serif;letter-spacing:-.015em;color:var(--lila)}
+.wm small{font:600 13px/1 var(--sans);letter-spacing:0;color:var(--slog);margin-left:6px;font-style:normal}
+.conn{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:14px;color:var(--mut)}
+.dot{flex:none;width:9px;height:9px;border-radius:50%;background:#c3c6ce}.dot.ok{background:var(--ok)}.dot.warn{background:#d98a1c}.dot.bad{background:var(--bad)}
+</style>
+<header>
+ <div class="hero"><svg class="cf" id="cf" aria-hidden="true"></svg><div class="wm">elettra<small>online</small></div></div>
+ <div class="conn" role="status" aria-live="polite"><i class="dot" id="dot"></i><span id="connT">Openen…</span></div>
+</header>
+
+<style>
+.card{background:var(--card);border-radius:20px;padding:18px;margin-bottom:14px}
+h1{margin:0;font-size:30px;line-height:1.1;font-weight:700;letter-spacing:-.015em}
+h2{margin:0 0 12px;font-size:19px;font-weight:600}
+.reason{color:var(--mut);font-size:15px;margin:6px 0 0}.reason:empty{display:none}
+.note{color:var(--mut);font-size:14px;margin:10px 0 0}
+.soc{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:14px}
+.soc b{font-size:44px;line-height:1;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.soc span{color:var(--mut);font-size:15px;text-align:right}
+.bar{position:relative;height:12px;border-radius:6px;background:#e4ddf5;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;border-radius:6px;background:var(--purp);transition:width .5s}
+.bar.chg i{background:var(--blue)}
+.bar u{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--fg);opacity:.55}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.tile{background:#fff;border-radius:14px;padding:10px 10px 9px}
+.tile small{display:block;font-size:12.5px;color:var(--mut)}
+.tile b{display:block;font-size:clamp(15px,4.6vw,19px);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stale{color:var(--warn)}
+</style>
+<section class="card" id="stCard">
+ <h1 id="stName">Nog geen stand</h1>
+ <p class="reason" id="stWhy"></p>
+ <div class="soc"><b id="socV">–</b><span id="socR"></span></div>
+ <div class="bar" id="socBar"><i id="socFill" style="width:0"></i><u id="limMark" class="hide"></u></div>
+ <div class="tiles" id="tiles"></div>
+ <p class="note" id="stAge"></p>
+</section>
+
+<style>
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.val{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;margin:12px 0 4px;accent-color:var(--purp);height:32px}
+.ticks{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mut)}
+.b{font:inherit;font-weight:600;border:0;border-radius:14px;padding:12px 16px;min-height:46px;background:var(--in);color:var(--fg);cursor:pointer}
+.b:focus-visible,.seg button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.b.pri{background:var(--slog);color:#fff}.b.grn{background:var(--ok);color:#fff}.b.red{background:#f3dcda;color:var(--bad)}
+.b:disabled{opacity:.45}
+.wide{width:100%}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.seg button{font:inherit;font-weight:600;border:0;border-radius:14px;min-height:46px;background:#fff;color:var(--fg);cursor:pointer;box-shadow:inset 0 0 0 1.5px var(--line)}
+.seg button[aria-pressed=true]{background:#efe9fb;box-shadow:inset 0 0 0 2px var(--purp);color:#5b3fa6}
+.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pend{margin:10px 0 0;font-size:14px;color:var(--mut);display:flex;gap:8px;align-items:flex-start}.pend:empty{display:none}
+.pend.ok{color:var(--ok)}.pend.bad{color:var(--bad)}
+.pend .sp{flex:none;width:14px;height:14px;margin-top:3px;border-radius:50%;border:2px solid #c3c6ce;border-top-color:var(--slog);animation:rot 1s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+</style>
+<section class="card" id="ctlCard">
+ <div class="row"><h2 style="margin:0">Laadgrens</h2><span class="val" id="limV">–</span></div>
+ <input type="range" id="lim" min="20" max="100" step="5" value="100" aria-label="Laadgrens in procent">
+ <div class="ticks"><span>20 %</span><span>50 %</span><span>80 %</span><span>uit (100 %)</span></div>
+ <button class="b pri wide" id="bLim" style="margin-top:12px">Laadgrens instellen</button>
+ <p class="pend" id="pLim"></p>
+</section>
+
+<section class="card">
+ <h2>Profiel</h2>
+ <div class="seg" id="prof"></div>
+ <p class="note" style="margin-top:8px">Geldt bij het insteken; tijdens het laden wisselt hij meteen.</p>
+ <p class="pend" id="pProf"></p>
+</section>
+
+<section class="card">
+ <h2>Laden</h2>
+ <div class="acts"><button class="b grn" id="bStart">Start</button><button class="b" id="bPause">Pauze</button><button class="b red" id="bStop">Stop</button></div>
+ <p class="note">Starten, pauzeren en stoppen vervallen na 5 minuten als de auto geen verbinding heeft.</p>
+ <p class="pend" id="pAct"></p>
+</section>
+
+<style>
+table{width:100%;border-collapse:collapse;font-size:15px}
+td{padding:7px 0;border-top:1px solid var(--line);vertical-align:top}tr:first-child td{border-top:0}
+td:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;padding-left:12px}
+td:first-child{color:var(--mut)}
+</style>
+<section class="card" id="accCard">
+ <h2>Accu en rit</h2>
+ <table id="accT"></table>
+</section>
+
+<style>
+label{display:block;font-size:14px;color:var(--mut);margin:12px 0 4px}
+input[type=text],input[type=password]{width:100%;font:inherit;font-size:16px;padding:12px;border-radius:12px;border:0;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--fg)}
+details summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;min-height:30px;align-items:center}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"›";font-size:22px;color:var(--mut);transform:rotate(90deg);transition:transform .2s}
+details[open] summary::after{transform:rotate(-90deg)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:14px}
+</style>
+<details class="card" id="setCard">
+ <summary>Prikbord (inloggen)</summary>
+ <p class="note">Vul de gegevens van het prikbord (EMQX Cloud) in, met de gebruiker van je <b>telefoon</b> (niet die van de auto). Ze blijven alleen op dit toestel.</p>
+ <label for="fHost">Server (adres van de deployment)</label><input type="text" id="fHost" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="xxxx.ala.eu-central-1.emqxsl.com">
+ <label for="fUser">Gebruiker</label><input type="text" id="fUser" autocapitalize="off" autocorrect="off" spellcheck="false">
+ <label for="fPass">Wachtwoord</label><input type="password" id="fPass">
+ <div class="two"><button class="b pri" id="bSave">Opslaan en verbinden</button><button class="b" id="bForget">Vergeten</button></div>
+ <p class="pend" id="pSet"></p>
+</details>
+<p class="note" style="text-align:center" id="ver">Elettra online · werkt ook zonder verbinding met de laatst bekende stand</p>
+
+<script src="mqtt.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const LS='elettra.';
+const ld=k=>{try{const v=localStorage.getItem(LS+k);return v?JSON.parse(v):null}catch(e){return null}};
+const sv=(k,v)=>{try{localStorage.setItem(LS+k,JSON.stringify(v))}catch(e){}};
+const f=(x,d)=>x==null||isNaN(x)?'–':Number(x).toLocaleString('nl-NL',{minimumFractionDigits:d,maximumFractionDigits:d});
+const hm=s=>{s=Math.round(s/60);const h=Math.floor(s/60),m=s%60;return h?`${h} u ${m} min`:`${m} min`};
+const ago=ms=>{const s=Math.max(0,Math.round(ms/1000));return s<60?'net':s<3600?Math.round(s/60)+' min geleden':s<86400?hm(s)+' geleden':Math.round(s/86400)+' d geleden'};
+const clock=t=>new Date(t).toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'});
+const day=t=>{const d=new Date(t),n=new Date();return d.toDateString()===n.toDateString()?clock(t):d.toLocaleDateString('nl-NL',{weekday:'short',day:'numeric',month:'short'})+' '+clock(t)};
+const ROOT='elettra/',ACT_MAX=300000;
+const PROF0=['Normaal','Vol','Balanceren','Opslag'];
+
+let cfg=ld('cfg'),st=ld('st'),stAt=ld('stAt')||0,carOn=ld('on'),pend=ld('pend')||{},cli=null,brokerUp=false,limDirty=false;
+
+// ---- bestickering: streepjes van klein naar groot ----
+(function(){const s=$('cf'),C=['#ec79a2','#3d8fdb','#16957f','#8a69cc'];let h='';const W=340,H=62;
+ for(let i=0;i<14;i++){const x=200+i*10.5,y=H-12-i*3.4-(i%3)*3,w=8+i*1.1;h+=`<rect x="${x}" y="${y}" width="${w}" height="${3+i*.18}" rx="1.6" fill="${C[i%4]}" transform="rotate(-32 ${x} ${y})"/>`}
+ s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.setAttribute('preserveAspectRatio','xMaxYMid meet');s.innerHTML=h})();
+
+// ---- verbinding met het prikbord ----
+function connect(){
+ if(cli){try{cli.end(true)}catch(e){}cli=null}
+ brokerUp=false;
+ if(!cfg||!cfg.host){render();$('setCard').open=true;return}
+ const port=/emqx/i.test(cfg.host)?8084:8884;   // EMQX Cloud: wss op 8084, HiveMQ Cloud: 8884
+ const url=/^wss?:\/\//.test(cfg.host)?cfg.host:`wss://${cfg.host}:${port}/mqtt`;   // volledige ws(s)-URL mag ook (testen, andere dienst)
+ cli=mqtt.connect(url,{username:cfg.user,password:cfg.pass,clientId:'tel-'+Math.random().toString(16).slice(2,10),
+  clean:true,keepalive:60,reconnectPeriod:5000,connectTimeout:12000,protocolVersion:4});
+ cli.on('connect',()=>{brokerUp=true;$('pSet').textContent='';cli.subscribe([ROOT+'status',ROOT+'online',ROOT+'ack/#'],{qos:1});flush();live();render()});
+ cli.on('message',(t,m)=>{const s=m.toString();
+  if(t===ROOT+'online'){carOn=s==='1';sv('on',carOn)}
+  else if(t===ROOT+'status'){try{st=JSON.parse(s);stAt=Date.now();sv('st',st);sv('stAt',stAt)}catch(e){}}
+  else if(t.startsWith(ROOT+'ack/')){try{const a=JSON.parse(s),k=t.slice(ROOT.length+4),p=pend[k];if(p&&a.t===p.t){p.done={ok:a.ok,msg:a.msg,at:Date.now()};sv('pend',pend)}}catch(e){}}
+  render()});
+ cli.on('close',()=>{brokerUp=false;render()});
+ cli.on('offline',()=>{brokerUp=false;render()});
+ cli.on('error',e=>{const m=String(e&&e.message||e);if(/auth|Not authorized|Bad user/i.test(m)){$('pSet').className='pend bad';$('pSet').textContent='Inloggen mislukt: gebruiker of wachtwoord klopt niet.';try{cli.end(true)}catch(x){}}render()});
+}
+// opdrachten die nog niet op het prikbord staan (telefoon offline) alsnog versturen
+function flush(){if(!cli||!brokerUp)return;
+ for(const k of ['limit','profile','act']){const p=pend[k];if(!p||p.sent||p.done)continue;
+  if(k==='act'&&Date.now()-p.t>ACT_MAX)continue;   // te oud: de auto zou het toch weigeren
+  const topic=k==='act'?ROOT+'act':ROOT+'set/'+k;
+  cli.publish(topic,JSON.stringify(p.m),{qos:1,retain:true},err=>{if(!err){p.sent=true;sv('pend',pend);render()}})}}
+function send(k,m){m.t=Date.now();pend[k]={t:m.t,m,sent:false};sv('pend',pend);flush();render()}
+// app open: de auto stuurt dan elke 2 s zijn stand
+let liveTm=0;function live(){clearTimeout(liveTm);if(cli&&brokerUp&&document.visibilityState==='visible')cli.publish(ROOT+'live',JSON.stringify({t:Date.now()}),{qos:0});liveTm=setTimeout(live,20000)}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){live();render()}});
+addEventListener('online',()=>{if(cli&&!brokerUp)cli.reconnect()});
+
+// ---- tekenen ----
+function eta(s){if(s.st!==2||!s.chg||!s.chg.on)return null;const v=s.vic&&s.vic.ok?s.vic:null;if(!v||v.soc<0)return null;
+ const I=v.a>0.5?v.a:s.chg.a;if(!(I>1))return null;const L=s.lim>0&&s.lim<100?s.lim:100,cap=s.cap||160,rem=Math.max(0,(L-v.soc)/100*cap);
+ const sec=L<100||s.ph>0||s.taper?rem/I*3600:Math.max(0,rem-6)/I*3600+1800;return sec>0&&sec<20*3600?sec:null}
+function render(){
+ const now=Date.now(),age=stAt?now-stAt:Infinity,carT=st&&st.t?st.t*1000:stAt;
+ // verbindingsregel
+ let dc='',txt;
+ if(!cfg)txt='Nog niet ingelogd op het prikbord';
+ else if(!navigator.onLine)txt='Geen internet op de telefoon · laatst bekende stand',dc='warn';
+ else if(!brokerUp)txt='Verbinden met het prikbord…';
+ else if(carOn&&age<400000)txt='Auto online'+(age<15000?' · live':''),dc='ok';
+ else txt='Auto offline'+(carT?' · laatst gezien '+day(carT)+' ('+ago(now-carT)+')':''),dc='bad';
+ $('dot').className='dot '+dc;$('connT').textContent=txt;
+ // stand
+ const s=st;
+ if(!s){$('stName').textContent=cfg?'Wacht op de eerste stand…':'Nog geen stand';$('stWhy').textContent=cfg?'De auto zet zijn stand op het prikbord zodra hij wifi met internet heeft.':'Log hieronder in op het prikbord.';$('tiles').innerHTML='';$('accT').innerHTML='';$('stAge').textContent=''}
+ else{
+  $('stName').textContent=s.sn||'–';$('stWhy').textContent=s.why||'';
+  const v=s.vic&&s.vic.ok?s.vic:null,soc=v?v.soc:null,chg=s.st===2;
+  $('socV').textContent=soc!=null?f(soc,soc<99.95?1:0)+' %':'–';
+  const e=eta(s);$('socR').textContent=e?(s.lim<100?'Tot '+s.lim+' % om ≈ ':'Vol om ≈ ')+clock(now+e*1000):chg?'':s.lim<100?'Laadgrens '+s.lim+' %':'';
+  $('socFill').style.width=(soc!=null?Math.max(0,Math.min(100,soc)):0)+'%';$('socBar').classList.toggle('chg',chg);
+  const lm=$('limMark');if(s.lim<100){lm.classList.remove('hide');lm.style.left='calc('+s.lim+'% - 1px)'}else lm.classList.add('hide');
+  const T=[];
+  if(chg||s.st===3||s.st===4){T.push(['Laadstroom',f(v&&v.a>0.3?v.a:s.chg.a,1)+' A'],['Vermogen',f((s.chg.v*s.chg.a)/1000,1)+' kW'],['Laadpaal',s.chg.cpA>0?f(s.chg.cpA,0)+' A':'–'],['Geladen',f(s.kwh,1)+' kWh'],['Sessie',s.sess?hm(s.sess):'–'],['Profiel',(s.prof||PROF0)[s.pr]||'–'])}
+  else{T.push(['Profiel',(s.prof||PROF0)[s.dp]||'–'],['Accu',v?f(v.v,1)+' V':'–'],['12 V',s.lv?f(s.lv.v,1)+' V':'–'])}
+  $('tiles').innerHTML=T.map(x=>`<div class="tile"><small>${x[0]}</small><b>${x[1]}</b></div>`).join('');
+  const old=age>400000;$('stAge').className='note'+(old?' stale':'');$('stAge').textContent=carT?'Stand van '+day(carT)+' ('+ago(now-carT)+')'+(old?' · niet actueel':''):'';
+  // accu en rit
+  const R=[];
+  if(v)R.push(['Tractieaccu',f(v.v,1)+' V · '+(v.a>=0?'+':'')+f(v.a,1)+' A'],['Verbruikt sinds vol',f(v.ah,1)+' Ah']);
+  if(s.lv)R.push(['12 V-accu',f(s.lv.v,2)+' V'+(s.lv.chg?' · laadt':s.lv.lvl>=2?' · te laag':s.lv.lvl===1?' · laag':'')]);
+  if(s.trip&&s.trip.on)R.push(['Rit bezig',hm(s.trip.s)+' · '+f(s.trip.kwh,1)+' kWh']);
+  else if(s.trip&&s.trip.last&&s.trip.last.ok){const L=s.trip.last;R.push(['Laatste rit',(L.end?day(L.end*1000)+' · ':'')+hm(L.s)],['Verbruik rit',f(L.kwh,1)+' kWh · '+f(L.s0,0)+' → '+f(L.s1,0)+' %'])}
+  R.push(['Thuis (eigen wifi)',s.home?'ja':'nee']);
+  $('accT').innerHTML=R.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
+  $('accCard').classList.toggle('hide',!R.length);
+ }
+ // laadgrens
+ const lp=pend.limit,curLim=lp&&!lp.done?lp.m.p:s?s.lim:100;
+ if(!limDirty){$('lim').value=curLim}const lv=+$('lim').value;$('limV').textContent=lv>=100?'uit':lv+' %';
+ $('bLim').disabled=!limDirty&&lv===(s?s.lim:-1);
+ // profielen
+ const names=(s&&s.prof)||PROF0,pp=pend.profile,cur=pp&&!pp.done?pp.m.p:s?s.dp:-1;
+ $('prof').innerHTML=names.map((n,k)=>`<button type="button" data-k="${k}" aria-pressed="${k===cur}">${n}</button>`).join('');
+ // acties
+ const S=s?s.st:-1;$('bPause').textContent=S===3?'Hervat':'Pauze';$('bPause').disabled=!(S===2||S===3);$('bStop').disabled=!(S>=2&&S<=4||S===5);$('bStart').disabled=S===2;
+ // wachtende opdrachten
+ pendLine('pLim','limit',p=>`Laadgrens ${p.m.p>=100?'uit':p.m.p+' %'}`);
+ pendLine('pProf','profile',p=>`Profiel ${names[p.m.p]||''}`);
+ pendLine('pAct','act',p=>({start:'Starten',stop:'Stoppen',pause:'Pauzeren',resume:'Hervatten'})[p.m.c]);
+}
+function pendLine(id,k,lbl){const el=$(id),p=pend[k];if(!p){el.textContent='';el.className='pend';return}
+ const now=Date.now();
+ if(p.done){el.className='pend '+(p.done.ok?'ok':'bad');el.textContent=(p.done.ok?'✓ ':'')+p.done.msg;if(now-p.done.at>120000){delete pend[k];sv('pend',pend);el.textContent=''}return}
+ if(k==='act'&&now-p.t>ACT_MAX){el.className='pend bad';el.textContent=lbl(p)+': vervallen, de auto had binnen 5 minuten geen verbinding.';return}
+ el.className='pend';el.innerHTML=`<i class="sp" aria-hidden="true"></i><span>${lbl(p)}: ${p.sent?'staat klaar, wacht op de auto…':'nog niet verstuurd (geen verbinding met het prikbord)…'}</span>`}
+
+// ---- bediening ----
+$('lim').addEventListener('input',()=>{limDirty=true;render()});
+$('bLim').onclick=()=>{send('limit',{p:+$('lim').value});limDirty=false;render()};
+$('prof').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;send('profile',{p:+b.dataset.k})});
+$('bStart').onclick=()=>{const s=st;send('act',{c:'start',p:s?s.dp:2})};
+$('bPause').onclick=()=>send('act',{c:st&&st.st===3?'resume':'pause'});
+$('bStop').onclick=()=>{if(confirm('Laden stoppen? Het start daarna niet vanzelf opnieuw.'))send('act',{c:'stop'})};
+$('bSave').onclick=()=>{const raw=$('fHost').value.trim(),h=/^wss?:\/\//.test(raw)?raw:raw.replace(/^(mqtts?|https?):\/\//,'').replace(/[:\/].*$/,'');
+ if(!h||!$('fUser').value.trim()){$('pSet').className='pend bad';$('pSet').textContent='Vul server en gebruiker in.';return}
+ cfg={host:h,user:$('fUser').value.trim(),pass:$('fPass').value||(cfg&&cfg.pass)||''};sv('cfg',cfg);$('pSet').className='pend';$('pSet').textContent='Verbinden…';$('setCard').open=false;connect()};
+$('bForget').onclick=()=>{if(!confirm('Inloggegevens en de bewaarde stand van dit toestel wissen?'))return;['cfg','st','stAt','on','pend'].forEach(k=>localStorage.removeItem(LS+k));cfg=st=null;stAt=0;pend={};if(cli)cli.end(true);cli=null;brokerUp=false;fillSet();render()};
+function fillSet(){$('fHost').value=cfg?cfg.host:'';$('fUser').value=cfg?cfg.user:'';$('fPass').value='';$('fPass').placeholder=cfg&&cfg.pass?'ongewijzigd':''}
+
+fillSet();render();connect();setInterval(render,15000);
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</main></body></html>

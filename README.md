@@ -7,3 +7,5 @@ De website van studiofluit.nl, gehost op Netlify. Netlify zet automatisch online
 - `bron/build.py`: bouwt `site/index.html`. Draai het in `bron/` met `python3 build.py`.
 - `bron/img/`: de foto's in zwart-mint duotoon.
 - `bron/fonts.css`: Jost 400/500/600 als base64.
+
+- `site/lader/`: de online app van de Elettra (bron: repo elettra-lader, map `online/`). Zet hem mee naar gh-pages als `lader/`.
