@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#ffffff"><meta name="robots" content="noindex,nofollow">
 <link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-180.png">
 <title>&#8203;</title>
-<!-- Gebouwd uit de app in de auto, firmware 1.43. Online app van de Elettra (bron: repo elettra-lader, map online/; gebouwd met online/build.py).
+<!-- Gebouwd uit de app in de auto, firmware 1.44. Online app van de Elettra (bron: repo elettra-lader, map online/; gebouwd met online/build.py).
      Stijl, logo's, streepjes en meter komen rechtstreeks uit de app in de auto (ElettraLader/web/index.html).
      Zonder vrijgave (geheime link) blijft de pagina wit. -->
 <script>
@@ -185,12 +185,13 @@ nav .pill{position:absolute;z-index:0;left:0;top:6px;bottom:6px;border-radius:26
 @media (max-width:379px){button.b{font-size:15px;padding-left:6px;padding-right:6px}.read b{font-size:25px}.card.main .read>div>b{font-size:23px}.card.main .read>.lead>b{font-size:36px}.socBig b{font-size:48px}.eta b{font-size:26px}.vt b{font-size:21px}.big{font-size:50px}nav button{font-size:10.5px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
-/* online: geen tabbalk onderin */
-main{padding-bottom:calc(40px + env(safe-area-inset-bottom))}.toast{bottom:calc(24px + env(safe-area-inset-bottom))}
+/* online 1.44: tabbalk Laden/Instellingen zoals in de auto; verbinding als "Online/Offline" met een bolletje zoals de lampjes */
+#conn{display:inline-flex;align-items:center;gap:7px}#conn i{flex:none;width:8px;height:8px;border-radius:50%;background:#c3c6ce}
+#conn.on{color:var(--fg)}#conn.on i{background:var(--ok)}#conn.off{color:var(--fg)}#conn.off i{background:var(--bad)}
 .pend{margin:10px 0 0;font-size:14px;color:var(--mut);display:flex;gap:8px;align-items:flex-start}.pend:empty{display:none}
 .pend.ok{color:var(--ok)}.pend.bad{color:var(--bad)}
 .pend .sp{flex:none;width:14px;height:14px;margin-top:2px;border-radius:50%;border:2px solid #c3c6ce;border-top-color:var(--slog);animation:rot 1s linear infinite}@keyframes rot{to{transform:rotate(360deg)}}
-.stale{color:var(--warn)}
+.stale{color:#d98a1c}
 </style>
 </head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="lgE" viewBox="26 26 2200 368"><path fill="currentColor" fill-rule="evenodd" d="M261 139 81 208 78 210 75 211 72 213 69 215 66 216 63 218 61 221 59 224 58 227 56 230 56 231 32 313 31 316 30 319 30 322 30 325 30 328 30 331 30 334 31 337 32 339 33 342 34 345 37 348 39 351 42 354 45 357 48 359 51 361 54 362 57 364 125 382 197 390 314 387 418 344 421 343 423 340 424 338 424 336 422 334 419 333 416 333 413 333 172 335 169 334 166 334 163 333 160 332 157 330 154 328 151 326 148 323 146 320 145 318 144 315 145 312 146 310 148 307 150 305 153 303 154 303 157 302 160 301 163 301 166 301 169 300 280 300 283 300 286 299 289 299 292 298 295 297 297 296 467 228 470 226 473 224 476 222 478 219 480 216 482 213 483 210 484 209 485 206 485 203 485 200 485 197 485 194 485 191 484 188 484 185 483 184 482 181 480 178 478 175 475 172 474 171 471 168 468 166 465 164 462 162 461 162 395 142 319 135ZM356 196 359 196 362 197 365 198 368 199 371 201 374 203 376 206 378 209 378 212 379 215 379 218 379 221 379 224 379 227 378 230 376 233 374 235 371 236 368 237 367 237 234 240 171 268 168 269 165 269 162 268 160 267 159 264 158 263 158 260 158 257 158 254 159 251 160 248 174 207 176 204 178 201 180 199 183 198 186 197 187 197ZM862 136 654 217 652 219 650 222 648 225 647 228 647 229 621 308 620 311 620 314 619 317 619 320 619 323 619 326 619 329 619 332 620 335 620 337 622 340 624 343 626 346 629 349 631 352 634 354 637 356 640 358 643 360 644 360 730 381 831 386 907 380 1011 340 1013 338 1015 336 1015 333 1015 332 1013 330 1010 329 1007 329 1005 329 765 329 762 328 759 328 756 328 753 327 750 326 747 325 744 324 741 322 740 322 737 320 735 317 734 314 733 313 732 310 733 307 733 305 735 302 737 300 740 299 743 298 746 297 749 296 750 296 880 293 1059 226 1062 224 1065 222 1067 219 1070 216 1072 213 1074 210 1075 207 1076 205 1076 202 1077 199 1078 196 1078 194 1078 191 1077 188 1076 185 1075 182 1075 180 1073 177 1072 174 1070 171 1068 168 1065 165 1062 163 1059 161 1056 160 1055 159 1001 143 924 134ZM955 193 958 194 961 195 964 196 967 198 969 200 972 202 973 205 974 208 975 209 975 212 976 215 976 218 975 221 974 224 974 225 972 228 970 231 967 233 964 234 963 235 825 238 761 264 758 265 755 264 752 264 750 262 749 259 748 258 767 205 768 202 770 199 773 197 776 195 779 194 781 194ZM1995 131 1885 176 1882 177 1880 179 1878 181 1878 183 1911 186 2083 183 2086 183 2089 184 2092 184 2095 184 2098 185 2101 186 2104 187 2105 187 2108 189 2109 192 2110 193 2110 196 2109 199 2107 202 2104 204 2102 205 2099 206 2096 206 2093 206 2090 207 2089 207 1967 208 1964 208 1961 208 1958 209 1955 209 1952 210 1949 211 1947 212 1770 285 1767 287 1764 289 1761 292 1758 295 1756 298 1753 301 1752 304 1751 307 1750 310 1750 313 1750 316 1750 319 1750 322 1751 325 1752 328 1752 331 1753 334 1755 337 1757 340 1760 343 1762 345 1763 346 1795 361 1837 370 1888 376 1963 376 2040 346 2043 347 2045 349 2045 352 2045 355 2045 358 2044 361 2043 364 2042 367 2042 370 2042 373 2043 375 2044 377 2047 378 2150 341 2153 340 2156 338 2159 337 2162 335 2164 333 2165 332 2218 209 2219 206 2220 203 2221 200 2222 197 2222 194 2222 191 2222 188 2222 185 2222 182 2222 179 2221 176 2221 174 2201 152 2137 135 2049 126ZM2086 236 2089 235 2092 236 2095 236 2097 238 2097 239 2073 303 2071 306 2069 309 2066 312 2063 313 2061 314 1886 319 1883 319 1880 318 1877 317 1875 316 1872 314 1870 311 1868 308 1868 307 1867 304 1867 301 1867 298 1868 295 1869 292 1870 289 1871 286 1872 283 1873 280 1874 277 1876 274 1877 271 1880 268 1882 266 1885 264 1887 264 2035 258ZM1788 128 1720 154 1717 154 1714 153 1712 151 1711 150 1710 147 1710 144 1710 141 1711 138 1711 135 1711 132 1710 130 1708 128 1706 127 1703 126 1702 126 1588 176 1585 178 1583 180 1581 183 1580 186 1508 368 1507 371 1506 374 1507 377 1507 379 1509 380 1512 381 1515 381 1518 380 1629 335 1682 209 1683 206 1685 203 1687 201 1689 199 1692 198 1695 196 1698 196 1700 195 1764 191 1897 136 1900 135 1902 132 1904 130 1904 127 1904 127 1872 124ZM573 81 570 82 567 84 564 86 562 88 560 90 465 369 464 372 464 375 463 378 462 381 463 384 465 386 467 386 470 386 473 386 475 385 562 349 565 348 568 347 571 345 574 343 576 340 674 56 675 53 675 50 676 47 675 44 673 42 673 42ZM1388 76 1385 79 1383 81 1382 83 1366 127 1364 130 1361 133 1358 135 1355 136 1352 136 1350 137 1262 138 1259 138 1256 137 1253 136 1251 134 1250 133 1249 130 1248 127 1249 124 1249 121 1278 43 1279 40 1279 37 1278 35 1276 33 1275 33 1166 76 1163 78 1160 80 1157 82 1154 85 1152 88 1151 91 1043 383 1045 385 1047 386 1050 386 1053 386 1164 340 1215 217 1246 201 1331 168 1334 168 1337 169 1339 170 1341 171 1341 174 1341 177 1341 180 1340 183 1340 184 1265 382 1267 384 1269 385 1377 345 1380 343 1383 342 1385 339 1387 337 1389 334 1390 331 1442 204 1598 139 1601 138 1603 136 1604 133 1604 131 1602 129 1599 128 1596 127 1593 126 1590 126 1587 125 1482 132 1479 131 1476 130 1473 129 1473 128 1471 126 1470 123 1471 120 1471 117 1472 114 1501 39 1501 36 1501 33 1499 32 1496 31Z"/></symbol><symbol id="lgF" viewBox="0 0 300 65"><g fill="#fff" transform="matrix(1 0 -.2671 .96366 0 0)"><rect x="25.48" y="5.46" width="49.81" height="55.72"/><rect x="97.66" y="6.00" width="49.81" height="55.72"/><rect x="169.32" y="5.84" width="49.81" height="55.72"/><rect x="240.72" y="5.84" width="49.81" height="55.72"/></g><path fill="#0b2d84" d="M 0,65 L 18.74,0 L 85.58,0 L 66.16,65 L 0,65 z M 37.79,36 L 55.32,36 L 57.02,29 L 40.13,29 L 43.33,19.24 L 61.01,19.24 L 63.22,11.14 L 35.29,11.14 L 22,53.66 L 32.55,53.66 L 37.79,36 z M 70.00,65 L 89.96,0 L 156.84,0 L 137.43,65 L 70.00,65 z M 123.86,11.14 L 112.96,11.14 L 100.01,53.66 L 110.23,53.66 L 123.86,11.14 z M 141.52,65 L 161.35,0 L 228.25,0 L 208.61,65 L 141.52,65 z M 174,45.06 L 188.18,45.06 L 188.80,53.66 L 198.96,53.66 L 195.57,11.14 L 186.78,11.14 L 158.58,53.66 L 168,53.66 L 174,45.06 z M 178.65,36.45 L 186.74,22.74 L 187.68,36.45 L 178.65,36.45 z M 232.91,0 L 299.99,0 L 280.26,65 L 212.87,65 L 232.91,0 z M 264.32,19.02 L 277.19,19.02 L 280.03,11.14 L 243.92,11.14 L 240.88,19.02 L 253.69,19.02 L 243.00,53.66 L 253.58,53.66 L 264.32,19.02 z"/></symbol></svg>
@@ -263,7 +264,13 @@ main{padding-bottom:calc(40px + env(safe-area-inset-bottom))}.toast{bottom:calc(
   <p class="pend" id="pAct"></p>
   <div class="infoTxt hide" id="profPick"><p class="note">Een profiel kiezen geldt bij het insteken; tijdens het laden wisselt hij meteen. Dat blijft op het prikbord klaarstaan tot de auto verbinding heeft.</p><p class="note">Starten, pauzeren en stoppen vervallen na 5 minuten als de auto in die tijd geen verbinding had. Pauze: de lader stopt, de paal blijft ingeschakeld (accuverwarming blijft werken). Stop: de sessie eindigt en start niet vanzelf opnieuw.</p></div>
  </div>
- <details class="card sec" id="setCard"><summary><h3>Prikbord (inloggen)</h3><span class="sumR" id="setSum"></span></summary>
+ <footer class="foot"><svg class="fiat" role="img" aria-label="Fiat"><use href="#lgF"/></svg><b>Fiat Panda Elettra 1992</b>Online app · 1.44<span id="foot"></span></footer>
+</section>
+<section id="set" class="hide">
+ <header><div class="hero"><svg class="cf" aria-hidden="true"></svg><b class="wm" role="img" aria-label="elettra"><svg class="lgE" aria-hidden="true"><use href="#lgE"/></svg></b></div>
+  <div class="sl2"><p class="slog">”ik rij op een stekker”</p></div>
+  <h1 class="state">Instellingen</h1></header>
+ <details class="card sec" id="setCard" open><summary><h3>Prikbord (inloggen)</h3><span class="sumR" id="setSum"></span></summary>
   <p class="note" style="margin-top:4px">Vul het adres van het prikbord (EMQX) in, met de gebruiker van je <b>telefoon</b>, niet die van de auto. Ze blijven alleen op dit toestel.</p>
   <label for="fHost">Server (adres van de deployment)</label><input id="fHost" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="xxxx.aka.eu-central-1.emqxsl.com">
   <label for="fUser">Gebruiker</label><input id="fUser" autocapitalize="off" autocorrect="off" spellcheck="false">
@@ -271,9 +278,14 @@ main{padding-bottom:calc(40px + env(safe-area-inset-bottom))}.toast{bottom:calc(
   <div class="btns" style="margin-top:14px"><button class="b grn" id="bSave">Opslaan en verbinden</button><button class="b" id="bForget">Vergeten</button></div>
   <p class="pend" id="pSet"></p>
  </details>
- <p class="foot"><svg class="fiat" role="img" aria-label="Fiat"><use href="#lgF"/></svg><b>Elettra online</b><span id="foot">Werkt ook zonder verbinding, met de laatst bekende stand.</span></p>
+ <div class="card"><div class="hd"><h3>Verbinding</h3></div>
+  <div class="tiles"><div><small>Prikbord</small><b id="sBrk">–</b></div><div><small>Auto</small><b id="sCar">–</b></div><div><small>Laatste stand</small><b id="sAt">–</b></div></div>
+  <p class="note" style="margin-top:12px">De app werkt ook zonder verbinding, met de laatst bekende stand. Opdrachten blijven klaarstaan tot de auto verbinding heeft.</p>
+ </div>
+ <footer class="foot"><svg class="fiat" role="img" aria-label="Fiat"><use href="#lgF"/></svg><b>Fiat Panda Elettra 1992</b>Online app · 1.44</footer>
 </section>
 </main>
+<nav><button class="on" data-t="st"><svg viewBox="0 0 24 24"><path d="M13.2 3 5.5 13.6h5.8L10.4 21l8.1-10.8h-6z"/></svg>Laden</button><button data-t="set"><svg viewBox="0 0 24 24"><path d="M4 7h9m5 0h2M4 17h2m5 0h9"/><circle cx="15.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/></svg>Instellingen</button></nav>
 <div class="toast" id="toast"></div>
 <script src="mqtt.min.js"></script>
 <script>
@@ -331,7 +343,7 @@ async function gate(){const m=location.hash.match(/k=([\w-]+)/);if(m&&crypto.sub
 // ---------- prikbord ----------
 function connect(){
  if(cli){try{cli.end(true)}catch(e){}cli=null}
- brokerUp=false;if(!cfg||!cfg.host){render();$('setCard').open=true;return}
+ brokerUp=false;if(!cfg||!cfg.host){render();showTab('set');return}
  const port=/emqx/i.test(cfg.host)?8084:8884,url=/^wss?:\/\//.test(cfg.host)?cfg.host:`wss://${cfg.host}:${port}/mqtt`;
  cli=mqtt.connect(url,{username:cfg.user,password:cfg.pass,clientId:'tel-'+Math.random().toString(16).slice(2,10),clean:true,keepalive:60,reconnectPeriod:5000,connectTimeout:12000,protocolVersion:4});
  cli.on('connect',()=>{brokerUp=true;$('pSet').textContent='';cli.subscribe([ROOT+'status',ROOT+'online',ROOT+'ack/#'],{qos:1});flush();live();render()});
@@ -341,7 +353,7 @@ function connect(){
   else if(t.startsWith(ROOT+'ack/')){try{const a=JSON.parse(s),k=t.slice(ROOT.length+4),p=pend[k];if(p&&a.t===p.t){p.done={ok:a.ok,msg:a.msg,at:Date.now()};sv('pend',pend);toast(a.ok?'Uitgevoerd':'Niet uitgevoerd')}}catch(e){}}
   render()});
  cli.on('close',()=>{brokerUp=false;render()});cli.on('offline',()=>{brokerUp=false;render()});
- cli.on('error',e=>{const m=String(e&&e.message||e);if(/auth|Not authorized|Bad user/i.test(m)){$('pSet').className='pend bad';$('pSet').textContent='Inloggen mislukt: gebruiker of wachtwoord klopt niet.';$('setCard').open=true;try{cli.end(true)}catch(x){}}render()});
+ cli.on('error',e=>{const m=String(e&&e.message||e);if(/auth|Not authorized|Bad user/i.test(m)){$('pSet').className='pend bad';$('pSet').textContent='Inloggen mislukt: gebruiker of wachtwoord klopt niet.';showTab('set');try{cli.end(true)}catch(x){}}render()});
 }
 function flush(){if(!cli||!brokerUp)return;
  for(const k of ['limit','profile','act']){const p=pend[k];if(!p||p.sent||p.done)continue;if(k==='act'&&Date.now()-p.t>ACT_MAX)continue;
@@ -367,11 +379,12 @@ function pendLine(id,k,lbl){const el=$(id),p=pend[k];if(!p){el.textContent='';el
  if(k==='act'&&now-p.t>ACT_MAX){el.className='pend bad';el.textContent=lbl(p)+': vervallen, de auto had binnen 5 minuten geen verbinding.';return}
  el.className='pend';el.innerHTML=`<i class="sp" aria-hidden="true"></i><span>${esc(lbl(p))}: ${p.sent?'staat klaar, wacht op de auto…':'nog niet verstuurd (geen verbinding met het prikbord)…'}</span>`}
 function render(){
- const now=Date.now(),age=stAt?now-stAt:Infinity,s=st,carT=s&&s.t?s.t*1000:stAt,old=age>400000;
+ const now=Date.now(),age=stAt?now-stAt:Infinity,s=st,carT=s&&s.t?s.t*1000:stAt,old=age>360000;
  // verbinding (op de plek van "via de hotspot" in de auto)
- let txt;if(!cfg)txt='Niet ingelogd';else if(!navigator.onLine)txt='Geen internet, laatst bekende stand';else if(!brokerUp)txt='Verbinden…';
- else if(carOn&&!old)txt=age<15000?'auto online, live':'auto online';else txt='auto offline'+(carT?', '+ago(now-carT):'');
- $('conn').textContent=txt;$('conn').className=cfg&&brokerUp&&carOn&&!old?'':'';
+ // 1.44: alleen Online/Offline met een bolletje (groen = auto online, rood = offline, grijs = telefoon niet met het prikbord verbonden)
+ const phoneUp=!!(cfg&&navigator.onLine&&brokerUp),carUp=phoneUp&&carOn&&!old;
+ $('conn').innerHTML=(carUp?'Online':'Offline')+'<i aria-hidden="true"></i>';$('conn').className=!phoneUp?'':carUp?'on':'off';
+ $('conn').title=!cfg?'Niet ingelogd op het prikbord':!navigator.onLine?'Telefoon heeft geen internet':!brokerUp?'Telefoon verbindt met het prikbord':carUp?'Auto is online':'Auto is offline';
  const names=(s&&s.prof)||PROF0;
  if(!s){$('state').textContent=cfg?'Wacht op de auto':'Nog geen stand';$('state').className='state mut';$('reason').textContent=cfg?'De auto zet zijn stand op het prikbord zodra hij wifi met internet heeft.':'Log hieronder in op het prikbord.';
   $('lamps').innerHTML='';meterVal=null;drawMeter();['etaBlk','limBox','card2','lvCard','tripBlk','paal'].forEach(i=>$(i).classList.add('hide'))}
@@ -411,7 +424,7 @@ function render(){
   // sessie
   $('sessT').textContent=s.st<=1&&s.ah>0.05?'Vorige sessie':'Deze sessie';$('prof').textContent=names[s.pr]||'–';$('dur').textContent=hms(s.sess||0);$('ah').textContent=f(s.ah,1);$('kwh').textContent=f(s.kwh,2);$('kwhAc').textContent=f(s.kwh/EFF,2);
   $('homeT').textContent=s.home?'ja':'nee';$('homeT').className=s.home?'':'mut';
-  $('foot').innerHTML=carT?`<span class="${old?'stale':''}">Stand van ${day(carT)}${old?', niet actueel':''}</span>`:'';
+  $('foot').innerHTML=carT?` · <span class="${old?'stale':''}">stand van ${day(carT)}</span>`:'';
  }
  // profielen en knoppen
  const pp=pend.profile,cur=pp&&!pp.done?pp.m.p:s?s.dp:-1;
@@ -421,6 +434,8 @@ function render(){
  pendLine('pProf','profile',p=>`Profiel ${names[p.m.p]||''}`);
  pendLine('pAct','act',p=>({start:'Starten',stop:'Stoppen',pause:'Pauzeren',resume:'Hervatten'})[p.m.c]);
  $('setSum').textContent=!cfg?'niet ingelogd':brokerUp?'verbonden':'niet verbonden';
+ $('sBrk').textContent=!cfg?'uit':!navigator.onLine?'geen net':brokerUp?'verbonden':'verbindt';$('sCar').textContent=!brokerUp?'onbekend':carOn&&!old?'online':'offline';
+ $('sAt').innerHTML=carT?`<span class="${old?'stale':''}">${day(carT)}</span>`:'–';
 }
 
 // ---------- bediening ----------
@@ -433,10 +448,18 @@ $('bPause').onclick=()=>send('act',{c:st&&st.st===3?'resume':'pause'});
 $('bStop').onclick=()=>{if(confirm('Laden stoppen? Het start daarna niet vanzelf opnieuw.'))send('act',{c:'stop'})};
 $('bSave').onclick=()=>{const raw=$('fHost').value.trim(),h=/^wss?:\/\//.test(raw)?raw:raw.replace(/^(mqtts?|https?):\/\//,'').replace(/[:\/].*$/,'');
  if(!h||!$('fUser').value.trim()){$('pSet').className='pend bad';$('pSet').textContent='Vul server en gebruiker in.';return}
- cfg={host:h,user:$('fUser').value.trim(),pass:$('fPass').value||(cfg&&cfg.pass)||''};sv('cfg',cfg);$('pSet').className='pend';$('pSet').textContent='Verbinden…';$('setCard').open=false;connect()};
+ cfg={host:h,user:$('fUser').value.trim(),pass:$('fPass').value||(cfg&&cfg.pass)||''};sv('cfg',cfg);$('pSet').className='pend';$('pSet').textContent='Verbinden…';showTab('st');connect()};
 $('bForget').onclick=()=>{if(!confirm('Inloggegevens en de bewaarde stand van dit toestel wissen?'))return;['cfg','st','stAt','on','pend'].forEach(k=>{try{localStorage.removeItem(LS+k)}catch(e){}});cfg=st=null;stAt=0;pend={};if(cli)cli.end(true);cli=null;brokerUp=false;fillSet();render()};
 function fillSet(){$('fHost').value=cfg?cfg.host:'';$('fUser').value=cfg?cfg.user:'';$('fPass').value='';$('fPass').placeholder=cfg&&cfg.pass?'ongewijzigd':''}
-window.addEventListener('resize',()=>{document.querySelectorAll('svg.cf').forEach(g=>g._w=0);drawConfetti();drawMeter(true)});
+// 1.44: tabbalk zoals in de auto (Laden, Instellingen)
+const TABS=['st','set'],RM=matchMedia('(prefers-reduced-motion: reduce)');let curTab='st';
+const pill=document.createElement('i');pill.className='pill';document.querySelector('nav').prepend(pill);
+function placePill(i,anim){const b=document.querySelectorAll('nav button')[i];if(!b)return;pill.style.transition=anim&&!RM.matches?'transform .3s cubic-bezier(.25,.8,.3,1)':'none';pill.style.width=b.offsetWidth+'px';pill.style.transform=`translateX(${b.offsetLeft}px)`}
+function showTab(t){if(t==curTab){window.scrollTo({top:0,behavior:RM.matches?'auto':'smooth'});return}
+ document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x.dataset.t==t));placePill(TABS.indexOf(t),true);
+ TABS.forEach(k=>$(k).classList.toggle('hide',k!=t));curTab=t;window.scrollTo(0,0);document.querySelectorAll('svg.cf').forEach(g=>g._w=0);drawConfetti();if(t=='st')drawMeter(true);if(t=='set')fillSet();render()}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showTab(b.dataset.t));requestAnimationFrame(()=>placePill(0,false));
+window.addEventListener('resize',()=>{document.querySelectorAll('svg.cf').forEach(g=>g._w=0);drawConfetti();drawMeter(true);placePill(TABS.indexOf(curTab),false)});
 (async()=>{if(!await gate())return;fillSet();drawConfetti();render();connect();setInterval(render,15000);
  if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})})();
 }
