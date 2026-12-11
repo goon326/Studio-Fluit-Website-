@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#ffffff"><meta name="robots" content="noindex,nofollow">
 <link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-180.png">
 <title>&#8203;</title>
-<!-- Gebouwd uit de app in de auto, firmware 1.47. Online app van de Elettra (bron: repo elettra-lader, map online/; gebouwd met online/build.py).
+<!-- Gebouwd uit de app in de auto, firmware 1.48. Online app van de Elettra (bron: repo elettra-lader, map online/; gebouwd met online/build.py).
      Stijl, logo's, streepjes en meter komen rechtstreeks uit de app in de auto (ElettraLader/web/index.html).
      Zonder vrijgave (geheime link) blijft de pagina wit. -->
 <script>
@@ -20,6 +20,12 @@ var GATE='1629d5787d1cfe3fc26caaa88a3d2847081b25eb1fdb3f462f0ec9fc8236e20a';(fun
 --pink:#ec79a2;--blue:#3d8fdb;--teal:#16957f;--purp:#8a69cc;--lila:#9474d6;--slog:#2a6bc4;--cv:#2f7fd0;--ca:#d4588a;
 --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
 *{box-sizing:border-box}html{background:var(--bg)}
+/* v1.48: donkere modus (automatisch tijdens het rijden als het donker is, of altijd/nooit bij Instellingen) */
+html.dark{--bg:#0e0f12;--card:#1a1c21;--in:#252830;--line:#2c3038;--fg:#e9ebf0;--mut:#9aa0ab;--ok:#3fbf7f;--warn:#e0a33a;--bad:#f06a60;--slog:#3b7fe0}
+html.dark,html.dark body{background:var(--bg)}html.dark nav{background:rgba(26,28,33,.9);border-color:rgba(255,255,255,.06)}
+html.dark .ctip{background:rgba(32,34,40,.96)}html.dark pre{background:#14161a}html.dark .toast,html.dark .info[aria-expanded=true],html.dark .gxs button.on,html.dark #gxTb[aria-pressed=true]{color:#111}
+html.dark .leaflet-container{background:#1a1c21}
+
 body{margin:0;font:16px/1.4 var(--sans);background:var(--bg);color:var(--fg);-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased}
 main{max-width:560px;margin:auto;padding:calc(10px + env(safe-area-inset-top)) 16px calc(112px + env(safe-area-inset-bottom))}
 header{position:relative;padding:0 4px 12px}
@@ -223,7 +229,7 @@ nav .pill{position:absolute;z-index:0;left:0;top:6px;bottom:6px;border-radius:26
   <div id="tripBlk" class="slot hide"><div>
    <div class="sub"><small><i class="dash" style="background:var(--teal)"></i><span id="tripLab">Laatste rit</span></small><span class="subR"><span id="tripWhen"></span></span></div>
    <div class="vt">
-    <div><small>Gebruikt</small><b><span id="tSoc">–</span><span class="u">%</span></b><em class="vkm" id="tKm"></em></div>
+    <div><small>Gereden</small><b><span id="tSoc">–</span><span class="u">km</span></b><em class="vkm" id="tKm"></em></div>
     <div><small>Uit de accu</small><b><span id="tKwh">–</span><span class="u">kWh</span></b></div>
     <div><small>Rijtijd</small><b><span id="tDur">–</span></b></div>
    </div>
@@ -231,6 +237,7 @@ nav .pill{position:absolute;z-index:0;left:0;top:6px;bottom:6px;border-radius:26
   <div class="ph"><span id="phase"></span><button class="info" data-i="mainInfo" aria-label="Uitleg" aria-expanded="false">i</button></div>
   <div class="infoTxt hide" id="mainInfo"><p class="note" id="etaNote"></p><p class="note">Netwaarden zijn berekend met 220 V en 90 % rendement, net als in de app in de auto. Dit is de stand die de auto op het prikbord zette; de tijd staat onderaan.</p></div>
  </div>
+ <div class="card hide" id="ctlTop"><h3 style="margin:0 0 2px">Laden bedienen</h3></div>   <!-- v1.48: Start/Pauze/Stop bovenaan zolang de kabel erin zit -->
  <div class="card hide" id="card2"><div id="slotB"><div id="vicBlk" class="hide">
   <div class="sub"><small><i class="dash" style="background:var(--ca)"></i>Accumeter</small></div>
   <div class="vt">
@@ -251,6 +258,7 @@ nav .pill{position:absolute;z-index:0;left:0;top:6px;bottom:6px;border-radius:26
  <div class="card hide" id="locCard"><div class="hd"><h3 id="locT">Plek</h3><span class="mut" id="locW" style="font-size:14px"></span></div>
   <div id="map" style="height:240px;border-radius:14px;overflow:hidden;background:var(--in);margin-top:8px"></div>
   <p class="note" id="locN"></p>
+  <div id="locX"></div>
  </div>
  <div class="card hide" id="histCard"><h3>Ritten</h3><table id="hT"></table><p class="note" id="hN"></p></div>
  <div class="card hide" id="nkCard"><p class="note" style="margin:0">De plek staat versleuteld op het prikbord. Open op deze telefoon één keer de link uit de app in de auto (Instellingen &gt; 4G, gps en meldingen) om hem te zien.</p></div>
@@ -267,11 +275,11 @@ nav .pill{position:absolute;z-index:0;left:0;top:6px;bottom:6px;border-radius:26
  <div class="card"><div class="hd"><h3>Profiel kiezen en starten</h3><button class="info" data-i="profPick" aria-label="Uitleg profiel en knoppen" aria-expanded="false">i</button></div>
   <div class="opts" id="profBtns"></div>
   <p class="pend" id="pProf"></p>
-  <div class="btns b3" style="margin-top:14px"><button class="b grn" id="bStart">Start</button><button class="b" id="bPause">Pauze</button><button class="b red" id="bStop">Stop</button></div>
+  <div class="btns b3" id="ctlBtns" style="margin-top:14px"><button class="b grn" id="bStart">Start</button><button class="b" id="bPause">Pauze</button><button class="b red" id="bStop">Stop</button></div>
   <p class="pend" id="pAct"></p>
   <div class="infoTxt hide" id="profPick"><p class="note">Een profiel kiezen geldt bij het insteken; tijdens het laden wisselt hij meteen. Dat blijft op het prikbord klaarstaan tot de auto verbinding heeft.</p><p class="note">Starten, pauzeren en stoppen vervallen na 5 minuten als de auto in die tijd geen verbinding had. Pauze: de lader stopt, de paal blijft ingeschakeld (accuverwarming blijft werken). Stop: de sessie eindigt en start niet vanzelf opnieuw.</p></div>
  </div>
- <footer class="foot"><svg class="fiat" role="img" aria-label="Fiat"><use href="#lgF"/></svg><b>Fiat Panda Elettra 1992</b>Online app · 1.47<span id="foot"></span></footer>
+ <footer class="foot"><svg class="fiat" role="img" aria-label="Fiat"><use href="#lgF"/></svg><b>Fiat Panda Elettra 1992</b>Online app · 1.48<span id="foot"></span></footer>
 </section>
 <section id="set" class="hide">
  <header><div class="hero"><svg class="cf" aria-hidden="true"></svg><b class="wm" role="img" aria-label="elettra"><svg class="lgE" aria-hidden="true"><use href="#lgE"/></svg></b></div>
@@ -289,13 +297,18 @@ nav .pill{position:absolute;z-index:0;left:0;top:6px;bottom:6px;border-radius:26
   <div class="tiles"><div><small>Prikbord</small><b id="sBrk">–</b></div><div><small>Auto</small><b id="sCar">–</b></div><div><small>Laatste stand</small><b id="sAt">–</b></div></div>
   <p class="note" style="margin-top:12px">De app werkt ook zonder verbinding, met de laatst bekende stand. Opdrachten blijven klaarstaan tot de auto verbinding heeft.</p>
  </div>
- <footer class="foot"><svg class="fiat" role="img" aria-label="Fiat"><use href="#lgF"/></svg><b>Fiat Panda Elettra 1992</b>Online app · 1.47</footer>
+ <footer class="foot"><svg class="fiat" role="img" aria-label="Fiat"><use href="#lgF"/></svg><b>Fiat Panda Elettra 1992</b>Online app · 1.48</footer>
 </section>
 </main>
 <nav><button class="on" data-t="st"><svg viewBox="0 0 24 24"><path d="M13.2 3 5.5 13.6h5.8L10.4 21l8.1-10.8h-6z"/></svg>Laden</button><button data-t="set"><svg viewBox="0 0 24 24"><path d="M4 7h9m5 0h2M4 17h2m5 0h9"/><circle cx="15.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/></svg>Instellingen</button></nav>
 <div class="toast" id="toast"></div>
 <script src="mqtt.min.js"></script>
 <script>
+// v1.48: met de kabel erin (of tijdens laden) staan Start/Pauze/Stop groot bovenaan, direct onder de SOC
+function ctlPlace(cable){const b=$('ctlBtns'),top=$('ctlTop'),home=$('profBtns')?$('profBtns').parentNode:null;if(!b||!top)return;
+ if(cable&&b.parentNode!==top){top.appendChild(b);b.style.marginTop='10px'}else if(!cable&&home&&b.parentNode===top){const ref=$('socBox')||null;home.insertBefore(b,ref?ref.nextSibling:null);b.style.marginTop='14px'}
+ top.classList.toggle('hide',!cable)}
+
 {
 // ---- overgenomen uit de app in de auto (ElettraLader/web/index.html) ----
 const $=id=>document.getElementById(id);const esc=t=>String(t).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
@@ -401,6 +414,7 @@ function render(){
   $('state').textContent=s.sn||'–';$('state').className='state '+(waiting?'warn':STATE_COL[s.st]||'mut');$('reason').textContent=(s.why||'').replace(/\s*\([\d.,]+ Ah, [\d.,]+ kWh\)/,'');
   // lampjes
   const L=s.lv,ch=[['Lader',c.on?'on':''],['Stekker',c.on&&c.cc==2?'on':''],['Laadpaal',c.on&&c.cpA>=1?'on':''],[s.via=='4g'?'4G':'Wifi',s.via=='4g'?'on':s.rssi?(s.rssi<-80?'warn':'on'):''],['Accumeter',s.vic?(v?'on':''):'na']];
+  ctlPlace(c.on&&(c.cc==2||s.state==2||s.state==3));
   if(L)ch.push(['12&nbsp;V',(L.lvl==2?'bad':L.lvl==1?'warn':'on')+(L.chg?' pulse':'')]);
   $('lamps').innerHTML=ch.map(l=>`<div class="chip ${l[1]}"><i></i>${l[0]}</div>`).join('');
   // SOC, meter en eindtijd
@@ -409,10 +423,10 @@ function render(){
   if(!limDrag){LIM=s.lim||100;$('lim').value=pend.limit&&!pend.limit.done?pend.limit.m.p:LIM;$('limL').textContent=limText(+$('lim').value)}
   $('limBox').classList.toggle('hide',!((c.on&&c.cc==2)||(s.st>=2&&s.st<=4)));drawMeter();
   const rng=!charging&&soc!=null;$('etaBlk').classList.toggle('hide',!E&&!rng);
-  if(rng&&!E){const g=s.rng;$('etaLab').textContent='Actieradius';$('etaT').textContent='± '+(g?Math.round(g.km):Math.round(soc))+' km';$('etaR').textContent=g?`${Math.round(g.lo)}–${Math.round(g.hi)} km${g.home!=null?', naar huis '+f(g.home,0)+' km':''}`:''}
+  if(rng&&!E){const g=s.rng;$('etaLab').textContent='Actieradius';$('etaT').textContent='± '+(g?Math.round(g.km):Math.round(soc))+' km';$('etaR').textContent=g?`tot leeg ${Math.round(g.full||g.km)} km${g.home!=null?' · naar huis '+f(g.home,0)+' km':''}`:''}   // v1.48: tot 10 % reserve groot, tot leeg klein
   else if(E){if(E.full){$('etaLab').textContent='Balanceert';$('etaT').textContent=s.hold?hms(s.hold):'vol';$('etaR').textContent='accu is vol'}
    else{const r=new Date(Math.round((carT+E.s*1000)/300000)*300000),tom=r.getDate()!=new Date().getDate();$('etaLab').textContent=E.s<90?'Bijna':tom?'Morgen '+(E.lim?E.lim+' % om':'vol om'):(E.lim?E.lim+' % om':'Vol om');$('etaT').textContent=E.s<90?(E.lim?'op '+E.lim+' %':'vol'):'± '+clock(r);$('etaR').textContent=E.s<90?'':'nog '+hm(E.s)}}
-  $('etaNote').textContent=E?E.why:charging?'Een eindtijd volgt zodra de Victron een SOC meldt.':rng?(s.rng?`Actieradius uit je recente ritten (${f(s.rng.wh,0)} Wh/km), met marge voor kou en snelheid.`:'Actieradius: grove schatting uit de SOC. Koud weer, snelweg en heuvels kosten meer.'):'';
+  $('etaNote').textContent=E?E.why:charging?'Een eindtijd volgt zodra de Victron een SOC meldt.':rng?(s.rng?`Actieradius tot 10 % reserve (${Math.round(s.rng.lo)}–${Math.round(s.rng.hi)} km), tot leeg ca. ${Math.round(s.rng.full||s.rng.km)} km. Verbruik ${f(s.rng.wh,0)} Wh/km: ${s.rng.n>=3&&s.rng.rkm>=20?'uit je laatste '+s.rng.n+' ritten met gps':'nog grotendeels het startverbruik van 180 Wh/km (23 nov gemeten), want er zijn pas '+(s.rng.n||0)+' ritten met gps ('+f(s.rng.rkm||0,0)+' km)'}. Onder 10 °C rekent hij meer verbruik.`:'Actieradius: grove schatting uit de SOC. Koud weer, snelweg en heuvels kosten meer.'):'';
   // lader
   const kw=c.v*c.a/1000,live=c.on&&c.a>0.2,acKw=live?kw/EFF:0;let acA=acKw*1000/ACV;if(c.cpA>0&&acA>c.cpA)acA=c.cpA;
   $('a').textContent=f(c.a,1);$('kw').textContent=f(kw,2);$('v').textContent=f(c.v,1);$('na').textContent='≈ '+f(acA,1);$('nkw').textContent='≈ '+f(acKw,2);$('nv').textContent='≈ '+ACV;
@@ -424,8 +438,9 @@ function render(){
   $('card2').classList.toggle('hide',bot.classList.contains('hide'));
   // rit
   const tp=s.trip,showT=!charging&&tp&&(tp.on||(tp.last&&tp.last.ok));$('tripBlk').classList.toggle('hide',!showT);
-  if(showT){if(tp.on){$('tripLab').textContent='Rit bezig';$('tripWhen').textContent='';$('tSoc').textContent='–';$('tKm').textContent='';$('tKwh').textContent=f(tp.kwh,2);$('tDur').textContent=hm(tp.s)}
-   else{const l=tp.last,du=Math.max(0,l.s0-l.s1);$('tripLab').textContent='Laatste rit';$('tripWhen').textContent=l.end?day(l.end*1000):'';$('tSoc').textContent=f(du,0);$('tKm').textContent=s.ride&&s.ride.km>0&&Math.abs(s.ride.end-l.end)<600?f(s.ride.km,1)+' km':'± '+Math.round(du)+' km';$('tKwh').textContent=f(l.kwh,2);$('tDur').textContent=hm(l.s)}}
+  if(showT){const wh=s.rng&&s.rng.wh>0?s.rng.wh:180;   // v1.48: km van de gps, anders geschat uit kWh en verbruik
+   if(tp.on){const g=s.tkm!=null&&(s.tkm>0||s.tgps);$('tripLab').textContent='Rit bezig';$('tripWhen').textContent='';$('tSoc').textContent=f(g?s.tkm:tp.kwh*1000/wh,1);$('tKm').textContent=g?'gps':'geschat';$('tKwh').textContent=f(tp.kwh,2);$('tDur').textContent=hm(tp.s)}
+   else{const l=tp.last,du=Math.max(0,l.s0-l.s1),gl=s.ride&&s.ride.km>0&&Math.abs(s.ride.end-l.end)<900,km=gl?s.ride.km:l.kwh*1000/wh;$('tripLab').textContent='Laatste rit';$('tripWhen').textContent=l.end?day(l.end*1000):'';$('tSoc').textContent=f(km,km<10?1:0);$('tKm').textContent=(gl?'gps':'geschat')+' · −'+f(du,0)+' %';$('tKwh').textContent=f(l.kwh,2);$('tDur').textContent=hm(l.s)}}
   $('phase').textContent=charging?(['Laden op vaste stroom','Afbouw','Eindspanning, stroom zakt'][s.ph]||'')+', profiel '+(names[s.pr]||''):(s.st>=2&&s.st<=4?'Profiel '+(names[s.pr]||''):'');
   // 12 V
   $('lvCard').classList.toggle('hide',!L);if(L){$('lvV').textContent=f(L.v,2);$('lvS').textContent=L.chg?'Laden':L.lvl==2?'Te laag':L.lvl==1?'Laag':'Rust';$('lvS').className=L.lvl==2?'bad':L.lvl==1?'warn':L.chg?'ok':'';
@@ -461,7 +476,8 @@ async function locDecrypt(b64){const hex=ld('p');if(!hex||!crypto.subtle)return 
 function loadLeaflet(){if(leaf)return leaf;leaf=new Promise((ok,no)=>{const c=document.createElement('link');c.rel='stylesheet';c.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css';document.head.appendChild(c);
  const j=document.createElement('script');j.src='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';j.onload=ok;j.onerror=no;document.head.appendChild(j)});return leaf}
 let mline=null;
-async function showMap(p,pts){try{await loadLeaflet();const ll=[p.la,p.lo];
+async function showMap(p,pts){if($('locX'))$('locX').innerHTML=`<div class="btns" style="margin-top:10px"><a class="b" href="https://maps.apple.com/?ll=${p.la.toFixed(6)},${p.lo.toFixed(6)}&q=Elettra" target="_blank" rel="noopener">Open in Kaarten</a><a class="b" href="https://www.google.com/maps/search/?api=1&query=${p.la.toFixed(6)},${p.lo.toFixed(6)}" target="_blank" rel="noopener">Google Maps</a></div>`;   // v1.48
+ try{await loadLeaflet();const ll=[p.la,p.lo];
  if(!map){map=L.map('map',{zoomControl:false,attributionControl:true}).setView(ll,16);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);
   mark=L.circleMarker(ll,{radius:9,color:'#fff',weight:3,fillColor:'#9474d6',fillOpacity:1}).addTo(map)}
  else{mark.setLatLng(ll);map.setView(ll,map.getZoom())}
