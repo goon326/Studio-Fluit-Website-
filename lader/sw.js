@@ -1,5 +1,5 @@
 // Elettra online: de app ook zonder verbinding openen. Eerst uit de opslag, op de achtergrond bijwerken.
-const CACHE = 'elettra-online-1.48-2';
+const CACHE = 'elettra-online-1.49';
 const FILES = ['./', 'index.html', 'mqtt.min.js', 'icon-180.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
