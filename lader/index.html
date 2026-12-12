@@ -304,11 +304,6 @@ nav .pill{position:absolute;z-index:0;left:0;top:6px;bottom:6px;border-radius:26
 <div class="toast" id="toast"></div>
 <script src="mqtt.min.js"></script>
 <script>
-// v1.48: met de kabel erin (of tijdens laden) staan Start/Pauze/Stop groot bovenaan, direct onder de SOC
-function ctlPlace(cable){const b=$('ctlBtns'),top=$('ctlTop'),home=$('profBtns')?$('profBtns').parentNode:null;if(!b||!top)return;
- if(cable&&b.parentNode!==top){top.appendChild(b);b.style.marginTop='10px'}else if(!cable&&home&&b.parentNode===top){const ref=$('socBox')||null;home.insertBefore(b,ref?ref.nextSibling:null);b.style.marginTop='14px'}
- top.classList.toggle('hide',!cable)}
-
 {
 // ---- overgenomen uit de app in de auto (ElettraLader/web/index.html) ----
 const $=id=>document.getElementById(id);const esc=t=>String(t).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
@@ -346,6 +341,10 @@ function drawConfetti(){document.querySelectorAll('svg.cf,svg.cfl').forEach(g=>{
   // waar alleen de onderste rij loopt, staan de streepjes steeds iets verder uit elkaar
   if(!r)for(let gap=dx*1.25;(last-=gap)>=xs+5;gap*=1.13,k++)put(r,k,last,cy)}
  g.innerHTML=`<g stroke-width="3.3">${out.join('')}</g>`})}
+// v1.48: met de kabel erin (of tijdens laden) staan Start/Pauze/Stop groot bovenaan, direct onder de SOC
+function ctlPlace(cable){const b=$('ctlBtns'),top=$('ctlTop'),home=$('profBtns')?$('profBtns').parentNode:null;if(!b||!top)return;
+ if(cable&&b.parentNode!==top){top.appendChild(b);b.style.marginTop='10px'}else if(!cable&&home&&b.parentNode===top){const ref=$('socBox')||null;home.insertBefore(b,ref?ref.nextSibling:null);b.style.marginTop='14px'}
+ top.classList.toggle('hide',!cable)}   // 1.48b: binnen het blok, anders kent hij $ niet
 const STATE_COL=['bad','mut','chg','warn','ok','bad','bad','mut'];   // zoals in de app in de auto
 const PROF0=['Normaal','Vol','Balanceren','Opslag'],ROOT='elettra/',ACT_MAX=300000,LS='elettra.',EFF=0.9,ACV=220;
 let meterVal=null,meterKey='',LIM=100,limDrag=false;const WAVE=5;
