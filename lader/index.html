@@ -11,7 +11,7 @@
      Zonder vrijgave (geheime link) blijft de pagina wit. -->
 <script>
 // v2: alleen een vrijgegeven toestel ziet de app. De code staat in de link (#k=…); hier staat alleen de SHA-256 ervan.
-var GATE='1629d5787d1cfe3fc26caaa88a3d2847081b25eb1fdb3f462f0ec9fc8236e20a';(function(){var ok=false;try{ok=localStorage.getItem('elettra.k')===GATE}catch(e){}if(ok)document.documentElement.classList.add('ok')})();
+var GATE='b353d1c5df49446170a33ea49f3c077f32489af22bc29134f41e058ef27075f8';(function(){var ok=false;try{ok=localStorage.getItem('elettra.k')===GATE}catch(e){}if(ok)document.documentElement.classList.add('ok')})();
 // v1.51: gaat er iets mis in het script (wit scherm), dan een melding met "Opnieuw laden" en "Cache wissen"
 function appErr(m){try{if(!document.documentElement.classList.contains('ok')||document.getElementById('appErr'))return;var d=document.createElement('div');d.id='appErr';
  d.style.cssText='position:fixed;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top));z-index:9999;background:#fff4e5;color:#5a3a00;border:1px solid #e0a33a;border-radius:12px;padding:12px;font:14px -apple-system,system-ui,sans-serif';
