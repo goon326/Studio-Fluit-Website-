@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#ffffff"><meta name="robots" content="noindex,nofollow">
 <link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-180.png">
 <title>&#8203;</title>
-<!-- Gebouwd uit de app in de auto, firmware 1.52. Online app van de Elettra (bron: repo elettra-lader, map online/; gebouwd met online/build.py).
+<!-- Gebouwd uit de app in de auto, firmware 1.53. Online app van de Elettra (bron: repo elettra-lader, map online/; gebouwd met online/build.py).
      Stijl, logo's, streepjes en meter komen rechtstreeks uit de app in de auto (ElettraLader/web/index.html).
      Zonder vrijgave (geheime link) blijft de pagina wit. -->
 <script>
@@ -60,9 +60,11 @@ header{position:relative;padding:0 4px 12px}
 .cut svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .cut.ok{background:rgba(27,138,82,.13);color:#1b7a48}.cut.warn{background:rgba(217,138,28,.15);color:#a8620a}html.dark .cut.ok{color:#5fd39a}html.dark .cut.warn{color:#f0b45a}
 .cutD{color:var(--mut);font-size:14px;margin:6px 0 0}
-.trNow{margin:8px 0 0;font-size:14px;color:var(--mut)}.trNow b{color:var(--fg);font-weight:600}
+/* v1.53: rit bezig: vier waarden naast elkaar (Gereden, Gebruikt, Uit de accu, Nu) */
+.vt.v4{grid-template-columns:repeat(4,auto);justify-content:space-between;gap:8px}.vt.v4 b{font-size:20px}.vt.v4 .u{font-size:13px;margin-left:3px}.vt.v4 small{font-size:12.5px}.vt.v4 .vkm{font-size:12px}
+#rL,#hT{table-layout:auto;font-size:14.5px}#rL td,#hT td{white-space:nowrap;width:auto;text-align:right;padding-left:10px;font-variant-numeric:tabular-nums}#rL td:first-child,#hT td:first-child{text-align:left;padding:10px 0;width:auto}#rL tr:first-child td,#hT tr:first-child td{color:var(--mut);font-size:13px}
 .eta em.etaH{display:flex;align-items:center;justify-content:flex-end;gap:5px;margin-top:3px}.eta em.etaH svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.eta em.etaH.warn{color:#c27a12}
-.sohL{display:flex;align-items:center;gap:4px;margin:10px 0 0;font-size:14px;color:var(--mut)}.sohL b{color:var(--fg);font-weight:600}details.dg summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between}details.dg summary::-webkit-details-marker{display:none}details.dg summary h3{margin:0}details.dg summary::after{content:'›';font-size:22px;color:var(--mut);transition:transform .2s}details.dg[open] summary::after{transform:rotate(90deg)}details.dg[open] summary{margin-bottom:10px}
+details.dg summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between}details.dg summary::-webkit-details-marker{display:none}details.dg summary h3{margin:0}details.dg summary::after{content:'›';font-size:22px;color:var(--mut);transition:transform .2s}details.dg[open] summary::after{transform:rotate(90deg)}details.dg[open] summary{margin-bottom:10px}
 .sig{display:inline-block;vertical-align:-1px;margin-left:5px;width:13px;height:11px}.sig rect{fill:currentColor;opacity:.22}.sig rect.f{opacity:1}.mapHm{margin:10px 0 0;font-size:15px}.mapHm .warn{color:var(--warn);font-weight:600}
 .info.sm{width:22px;height:22px;min-width:22px;font-size:12px;margin-left:6px;vertical-align:middle}#etaBlk small{display:inline-flex;align-items:center;justify-content:flex-end}
 /* v1.50: besparing */.svBig{margin:6px 0 12px}.svBig small{display:block;color:var(--mut);font-size:14px}.svBig b{font-size:40px;letter-spacing:-.03em;line-height:1.1}.svBig em{display:block;font-style:normal;color:var(--mut);font-size:14px}
@@ -151,7 +153,7 @@ canvas.tap{cursor:zoom-in}.gxo{display:flex;align-items:center;gap:6px;border:0;
 .gxr button{border:0;background:none;padding:7px 0;border-radius:9px;font-size:14px;font-weight:600;color:var(--mut)}.gxr button.on{background:var(--bg);color:var(--fg);box-shadow:0 1px 2px rgba(0,0,0,.1)}
 .gxs{display:flex;gap:6px;margin-bottom:4px;overflow-x:auto;scrollbar-width:none}.gxs::-webkit-scrollbar{display:none}
 .gxs button{flex:1 1 auto;min-width:0;display:flex;align-items:center;justify-content:center;gap:5px;border:0;background:var(--card);border-radius:999px;padding:7px 6px;font-size:13px;font-weight:600;color:var(--mut);white-space:nowrap}
-.gxs button i{width:8px;height:8px;border-radius:50%}.gxs button.on{background:var(--fg);color:#fff}
+.gxs button i{flex:none;width:8px;height:8px;border-radius:50%}@media(max-width:440px){.gxs button i{display:none}}.gxs button.on{background:var(--fg);color:#fff}
 .gxm{margin:0;font-size:13px;color:var(--mut);text-align:center}.gxm:empty{display:none}
 .gxp{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scroll-snap-type:y mandatory;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .gxPan{height:100%;display:flex;flex-direction:column;scroll-snap-align:start}.gxPan.all{height:86%}
@@ -240,6 +242,7 @@ nav .pill{position:absolute;z-index:0;left:0;top:6px;bottom:6px;border-radius:26
 .pend.ok{color:var(--ok)}.pend.bad{color:var(--bad)}
 .pend .sp{flex:none;width:14px;height:14px;margin-top:2px;border-radius:50%;border:2px solid #c3c6ce;border-top-color:var(--slog);animation:rot 1s linear infinite}@keyframes rot{to{transform:rotate(360deg)}}
 .stale{color:#d98a1c}
+.keyF{display:flex;gap:10px;margin-top:10px}.keyF input{flex:1;min-width:0;margin:0}.keyF .b{flex:none;width:auto;padding-left:18px;padding-right:18px}
 </style>
 </head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="lgE" viewBox="26 26 2200 368"><path fill="currentColor" fill-rule="evenodd" d="M261 139 81 208 78 210 75 211 72 213 69 215 66 216 63 218 61 221 59 224 58 227 56 230 56 231 32 313 31 316 30 319 30 322 30 325 30 328 30 331 30 334 31 337 32 339 33 342 34 345 37 348 39 351 42 354 45 357 48 359 51 361 54 362 57 364 125 382 197 390 314 387 418 344 421 343 423 340 424 338 424 336 422 334 419 333 416 333 413 333 172 335 169 334 166 334 163 333 160 332 157 330 154 328 151 326 148 323 146 320 145 318 144 315 145 312 146 310 148 307 150 305 153 303 154 303 157 302 160 301 163 301 166 301 169 300 280 300 283 300 286 299 289 299 292 298 295 297 297 296 467 228 470 226 473 224 476 222 478 219 480 216 482 213 483 210 484 209 485 206 485 203 485 200 485 197 485 194 485 191 484 188 484 185 483 184 482 181 480 178 478 175 475 172 474 171 471 168 468 166 465 164 462 162 461 162 395 142 319 135ZM356 196 359 196 362 197 365 198 368 199 371 201 374 203 376 206 378 209 378 212 379 215 379 218 379 221 379 224 379 227 378 230 376 233 374 235 371 236 368 237 367 237 234 240 171 268 168 269 165 269 162 268 160 267 159 264 158 263 158 260 158 257 158 254 159 251 160 248 174 207 176 204 178 201 180 199 183 198 186 197 187 197ZM862 136 654 217 652 219 650 222 648 225 647 228 647 229 621 308 620 311 620 314 619 317 619 320 619 323 619 326 619 329 619 332 620 335 620 337 622 340 624 343 626 346 629 349 631 352 634 354 637 356 640 358 643 360 644 360 730 381 831 386 907 380 1011 340 1013 338 1015 336 1015 333 1015 332 1013 330 1010 329 1007 329 1005 329 765 329 762 328 759 328 756 328 753 327 750 326 747 325 744 324 741 322 740 322 737 320 735 317 734 314 733 313 732 310 733 307 733 305 735 302 737 300 740 299 743 298 746 297 749 296 750 296 880 293 1059 226 1062 224 1065 222 1067 219 1070 216 1072 213 1074 210 1075 207 1076 205 1076 202 1077 199 1078 196 1078 194 1078 191 1077 188 1076 185 1075 182 1075 180 1073 177 1072 174 1070 171 1068 168 1065 165 1062 163 1059 161 1056 160 1055 159 1001 143 924 134ZM955 193 958 194 961 195 964 196 967 198 969 200 972 202 973 205 974 208 975 209 975 212 976 215 976 218 975 221 974 224 974 225 972 228 970 231 967 233 964 234 963 235 825 238 761 264 758 265 755 264 752 264 750 262 749 259 748 258 767 205 768 202 770 199 773 197 776 195 779 194 781 194ZM1995 131 1885 176 1882 177 1880 179 1878 181 1878 183 1911 186 2083 183 2086 183 2089 184 2092 184 2095 184 2098 185 2101 186 2104 187 2105 187 2108 189 2109 192 2110 193 2110 196 2109 199 2107 202 2104 204 2102 205 2099 206 2096 206 2093 206 2090 207 2089 207 1967 208 1964 208 1961 208 1958 209 1955 209 1952 210 1949 211 1947 212 1770 285 1767 287 1764 289 1761 292 1758 295 1756 298 1753 301 1752 304 1751 307 1750 310 1750 313 1750 316 1750 319 1750 322 1751 325 1752 328 1752 331 1753 334 1755 337 1757 340 1760 343 1762 345 1763 346 1795 361 1837 370 1888 376 1963 376 2040 346 2043 347 2045 349 2045 352 2045 355 2045 358 2044 361 2043 364 2042 367 2042 370 2042 373 2043 375 2044 377 2047 378 2150 341 2153 340 2156 338 2159 337 2162 335 2164 333 2165 332 2218 209 2219 206 2220 203 2221 200 2222 197 2222 194 2222 191 2222 188 2222 185 2222 182 2222 179 2221 176 2221 174 2201 152 2137 135 2049 126ZM2086 236 2089 235 2092 236 2095 236 2097 238 2097 239 2073 303 2071 306 2069 309 2066 312 2063 313 2061 314 1886 319 1883 319 1880 318 1877 317 1875 316 1872 314 1870 311 1868 308 1868 307 1867 304 1867 301 1867 298 1868 295 1869 292 1870 289 1871 286 1872 283 1873 280 1874 277 1876 274 1877 271 1880 268 1882 266 1885 264 1887 264 2035 258ZM1788 128 1720 154 1717 154 1714 153 1712 151 1711 150 1710 147 1710 144 1710 141 1711 138 1711 135 1711 132 1710 130 1708 128 1706 127 1703 126 1702 126 1588 176 1585 178 1583 180 1581 183 1580 186 1508 368 1507 371 1506 374 1507 377 1507 379 1509 380 1512 381 1515 381 1518 380 1629 335 1682 209 1683 206 1685 203 1687 201 1689 199 1692 198 1695 196 1698 196 1700 195 1764 191 1897 136 1900 135 1902 132 1904 130 1904 127 1904 127 1872 124ZM573 81 570 82 567 84 564 86 562 88 560 90 465 369 464 372 464 375 463 378 462 381 463 384 465 386 467 386 470 386 473 386 475 385 562 349 565 348 568 347 571 345 574 343 576 340 674 56 675 53 675 50 676 47 675 44 673 42 673 42ZM1388 76 1385 79 1383 81 1382 83 1366 127 1364 130 1361 133 1358 135 1355 136 1352 136 1350 137 1262 138 1259 138 1256 137 1253 136 1251 134 1250 133 1249 130 1248 127 1249 124 1249 121 1278 43 1279 40 1279 37 1278 35 1276 33 1275 33 1166 76 1163 78 1160 80 1157 82 1154 85 1152 88 1151 91 1043 383 1045 385 1047 386 1050 386 1053 386 1164 340 1215 217 1246 201 1331 168 1334 168 1337 169 1339 170 1341 171 1341 174 1341 177 1341 180 1340 183 1340 184 1265 382 1267 384 1269 385 1377 345 1380 343 1383 342 1385 339 1387 337 1389 334 1390 331 1442 204 1598 139 1601 138 1603 136 1604 133 1604 131 1602 129 1599 128 1596 127 1593 126 1590 126 1587 125 1482 132 1479 131 1476 130 1473 129 1473 128 1471 126 1470 123 1471 120 1471 117 1472 114 1501 39 1501 36 1501 33 1499 32 1496 31Z"/></symbol><symbol id="lgF" viewBox="0 0 300 65"><g fill="#fff" transform="matrix(1 0 -.2671 .96366 0 0)"><rect x="25.48" y="5.46" width="49.81" height="55.72"/><rect x="97.66" y="6.00" width="49.81" height="55.72"/><rect x="169.32" y="5.84" width="49.81" height="55.72"/><rect x="240.72" y="5.84" width="49.81" height="55.72"/></g><path fill="#0b2d84" d="M 0,65 L 18.74,0 L 85.58,0 L 66.16,65 L 0,65 z M 37.79,36 L 55.32,36 L 57.02,29 L 40.13,29 L 43.33,19.24 L 61.01,19.24 L 63.22,11.14 L 35.29,11.14 L 22,53.66 L 32.55,53.66 L 37.79,36 z M 70.00,65 L 89.96,0 L 156.84,0 L 137.43,65 L 70.00,65 z M 123.86,11.14 L 112.96,11.14 L 100.01,53.66 L 110.23,53.66 L 123.86,11.14 z M 141.52,65 L 161.35,0 L 228.25,0 L 208.61,65 L 141.52,65 z M 174,45.06 L 188.18,45.06 L 188.80,53.66 L 198.96,53.66 L 195.57,11.14 L 186.78,11.14 L 158.58,53.66 L 168,53.66 L 174,45.06 z M 178.65,36.45 L 186.74,22.74 L 187.68,36.45 L 178.65,36.45 z M 232.91,0 L 299.99,0 L 280.26,65 L 212.87,65 L 232.91,0 z M 264.32,19.02 L 277.19,19.02 L 280.03,11.14 L 243.92,11.14 L 240.88,19.02 L 253.69,19.02 L 243.00,53.66 L 253.58,53.66 L 264.32,19.02 z"/></symbol></svg>
@@ -270,25 +273,25 @@ nav .pill{position:absolute;z-index:0;left:0;top:6px;bottom:6px;border-radius:26
   </div></div>
   <div id="tripBlk" class="slot hide"><div>
    <div class="sub"><small><i class="dash" style="background:var(--teal)"></i><span id="tripLab">Laatste rit</span></small><span class="subR"><span id="tripWhen"></span></span></div>
-   <div class="vt">
+   <div class="vt" id="tVt">
     <div><small>Gereden</small><b><span id="tSoc">–</span><span class="u">km</span></b><em class="vkm" id="tKm"></em></div>
     <div><small>Gebruikt</small><b><span id="tUse">–</span><span class="u">%</span></b><em class="vkm" id="tUseS"></em></div>
     <div><small>Uit de accu</small><b><span id="tKwh">–</span><span class="u">kWh</span></b><em class="vkm" id="tWh"></em></div>
+    <div class="hide" id="tNowB"><small>Nu</small><b id="tNow">–</b><em class="vkm">Wh/km</em></div>
    </div>
-   <p class="trNow hide" id="tNow"></p>
   </div></div>
   <div class="ph"><span id="phase"></span><button class="info" data-i="mainInfo" aria-label="Uitleg" aria-expanded="false">i</button></div>
   <div class="infoTxt hide" id="mainInfo"><p class="note" id="etaNote"></p><p class="note">Netwaarden zijn berekend met 220 V en 90 % rendement, net als in de app in de auto. Dit is de stand die de auto op het prikbord zette; de tijd staat onderaan.</p></div>
  </div>
  <div class="card hide" id="ctlTop"><h3 style="margin:0 0 2px">Laden bedienen</h3></div>   <!-- v1.48: Start/Pauze/Stop bovenaan zolang de kabel erin zit -->
  <div class="card hide" id="card2"><div id="slotB"><div id="vicBlk" class="hide">
-  <div class="sub"><small><i class="dash" style="background:var(--ca)"></i>Accumeter</small></div>
+  <div class="sub"><small><i class="dash" style="background:var(--ca)"></i>Accumeter</small><button class="info" data-i="vInfo" aria-label="Uitleg accumeter en SOH" aria-expanded="false">i</button></div>
   <div class="vt">
    <div><small>Stroom</small><b><span id="vA">–</span><span class="u">A</span></b></div>
    <div><small>Spanning</small><b><span id="vV">–</span><span class="u">V</span></b></div>
    <div><small>Verbruikt</small><b><span id="vAh">–</span><span class="u">Ah</span></b></div>
   </div>
-  <div class="sohL hide" id="vSoh"><span id="sohS"></span><button class="info sm" data-i="sohInfo" aria-label="Uitleg SOH" aria-expanded="false">i</button></div><div class="infoTxt hide" id="sohInfo"><p class="note" id="sohD"></p></div>
+  <div class="infoTxt hide" id="vInfo"><p class="note hide" id="sohD"></p><p class="note">Plus is laden, min is verbruik. Verbruikt is wat er sinds de laatste keer vol uit de accu is gehaald.</p></div>
  </div></div></div>
  <div class="card hide" id="lvCard">
   <div class="sub"><small><i class="dash" style="background:var(--blue)"></i>12 V-accu</small></div>
@@ -317,7 +320,7 @@ nav .pill{position:absolute;z-index:0;left:0;top:6px;bottom:6px;border-radius:26
   <p class="pend" id="pAct"></p>
   <div class="infoTxt hide" id="profPick"><p class="note">Een profiel kiezen geldt bij het insteken; tijdens het laden wisselt hij meteen. Dat blijft op het prikbord klaarstaan tot de auto verbinding heeft.</p><p class="note">Starten, pauzeren en stoppen vervallen na 5 minuten als de auto in die tijd geen verbinding had. Pauze: de lader stopt, de paal blijft ingeschakeld (accuverwarming blijft werken). Stop: de sessie eindigt en start niet vanzelf opnieuw.</p></div>
  </div>
- <footer class="foot"><svg class="fiat" role="img" aria-label="Fiat"><use href="#lgF"/></svg><b>Fiat Panda Elettra 1992</b>Online app · 1.52<span id="foot"></span></footer>
+ <footer class="foot"><svg class="fiat" role="img" aria-label="Fiat"><use href="#lgF"/></svg><b>Fiat Panda Elettra 1992</b>Online app · 1.53<span id="foot"></span></footer>
 </section>
 <section id="kaart" class="hide">
  <header><div class="hero"><svg class="cf" aria-hidden="true"></svg><b class="wm" role="img" aria-label="elettra"><svg class="lgE" aria-hidden="true"><use href="#lgE"/></svg></b></div>
@@ -329,7 +332,7 @@ nav .pill{position:absolute;z-index:0;left:0;top:6px;bottom:6px;border-radius:26
   <div id="locX"></div>
  </div>
  <div class="card hide" id="histCard"><h3>Ritten</h3><table id="hT"></table><button class="b wide hide" id="hMore" style="margin-top:8px" onclick="hAll=!hAll;histDirty=true;renderHist()"></button><p class="note" id="hN"></p></div>
- <div class="card hide" id="nkCard"><p class="note" style="margin:0">De plek staat versleuteld op het prikbord. Open op deze telefoon één keer de link uit de app in de auto (Instellingen &gt; 4G, gps en meldingen) om hem te zien.</p></div>
+ <div class="card hide" id="nkCard"><h3>Plek van de auto</h3><p class="note">Deze app heeft de sleutel nog niet. Kopieer de link in de app in de auto (Instellingen &gt; 4G, gps en meldingen) en plak hem hier.</p><div class="keyF"><input class="kIn" aria-label="Link of sleutel" placeholder="Plak hier de link" autocapitalize="off" autocorrect="off" spellcheck="false"><button class="b grn kGo">Opslaan</button></div><p class="pend kMsg"></p></div>
  <div class="card" id="kNone"><p class="note" style="margin:0">Nog geen plek of ritten. Zodra de auto een gps-plek doorgeeft, staat hij hier.</p></div>
 </section>
 <section id="set" class="hide">
@@ -344,11 +347,14 @@ nav .pill{position:absolute;z-index:0;left:0;top:6px;bottom:6px;border-radius:26
   <div class="btns" style="margin-top:14px"><button class="b grn" id="bSave">Opslaan en verbinden</button><button class="b" id="bForget">Vergeten</button></div>
   <p class="pend" id="pSet"></p>
  </details>
+ <details class="card sec"><summary><h3>Plek van de auto</h3><span class="sumR" id="keySum"></span></summary>
+  <p class="note" style="margin-top:4px">Plak de link uit de app in de auto (Instellingen &gt; 4G, gps en meldingen). De sleutel blijft alleen op dit toestel.</p><div class="keyF"><input class="kIn" aria-label="Link of sleutel" placeholder="Plak hier de link" autocapitalize="off" autocorrect="off" spellcheck="false"><button class="b grn kGo">Opslaan</button></div><p class="pend kMsg"></p>
+ </details>
  <div class="card"><div class="hd"><h3>Verbinding</h3></div>
   <div class="tiles"><div><small>Prikbord</small><b id="sBrk">–</b></div><div><small>Auto</small><b id="sCar">–</b></div><div><small>Laatste stand</small><b id="sAt">–</b></div></div>
   <p class="note" style="margin-top:12px">De app werkt ook zonder verbinding, met de laatst bekende stand. Opdrachten blijven klaarstaan tot de auto verbinding heeft.</p>
  </div>
- <footer class="foot"><svg class="fiat" role="img" aria-label="Fiat"><use href="#lgF"/></svg><b>Fiat Panda Elettra 1992</b>Online app · 1.52</footer>
+ <footer class="foot"><svg class="fiat" role="img" aria-label="Fiat"><use href="#lgF"/></svg><b>Fiat Panda Elettra 1992</b>Online app · 1.53</footer>
 </section>
 </main>
 <nav><button class="on" data-t="st"><svg viewBox="0 0 24 24"><path d="M13.2 3 5.5 13.6h5.8L10.4 21l8.1-10.8h-6z"/></svg>Laden</button><button data-t="kaart"><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>Kaart</button><button data-t="set"><svg viewBox="0 0 24 24"><path d="M4 7h9m5 0h2M4 17h2m5 0h9"/><circle cx="15.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/></svg>Instellingen</button></nav>
@@ -395,7 +401,7 @@ function drawConfetti(){document.querySelectorAll('svg.cf,svg.cfl').forEach(g=>{
  g.innerHTML=`<g stroke-width="${CF_W}" stroke-linecap="butt">${out.join('')}</g>`})}
 function sigBars(n){let o='';for(let i=0;i<4;i++){const h=3+i*2.6;o+=`<rect x="${i*3.4}" y="${(11-h).toFixed(1)}" width="2.4" height="${h.toFixed(1)}" rx=".6"${i<n?' class="f"':''}/>`}return `<svg class="sig" viewBox="0 0 13 11" aria-hidden="true">${o}</svg>`}
 const sig4g=d=>!d?0:d>=-85?4:d>=-95?3:d>=-105?2:1,sigGps=n=>n<0?0:n>=8?4:n>=6?3:n>=4?2:n>0?1:0;
-const SIC={wifi:'<path d="M4.5 9.5a11 11 0 0 1 15 0"/><path d="M7.5 12.8a6.8 6.8 0 0 1 9 0"/><path d="M10.4 16a2.5 2.5 0 0 1 3.2 0"/><path d="M12 19.3v.01"/>',g4:'<path d="M12 21V11"/><path d="M9.2 7.8a4 4 0 0 0 0 5.4"/><path d="M14.8 7.8a4 4 0 0 1 0 5.4"/><path d="M6.4 5a8 8 0 0 0 0 11"/><path d="M17.6 5a8 8 0 0 1 0 11"/>',gps:'<path d="M12 21s-6-5.5-6-10.5a6 6 0 0 1 12 0C18 15.5 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.2"/>',temp:'<path d="M14 14.6V5.5a2 2 0 0 0-4 0v9.1a3.8 3.8 0 1 0 4 0z"/><path d="M12 11v5"/>',plug:'<path d="M9 3v5M15 3v5"/><path d="M7 8h10v3a5 5 0 0 1-10 0z"/><path d="M12 16v5"/>',home:'<path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10v9h11v-9"/>',bat:'<rect x="3" y="7" width="16" height="10" rx="2"/><path d="M21 11v2"/><path d="M7 12l2.2 2.2L14 10"/>',snow:'<path d="M12 3v18M4.5 7.5l15 9M19.5 7.5l-15 9"/>',cut:'<path d="M9 3v5M15 3v5"/><path d="M7 8h10v3a5 5 0 0 1-10 0z"/><path d="M4 20 20 4"/>'};
+const SIC={to:'<path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/>',wifi:'<path d="M4.5 9.5a11 11 0 0 1 15 0"/><path d="M7.5 12.8a6.8 6.8 0 0 1 9 0"/><path d="M10.4 16a2.5 2.5 0 0 1 3.2 0"/><path d="M12 19.3v.01"/>',g4:'<path d="M12 21V11"/><path d="M9.2 7.8a4 4 0 0 0 0 5.4"/><path d="M14.8 7.8a4 4 0 0 1 0 5.4"/><path d="M6.4 5a8 8 0 0 0 0 11"/><path d="M17.6 5a8 8 0 0 1 0 11"/>',gps:'<path d="M12 21s-6-5.5-6-10.5a6 6 0 0 1 12 0C18 15.5 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.2"/>',temp:'<path d="M14 14.6V5.5a2 2 0 0 0-4 0v9.1a3.8 3.8 0 1 0 4 0z"/><path d="M12 11v5"/>',plug:'<path d="M9 3v5M15 3v5"/><path d="M7 8h10v3a5 5 0 0 1-10 0z"/><path d="M12 16v5"/>',home:'<path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10v9h11v-9"/>',bat:'<rect x="3" y="7" width="16" height="10" rx="2"/><path d="M21 11v2"/><path d="M7 12l2.2 2.2L14 10"/>',snow:'<path d="M12 3v18M4.5 7.5l15 9M19.5 7.5l-15 9"/>',cut:'<path d="M9 3v5M15 3v5"/><path d="M7 8h10v3a5 5 0 0 1-10 0z"/><path d="M4 20 20 4"/>'};
 function sIc(k,c){return `<svg class="${c||'ic'}" viewBox="0 0 24 24" aria-hidden="true">${SIC[k]}</svg>`}
 function statusRow(o){let h='';
  if(o.plug)h+=`<span class="si${o.plug.a?'':' mut'}" title="${o.plug.a?'Laadpaal geeft '+f(o.plug.a,0)+' A':'Stekker erin'}">${sIc('plug')}${o.plug.a?'Paal '+f(o.plug.a,0)+' A':'Stekker'}</span>`;
@@ -411,8 +417,9 @@ function cutShow(why,st,tp,soc){const r=$('reason');if(!r||!(st==4||st==5)||!/CP
 let LW=[];function liveWh(on,km,kwh){const t=Date.now();if(!on||km==null||kwh==null){LW=[];return null}
  if(LW.length&&km<LW[LW.length-1][1]-0.05)LW=[];LW.push([t,km,kwh]);while(LW.length>2&&(t-LW[0][0]>300000||km-LW[1][1]>=1))LW.shift();
  const a=LW[0],dk=km-a[1];return dk>=0.3?(kwh-a[2])*1000/dk:null}
+function nowTile(on,w){$('tNowB').classList.toggle('hide',!on);$('tVt').classList.toggle('v4',!!on);$('tNow').textContent=w!=null?f(Math.max(0,w),0):'–'}
 function homeLine(s){const e=$('etaH');if(!e)return;const g=s.rng,on=!!(g&&g.home!=null&&!s.home&&g.home>0.3);e.classList.toggle('hide',!on);if(!on)return;
- e.classList.toggle('warn',g.lo<g.home*1.5);e.innerHTML=sIc('home','x')+f(g.home,g.home<10?1:0)+' km naar huis'}
+ e.classList.toggle('warn',g.lo<g.home*1.5);const km=f(g.home,g.home<1?1:0);e.innerHTML=sIc('to','x')+sIc('home','x')+km+' km';e.setAttribute('aria-label',km+' km naar huis')}   // v1.53: alleen icoontjes en km
 function socTxt(p){p=Math.max(12,Math.min(100,p));let k=0;while(k<SOCC.length-2&&p>SOCC[k+1][0])k++;const a=SOCC[k],b=SOCC[k+1],u=(p-a[0])/(b[0]-a[0]),dk=document.documentElement.classList.contains('dark');
  return oklch(a[2]+(b[2]-a[2])*u+(dk?0.1:-0.13),a[3]+(b[3]-a[3])*u,a[1]+(b[1]-a[1])*u)}
 function appTag(k){const t=$('appTag');if(!t)return;const A={auto:['#1D9E75','auto','<path d="M3 15v-3.5l2-.5 2.5-4h8l2 4 3 .7V15z"/><circle cx="7.5" cy="16" r="1.8"/><circle cx="16.5" cy="16" r="1.8"/>'],
@@ -468,11 +475,10 @@ function sesLast(s,ch,names){const c=$('sesCard');let L=s.ls,hh=8;try{const v=lo
  if(names&&names[L.pr])$('prof').textContent=names[L.pr];const ago=Date.now()/1000-L.end;
  $('sesEta').textContent=' · klaar '+(ago<3600?Math.max(1,Math.round(ago/60))+' min geleden':clock(L.end*1000));
  sesDraw({iv:L.iv,s:L.s,a:L.a,v:L.v,t1:L.t1,t2:L.t2,fc:{},done:L.end});return true}
-function sohShow(s){const o=s.soh,e=$('vSoh');if(!e)return;if(!o){e.classList.add('hide');return}const dd=t=>t?new Date(t*1000).toLocaleDateString('nl-NL',{day:'numeric',month:'short'}):'';
- $('sohS').innerHTML=o.c>0?`<b>SOH ca. ${f(o.c/2,0)} %</b>`:'<b>SOH</b> nog niet gemeten';   // v1.52: kort, de rest achter de i
- const c=o.c>0?`Capaciteit ${f(o.c,0)} van 200 Ah, gemeten ${dd(o.ct)}.`:'Nog geen capaciteitsmeting.';
+function sohShow(s){const o=s.soh,e=$('sohD');if(!e)return;e.classList.toggle('hide',!o);if(!o)return;const dd=t=>t?new Date(t*1000).toLocaleDateString('nl-NL',{day:'numeric',month:'short'}):'';
+ const c=o.c>0?`capaciteit ${f(o.c,0)} van 200 Ah, gemeten ${dd(o.ct)}.`:'nog niet gemeten.';
  const r=o.rn?` Inwendige weerstand ${f(o.r,0)} mΩ${o.tp>-90?' bij '+f(o.tp,0)+' °C':''} (${o.rn}x gemeten, laatst ${dd(o.rt)}).`:'';
- $('sohD').textContent=c+r+' Zo wordt het gemeten: de capaciteit als je de accu ver leeg rijdt (onder 94 V, meer dan 120 Ah eruit) en daarna 3 min stilstaat; de weerstand uit de spanningsdip bij flink optrekken.';e.classList.remove('hide')}
+ e.innerHTML=`<b style="color:var(--fg)">SOH${o.c>0?' ca. '+f(o.c/2,0)+' %':''}</b>: ${c}${r} Capaciteit meet hij als je ver leeg rijdt (onder 94 V, meer dan 120 Ah eruit) en daarna 3 min stilstaat; de weerstand bij flink optrekken.`}   // v1.53: alleen achter de i
 // v1.48: met de kabel erin (of tijdens laden) staan Start/Pauze/Stop groot bovenaan, direct onder de SOC
 function ctlPlace(cable){const b=$('ctlBtns'),top=$('ctlTop'),home=$('profBtns')?$('profBtns').parentNode:null;if(!b||!top)return;
  if(cable&&b.parentNode!==top){top.appendChild(b);b.style.marginTop='10px'}else if(!cable&&home&&b.parentNode===top){const ref=$('socBox')||null;home.insertBefore(b,ref?ref.nextSibling:null);b.style.marginTop='14px'}
@@ -578,9 +584,9 @@ function render(){
   const tp=s.trip,showT=!charging&&tp&&(tp.on||(tp.last&&tp.last.ok));$('tripBlk').classList.toggle('hide',!showT);
   if(showT){const wh=s.rng&&s.rng.wh>0?s.rng.wh:160;   // v1.48: km van de gps, anders geschat uit kWh en verbruik
    // v1.50: gebruikte % groot in een eigen tegel; rijtijd onder de km, Wh/km onder de kWh
-   const soc=s.vic&&s.vic.ok&&s.vic.soc>=0?s.vic.soc:null,tile=(km,how,kwh,sec,s0,s1)=>{$('tSoc').textContent=f(km,km<10?1:0);$('tKm').textContent=how+' · '+hm(sec);$('tKwh').textContent=f(kwh,2);$('tWh').textContent=km>0.5?f(kwh*1000/km,0)+' Wh/km':'';
+   const soc=s.vic&&s.vic.ok&&s.vic.soc>=0?s.vic.soc:null,tile=(km,how,kwh,sec,s0,s1)=>{$('tSoc').textContent=f(km,km<10?1:0);$('tKm').textContent=how+' · '+(sec<3600?hm(sec):Math.floor(sec/3600)+':'+p2(Math.floor(sec%3600/60))+' u');$('tKwh').textContent=f(kwh,2);$('tWh').textContent=km>0.5?f(kwh*1000/km,0)+' Wh/km':'';
     const u=s0>=0&&s1!=null&&s1>=0?Math.max(0,s0-s1):null;$('tUse').textContent=u!=null?f(u,0):'–';$('tUseS').textContent=u!=null?`${f(s0,0)} → ${f(s1,0)} %`:''};
-   {const w=liveWh(tp.on&&s.tgps&&!old,s.tkm,tp.kwh),e=$('tNow');e.classList.toggle('hide',w==null);if(w!=null)e.innerHTML=`Nu <b>${f(Math.max(0,w),0)} Wh/km</b> (laatste km)`}   // v1.52
+   nowTile(tp.on,liveWh(tp.on&&s.tgps&&!old,s.tkm,tp.kwh));   // v1.53
    if(tp.on){const g=s.tkm!=null&&(s.tkm>0||s.tgps);$('tripLab').textContent='Rit bezig';$('tripWhen').textContent='';tile(g?s.tkm:tp.kwh*1000/wh,g?'gps':'geschat',tp.kwh,tp.s,tp.s0!=null?tp.s0:-1,soc)}
    else{const l=tp.last,gl=s.ride&&s.ride.km>0&&Math.abs(s.ride.end-l.end)<900,km=gl?s.ride.km:l.kwh*1000/wh;$('tripLab').textContent='Laatste rit';$('tripWhen').textContent=l.end?day(l.end*1000):'';tile(km,gl?'gps':'geschat',l.kwh,l.s,l.s0,l.s1)}}
   $('phase').textContent=charging?(['Laden op vaste stroom','Afbouw','Eindspanning, stroom zakt'][s.ph]||'')+', profiel '+(names[s.pr]||''):(s.st>=2&&s.st<=4?'Profiel '+(names[s.pr]||''):'');
@@ -606,7 +612,7 @@ function render(){
  $('setSum').textContent=!cfg?'niet ingelogd':brokerUp?'verbonden':'niet verbonden';
  $('sBrk').textContent=!cfg?'uit':!navigator.onLine?'geen net':brokerUp?'verbonden':'verbindt';$('sCar').textContent=!brokerUp?'onbekend':carOn&&!old?'online':'offline';
  $('sAt').innerHTML=carT?`<span class="${old?'stale':''}">${day(carT)}</span>`:'–';
- renderLoc();
+ $('keySum').textContent=ld('p')?'ingesteld':'nog geen sleutel';renderLoc();
 }
 
 // ---------- v1.46: plek (versleuteld), kaart, slaap en levensteken ----------
@@ -618,6 +624,12 @@ async function locDecrypt(b64){const hex=ld('p');if(!hex||!crypto.subtle)return 
  const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:raw.slice(0,12)},locKey,raw.slice(12));return JSON.parse(new TextDecoder().decode(pt))}
 function loadLeaflet(){if(leaf)return leaf;leaf=new Promise((ok,no)=>{const c=document.createElement('link');c.rel='stylesheet';c.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css';document.head.appendChild(c);
  const j=document.createElement('script');j.src='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';j.onload=ok;j.onerror=no;document.head.appendChild(j)});return leaf}
+// v1.53: plek-sleutel plakken (link of alleen de 32 tekens). De app op het beginscherm heeft een eigen opslag, los van Safari.
+async function keySave(txt){const m=txt.match(/p=([0-9a-f]{32})(?![0-9a-f])/i)||txt.match(/(?:^|[^0-9a-f])([0-9a-f]{32})(?![0-9a-f])/i);if(!m)return 'Hier staat geen sleutel in. Kopieer de hele link.';
+ const old=ld('p');sv('p',m[1].toLowerCase());locKey=null;
+ if(st&&st.loc){try{await locDecrypt(st.loc)}catch(e){if(old)sv('p',old);else try{localStorage.removeItem(LS+'p')}catch(x){}locKey=null;return 'Deze sleutel past niet bij de auto.'}}
+ locLast='';histDirty=true;routeOn=false;return ''}
+document.querySelectorAll('.keyF').forEach(k=>{const i=k.querySelector('.kIn'),g=k.nextElementSibling;k.querySelector('.kGo').onclick=async()=>{const e=await keySave(i.value.trim());g.className='pend kMsg '+(e?'bad':'ok');g.textContent=e||'Opgeslagen. De plek staat bij Kaart.';if(!e){i.value='';toast('Sleutel opgeslagen');render()}}});
 let mline=null;
 async function showMap(p,pts){if($('locX'))$('locX').innerHTML=`<div class="btns" style="margin-top:10px"><a class="b" href="https://maps.apple.com/?ll=${p.la.toFixed(6)},${p.lo.toFixed(6)}&q=Elettra" target="_blank" rel="noopener">Open in Kaarten</a><a class="b" href="https://www.google.com/maps/search/?api=1&query=${p.la.toFixed(6)},${p.lo.toFixed(6)}" target="_blank" rel="noopener">Google Maps</a></div>`;   // v1.48
  try{await loadLeaflet();const ll=[p.la,p.lo];
@@ -697,7 +709,12 @@ window.addEventListener('resize',()=>{document.querySelectorAll('svg.cf').forEac
 // v1.50: melding "nog geen plek" alleen als er op de Kaart-tab niets anders staat
 {const ks=['locCard','histCard','nkCard'],up=()=>$('kNone').classList.toggle('hide',ks.some(k=>!$(k).classList.contains('hide')));const mo=new MutationObserver(up);ks.forEach(k=>mo.observe($(k),{attributes:true,attributeFilter:['class']}));up()}
 (async()=>{if(!await gate())return;fillSet();drawConfetti();appTag("online");render();connect();setInterval(render,15000);
- if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})})();
+ swStart()})();
+// v1.53: nieuwe versie: de pagina herlaadt zichzelf één keer (niet terwijl je iets typt); ook controleren bij terugkeren
+function swStart(){const W=navigator.serviceWorker;if(!W)return;let had=!!W.controller,done=false;
+ const go=()=>{if(done)return;const a=document.activeElement;if(a&&a.tagName=='INPUT'&&a.type!='range'&&a.value){a.addEventListener('blur',()=>setTimeout(go,300),{once:true});return}done=true;location.reload()};
+ W.addEventListener('controllerchange',()=>{if(had)go();had=true});
+ W.register('sw.js').then(r=>{let last=Date.now();document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='visible'&&Date.now()-last>60000){last=Date.now();r.update().catch(()=>{})}})}).catch(()=>{})}
 }
 </script>
 </body></html>
