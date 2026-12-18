@@ -284,7 +284,7 @@ nav .pill{position:absolute;z-index:0;left:0;top:6px;bottom:6px;border-radius:26
    <div><small>Verbruikt</small><b><span id="vAh">–</span><span class="u">Ah</span></b></div>
   </div>
   <p class="warnL hide" id="vStale"></p>
-  <div class="infoTxt hide" id="vInfo"><p class="note hide" id="sohD"></p><p class="note" id="vNote"></p></div>
+  <div class="infoTxt hide" id="vInfo"><p class="note" id="vNote"></p></div>
  </div></div></div>
  <div class="card hide" id="lvCard">
   <div class="sub"><small><i class="dash" style="background:var(--blue)"></i>12 V-accu</small><button class="info" data-i="lvInfo" aria-label="Uitleg 12 V-accu" aria-expanded="false">i</button></div>
@@ -332,6 +332,16 @@ nav .pill{position:absolute;z-index:0;left:0;top:6px;bottom:6px;border-radius:26
   <label>Max. netstroom: <b id="acL"></b></label><input type="range" id="ac" min="0" max="32" step="1">
   <div class="btns" style="margin-top:14px"><button class="b" data-sp="10,6">Rustig</button><button class="b" data-sp="60,10">Stopcontact 10 A</button><button class="b" data-sp="60,16">16 A</button><button class="b" data-sp="60,0">Maximaal</button></div>
  </div>
+ <!-- v1.56: eigen kopje onderaan (was achter de i bij de accumeter); alleen in de app in de auto -->
+ <div class="card hide" id="sohCard"><div class="hd"><h3>Accugezondheid (SOH)</h3><button class="info" data-i="sohInfo" aria-label="Uitleg accugezondheid" aria-expanded="false">i</button></div>
+  <div class="vt">
+   <div><small>SOH</small><b><span id="sohP">–</span><span class="u">%</span></b></div>
+   <div><small>Capaciteit</small><b><span id="sohC">–</span><span class="u">Ah</span></b></div>
+   <div><small>Weerstand</small><b><span id="sohR">–</span><span class="u">mΩ</span></b></div>
+  </div>
+  <p class="note" id="sohD"></p>
+  <div class="infoTxt hide" id="sohInfo"><p class="note">SOH is de capaciteit die het pakket nog heeft, vergeleken met nieuw (200 Ah). De capaciteit meet hij als je ver leeg rijdt (onder 94 V, meer dan 120 Ah eruit) en daarna 3 min stilstaat. De inwendige weerstand meet hij bij flink optrekken (de dip in spanning gedeeld door de stroom); kou maakt hem hoger. Stijgt de weerstand of zakt de capaciteit flink, dan slijt het pakket.</p></div>
+ </div>
 </section>
 
 <section id="tel" class="hide">
@@ -351,7 +361,8 @@ nav .pill{position:absolute;z-index:0;left:0;top:6px;bottom:6px;border-radius:26
   <table id="svT"></table>
   <div class="infoTxt hide" id="svInfo"><p class="note" id="svNote"></p></div></div>
  <div class="card"><div class="hd"><h3>Laden per plek</h3><button class="info" data-i="cInfo" aria-label="Uitleg laden per plek" aria-expanded="false">i</button></div><table id="cT"></table>
-  <div class="infoTxt hide" id="cInfo"><p class="note">Elke laadbeurt, thuis, in de loods of elders, met de stroom uit het net en wat die kostte. Thuis herkent hij zoals de teller hierboven, de loods aan de wifi of de gps-plek. Prijzen staan bij Instellingen &gt; Teller en prijzen. Deze totalen zet je niet op nul.</p></div></div>
+  <details id="cLastD" class="hide"><summary>Laatste laadbeurten (plek wijzigen)</summary><table id="cLast"></table></details>
+  <div class="infoTxt hide" id="cInfo"><p class="note">Elke laadbeurt, thuis, in de loods of elders, met de stroom uit het net en wat die kostte. Thuis herkent hij zoals de teller hierboven, de loods aan de wifi of de gps-plek. Prijzen staan bij Instellingen &gt; Teller en prijzen. Deze totalen zet je niet op nul.</p><p class="note">Zonder wifi kijkt hij naar de gps: binnen ca. 150 m van thuis of de loods telt als thuis of loods. Die plekken leert hij vanzelf (rit eindigt en daarna op die wifi), of je zet ze bij Instellingen &gt; 4G en gps met "Hier is thuis" of "Hier is de loods"; oudere laadbeurten "elders" op die plek gaan dan vanzelf goed. Staat er een toch verkeerd, kies dan de plek bij Laatste laadbeurten.</p></div></div>
  <div class="card"><div class="hd"><h3>Eerder afgerekend</h3><button class="info" data-i="mInfo" aria-label="Uitleg teller" aria-expanded="false">i</button></div><table id="mHist"></table><div class="infoTxt hide" id="mInfo"><p class="note" id="mNote"></p></div></div>
 </section>
 
@@ -481,6 +492,7 @@ nav .pill{position:absolute;z-index:0;left:0;top:6px;bottom:6px;border-radius:26
  <details class="card sec" data-k="g4"><summary><h3>4G, gps en meldingen</h3><span class="sumR" id="gSum"></span></summary>
   <p class="reason" id="gMsg" style="margin:4px 0 6px"></p>
   <table id="gT"></table>
+  <div class="g2"><button class="b" id="bGHome">Hier is thuis</button><button class="b" id="bGLoods">Hier is de loods</button></div>
   <div class="sws"><label class="sw"><span>4G en gps gebruiken (zonder bekende wifi: laden onderweg, levensteken, einde rit)</span><input type="checkbox" id="gOn"></label>
    <label class="sw"><span>Levensteken uit de slaap</span><input type="checkbox" id="gHb"></label></div>
   <label>Levensteken via wifi elke … minuten (kost geen data; 0 = alleen het 4G-tempo)</label><input id="gHbW" type="number" inputmode="numeric">
@@ -683,7 +695,7 @@ const NA='<span class="mut">lader meldt niets</span>';function yn(b,good){return
 const ONL=!!window.ELNET;let FW0='';splP(7);
 function fwNew(v){if(!v)return false;if(!ONL)return PAGE_FW.indexOf('__')<0&&v!=PAGE_FW;if(!FW0)FW0=v;return v!=FW0}
 async function poll(){try{const r=await fetch('/api/status');ST=await r.json();splashOff();darkApply(ST);$('conn').textContent=ONL?'via wifi':ST.via=='ap'||!ST.staName?'via de hotspot':'via wifi '+(ST.staName||'');render()}catch(e){$('conn').textContent='Geen verbinding met de auto'}}
-const PAGE_FW='1.55';   // v1.20: door tools_make_ui.py ingevuld met de firmwareversie
+const PAGE_FW='1.56';   // v1.20: door tools_make_ui.py ingevuld met de firmwareversie
 function render(){const s=ST,c=s.chg;if(fwNew(s.fw)){let t=0;try{t=+sessionStorage.getItem('fwReload')||0}catch(e){}if(Date.now()-t>60000){try{sessionStorage.setItem('fwReload',Date.now())}catch(e){}location.reload();return}}{const fw=$('flashWarn'),bad=s.flash&&!s.flash.ok;fw.classList.toggle('hide',!bad);$('fwSum').textContent=s.fw?'versie '+s.fw:'';if(bad&&!fw.dataset.op){fw.dataset.op=1;$('fwCard').open=true}if(bad)fw.textContent=`Het bord is geflasht met ${s.flash.mb} MB flash en ${Math.round(s.flash.app/1024)} MB programmaruimte. Zet bij de volgende upload via USB in Arduino: Tools, Flash Size 16MB en Partition Scheme "16M Flash (3MB APP/9.9MB FATFS)".`}$('state').textContent=s.stateName;$('state').className='state '+((s.pw||s.tw)?'warn':STATE_COL[s.state])+(s.state==1&&!s.pw&&!s.tw?' hide':'');   // v1.52: zonder kabel geen titel
  if(!cutShow(s.reason,s.state,s.sens&&s.sens.tmin!=null?s.sens.tmin:null,s.vic&&s.vic.ok?s.vic.soc:null))$('reason').textContent=/^Lader online$|^Geen berichten van lader$|^Stekker eruit/.test(s.reason||'')?'':(s.reason||'').replace(/\s*\([\d.,]+ Ah, [\d.,]+ kWh\)/,'');   // v1.25: Ah/kWh staan onderin bij de sessie   // v1.25: zegt weinig
  $('v').textContent=f(c.v,1);$('a').textContent=f(c.a,1);$('kw').textContent=f(c.kw,2);$('ah').textContent=f(s.ah,1);$('kwh').textContent=f(s.kwh,2);
@@ -959,6 +971,9 @@ $('bGSave').onclick=async()=>{const d={g4:$('gOn').checked?1:0,hbOn:$('gHb').che
  if($('gOdo').value.trim())d.odo=num($('gOdo').value);
  for(const i of [0,1,2]){d['sn'+i]=$('gsn'+i).value.trim();d['se'+i]=$('gse'+i).value||0}
  try{toast(await post('/api/gps',d)?'Opgeslagen':'Niet gelukt');setTimeout(()=>gSet(true),800)}catch(e){toast('Opslaan mislukt')}};
+// v1.56: thuis/loods op de plek van nu (gps) zetten; oude laadbeurten "elders" op die plek gaan dan goed
+[['bGHome',1,'thuis'],['bGLoods',2,'de loods']].forEach(([id,k,n])=>$(id).onclick=async()=>{if(!confirm(`De plek van nu (gps, anders de parkeerplek) wordt ${n}?`))return;
+ toast(await post('/api/gps',{setPlace:k})?'Opgeslagen':'Niet gelukt');setTimeout(()=>{gSet(false);charges()},800)});
 $('bGTest').onclick=async()=>{await post('/api/gps',{ntfyTest:1});toast('Testmelding gaat eruit')};
 // v1.49: navigator.clipboard werkt alleen op https; de app in de auto is http. Terugval: tijdelijk tekstveld + execCommand, anders de link selecteren.
 function copyText(t){try{if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(t).then(()=>true,()=>copyOld(t))}catch(e){}return Promise.resolve(copyOld(t))}
@@ -1030,10 +1045,9 @@ async function rides(){try{const R=await(await fetch('/api/rides')).json(),g=R.r
  $('rNote').textContent=R.rides.length?'Tik op een rit met › om de route op de kaart te zien. Kilometers komen van de gps; ritten blijven een jaar bewaard.':'Nog geen ritten met gps. Na de eerste rit verschijnen ze hier.';
  }catch(e){}}
 // v1.50: SOH van het pakket (200 Ah): capaciteit uit een diepe ontlading, en de inwendige weerstand uit de dip bij optrekken
-function sohShow(s){const o=s.soh,e=$('sohD');if(!e)return;e.classList.toggle('hide',!o);if(!o)return;const dd=t=>t?new Date(t*1000).toLocaleDateString('nl-NL',{day:'numeric',month:'short'}):'';
- const c=o.c>0?`capaciteit ${f(o.c,0)} van 200 Ah, gemeten ${dd(o.ct)}.`:'nog niet gemeten.';
- const r=o.rn?` Inwendige weerstand ${f(o.r,0)} mΩ${o.tp>-90?' bij '+f(o.tp,0)+' °C':''} (${o.rn}x gemeten, laatst ${dd(o.rt)}).`:'';
- e.innerHTML=`<b style="color:var(--fg)">SOH${o.c>0?' ca. '+f(o.c/2,0)+' %':''}</b>: ${c}${r} Capaciteit meet hij als je ver leeg rijdt (onder 94 V, meer dan 120 Ah eruit) en daarna 3 min stilstaat; de weerstand bij flink optrekken.`}   // v1.53: alleen achter de i
+function sohShow(s){const o=s.soh,c=$('sohCard');if(!c)return;c.classList.toggle('hide',!o);if(!o)return;const dd=t=>t?new Date(t*1000).toLocaleDateString('nl-NL',{day:'numeric',month:'short',year:'numeric'}):'';
+ $('sohP').textContent=o.c>0?f(o.c/2,0):'–';$('sohC').textContent=o.c>0?f(o.c,0):'–';$('sohR').textContent=o.rn?f(o.r,0):'–';
+ $('sohD').textContent=(o.c>0?`Capaciteit gemeten ${dd(o.ct)}.`:'Capaciteit nog niet gemeten.')+(o.rn?` Weerstand ${o.rn}x gemeten${o.tp>-90?', laatst bij '+f(o.tp,0)+' °C':''}, laatst ${dd(o.rt)}.`:' Weerstand nog niet gemeten.')}   // v1.56: eigen kopje onderaan Laden
 // v1.50: besparing per rit: benzine voor dezelfde km tegen de stroom die de rit kostte (kWh uit de accu / laadrendement x betaalde prijs)
 function savings(C){const A=C.all,L=C.kmL||17,bz=C.bz||0,co=C.co2k,cl=C.co2l||2.2,pk=C.pk||0.25,ef=C.eff||0.9;
  const calc=(km,rk)=>{const lit=km/L,ben=lit*bz,el=rk/ef*pk;return{ben,el,sav:ben-el,co2:lit*cl-rk/ef*co}};
@@ -1049,7 +1063,10 @@ function savings(C){const A=C.all,L=C.kmL||17,bz=C.bz||0,co=C.co2k,cl=C.co2l||2.
  $('svNote').textContent=`Per rit met gps-kilometers: wat een benzine-Panda (${f(L,0)} km op een liter, € ${f(bz,2)} per liter) voor dezelfde km kost, min wat de stroom voor die rit kostte. Stroom = kWh uit de accu gedeeld door ${f(ef*100,0)} % laadrendement, maal de gemiddelde prijs die je betaalde (€ ${f(pk,2)} per kWh). CO2: ${f(cl,1)} kg per liter benzine tegen ${f(co,2)} kg per kWh. Prijzen en verbruik pas je aan bij Instellingen > Teller en prijzen.`}
 async function charges(){try{const C=await(await fetch('/api/charges')).json(),N=['Thuis','Loods','Elders'];savings(C);
  if(!C.months.length){$('cT').innerHTML='<tr><td>Nog geen laadbeurten geteld</td></tr>';return}
- $('cT').innerHTML='<tr><td>Maand</td>'+N.map(n=>`<td>${n}</td>`).join('')+'</tr>'+C.months.map(m=>`<tr><td>${new Date(Math.floor(m.ym/100),m.ym%100-1).toLocaleDateString('nl-NL',{month:'short',year:'2-digit'})}</td>`+[0,1,2].map(i=>`<td>${m.n[i]?f(m.kwh[i],1)+' kWh<br><small>€ '+f(m.eur[i],2)+'</small>':'–'}</td>`).join('')+'</tr>').join('')}catch(e){}}
+ $('cT').innerHTML='<tr><td>Maand</td>'+N.map(n=>`<td>${n}</td>`).join('')+'</tr>'+C.months.map(m=>`<tr><td>${new Date(Math.floor(m.ym/100),m.ym%100-1).toLocaleDateString('nl-NL',{month:'short',year:'2-digit'})}</td>`+[0,1,2].map(i=>`<td>${m.n[i]?f(m.kwh[i],1)+' kWh<br><small>€ '+f(m.eur[i],2)+'</small>':'–'}</td>`).join('')+'</tr>').join('');
+ const LS=C.last||[];$('cLastD').classList.toggle('hide',!LS.length);   // v1.56: plek per laadbeurt met de hand wijzigen
+ $('cLast').innerHTML=LS.map(x=>`<tr><td>${x.t?new Date(x.t*1000).toLocaleDateString('nl-NL',{day:'numeric',month:'short'}):'?'}<br><small>${f(x.kwh,1)} kWh</small></td><td><select data-t="${x.t}">${[1,2,0].map(p=>`<option value="${p}"${p==x.p?' selected':''}>${['Elders','Thuis','Loods'][p]}</option>`).join('')}</select></td></tr>`).join('');
+ $('cLast').querySelectorAll('select').forEach(e=>e.onchange=async()=>{toast(await post('/api/gps',{chgT:e.dataset.t,chgP:e.value})?'Plek gewijzigd':'Niet gelukt');setTimeout(charges,600)})}catch(e){}}
 // ---------- v1.40: op afstand (prikbord/MQTT) ----------
 async function mqSet(fill){if($('set').classList.contains('hide'))return;try{const v=await(await fetch('/api/mqtt')).json();
  if(fill){$('mqOn').checked=!!v.on;$('mqHost').value=v.host||'';$('mqPort').value=v.port||8883;$('mqUser').value=v.user||'';$('mqPass').value='';$('mqPass').placeholder=v.hasPass?'ongewijzigd':'nog niet ingevuld'}
@@ -1473,7 +1490,7 @@ function statusRow(o){let h='';
  if(o.conn)h+=`<span class="si${o.conn.k?'':' mut'}" title="${esc(o.conn.t||'')}">${sIc(o.conn.k||'wifi')}${o.conn.k?sigBars(o.conn.b):'geen'}</span>`;
  if(o.gps!=null&&o.gps>=0)h+=`<span class="si" title="Gps">${sIc('gps')}${sigBars(o.gps)}</span>`;
  if(o.lv)h+=`<span class="si ${o.lv.cls}" data-go="lv" title="${esc(o.lv.t)}"><i class="d"></i>${o.lv.v>0?f(o.lv.v,1):12} V</span>`;
- if(o.tp!=null)h+=`<span class="si${o.tp<0?' bad':o.tp<=5?' warn':''}" data-go="sn" title="Accutemperatuur">${sIc('temp')}${f(o.tp,0)} °C</span>`;
+ if(o.tp!=null)h+=`<span class="si${o.tp<0?' bad':o.tp<=5?' warn':''}" data-go="sn" title="Accutemperatuur">${sIc('temp')}${f(o.tp,1)} °C</span>`;   // v1.56: 1 decimaal
  $('lamps').innerHTML=h;$('lamps').style.columnGap=o.plug?'12px':'';const a=$('salert');if(a){a.classList.toggle('hide',!o.al.length);a.innerHTML=o.al.map(x=>`<span>${esc(x)}</span>`).join('')}}
 // v1.52: waarom stopte het laden? De ESP ziet BMS en temperatuurprint niet apart; met de accutemperatuur en hoe vol hij is
 // een korte gok: warm en vol = BMS (cel vol), koud = temperatuurprint. Tik = de volledige tekst.

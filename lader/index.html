@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#ffffff"><meta name="robots" content="noindex,nofollow">
 <link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-180.png">
 <title>&#8203;</title>
-<!-- Gebouwd uit de app in de auto, firmware 1.55. Online app van de Elettra (bron: repo elettra-lader, map online/; gebouwd met online/build.py).
+<!-- Gebouwd uit de app in de auto, firmware 1.56. Online app van de Elettra (bron: repo elettra-lader, map online/; gebouwd met online/build.py).
      Stijl, logo's, streepjes en meter komen rechtstreeks uit de app in de auto (ElettraLader/web/index.html).
      Zonder vrijgave (geheime link) blijft de pagina wit. -->
 <script>
@@ -296,13 +296,13 @@ var splT0=Date.now();function splashOff(){splP(14);var e=document.getElementById
  </div>
  <div class="card hide" id="ctlTop"><h3 style="margin:0 0 2px">Laden bedienen</h3></div>   <!-- v1.48: Start/Pauze/Stop bovenaan zolang de kabel erin zit -->
  <div class="card hide" id="card2"><div id="slotB"><div id="vicBlk" class="hide">
-  <div class="sub"><small><i class="dash" style="background:var(--ca)"></i>Accumeter</small><button class="info" data-i="vInfo" aria-label="Uitleg accumeter en SOH" aria-expanded="false">i</button></div>
+  <div class="sub"><small><i class="dash" style="background:var(--ca)"></i>Accumeter</small><button class="info" data-i="vInfo" aria-label="Uitleg accumeter" aria-expanded="false">i</button></div>
   <div class="vt">
    <div><small>Stroom</small><b><span id="vA">–</span><span class="u">A</span></b></div>
    <div><small>Spanning</small><b><span id="vV">–</span><span class="u">V</span></b></div>
    <div><small>Verbruikt</small><b><span id="vAh">–</span><span class="u">Ah</span></b></div>
   </div>
-  <div class="infoTxt hide" id="vInfo"><p class="note hide" id="sohD"></p><p class="note">Plus is laden, min is verbruik. Verbruikt is wat er sinds de laatste keer vol uit de accu is gehaald.</p></div>
+  <div class="infoTxt hide" id="vInfo"><p class="note">Plus is laden, min is verbruik. Verbruikt is wat er sinds de laatste keer vol uit de accu is gehaald.</p></div>
  </div></div></div>
  <div class="card hide" id="lvCard">
   <div class="sub"><small><i class="dash" style="background:var(--blue)"></i>12 V-accu</small></div>
@@ -331,7 +331,7 @@ var splT0=Date.now();function splashOff(){splP(14);var e=document.getElementById
   <p class="pend" id="pAct"></p>
   <div class="infoTxt hide" id="profPick"><p class="note">Een profiel kiezen geldt bij het insteken; tijdens het laden wisselt hij meteen. Dat blijft op het prikbord klaarstaan tot de auto verbinding heeft.</p><p class="note">Starten, pauzeren en stoppen vervallen na 5 minuten als de auto in die tijd geen verbinding had. Pauze: de lader stopt, de paal blijft ingeschakeld (accuverwarming blijft werken). Stop: de sessie eindigt en start niet vanzelf opnieuw.</p></div>
  </div>
- <footer class="foot"><svg class="fiat" role="img" aria-label="Fiat"><use href="#lgF"/></svg><b>Fiat Panda Elettra 1992</b>Online app · 1.55<span id="foot"></span></footer>
+ <footer class="foot"><svg class="fiat" role="img" aria-label="Fiat"><use href="#lgF"/></svg><b>Fiat Panda Elettra 1992</b>Online app · 1.56<span id="foot"></span></footer>
 </section>
 <section id="kaart" class="hide">
  <header><div class="hero"><svg class="cf" aria-hidden="true"></svg><b class="wm" role="img" aria-label="elettra"><svg class="lgE" aria-hidden="true"><use href="#lgE"/></svg></b></div>
@@ -366,7 +366,7 @@ var splT0=Date.now();function splashOff(){splP(14);var e=document.getElementById
   <div class="tiles"><div><small>Prikbord</small><b id="sBrk">–</b></div><div><small>Auto</small><b id="sCar">–</b></div><div><small>Laatste stand</small><b id="sAt">–</b></div></div>
   <p class="note" style="margin-top:12px">De app werkt ook zonder verbinding, met de laatst bekende stand. Opdrachten blijven klaarstaan tot de auto verbinding heeft.</p>
  </div>
- <footer class="foot"><svg class="fiat" role="img" aria-label="Fiat"><use href="#lgF"/></svg><b>Fiat Panda Elettra 1992</b>Online app · 1.55</footer>
+ <footer class="foot"><svg class="fiat" role="img" aria-label="Fiat"><use href="#lgF"/></svg><b>Fiat Panda Elettra 1992</b>Online app · 1.56</footer>
 </section>
 </main>
 <nav><button class="on" data-t="st"><svg viewBox="0 0 24 24"><path d="M13.2 3 5.5 13.6h5.8L10.4 21l8.1-10.8h-6z"/></svg>Laden</button><button data-t="kaart"><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>Kaart</button><button data-t="set"><svg viewBox="0 0 24 24"><path d="M4 7h9m5 0h2M4 17h2m5 0h9"/><circle cx="15.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/></svg>Instellingen</button></nav>
@@ -420,7 +420,7 @@ function statusRow(o){let h='';
  if(o.conn)h+=`<span class="si${o.conn.k?'':' mut'}" title="${esc(o.conn.t||'')}">${sIc(o.conn.k||'wifi')}${o.conn.k?sigBars(o.conn.b):'geen'}</span>`;
  if(o.gps!=null&&o.gps>=0)h+=`<span class="si" title="Gps">${sIc('gps')}${sigBars(o.gps)}</span>`;
  if(o.lv)h+=`<span class="si ${o.lv.cls}" data-go="lv" title="${esc(o.lv.t)}"><i class="d"></i>${o.lv.v>0?f(o.lv.v,1):12} V</span>`;
- if(o.tp!=null)h+=`<span class="si${o.tp<0?' bad':o.tp<=5?' warn':''}" data-go="sn" title="Accutemperatuur">${sIc('temp')}${f(o.tp,0)} °C</span>`;
+ if(o.tp!=null)h+=`<span class="si${o.tp<0?' bad':o.tp<=5?' warn':''}" data-go="sn" title="Accutemperatuur">${sIc('temp')}${f(o.tp,1)} °C</span>`;   // v1.56: 1 decimaal
  $('lamps').innerHTML=h;$('lamps').style.columnGap=o.plug?'12px':'';const a=$('salert');if(a){a.classList.toggle('hide',!o.al.length);a.innerHTML=o.al.map(x=>`<span>${esc(x)}</span>`).join('')}}
 function cutShow(why,st,tp,soc){const r=$('reason');if(!r||!(st==4||st==5)||!/CP-lijn geopend|BMS of temperatuurprint|temperatuurprint of contact|BMS stopte|BMS opende|door de BMS/.test(why||''))return false;
  const bms=/BMS stopte|BMS opende|door de BMS/.test(why),full=/vasthouden/.test(why)||(soc!=null&&soc>=95);let k='warn',t,ic='cut';
@@ -487,10 +487,6 @@ function sesLast(s,ch,names){const c=$('sesCard');let L=s.ls,hh=8;try{const v=lo
  if(names&&names[L.pr])$('prof').textContent=names[L.pr];const ago=Date.now()/1000-L.end;
  $('sesEta').textContent=' · klaar '+(ago<3600?Math.max(1,Math.round(ago/60))+' min geleden':clock(L.end*1000));
  sesDraw({iv:L.iv,s:L.s,a:L.a,v:L.v,t1:L.t1,t2:L.t2,fc:{},done:L.end});return true}
-function sohShow(s){const o=s.soh,e=$('sohD');if(!e)return;e.classList.toggle('hide',!o);if(!o)return;const dd=t=>t?new Date(t*1000).toLocaleDateString('nl-NL',{day:'numeric',month:'short'}):'';
- const c=o.c>0?`capaciteit ${f(o.c,0)} van 200 Ah, gemeten ${dd(o.ct)}.`:'nog niet gemeten.';
- const r=o.rn?` Inwendige weerstand ${f(o.r,0)} mΩ${o.tp>-90?' bij '+f(o.tp,0)+' °C':''} (${o.rn}x gemeten, laatst ${dd(o.rt)}).`:'';
- e.innerHTML=`<b style="color:var(--fg)">SOH${o.c>0?' ca. '+f(o.c/2,0)+' %':''}</b>: ${c}${r} Capaciteit meet hij als je ver leeg rijdt (onder 94 V, meer dan 120 Ah eruit) en daarna 3 min stilstaat; de weerstand bij flink optrekken.`}   // v1.53: alleen achter de i
 // v1.48: met de kabel erin (of tijdens laden) staan Start/Pauze/Stop groot bovenaan, direct onder de SOC
 function ctlPlace(cable){const b=$('ctlBtns'),top=$('ctlTop'),home=$('profBtns')?$('profBtns').parentNode:null;if(!b||!top)return;
  if(cable&&b.parentNode!==top){top.appendChild(b);b.style.marginTop='10px'}else if(!cable&&home&&b.parentNode===top){const ref=$('socBox')||null;home.insertBefore(b,ref?ref.nextSibling:null);b.style.marginTop='14px'}
@@ -502,7 +498,7 @@ const ld=k=>{try{const v=localStorage.getItem(LS+k);return v?JSON.parse(v):null}
 const sv=(k,v)=>{try{localStorage.setItem(LS+k,JSON.stringify(v))}catch(e){}};
 const ago=ms=>{const s=Math.max(0,Math.round(ms/1000));return s<60?'net':s<3600?Math.round(s/60)+' min geleden':s<86400?hm(s)+' geleden':Math.round(s/86400)+' d geleden'};
 const day=t=>{const d=new Date(t),n=new Date();return d.toDateString()===n.toDateString()?clock(t):d.toLocaleDateString('nl-NL',{weekday:'short',day:'numeric',month:'short'})+' '+clock(t)};
-let cfg=ld('cfg'),st=ld('st'),stAt=ld('stAt')||0,carOn=ld('on'),pend=ld('pend')||{},cli=null,brokerUp=false;
+let cfg=ld('cfg'),st=ld('st'),stAt=ld('stAt')||0,liveAt=0,carOn=ld('on'),pend=ld('pend')||{},cli=null,brokerUp=false;
 
 // ---------- vrijgave met de geheime link ----------
 async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
@@ -516,9 +512,9 @@ function connect(){
  const port=/emqx/i.test(cfg.host)?8084:8884,url=/^wss?:\/\//.test(cfg.host)?cfg.host:`wss://${cfg.host}:${port}/mqtt`;
  cli=mqtt.connect(url,{username:cfg.user,password:cfg.pass,clientId:'tel-'+Math.random().toString(16).slice(2,10),clean:true,keepalive:60,reconnectPeriod:5000,connectTimeout:12000,protocolVersion:4});
  cli.on('connect',()=>{brokerUp=true;$('pSet').textContent='';cli.subscribe([ROOT+'status',ROOT+'online',ROOT+'ack/#',ROOT+'rides',ROOT+'route'],{qos:1});cli.subscribe(ROOT+'rs/'+CID,{qos:0});splStep(8);flush();live();render()});
- cli.on('message',(t,m)=>{if(t===ROOT+'rs/'+CID){rpcIn(m);return}const s=m.toString();
+ cli.on('message',(t,m,pk)=>{if(t===ROOT+'rs/'+CID){rpcIn(m);return}const s=m.toString(),ret=!!(pk&&pk.retain);   // v1.56: blijvend bericht = oude stand, niet als vers tellen
   if(t===ROOT+'online'){carOn=s==='1';sv('on',carOn)}
-  else if(t===ROOT+'status'){try{st=JSON.parse(s);stAt=Date.now();sv('st',st);sv('stAt',stAt);histDirty=true;splStep(10)}catch(e){}}
+  else if(t===ROOT+'status'){try{st=JSON.parse(s);const n=Date.now();stAt=ret?Math.min(n,st&&st.t?st.t*1000:0):n;if(!ret)liveAt=n;sv('st',st);sv('stAt',stAt);histDirty=true;splStep(10)}catch(e){}}
   else if(t===ROOT+'rides'||t===ROOT+'route'){sv(t.slice(ROOT.length),s);histDirty=true}
   else if(t.startsWith(ROOT+'ack/')){try{const a=JSON.parse(s),k=t.slice(ROOT.length+4),p=pend[k];if(p&&a.t===p.t){p.done={ok:a.ok,msg:a.msg,at:Date.now()};sv('pend',pend);toast(a.ok?'Uitgevoerd':'Niet uitgevoerd')}}catch(e){}}
   render()});
@@ -552,10 +548,11 @@ function pendLine(id,k,lbl){const el=$(id),p=pend[k];if(!p){el.textContent='';el
 let isSlp=false;
 function wakeLine(s,up,nx){const e=$('pWake'),p=pend.wake;if(!p){e.textContent='';e.className='pend';return}
  const now=Date.now(),drop=()=>{delete pend.wake;sv('pend',pend)};
+ up=up&&liveAt>p.t;   // v1.56: alleen "wakker" na een verse (niet blijvende) stand van na de tik, of het antwoord op het wekverzoek
  if(up||p.done){if(now-(p.upAt||(p.upAt=now))>300000||(p.done&&!p.done.ok)){drop();e.textContent='';return}e.className='pend ok';e.textContent='✓ De auto is wakker.';return}
  if(now-p.t>3600000){drop();e.textContent='';return}
  const w=s&&s.wk&&s.via!='4g'?p.t+(s.wk+2)*60000:0,at=w&&!(nx>p.t&&nx<w)?w:nx>p.t?nx+60000:0,late=at&&now>at+120000;
- e.className='pend';e.innerHTML=`<i class="sp" aria-hidden="true"></i><span>${late?'Nog geen antwoord; hij blijft het proberen tot het volgende levensteken.':'De auto wordt gewekt'+(at?', wakker rond '+clock(at):'')+'.'} <a href="http://elettra.local/" style="color:inherit">Toch openen</a></span>`}
+ e.className='pend';e.innerHTML=`<i class="sp" aria-hidden="true"></i><span>${!p.sent?'Wekverzoek wordt verstuurd zodra er verbinding is met het prikbord.':late?'Nog geen antwoord; hij blijft het proberen tot het volgende levensteken.':'De auto wordt gewekt'+(at?', wakker rond '+clock(at):'')+'.'} <a href="http://elettra.local/" style="color:inherit">Toch openen</a></span>`}
 // ---------- v1.55: de volledige app via het prikbord ----------
 // De app in de auto (vol.html) draait in een frame over deze app. Zijn verzoeken (/api/...) gaan versleuteld met de plek-sleutel
 // over het prikbord; de regelaar voert ze uit als gewone app-verzoeken. Alleen als de auto op wifi zit (s.rp); anders, of als hij
@@ -580,7 +577,7 @@ const ELNET=window.ELNET={fetch:rpcFetch,tab:'st',hold(ms){holdTo=Date.now()+ms}
 $('bFull').onclick=()=>{fullOff=false;fullRetry=0;$('bFull').classList.add('hide');render()};
 function saSet(){const d=frame&&frame.contentDocument;if(!d||!d.documentElement)return;const c=getComputedStyle($('sa'));for(const k of ['top','right','bottom','left'])d.documentElement.style.setProperty('--sa-'+k,c['padding-'+k])}
 addEventListener('resize',()=>setTimeout(saSet,60));
-function fullOpen(){if(frame)return;rpcOk=Date.now();rpcBad=0;ELNET.tab={st:'st',kaart:'map',set:'st'}[curTab]||'st';frame=document.createElement('iframe');frame.id='full';frame.title='Elettra';frame.src='vol.html?v=1.55';frame.onload=saSet;document.body.appendChild(frame);
+function fullOpen(){if(frame)return;rpcOk=Date.now();rpcBad=0;ELNET.tab={st:'st',kaart:'map',set:'st'}[curTab]||'st';frame=document.createElement('iframe');frame.id='full';frame.title='Elettra';frame.src='vol.html?v=1.56';frame.onload=saSet;document.body.appendChild(frame);
  frameTm=setTimeout(()=>{if(!FULL){fullDrop();fullRetry=Date.now()+60000;splDone()}},20000)}
 function fullDrop(){clearTimeout(frameTm);if(frame)frame.remove();frame=null;for(const w of rpcW.values())clearTimeout(w.tm);rpcW.clear()}
 function fullLeave(){const was=FULL;fullDrop();FULL=false;document.documentElement.classList.remove('full');if(was){const t={st:'st',map:'kaart',set:'st',tel:'st',log:'st'}[ELNET.tab]||'st';if(!fullOff&&t!=curTab)showTab(t);drawConfetti();drawMeter(true);live();render()}}
@@ -598,13 +595,14 @@ function render(){
  const now=Date.now(),age=stAt?now-stAt:Infinity,s=st,carT=s&&s.t?s.t*1000:stAt,old=age>360000;
  // verbinding (op de plek van "via de hotspot" in de auto)
  // 1.44: alleen Online/Offline met een bolletje (groen = auto online, rood = offline, grijs = telefoon niet met het prikbord verbonden)
- const phoneUp=!!(cfg&&navigator.onLine&&brokerUp),carUp=phoneUp&&((carOn&&!old)||age<180000);   // v1.52: verse stand (< 3 min) = online, ook als het online-bericht iets anders zegt
+ const phoneUp=!!(cfg&&navigator.onLine&&brokerUp),carUp=phoneUp&&((carOn&&!old)||(liveAt&&now-liveAt<180000&&age<180000));   // v1.52: verse stand (< 3 min) = online; v1.56: alleen een stand die live binnenkwam (geen blijvende) telt
  // v1.51: slaapt de auto (volgende melding bekend), dan grijs "Slaapt"; komt die melding meer dan 15 min te laat, dan oranje
  const nx=s&&s.next?s.next*1000:0,slp=!carUp&&phoneUp&&nx&&s&&(s.slp||s.next),late=slp&&now>nx+900000;
  const ct=carUp?'Online':late?'Te laat · verwacht '+clock(nx):slp?'Slaapt · volgende ca. '+clock(nx):'Offline';
  $('conn').innerHTML=ct+'<i aria-hidden="true"></i>';$('conn').className=!phoneUp?'':carUp?'on':late?'late':slp?'slp':'off';
  $('conn').title=!cfg?'Niet ingelogd op het prikbord':!navigator.onLine?'Telefoon heeft geen internet':!brokerUp?'Telefoon verbindt met het prikbord':carUp?'Auto is online':'Auto is offline';
- isSlp=!!(slp&&!carUp);wakeLine(s,carUp,nx);
+ isSlp=!!(cfg&&!carUp);   // v1.56: niet aantoonbaar wakker = eerst wekken (ook vóór de verbinding met het prikbord)
+ wakeLine(s,carUp,nx);
  fullWant=!!(carUp&&s&&s.rp&&s.via!='4g'&&ld('p'));fullCheck();if(!splGo&&!splTmr&&(splN>=10||!cfg||!navigator.onLine))splTmr=setTimeout(()=>{if(!frame)splDone()},700);
  $('pFull').textContent=carUp&&s&&s.rp&&!ld('p')?'De auto heeft wifi. Plak bij Instellingen de link uit de app in de auto, dan zie je hier de volledige app.':'';
  const names=(s&&s.prof)||PROF0;
@@ -636,7 +634,6 @@ function render(){
   const paal=c.on&&c.cpA>=1;$('paal').classList.toggle('hide',!paal);if(paal){$('pA').textContent='≈ '+f(acA,1);$('pMax').textContent=f(c.cpA,1);$('pBar').style.width=Math.min(100,acA/c.cpA*100)+'%'}
   // accumeter: niet aan het laden bovenaan, lader eronder (zoals in de auto)
   const vb=$('vicBlk'),cb=$('chgBlk');vb.classList.toggle('hide',!s.vic);
-  sohShow(s);
   if(s.vic){$('vV').textContent=v?f(v.v,1):'–';$('vA').textContent=v?(Math.round(v.a)>0?'+':'')+f(Math.abs(v.a)<0.5?0:v.a,0):'–';$('vAh').textContent=v&&v.ah>=0?f(Math.round(v.ah)?-Math.abs(v.ah):0,0):'–'}
   const top=!charging&&s.vic?vb:cb,bot=top==vb?cb:vb;if(top.parentNode!=$('slotA')){$('slotA').appendChild(top);$('slotB').appendChild(bot)}
   {const C=s.chg||{},cab=C.on&&(C.cc==2||s.st==2||s.st==3);$('chgBlk').classList.toggle('hide',!charging&&!cab)}   // v1.50: laderwaarden alleen tijdens laden of met de kabel erin
@@ -769,7 +766,7 @@ function pillX(i){const b=document.querySelectorAll('nav button')[i];return b?b.
 window.addEventListener('resize',()=>{document.querySelectorAll('svg.cf').forEach(g=>g._w=0);drawConfetti();drawMeter(true);placePill(TABS.indexOf(curTab),false)});
 // v1.50: melding "nog geen plek" alleen als er op de Kaart-tab niets anders staat
 {const ks=['locCard','histCard','nkCard'],up=()=>$('kNone').classList.toggle('hide',ks.some(k=>!$(k).classList.contains('hide')));const mo=new MutationObserver(up);ks.forEach(k=>mo.observe($(k),{attributes:true,attributeFilter:['class']}));up()}
-(async()=>{if(!await gate())return;fillSet();drawConfetti();appTag("online");$('appGo').addEventListener('click',e=>{if(isSlp){e.preventDefault();if(!pend.wake||pend.wake.done||Date.now()-pend.wake.t>600000)send('wake',{})}});render();connect();setInterval(render,15000);
+(async()=>{if(!await gate())return;fillSet();drawConfetti();appTag("online");$('appGo').addEventListener('click',e=>{render();if(isSlp){e.preventDefault();if(!pend.wake||pend.wake.done||Date.now()-pend.wake.t>600000)send('wake',{});else render()}});render();connect();setInterval(render,15000);
  swStart()})();
 // v1.53: nieuwe versie: de pagina herlaadt zichzelf één keer (niet terwijl je iets typt); ook controleren bij terugkeren
 function swStart(){const W=navigator.serviceWorker;if(!W)return;let had=!!W.controller,done=false;
