@@ -516,14 +516,17 @@ nav .pill{position:absolute;z-index:0;left:0;top:6px;bottom:6px;border-radius:26
  </details>
  <details class="card sec" data-k="slp"><summary><h3>Diepe slaap en 4G-modem</h3><span class="sumR" id="slSum"></span></summary>
   <p class="reason" id="slMsg" style="margin:4px 0 6px"></p>
+  <p class="bad hide" id="slTm" style="margin:4px 0 6px"></p>
+  <div class="hide" id="slLs"><h4 style="margin:12px 0 4px">Laatste slaap</h4><table id="slT" style="margin-top:4px"></table></div>
+  <p class="note" id="slLast" style="margin-top:8px"></p>
   <div class="sws"><label class="sw"><span>Diepe slaap als de auto lang stilstaat (bijna geen stroom uit de 12 V)</span><input type="checkbox" id="slOn"></label></div>
   <div class="g2"><div><label>Slapen na … min parkeerstand</label><input id="slAfter" type="number" inputmode="numeric"></div><div><label>Even meten elke … s</label><input id="slCheck" type="number" inputmode="numeric"></div>
   <div><label>Wakker bij 12 V-stijging (V)</label><input id="slDv" type="number" inputmode="decimal" step="0.05"></div><div><label>Wakker bij stroom (A)</label><input id="slA" type="number" inputmode="decimal" step="0.05"></div></div>
   <label>Kijken of de online app hem roept, elke … min (alleen op wifi; 0 = uit)</label><input id="slWk" type="number" inputmode="numeric">
   <div class="sws" style="margin-top:10px"><label class="sw"><span>Schakelaar voor de 12 V van de lader is ingebouwd (CP-printje, deel B)</span><input type="checkbox" id="slCsw"></label></div>
-  <p class="note" id="slLast" style="margin-top:8px"></p>
   <div class="ph"><span></span><button class="info" data-i="slInfo" aria-label="Uitleg diepe slaap" aria-expanded="false">i</button></div>
-  <div class="infoTxt hide" id="slInfo"><p class="note">Na de parkeerstand (10 min geen rit, laadkabel, stroom of app) en daarna nog het ingestelde aantal minuten gaat alles uit: wifi, hotspot, bluetooth, CAN en het modem. Elke minuut is hij even wakker om de 12 V en (met de Victron-kabel) de stroom te meten. Contact aan, rijden of de laadkabel met 230 V maken hem binnen ongeveer een minuut weer helemaal wakker.</p>
+  <div class="infoTxt hide" id="slInfo"><p class="note">Laatste slaap: na "Nu slapen (test)" minstens 4 minuten wachten, dan contact aan en hier kijken. De auto kan zijn eigen stroom niet meten; de daling van de 12 V is een schatting. Staat er "Goed" en meet je toch veel stroom, dan zit het verbruik in de print zelf of in iets anders op die zekering.</p>
+   <p class="note">Na de parkeerstand (10 min geen rit, laadkabel, stroom of app) en daarna nog het ingestelde aantal minuten gaat alles uit: wifi, hotspot, bluetooth, CAN en het modem. Elke minuut is hij even wakker om de 12 V en (met de Victron-kabel) de stroom te meten. Contact aan, rijden of de laadkabel met 230 V maken hem binnen ongeveer een minuut weer helemaal wakker.</p>
    <p class="note">In de slaap staat de wifi uit en is de app niet bereikbaar. Wil je kijken: contact even aan, de laadkabel erin, of op "naar auto" tikken in de online app. De auto kijkt dan op wifi elke paar minuten of hij geroepen wordt. Zonder 12 V-meting en zonder Victron-kabel gaat hij niet slapen (dan zou hij nooit meer wakker worden).</p>
    <p class="note">Schakelaar van de lader: pas aanzetten als het printje op GPIO12 is ingebouwd. De lader gaat dan uit in de diepe slaap (scheelt ca. 32 mA), alleen als er geen laadkabel in zit. Elke 5 minuten kijkt hij even of de kabel erin zit; laden kan dus tot ongeveer 5 minuten later beginnen. Meteen laden: eerst het contact even aan. Staat dit uit, dan blijft de lader altijd aan.</p></div>
   <div class="btns" style="margin-top:12px"><button class="b grn" id="bSlSave">Opslaan</button><button class="b" id="bSlTest">Nu slapen (test)</button></div>
@@ -700,7 +703,7 @@ const NA='<span class="mut">lader meldt niets</span>';function yn(b,good){return
 const ONL=!!window.ELNET;let FW0='';splP(7);
 function fwNew(v){if(!v)return false;if(!ONL)return PAGE_FW.indexOf('__')<0&&v!=PAGE_FW;if(!FW0)FW0=v;return v!=FW0}
 async function poll(){try{const r=await fetch('/api/status');ST=await r.json();splashOff();darkApply(ST);$('conn').textContent=ONL?'via wifi':ST.via=='ap'||!ST.staName?'via de hotspot':'via wifi '+(ST.staName||'');render()}catch(e){$('conn').textContent='Geen verbinding met de auto'}}
-const PAGE_FW='1.57';   // v1.20: door tools_make_ui.py ingevuld met de firmwareversie
+const PAGE_FW='1.58';   // v1.20: door tools_make_ui.py ingevuld met de firmwareversie
 function render(){const s=ST,c=s.chg;if(fwNew(s.fw)){let t=0;try{t=+sessionStorage.getItem('fwReload')||0}catch(e){}if(Date.now()-t>60000){try{sessionStorage.setItem('fwReload',Date.now())}catch(e){}location.reload();return}}{const fw=$('flashWarn'),bad=s.flash&&!s.flash.ok;fw.classList.toggle('hide',!bad);$('fwSum').textContent=s.fw?'versie '+s.fw:'';if(bad&&!fw.dataset.op){fw.dataset.op=1;$('fwCard').open=true}if(bad)fw.textContent=`Het bord is geflasht met ${s.flash.mb} MB flash en ${Math.round(s.flash.app/1024)} MB programmaruimte. Zet bij de volgende upload via USB in Arduino: Tools, Flash Size 16MB en Partition Scheme "16M Flash (3MB APP/9.9MB FATFS)".`}$('state').textContent=s.stateName;$('state').className='state '+((s.pw||s.tw)?'warn':STATE_COL[s.state])+(s.state==1&&!s.pw&&!s.tw?' hide':'');   // v1.52: zonder kabel geen titel
  if(!cutShow(s.reason,s.state,s.sens&&s.sens.tmin!=null?s.sens.tmin:null,s.vic&&s.vic.ok?s.vic.soc:null))$('reason').textContent=/^Lader online$|^Geen berichten van lader$|^Stekker eruit/.test(s.reason||'')?'':(s.reason||'').replace(/\s*\([\d.,]+ Ah, [\d.,]+ kWh\)/,'');   // v1.25: Ah/kWh staan onderin bij de sessie   // v1.25: zegt weinig
  $('v').textContent=f(c.v,1);$('a').textContent=f(c.a,1);$('kw').textContent=f(c.kw,2);$('ah').textContent=f(s.ah,1);$('kwh').textContent=f(s.kwh,2);
@@ -944,16 +947,28 @@ $('bSnSave').onclick=()=>sensSave(true);$('bSnSearch').onclick=()=>sensSave(true
 setInterval(()=>sensSet(false),4000);
 // ---------- v1.45: diepe slaap en 4G-modem ----------
 let mdSeq=-1;
+// v1.58: laatste slaap: sliep hij echt, was het modem uit en hoe zakte de 12 V
+function slLs(l){$('slLs').classList.toggle('hide',!l);if(!l)return;
+ const V=['–','Goed','Te kort om iets te zeggen (minstens 4 min)','Niet goed: 4G-modem stond aan','Niet goed: te vaak wakker','Afgebroken door een herstart','Afgebroken: stroom eraf geweest'],bad=l.v==3||l.v==4,
+  d=t=>new Date(t*1000),day=t=>`${d(t).getDate()}-${d(t).getMonth()+1} `,sm=l.t0&&l.t1&&d(l.t0).toDateString()==d(l.t1).toDateString(),
+  du=l.dur>=3600?`${Math.floor(l.dur/3600)} u ${Math.floor(l.dur%3600/60)} min`:`${Math.floor(l.dur/60)} min`,
+  md=l.offs?`stond ${l.offs}× aan, uitgezet`:['onbekend','uit (gaf al geen antwoord)','uit, gecontroleerd','uit met de PWR-knop, gecontroleerd','ging niet uit'][l.mdm]||'–',r=[['Uitslag'+(l.test?' (test)':''),`<span class="${l.v==1?'ok':bad?'bad':'warn'}">${V[l.v]||'–'}</span>`]];
+ if(l.t0&&l.t1)r.push(['Wanneer',`${day(l.t0)}${clock(l.t0*1000)} tot ${sm?'':day(l.t1)}${clock(l.t1*1000)}`]);
+ if(l.dur)r.push(['Duur',du],['Echt geslapen',`ca. ${f(l.pct,0)} %`],['Even wakker',`${l.n}× meten${l.hb?`, ${l.hb}× levensteken`:''}${l.lk?`, ${l.lk}× online app`:''}`]);
+ if(l.wake)r.push(['Wakker door',l.wake]);
+ if(l.v!=6)r.push(['4G-modem',md]);
+ if(l.v1!=null&&l.v2!=null)r.push(['12 V',`${f(l.v1,2)} → ${f(l.v2,2)} V${l.mv!=null?`, ${l.mv>=0?'daalt':'stijgt'} ca. ${Math.abs(l.mv)} mV per uur`:''}`]);
+ $('slT').innerHTML=r.map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td></tr>`).join('')}
 async function slSet(fill){if($('set').classList.contains('hide'))return;try{const v=await(await fetch('/api/sleep')).json();
  if(fill){$('slOn').checked=!!v.on;$('slAfter').value=v.after;$('slCheck').value=v.check;$('slWk').value=v.wk;$('slCsw').checked=!!v.csw;$('slDv').value=v.dv;$('slA').value=v.a;$('mdApn').value=v.md.apn||''}
- $('slMsg').textContent=v.msg;$('slLast').textContent=v.last||'';$('slSum').textContent=v.on?'aan':'uit';
+ $('slMsg').textContent=v.msg;$('slLast').textContent=v.ls?'':v.last||'';slLs(v.ls);$('slTm').textContent=v.tm||'';$('slTm').classList.toggle('hide',!v.tm);$('slSum').textContent=v.on?'aan':'uit';
  const m=v.md,net=m.oper?`${m.oper}${m.act?' '+m.act:''}`:'–';
  $('mdT').innerHTML=[['Modem',(m.busy?'bezig: ':'')+m.msg],...(m.on?[['Simkaart',m.sim||'–'],['Netwerk',net],['Aangemeld',m.regTxt],['Signaal',m.dbm?`${m.dbm} dBm (CSQ ${m.csq})`:'onbekend']]:[]),...(m.on&&m.autoOff>=0?[['Vanzelf uit over',m.autoOff+' min']]:[])].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
  if(m.seq!==mdSeq){mdSeq=m.seq;const t=$('mdTerm');t.textContent=m.term;t.scrollTop=t.scrollHeight}
  $('bMdOn').disabled=m.busy||m.on;$('bMdOff').disabled=m.busy||!m.on;$('bMdSend').disabled=m.busy}catch(e){}}
 $('bSlSave').onclick=async()=>{const d={on:$('slOn').checked?1:0,after:$('slAfter').value,check:$('slCheck').value,wk:$('slWk').value,csw:$('slCsw').checked?1:0,dv:$('slDv').value,a:$('slA').value,apn:$('mdApn').value.trim()};
  try{toast(await post('/api/sleep',d)?'Opgeslagen':'Niet gelukt');setTimeout(()=>slSet(true),800)}catch(e){toast('Opslaan mislukt')}};
-$('bSlTest').onclick=async()=>{if(confirm('Nu in diepe slaap? De app is dan niet bereikbaar tot je het contact aanzet of de laadkabel insteekt.')){await post('/api/sleep',{test:1});toast('Gaat slapen…')}};
+$('bSlTest').onclick=async()=>{if(confirm('Nu in diepe slaap? De app is dan niet bereikbaar tot je het contact aanzet of de laadkabel insteekt. Wacht minstens 4 minuten; de uitslag staat daarna onder Laatste slaap.')){await post('/api/sleep',{test:1});toast('Gaat slapen…')}};
 const mdPost=async d=>{try{const j=await(await fetch('/api/sleep',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(d)})).json();if(!j.ok)toast(j.msg);setTimeout(()=>slSet(false),500)}catch(e){toast('Niet gelukt')}};
 $('bMdOn').onclick=()=>mdPost({md:'on'});$('bMdOff').onclick=()=>mdPost({md:'off'});$('bMdSt').onclick=()=>mdPost({md:'status'});
 $('bMdSend').onclick=()=>{const q=$('mdQ').value.trim();if(q)mdPost({md:'at',q})};
@@ -1511,9 +1526,9 @@ function statusRow(o){let h='';
 // v1.52: waarom stopte het laden? De ESP ziet BMS en temperatuurprint niet apart; met de accutemperatuur en hoe vol hij is
 // een korte gok: warm en vol = BMS (cel vol), koud = temperatuurprint. Tik = de volledige tekst.
 function cutShow(why,st,tp,soc){const r=$('reason');if(!r||!(st==4||st==5)||!/CP-lijn geopend|BMS of temperatuurprint|temperatuurprint of contact|BMS stopte|BMS opende|door de BMS/.test(why||''))return false;
- const bms=/BMS stopte|BMS opende|door de BMS/.test(why),full=/vasthouden/.test(why)||(soc!=null&&soc>=95);let k='warn',t,ic='cut';
- if(bms||(full&&(tp==null||tp>=10))){k='ok';t='BMS · cel vol';ic='bat'}else if(tp!=null&&tp<=5){t=`Te koud · ${f(tp,0)} °C`;ic='snow'}else t='BMS of temp'+(tp!=null?` · ${f(tp,0)} °C`:'');
- r.innerHTML=`<button class="cut ${k}" onclick="this.nextElementSibling.classList.toggle('hide')">${sIc(ic,'x')}${t}</button><span class="cutD hide" style="display:block">${esc(why.replace(/\s*\([\d.,]+ Ah, [\d.,]+ kWh\)/,''))}</span>`;return true}
+ const bms=/BMS stopte|BMS opende|door de BMS/.test(why),full=/vasthouden/.test(why)||(soc!=null&&soc>=95),lik=/waarschijnlijk BMS/.test(why)||(soc!=null&&soc>=90&&tp!=null&&tp>=10);let k='warn',t,ic='cut';
+ if(bms||(full&&(tp==null||tp>=10))){k='ok';t='BMS · cel vol';ic='bat'}else if(lik){k='ok';t='Waarschijnlijk BMS';ic='bat'}else if(tp!=null&&tp<=5){t=`Te koud · ${f(tp,0)} °C`;ic='snow'}else t='BMS of temp'+(tp!=null?` · ${f(tp,0)} °C`:'');
+ r.innerHTML=`<button class="cut ${k}" onclick="this.nextElementSibling.classList.toggle('hide')">${sIc(ic,'x')}${t}</button><span class="cutD hide" style="display:block">${esc(why.replace(/\s*\([\d.,]+ Ah, [\d.,]+ kWh\)/,''))}${lik&&!bms?' Het kan ook de paal zijn. Was het de BMS, dan laadt hij pas weer na contact even aan en uit.':''}</span>`;return true}
 // v1.52: verbruik van nu tijdens de rit: Wh/km over de laatste ca. 1 km (hooguit 5 min), uit de km-teller en de kWh van de rit
 let LW=[];function liveWh(on,km,kwh){const t=Date.now();if(!on||km==null||kwh==null){LW=[];return null}
  if(LW.length&&km<LW[LW.length-1][1]-0.05)LW=[];LW.push([t,km,kwh]);while(LW.length>2&&(t-LW[0][0]>300000||km-LW[1][1]>=1))LW.shift();
