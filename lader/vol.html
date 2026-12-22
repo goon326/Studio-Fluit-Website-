@@ -64,9 +64,9 @@ header{position:relative;padding:0 4px 12px}
 /* v1.53: rit bezig: vier waarden naast elkaar (Gereden, Gebruikt, Uit de accu, Nu) */
 .vt.v4{grid-template-columns:repeat(4,auto);justify-content:space-between;gap:8px}.vt.v4 b{font-size:20px}.vt.v4 .u{font-size:13px;margin-left:3px}.vt.v4 small{font-size:12.5px}.vt.v4 .vkm{font-size:12px}
 #rL,#hT{table-layout:auto;font-size:14.5px}#rL td,#hT td{white-space:nowrap;width:auto;text-align:right;padding-left:10px;font-variant-numeric:tabular-nums}#rL td:first-child,#hT td:first-child{text-align:left;padding:10px 0;width:auto}#rL tr:first-child td,#hT tr:first-child td{color:var(--mut);font-size:13px}
-.eta em.etaH{display:flex;align-items:center;justify-content:flex-end;gap:5px;margin-top:3px}.eta em.etaH svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.eta em.etaH.warn{color:#c27a12}
+.eta em.etaH{display:flex;align-items:center;justify-content:flex-end;gap:5px;margin-top:3px}.eta em.etaH svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.eta em.etaH.warn{color:#c27a12}.eta em.etaH.bad{color:var(--bad)}
 details.dg summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between}details.dg summary::-webkit-details-marker{display:none}details.dg summary h3{margin:0}details.dg summary::after{content:'›';font-size:22px;color:var(--mut);transition:transform .2s}details.dg[open] summary::after{transform:rotate(90deg)}details.dg[open] summary{margin-bottom:10px}
-.sig{display:inline-block;vertical-align:-1px;margin-left:5px;width:13px;height:11px}.sig rect{fill:currentColor;opacity:.22}.sig rect.f{opacity:1}.mapHm{margin:10px 0 0;font-size:15px}.mapHm .warn{color:var(--warn);font-weight:600}
+.sig{display:inline-block;vertical-align:-1px;margin-left:5px;width:13px;height:11px}.sig rect{fill:currentColor;opacity:.22}.sig rect.f{opacity:1}.mapHm{margin:10px 0 0;font-size:15px}.mapHm .warn,#locN .warn{color:var(--warn);font-weight:600}.mapHm .bad,#locN .bad{color:var(--bad);font-weight:600}
 .info.sm{width:22px;height:22px;min-width:22px;font-size:12px;margin-left:6px;vertical-align:middle}#etaBlk small{display:inline-flex;align-items:center;justify-content:flex-end}
 /* v1.50: besparing */.svBig{margin:6px 0 12px}.svBig small{display:block;color:var(--mut);font-size:14px}.svBig b{font-size:40px;letter-spacing:-.03em;line-height:1.1}.svBig em{display:block;font-style:normal;color:var(--mut);font-size:14px}
 .svBars{display:grid;gap:8px;margin-bottom:12px}.svR{display:grid;grid-template-columns:78px 1fr auto;gap:10px;align-items:center;font-size:14px}.svR i{display:block;height:12px;border-radius:6px}.svR span{color:var(--mut)}.svR b{font-variant-numeric:tabular-nums}
@@ -86,7 +86,7 @@ h1{margin:6px 0 0;font-size:31px;line-height:1.15;font-weight:700;letter-spacing
 h3{margin:0 0 12px;font-size:19px;font-weight:600}
 /* v1.49: kaart Sessie: tijdens laden bovenaan, grote cijfers, fasebalk en grafiekje (gemeten + verwacht) */
 .sesH{display:flex;align-items:center;gap:10px;margin-bottom:12px}.sesH h3{margin:0}.cfs{width:64px;height:14px;flex:none}.sesP{margin-left:auto;font-size:14px;color:var(--mut);white-space:nowrap}
-.read.ses3{grid-template-columns:1.2fr 1fr 1.1fr}.read.ses3 b{font-size:29px}.read.ses3 .sesK{color:var(--cv)}.read.ses3 b span{font-size:inherit;color:inherit;margin:0}.read.ses3 .ax{font-style:normal;font-size:21px;font-weight:500;color:var(--mut);margin-right:3px}
+.sesV b,.vt.v4.sesV b{font-size:25px}.vt.v4.sesV b{font-size:22px}.sesV .sesK{color:var(--cv)}.sesV .ax{font-style:normal;font-size:.75em;font-weight:500;color:var(--mut);margin-right:3px}
 .sesSub{margin:8px 0 0;font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}
 .phb{display:flex;gap:3px;margin:16px 0 10px}.phb div{flex:1 1 auto;min-width:0;background:var(--in);color:var(--mut);padding:6px 7px;font-size:11.5px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .phb div:first-child{border-radius:9px 0 0 9px}.phb div:last-child{border-radius:0 9px 9px 0}.phb b{display:block;font-weight:600;font-size:12px;color:var(--fg)}
@@ -211,7 +211,7 @@ pre{margin:12px 0 0;padding:12px;background:#fff;border-radius:12px;font:12px/1.
 #card2 .read>div>b{font-size:27px}#card2 .read>.lead>b{font-size:34px}
 .card.main .read>div>b,#card2 .read>div>b{font-size:27px}.card.main .read>.lead>b{font-size:42px;line-height:1;letter-spacing:-.03em}
 .ph{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;min-height:30px;font-size:14px;color:var(--mut)}
-.info{flex:none;width:30px;height:30px;border-radius:50%;border:0;padding:0;background:var(--in);color:var(--mut);font:italic 700 16px/30px Georgia,"Times New Roman",serif;margin-left:auto}
+.info{flex:none;width:30px;height:30px;border-radius:50%;border:0;padding:0;background:var(--in);color:var(--mut);font:italic 700 16px/1 Georgia,"Times New Roman",serif;margin-left:auto;display:inline-flex;align-items:center;justify-content:center}
 .info[aria-expanded=true]{background:var(--fg);color:#fff}
 .infoTxt{border-top:1px solid var(--line);margin-top:10px;padding-bottom:6px}.infoTxt .note:first-child{margin-top:10px}
 .warnL{margin:12px 0 0;padding:9px 12px;border-radius:12px;background:#fbefe6;color:#8a4d0b;font-size:14px}
@@ -306,10 +306,11 @@ nav .pill{position:absolute;z-index:0;left:0;top:6px;bottom:6px;border-radius:26
  </div>
  <i id="sesHome" class="hide"></i>
  <div class="card" id="sesCard"><div class="sesH"><h3 id="sessT">Sessie</h3><svg class="cfs" aria-hidden="true"></svg><span class="sesP" id="prof">–</span></div>   <!-- v1.49: tijdens laden bovenaan, met grafiekje -->
-  <div class="read ses3">
-   <div><small>In de accu</small><b id="kwh" class="sesK">–</b><span>kWh</span></div>
-   <div><small>Laadtijd</small><b id="dur">–</b></div>
-   <div><small>Uit het net</small><b><i class="ax">≈</i><span id="kwhAc">–</span></b><span>kWh</span></div>
+  <div class="vt sesV" id="sesV">   <!-- v1.57: vier tegels, de eenheden op één lijn eronder -->
+   <div><small>In de accu</small><b id="kwh" class="sesK">–</b><em class="vkm">kWh</em></div>
+   <div id="sesPB" class="hide"><small>Erbij</small><b id="sesPct">–</b><em class="vkm">%</em></div>
+   <div><small>Laadtijd</small><b id="dur">–</b><em class="vkm">u:min</em></div>
+   <div><small>Uit het net</small><b><i class="ax">≈</i><span id="kwhAc">–</span></b><em class="vkm">kWh</em></div>
   </div>
   <p class="sesSub"><span id="ah">–</span> Ah · <span id="homeT">–</span><span id="sesEta"></span></p>
   <div id="sesChart" class="hide"><div class="phb" id="phb"></div><svg class="sesSvg" id="sesSvg" aria-label="Laadstroom en spanning van deze sessie, gemeten en verwacht"></svg>
@@ -321,6 +322,7 @@ nav .pill{position:absolute;z-index:0;left:0;top:6px;bottom:6px;border-radius:26
    <div class="gleg" id="chL"></div>
    <div class="infoTxt hide" id="chInfo"><p class="note">De laatste 12 uur, ook na het laden, tijdens het rijden en bij stilstaan; elke 15 s een punt. Blauw is de accuspanning (schaal links), roze de stroom (schaal rechts): plus is laden, min is rijden; het lichte vlak is de spreiding. Het gekleurde balkje onderaan laat zien wat de auto deed.</p><p class="note">Schuif met je vinger over de grafiek (of houd hem even vast) voor de waarden van dat moment. Tik erop, of op Meer, voor de grote weergave met SOC, 12 V, een tabel en tot 7 dagen terug.</p></div>
   </div></div>
+ <i id="sesLow" class="hide"></i>   <!-- v1.57: hier staat de laadbeurt zodra je weer gereden hebt -->
  <div class="card"><div class="hd"><h3>Profiel kiezen en starten</h3><button class="info" data-i="profPick" aria-label="Uitleg profiel en knoppen" aria-expanded="false">i</button></div>
   <div class="opts" id="profBtns"></div>
   <div id="socBox" class="hide"><label>Huidige SOC (%), leeg als de Victron meeleest</label><input id="soc" type="number" min="0" max="100" placeholder="bijv. 35"></div>
@@ -369,8 +371,8 @@ nav .pill{position:absolute;z-index:0;left:0;top:6px;bottom:6px;border-radius:26
 <section id="map" class="hide">
  <header><div class="hero"><svg class="cf" aria-hidden="true"></svg><b class="wm" role="img" aria-label="elettra"><svg class="lgE" aria-hidden="true"><use href="#lgE"/></svg></b></div><h1>Kaart</h1><p class="reason">Waar de auto staat, de ritten en de ontvangst van gps en 4G.</p></header>
  <div class="card"><div class="hd"><h3 id="mapT">Kaart</h3><span class="mut" style="font-size:14px"><span id="mapW"></span> <span id="mapGs"></span></span></div>
-  <div id="rMap" style="height:300px;border-radius:14px;overflow:hidden;background:var(--in);margin-top:8px"></div><div id="rRt"></div><div id="mapX"></div><p class="mapHm hide" id="mapHm"></p>
-  <p class="note" id="mapN">De kaart komt van OpenStreetMap en heeft internet op je telefoon nodig. Zonder internet zie je alleen de lijn van de route.</p></div>
+  <div id="rMap" style="display:none;height:300px;border-radius:14px;overflow:hidden;background:var(--in);margin-top:8px"></div><div id="rRt"></div><div id="mapX"></div><p class="mapHm hide" id="mapHm"></p>
+  <p class="note" id="mapN">Plek wordt opgehaald…</p></div>
  <div class="card"><h3>Ritten</h3><table id="rT"></table><table id="rL"></table><button class="b wide hide" id="rMore" style="margin-top:8px" onclick="rAll=!rAll;rides()"></button><p class="note" id="rNote"></p></div>
  <div class="card"><div class="hd"><h3>Ontvangst</h3><button class="info" data-i="rxInfo" aria-label="Uitleg ontvangst" aria-expanded="false">i</button></div><table id="rxT"></table>
   <button class="b wide" id="bRx" style="margin-top:12px">Ontvangst testen (2 min)</button>
@@ -518,10 +520,12 @@ nav .pill{position:absolute;z-index:0;left:0;top:6px;bottom:6px;border-radius:26
   <div class="g2"><div><label>Slapen na … min parkeerstand</label><input id="slAfter" type="number" inputmode="numeric"></div><div><label>Even meten elke … s</label><input id="slCheck" type="number" inputmode="numeric"></div>
   <div><label>Wakker bij 12 V-stijging (V)</label><input id="slDv" type="number" inputmode="decimal" step="0.05"></div><div><label>Wakker bij stroom (A)</label><input id="slA" type="number" inputmode="decimal" step="0.05"></div></div>
   <label>Kijken of de online app hem roept, elke … min (alleen op wifi; 0 = uit)</label><input id="slWk" type="number" inputmode="numeric">
+  <div class="sws" style="margin-top:10px"><label class="sw"><span>Schakelaar voor de 12 V van de lader is ingebouwd (CP-printje, deel B)</span><input type="checkbox" id="slCsw"></label></div>
   <p class="note" id="slLast" style="margin-top:8px"></p>
   <div class="ph"><span></span><button class="info" data-i="slInfo" aria-label="Uitleg diepe slaap" aria-expanded="false">i</button></div>
   <div class="infoTxt hide" id="slInfo"><p class="note">Na de parkeerstand (10 min geen rit, laadkabel, stroom of app) en daarna nog het ingestelde aantal minuten gaat alles uit: wifi, hotspot, bluetooth, CAN en het modem. Elke minuut is hij even wakker om de 12 V en (met de Victron-kabel) de stroom te meten. Contact aan, rijden of de laadkabel met 230 V maken hem binnen ongeveer een minuut weer helemaal wakker.</p>
-   <p class="note">In de slaap staat de wifi uit en is de app niet bereikbaar. Wil je kijken: contact even aan, de laadkabel erin, of op "naar auto" tikken in de online app. De auto kijkt dan op wifi elke paar minuten of hij geroepen wordt. Zonder 12 V-meting en zonder Victron-kabel gaat hij niet slapen (dan zou hij nooit meer wakker worden).</p></div>
+   <p class="note">In de slaap staat de wifi uit en is de app niet bereikbaar. Wil je kijken: contact even aan, de laadkabel erin, of op "naar auto" tikken in de online app. De auto kijkt dan op wifi elke paar minuten of hij geroepen wordt. Zonder 12 V-meting en zonder Victron-kabel gaat hij niet slapen (dan zou hij nooit meer wakker worden).</p>
+   <p class="note">Schakelaar van de lader: pas aanzetten als het printje op GPIO12 is ingebouwd. De lader gaat dan uit in de diepe slaap (scheelt ca. 32 mA), alleen als er geen laadkabel in zit. Elke 5 minuten kijkt hij even of de kabel erin zit; laden kan dus tot ongeveer 5 minuten later beginnen. Meteen laden: eerst het contact even aan. Staat dit uit, dan blijft de lader altijd aan.</p></div>
   <div class="btns" style="margin-top:12px"><button class="b grn" id="bSlSave">Opslaan</button><button class="b" id="bSlTest">Nu slapen (test)</button></div>
   <h4 style="margin:16px 0 4px">4G-modem</h4>
   <table id="mdT" style="margin-top:4px"><tr><td>Laden…</td><td></td></tr></table>
@@ -640,7 +644,8 @@ function darkApply(s){let m='auto';try{m=localStorage.getItem('dkMode')||'auto'}
  const was=document.documentElement.classList.contains('dark');document.documentElement.classList.toggle('dark',on);INK=on?'#9aa0ab':'#666a74';GRID=on?'#2c3038':'#e2e4ea';PAN=on?'#1a1c21':'#f4f5f8';if(was!==on&&typeof drawCard==='function')try{drawCard()}catch(e){}const tc=document.querySelector('meta[name=theme-color]');if(tc)tc.content=on?'#0e0f12':'#ffffff';
  const sm=$('dkSum');if(sm)sm.textContent=m=='on'?'altijd donker':m=='off'?'nooit':'automatisch'}
 // v1.49: kaart Sessie alleen tijdens het laden bovenaan (onder Laden bedienen), anders op de gewone plek
-function sesPlace(on){const c=$('sesCard'),top=$('ctlTop'),home=$('sesHome');if(!c||!top||!home)return;
+// v1.57: is er na de laadbeurt weer gereden (of rijdt hij nu), dan onder de andere grafiek (sesLow)
+function sesPlace(on,s){const c=$('sesCard'),top=$('ctlTop'),L=s&&s.ls,t=s&&s.trip,low=!on&&L&&t&&(t.on||t.last&&t.last.ok&&t.last.end>L.end),home=$(low?'sesLow':'sesHome');if(!c||!top||!home)return;
  if(on&&c.previousElementSibling!==top)top.parentNode.insertBefore(c,top.nextSibling);else if(!on&&c.previousElementSibling!==home)home.parentNode.insertBefore(c,home.nextSibling)}
 function ctlPlace(cable){const b=$('ctlBtns'),top=$('ctlTop'),home=$('profBtns')?$('profBtns').parentNode:null;if(!b||!top)return;
  if(cable&&b.parentNode!==top){top.appendChild(b);b.style.marginTop='10px'}else if(!cable&&home&&b.parentNode===top){const ref=$('socBox')||null;home.insertBefore(b,ref?ref.nextSibling:null);b.style.marginTop='14px'}
@@ -695,7 +700,7 @@ const NA='<span class="mut">lader meldt niets</span>';function yn(b,good){return
 const ONL=!!window.ELNET;let FW0='';splP(7);
 function fwNew(v){if(!v)return false;if(!ONL)return PAGE_FW.indexOf('__')<0&&v!=PAGE_FW;if(!FW0)FW0=v;return v!=FW0}
 async function poll(){try{const r=await fetch('/api/status');ST=await r.json();splashOff();darkApply(ST);$('conn').textContent=ONL?'via wifi':ST.via=='ap'||!ST.staName?'via de hotspot':'via wifi '+(ST.staName||'');render()}catch(e){$('conn').textContent='Geen verbinding met de auto'}}
-const PAGE_FW='1.56';   // v1.20: door tools_make_ui.py ingevuld met de firmwareversie
+const PAGE_FW='1.57';   // v1.20: door tools_make_ui.py ingevuld met de firmwareversie
 function render(){const s=ST,c=s.chg;if(fwNew(s.fw)){let t=0;try{t=+sessionStorage.getItem('fwReload')||0}catch(e){}if(Date.now()-t>60000){try{sessionStorage.setItem('fwReload',Date.now())}catch(e){}location.reload();return}}{const fw=$('flashWarn'),bad=s.flash&&!s.flash.ok;fw.classList.toggle('hide',!bad);$('fwSum').textContent=s.fw?'versie '+s.fw:'';if(bad&&!fw.dataset.op){fw.dataset.op=1;$('fwCard').open=true}if(bad)fw.textContent=`Het bord is geflasht met ${s.flash.mb} MB flash en ${Math.round(s.flash.app/1024)} MB programmaruimte. Zet bij de volgende upload via USB in Arduino: Tools, Flash Size 16MB en Partition Scheme "16M Flash (3MB APP/9.9MB FATFS)".`}$('state').textContent=s.stateName;$('state').className='state '+((s.pw||s.tw)?'warn':STATE_COL[s.state])+(s.state==1&&!s.pw&&!s.tw?' hide':'');   // v1.52: zonder kabel geen titel
  if(!cutShow(s.reason,s.state,s.sens&&s.sens.tmin!=null?s.sens.tmin:null,s.vic&&s.vic.ok?s.vic.soc:null))$('reason').textContent=/^Lader online$|^Geen berichten van lader$|^Stekker eruit/.test(s.reason||'')?'':(s.reason||'').replace(/\s*\([\d.,]+ Ah, [\d.,]+ kWh\)/,'');   // v1.25: Ah/kWh staan onderin bij de sessie   // v1.25: zegt weinig
  $('v').textContent=f(c.v,1);$('a').textContent=f(c.a,1);$('kw').textContent=f(c.kw,2);$('ah').textContent=f(s.ah,1);$('kwh').textContent=f(s.kwh,2);
@@ -710,7 +715,7 @@ function render(){const s=ST,c=s.chg;if(fwNew(s.fw)){let t=0;try{t=+sessionStora
  $('paalGap').classList.toggle('hide',!gap);if(gap)$('paalGap').textContent=`De paal geeft nu geen CP-signaal, maar wel stroom (sommige palen doen dat als de auto weinig vraagt). De regeling houdt de laatst geziene ${f(s.cpMem,1)} A aan.`;
  $('netNote').textContent=pz?`Netwaarden gemeten door de netmeter (PZEM-016): ${f(pz.v,1)} V, ${f(pz.a,2)} A, ${f(pz.w,0)} W, ${f(pz.hz,1)} Hz, arbeidsfactor ${f(pz.pf,2)}. Dat is lader en accuverwarming samen.`+(live&&pz.w>50&&!(s.sens&&s.sens.lint)?` Rendement lader nu ongeveer ${Math.round(Math.min(100,c.kw*1000/pz.w*100))} %${s.sens&&s.sens.lint===false?'':' (als de verwarming uit staat)'}.`:''):`Netwaarden zijn berekend met ${f(acV,0)} V (${s.acVm?'geschat voor deze paal':'aangenomen'}) en ${Math.round(eff*100)} % rendement; aan te passen bij Instellingen. De netstroom komt nooit boven de paalstroom uit. De lader meldt alleen of de netspanning in orde is: ${c.online?INP[c.input]:'nu onbekend'}.`;
  $('kwhAc').textContent=f(s.kwh/eff,2);
- {$('sessT').textContent='Sessie';sesPlace(s.state==2);sesDraw(s.state==2&&s.sc?s.sc:null);const E=eta(s);$('sesEta').textContent=E&&E.s>0&&s.state==2?` · ${E.ca?'± ':''}${clock(Date.now()+E.s*1000)} ${E.lim?'op de laadgrens':'vol'}`:'';sesLast(s,s.state==2,S&&S.profiles?S.profiles.map(p=>p.name):null)}   // v1.49
+ {$('sessT').textContent='Sessie';sesPlace(s.state==2,s);sesPct(s.spct);sesDraw(s.state==2&&s.sc?s.sc:null);const E=eta(s);$('sesEta').textContent=E&&E.s>0&&s.state==2?` · ${E.ca?'± ':''}${clock(Date.now()+E.s*1000)} ${E.lim?'op de laadgrens':'vol'}`:'';sesLast(s,s.state==2,S&&S.profiles?S.profiles.map(p=>p.name):null)}   // v1.49
  const vc=s.vic,vok=!!(vc&&vc.ok),soc=vok&&vc.soc>=0?vc.soc:null;
  sohShow(s);
  if(vc){$('vV').textContent=vok?f(vc.v,1):'–';$('vA').textContent=vok?(Math.round(vc.a)>0?'+':'')+f(Math.abs(vc.a)<0.5?0:vc.a,0):'–';$('vAh').textContent=vok&&vc.ah>=0?f(Math.round(vc.ah)?-Math.abs(vc.ah):0,0):'–';
@@ -719,8 +724,8 @@ function render(){const s=ST,c=s.chg;if(fwNew(s.fw)){let t=0;try{t=+sessionStora
   $('vNote').textContent=(vok&&vc.a<-0.5&&vc.ttg<65535?`Bij dit verbruik is de accu over ongeveer ${Math.floor(vc.ttg/60)} u ${String(vc.ttg%60).padStart(2,'0')} leeg. `:'')+'Gemeten door de BMV-700H en meegelezen via '+(vc.src=='kabel'?'de kabel (elke seconde)':'bluetooth')+'. De stroom is hier nauwkeuriger dan bij de lader (0,01 A); plus is laden, min is verbruik. Verbruikt is wat er sinds de laatste keer vol uit de accu is gehaald.';
   const so=$('soc');if(so)so.placeholder=soc!=null?'leeg = Victron: '+Math.round(soc):'bijv. 35'}
  // SOC en verwachte eindtijd bovenaan
- const E=eta(s),waiting=!!(s.pw||s.tw),charging=s.state==2&&!waiting;
- {const g=s.rng,h=$('mapHm');if(h){const on=g&&g.home!=null&&!(s.home);h.classList.toggle('hide',!on);if(on)h.innerHTML=`<b>Naar huis ${f(g.home,0)} km</b> · actieradius ± ${Math.round(g.km)} km${g.home>g.lo?' <span class="warn">krap</span>':''}`}}   // v1.51   // v1.22: wachten op paal/temperatuur telt niet als laden
+ const E=eta(s),waiting=!!(s.pw||s.tw),charging=s.state==2&&!waiting,held=chgHold(charging,c.a,c.online),meterOn=charging||!!held;   // v1.57
+ {const g=s.rng,h=$('mapHm');if(h){const on=g&&g.home!=null&&!(s.home);h.classList.toggle('hide',!on);if(on)h.innerHTML=`<b>Naar huis ${f(g.home,0)} km</b> · actieradius ± ${Math.round(g.km)} km${homeTxt(g)}`}}   // v1.51   // v1.22: wachten op paal/temperatuur telt niet als laden
  $('socBlk').classList.toggle('hide',soc==null&&!E);
  if(soc!=null){$('socLab').textContent='SOC accu';$('sBig').textContent=f(soc,soc>=99.95?0:1);$('sUnit').textContent='%';
   const col=charging&&soc<99.95?CHG_COL:socColor(soc);   // v1.22: op 100 % groen, ook tijdens laden (de streepjes blijven bewegen)
@@ -732,17 +737,17 @@ function render(){const s=ST,c=s.chg;if(fwNew(s.fw)){let t=0;try{t=+sessionStora
  limRender(s);drawMeter();
  const rng=!charging&&soc!=null;$('etaBlk').classList.toggle('hide',!E&&!rng);
  if(rng&&!E){const g=s.rng;$('etaLab').textContent='Actieradius';$('etaT').textContent='± '+(g?Math.round(g.km):Math.round(soc))+' km';$('etaR').textContent=g?`${Math.round(g.lo)}–${Math.round(g.hi)} km`:'';homeLine(s)}   // v1.51: "naar huis" staat nu bij Kaart   // v1.49: tot leeg, geen reserve   // v1.48: tot 10 % reserve groot, tot leeg klein   // v1.46: uit recente ritten
- else if(E){const t=Date.now()+E.s*1000,r=new Date(Math.round(t/300000)*300000),tom=r.getDate()!=new Date().getDate();
+ else if(E){$('etaH').classList.add('hide');const t=Date.now()+E.s*1000,r=new Date(Math.round(t/300000)*300000),tom=r.getDate()!=new Date().getDate();
   if(E.full){$('etaLab').textContent=s.balOn?'Balanceert, hooguit':'Balanceert nog';$('etaT').textContent=hms(E.bal);$('etaR').textContent='accu is vol'}
   else{$('etaLab').textContent=E.s<90?'Bijna':tom?'Morgen '+(E.lim?E.lim+' % om':'vol om'):(E.lim?E.lim+' % om':'Vol om');$('etaT').textContent=E.s<90?(E.lim?'op '+E.lim+' %':'vol'):(E.ca?'± ':'')+clock(r);$('etaR').textContent=E.s<90?'':'nog '+hm(E.s)}}
- $('etaNote').textContent=E?E.why:charging?'Een eindtijd volgt zodra er genoeg bekend is (SOC van de Victron, of de afbouw is begonnen).':rng?(s.rng?`Actieradius tot de accu leeg is (0 %), marge ${Math.round(s.rng.lo)}–${Math.round(s.rng.hi)} km. Verbruik ${f(s.rng.wh,0)} Wh/km: ${s.rng.n>=3&&s.rng.rkm>=20?'uit je laatste '+s.rng.n+' ritten met gps':'nog deels het startverbruik van 160 Wh/km, want er zijn pas '+(s.rng.n||0)+' ritten met gps ('+f(s.rng.rkm||0,0)+' km)'}${s.rng.live?'; de laatste '+f(s.rng.rck||0,0)+' km (rit van nu en ritten van de laatste 3 uur) tellen zwaar mee':''}. Onder 10 °C rekent hij meer verbruik. Leeg = 0 % op de accumeter: 160 Ah bruikbaar (ca. 15,5 kWh) van het pakket van 200 Ah; onder 0 % zit nog een buffer.`:'Actieradius: grove schatting uit de SOC. Koud weer, snelweg en heuvels kosten meer.'):'';
+ $('etaNote').textContent=E?E.why:charging?'Een eindtijd volgt zodra er genoeg bekend is (SOC van de Victron, of de afbouw is begonnen).':rng?(s.rng?`Actieradius tot de accu leeg is (0 %), marge ${Math.round(s.rng.lo)}–${Math.round(s.rng.hi)} km. Verbruik ${f(s.rng.wh,0)} Wh/km: ${s.rng.n>=3&&s.rng.rkm>=20?'uit je laatste '+s.rng.n+' ritten met gps':'nog deels het startverbruik van 160 Wh/km, want er zijn pas '+(s.rng.n||0)+' ritten met gps ('+f(s.rng.rkm||0,0)+' km)'}${s.rng.live?'; de laatste '+f(s.rng.rck||0,0)+' km (rit van nu en ritten van de laatste 3 uur) tellen zwaar mee':''}${s.rng.w10?', en vooral de laatste 10 km van je rit ('+f(s.rng.w10,0)+' Wh/km)':''}. Onder 10 °C rekent hij meer verbruik. Hoeveel kWh er in een procent zit, komt uit je laatste ritten. Leeg = 0 % op de accumeter: 160 Ah bruikbaar van het pakket van 200 Ah; onder 0 % zit nog een buffer.`:'Actieradius: grove schatting uit de SOC. Koud weer, snelweg en heuvels kosten meer.'):'';
  // v1.16: niet aan het laden -> accumeter bovenaan, lader eronder
- const vb=$('vicBlk'),cb=$('chgBlk'),top=!charging&&vc?vb:cb,bot=top==vb?cb:vb;vb.classList.toggle('hide',!vc);
+ const vb=$('vicBlk'),cb=$('chgBlk'),top=!meterOn&&vc?vb:cb,bot=top==vb?cb:vb;vb.classList.toggle('hide',!vc);
  if(top.parentNode!=$('slotA')){$('slotA').appendChild(top);$('slotB').appendChild(bot)}
- {const C=s.chg||{},cab=C.online&&(C.cc==2||s.state==2||s.state==3);$('chgBlk').classList.toggle('hide',!charging&&!cab)}   // v1.50: laderwaarden alleen tijdens laden of met de kabel erin
+ {const C=s.chg||{},cab=C.online&&(C.cc==2||s.state==2||s.state==3);$('chgBlk').classList.toggle('hide',!meterOn&&!cab)}   // v1.50: laderwaarden alleen tijdens laden of met de kabel erin
  $('card2').classList.toggle('hide',bot.classList.contains('hide'));
- tripRender(s,charging,soc);lvRender(s);snRender(s);
- $('phase').textContent=charging&&!s.vwait?(s.useSoc?`Opslag: laden tot ${s.socTarget} %${s.socLive?'':' (geteld in Ah)'}`:['Laden op vaste stroom','Afbouw','',''][s.phase]||(s.holdMin>0?(s.balOn&&s.balStableS>0?`Vol, balanceren: stroom ${Math.floor(s.balStableS/60)} van 20 min stabiel`:`Vol, balanceren nog ${hm(s.holdLeftS)}${s.holdCap?`, hooguit ${f(s.holdA,1)} A`:''}`):'Eindspanning, stroom zakt'))+(s.useSoc?'':', profiel '+s.profileName):s.profileName&&s.state>=2&&s.state<=4?'Profiel '+s.profileName:'';
+ tripRender(s,meterOn,soc);lvRender(s);snRender(s);
+ $('phase').textContent=held?held:charging&&!s.vwait?(s.useSoc?`Opslag: laden tot ${s.socTarget} %${s.socLive?'':' (geteld in Ah)'}`:['Laden op vaste stroom','Afbouw','',''][s.phase]||(s.holdMin>0?(s.balOn&&s.balStableS>0?`Vol, balanceren: stroom ${Math.floor(s.balStableS/60)} van 20 min stabiel`:`Vol, balanceren nog ${hm(s.holdLeftS)}${s.holdCap?`, hooguit ${f(s.holdA,1)} A`:''}`):'Eindspanning, stroom zakt'))+(s.useSoc?'':', profiel '+s.profileName):s.profileName&&s.state>=2&&s.state<=4?'Profiel '+s.profileName:'';
  {const ph=$('phase'),row=ph.parentNode,emp=!ph.textContent.trim();row.classList.toggle('hide',emp);$('etaI').classList.toggle('hide',!emp)}   // v1.50: één i: zonder laden zit de uitleg bij de actieradius
  const ht=$('homeT');ht.innerHTML=s.counting?'+'+f(s.homeSessKwh,2)+' <small>kWh</small>':s.home?'thuis':'niet thuis';ht.className=s.counting?'ok':s.home?'':'mut';
  const warn=s.vwait&&!c.online?'Even geen bericht van de lader; het laden gaat vanzelf verder.':s.vwait?`Laadt niet: de gemeten accuspanning (${f(c.v,1)} V) valt buiten 72–111 V. Controleer of de accu aan de lader hangt en de bytevolgorde bij Instellingen, CAN.`:s.can.listen?'Alleen uitlezen staat aan: er gaan geen commando\'s naar de lader.':'';
@@ -899,21 +904,25 @@ async function updWait(t0){   // wachten tot de regelaar terug is; render() herl
 // ---------- v1.54: de auto haalt de update zelf van GitHub ----------
 let ghTm=0,ghLost=0;
 function ghText(t,bad){const e=$('ghMsg');e.textContent=t;e.classList.toggle('hide',!t);e.style.color=bad?'var(--bad)':''}
-let ghWait=0;   // online valt de verbinding tijdens kijken en ophalen weg: zo lang blijven proberen
+let ghWait=0,ghLate=0;   // v1.57: ghLate = opdracht verstuurd, maar geen antwoord gekregen (trage verbinding): blijven kijken
+//   // online valt de verbinding tijdens kijken en ophalen weg: zo lang blijven proberen
 async function ghGet(){clearTimeout(ghTm);let v;try{const r=await fetchT('/api/gh',{},6000);v=await r.json();ghLost=0}
- catch(e){if(ONL&&Date.now()<ghWait){ghTm=setTimeout(ghGet,3000);return}if(!updBusy)return;if(!ghLost)ghLost=Date.now();if(Date.now()-ghLost>8000){updWait(Date.now());return}ghTm=setTimeout(ghGet,1500);return}
+ catch(e){if((ONL||ghLate)&&Date.now()<ghWait){ghTm=setTimeout(ghGet,3000);return}if(!updBusy)return;if(!ghLost)ghLost=Date.now();if(Date.now()-ghLost>8000){updWait(Date.now());return}ghTm=setTimeout(ghGet,1500);return}
  $('ghHas').textContent=v.has?(v.exp?'· tot '+v.exp.split('-').reverse().join('-'):'· ingevuld'):'· nog niet ingevuld';
  $('bGh').disabled=v.st==1||v.st==4||v.st==5;$('bGhGo').disabled=$('bGh').disabled;$('ghNew').classList.toggle('hide',v.st!=3);
  if(v.st==3){$('ghV').textContent='Versie '+v.ver+' staat klaar';$('ghN').textContent=v.notes.split('\n').slice(1).join('\n').replace(/`/g,'').replace(/\n {2,}/g,' ').replace(/^- /gm,'• ').trim()}
  ghText(v.st==1?'Kijken op GitHub…':v.st==2?'Je hebt de nieuwste versie ('+v.ver+').':v.st==6?'Niet gelukt: '+v.err+'. De oude versie draait gewoon door.':'',v.st==6);
  if(ONL&&updBusy&&v.st==0){location.reload();return}   // de auto is opnieuw opgestart
+ if(ghLate&&updBusy&&v.st!=4&&v.st!=5){if(v.st==3&&Date.now()-ghLate<20000){ghTm=setTimeout(ghGet,3000);return}
+  ghLate=0;updBusy=false;$('updBox').classList.add('hide');if(v.st==3)ghText('Niet aangekomen, probeer het opnieuw.',true);return}
+ ghLate=0;
  if(v.st==4){updBusy=true;const p=v.size?Math.min(99,Math.round(v.off/v.size*100)):0;updShow(p,`De auto haalt versie ${v.ver} op: ${p} %. Je mag de app sluiten; hij herstart vanzelf als het klaar is.`)}
  else if(v.st==5){updShow(100,'Klaar, herstarten…','done');updWait(Date.now());return}
  else if(v.st==6&&updBusy){updBusy=false;$('updBox').classList.add('hide')}
  if(v.st==1||v.st==4)ghTm=setTimeout(ghGet,1000)}
-async function ghPost(d){try{const r=await fetchT('/api/gh',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(d)},8000),j=await r.json();if(!j.ok){ghText(j.msg+'.',true);return false}return true}catch(e){ghText('Geen verbinding met de auto.',true);return false}}
-$('bGh').onclick=async()=>{if(updBusy)return;if(await ghPost({act:'check'})){if(ONL){ghWait=Date.now()+60000;ELNET.hold(60000);ghText('Kijken op GitHub…');$('bGh').disabled=true;ghTm=setTimeout(ghGet,4000)}else ghGet()}};
-$('bGhGo').onclick=async()=>{if(updBusy||!confirm('Nu installeren? De regelaar herstart daarna; dat duurt een paar minuten.'))return;if(await ghPost({act:'install'})){updBusy=true;if(ONL){ghWait=Date.now()+900000;ELNET.hold(900000);updShow(0,'De auto haalt de update op en herstart daarna. Dat duurt een paar minuten; de auto is zolang niet bereikbaar.');ghTm=setTimeout(ghGet,15000)}else ghGet()}};
+async function ghPost(d){try{const r=await fetchT('/api/gh',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(d)},8000),j=await r.json();if(!j.ok){ghText(j.msg+'.',true);return false}return true}catch(e){if(d.act){ghLate=Date.now();return 'late'}ghText('Geen verbinding met de auto.',true);return false}}
+$('bGh').onclick=async()=>{if(updBusy)return;const k=await ghPost({act:'check'});if(k){if(ONL||k=='late'){ghWait=Date.now()+60000;if(ONL)ELNET.hold(60000);ghText('Kijken op GitHub…');$('bGh').disabled=true;ghTm=setTimeout(ghGet,4000)}else ghGet()}};
+$('bGhGo').onclick=async()=>{if(updBusy||!confirm('Nu installeren? De regelaar herstart daarna; dat duurt een paar minuten.'))return;const k=await ghPost({act:'install'});if(k){updBusy=true;if(k=='late'){ghWait=Date.now()+(ONL?900000:60000);if(ONL)ELNET.hold(900000);updShow(0,'Opdracht verstuurd, even wachten op de auto…');ghTm=setTimeout(ghGet,2000)}else if(ONL){ghWait=Date.now()+900000;ELNET.hold(900000);updShow(0,'De auto haalt de update op en herstart daarna. Dat duurt een paar minuten; de auto is zolang niet bereikbaar.');ghTm=setTimeout(ghGet,5000)}else ghGet()}};
 $('bGhTok').onclick=async()=>{const t=$('ghTok').value.trim();if(!t)return;if(await ghPost({tok:t})){$('ghTok').value='';toast('Sleutel opgeslagen');ghGet()}};
 $('bGhDel').onclick=async()=>{if(confirm('Sleutel van GitHub wissen uit de auto?')&&await ghPost({tok:''})){toast('Gewist');ghGet()}};
 $('fwCard').addEventListener('toggle',()=>{if($('fwCard').open)ghGet()});
@@ -936,13 +945,13 @@ setInterval(()=>sensSet(false),4000);
 // ---------- v1.45: diepe slaap en 4G-modem ----------
 let mdSeq=-1;
 async function slSet(fill){if($('set').classList.contains('hide'))return;try{const v=await(await fetch('/api/sleep')).json();
- if(fill){$('slOn').checked=!!v.on;$('slAfter').value=v.after;$('slCheck').value=v.check;$('slWk').value=v.wk;$('slDv').value=v.dv;$('slA').value=v.a;$('mdApn').value=v.md.apn||''}
+ if(fill){$('slOn').checked=!!v.on;$('slAfter').value=v.after;$('slCheck').value=v.check;$('slWk').value=v.wk;$('slCsw').checked=!!v.csw;$('slDv').value=v.dv;$('slA').value=v.a;$('mdApn').value=v.md.apn||''}
  $('slMsg').textContent=v.msg;$('slLast').textContent=v.last||'';$('slSum').textContent=v.on?'aan':'uit';
  const m=v.md,net=m.oper?`${m.oper}${m.act?' '+m.act:''}`:'–';
  $('mdT').innerHTML=[['Modem',(m.busy?'bezig: ':'')+m.msg],...(m.on?[['Simkaart',m.sim||'–'],['Netwerk',net],['Aangemeld',m.regTxt],['Signaal',m.dbm?`${m.dbm} dBm (CSQ ${m.csq})`:'onbekend']]:[]),...(m.on&&m.autoOff>=0?[['Vanzelf uit over',m.autoOff+' min']]:[])].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
  if(m.seq!==mdSeq){mdSeq=m.seq;const t=$('mdTerm');t.textContent=m.term;t.scrollTop=t.scrollHeight}
  $('bMdOn').disabled=m.busy||m.on;$('bMdOff').disabled=m.busy||!m.on;$('bMdSend').disabled=m.busy}catch(e){}}
-$('bSlSave').onclick=async()=>{const d={on:$('slOn').checked?1:0,after:$('slAfter').value,check:$('slCheck').value,wk:$('slWk').value,dv:$('slDv').value,a:$('slA').value,apn:$('mdApn').value.trim()};
+$('bSlSave').onclick=async()=>{const d={on:$('slOn').checked?1:0,after:$('slAfter').value,check:$('slCheck').value,wk:$('slWk').value,csw:$('slCsw').checked?1:0,dv:$('slDv').value,a:$('slA').value,apn:$('mdApn').value.trim()};
  try{toast(await post('/api/sleep',d)?'Opgeslagen':'Niet gelukt');setTimeout(()=>slSet(true),800)}catch(e){toast('Opslaan mislukt')}};
 $('bSlTest').onclick=async()=>{if(confirm('Nu in diepe slaap? De app is dan niet bereikbaar tot je het contact aanzet of de laadkabel insteekt.')){await post('/api/sleep',{test:1});toast('Gaat slapen…')}};
 const mdPost=async d=>{try{const j=await(await fetch('/api/sleep',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(d)})).json();if(!j.ok)toast(j.msg);setTimeout(()=>slSet(false),500)}catch(e){toast('Niet gelukt')}};
@@ -1018,9 +1027,13 @@ async function mapShow(pt,pts,title,when){$('mapT').textContent=title;$('mapW').
   setTimeout(()=>lmap.invalidateSize(),60);mapNote()}
  catch(e){$('rMap').style.display='none';$('rRt').innerHTML=plainSvg(pt,pts);mapNote(true)}}
 function mapNote(noLf){$('mapN').textContent=noLf?'Zonder kaartondergrond: de telefoon heeft geen internet. Je ziet de plek ten opzichte van thuis en de loods; "Open in Kaarten" toont hem op een echte kaart.':!tileOk&&tileErr?'Geen internet voor de kaartondergrond: je ziet alleen de plek, de route, thuis en de loods. "Open in Kaarten" toont hem op een echte kaart.':'De kaart komt van OpenStreetMap.'}
-function showPark(){if(!R0)return;const p=R0.park,x=R0.fix;if(x&&x[0])mapShow([x[0],x[1]],null,'Nu hier',x[2]<90?x[2]+' s geleden':Math.round(x[2]/60)+' min geleden');else if(p&&p[0])mapShow([p[0],p[1]],null,'Geparkeerd',p[2]?dstr(p[2]):'');else{$('mapT').textContent='Kaart';$('rMap').style.display='none';$('mapN').textContent='Nog geen plek bekend. Na een rit met gps, of met "Ontvangst testen" hieronder (buiten), staat hier waar de auto staat.'}}
+// v1.57: ook met alleen /api/gps (GPSX) als de rittenlijst nog niet binnen is; nooit een leeg grijs vak
+function showPark(){const gp=GPSX&&GPSX.park,gf=GPSX&&GPSX.fix,p=R0?R0.park:gp&&gp.la?[gp.la,gp.lo,gp.t]:null,x=R0&&R0.fix?R0.fix:gf&&gf.ok&&gf.age>=0&&gf.age<600?[gf.la,gf.lo,gf.age]:null,old=R0?R0.old:gp&&gp.old;
+ if(x&&x[0])mapShow([x[0],x[1]],null,'Nu hier',x[2]<90?x[2]+' s geleden':Math.round(x[2]/60)+' min geleden');
+ else if(p&&p[0])mapShow([p[0],p[1]],null,old?'Laatst bekende plek':'Geparkeerd',p[2]?dstr(p[2]):'');
+ else{$('mapT').textContent='Kaart';$('rMap').style.display='none';$('mapN').textContent=R0||GPSX?'Nog geen plek bekend. Na een rit met gps, of met "Ontvangst testen" hieronder (buiten), staat hier waar de auto staat.':rTry?'De plek ophalen lukt nog niet, hij probeert het opnieuw…':'Plek wordt opgehaald…'}}
 const q3=(v,a,b,w)=>v>=a?'goed':v>=b?'matig':w;
-async function gRx(){if($('map').classList.contains('hide'))return;try{const G=await(await fetch('/api/gps')).json();const hadGX=!!GPSX;GPSX=G;if(!hadGX&&R0&&$('mapT').textContent!='Rit')showPark();const x=G.fix,m=G.md;
+async function gRx(){if($('map').classList.contains('hide'))return;try{const G=await(await fetch('/api/gps')).json();const hadGX=!!GPSX;GPSX=G;if((!hadGX||!R0)&&$('mapT').textContent!='Rit'&&(!mapPt||!hadGX))showPark();const x=G.fix,m=G.md;
  const gps=!G.gpsOn&&!(x.ok&&x.age>=0&&x.age<600)?'uit (gaat aan bij rijden)':x.ok&&x.age>=0&&x.age<30?`${x.sats} satellieten, HDOP ${f(x.hdop,1)} – ${x.hdop<2?'goed':x.hdop<5?'matig':'slecht'}`:G.gpsOn?'zoekt…':`laatste plek ${Math.round(x.age/60)} min geleden`;
  {const mw=$('mapGs');if(mw)mw.innerHTML=G.gpsOn||x.ok&&x.age>=0&&x.age<30?'gps'+sigBars(x.ok&&x.age>=0&&x.age<30?sigGps(x.sats):0):''}   // v1.51
  const g4=m.on?(m.dbm?`${m.dbm} dBm – ${q3(m.dbm,-85,-100,'slecht')}${m.net?' ('+m.net+')':''}`:'zoekt netwerk…'):'modem uit';
@@ -1035,8 +1048,11 @@ try{$('dkMode').value=localStorage.getItem('dkMode')||'auto'}catch(e){}
 $('dkMode').onchange=()=>{try{localStorage.setItem('dkMode',$('dkMode').value)}catch(e){}darkApply(ST)};
 async function showRoute(t){try{const r=await(await fetch('/api/route?t='+t)).json(),x=R0&&R0.rides.find(v=>v.end==t);
  await mapShow(x&&x.la?[x.la,x.lo]:null,r.pts,'Rit',dstr(t)+(x?` · ${f(x.km,1)} km`:''));$('rMap').scrollIntoView({behavior:'smooth',block:'center'})}catch(e){}}
-let rAll=false;
-async function rides(){try{const R=await(await fetch('/api/rides')).json(),g=R.rng;R0=R;showPark();
+let rAll=false,rTry=0,rTm=0;
+async function rides(){clearTimeout(rTm);let R;if(!R0)showPark();
+ try{const r=await fetchT('/api/rides',{},12000);if(!r.ok)throw 0;R=await r.json();rTry=0}   // v1.57: niet gelukt (zwakke wifi): opnieuw proberen; tot 1.56 bleef de kaart dan leeg
+ catch(e){rTry++;if(!R0&&!mapPt)showPark();if(curTab=='map')rTm=setTimeout(rides,Math.min(15000,2000*rTry));return}
+ try{const g=R.rng;R0=R;if($('mapT').textContent!='Rit')showPark();
  $('rT').innerHTML=[['Km-teller',f(R.odo,0)+' km'],['Actieradius nu',g.ok?`± ${f(g.km,0)} km (${f(g.lo,0)} tot ${f(g.hi,0)})`:'nog te weinig ritten'],['Verbruik recent',g.ok?f(g.wh,0)+' Wh/km':'–'],
   ...R.svc.filter(v=>v.every).map(v=>[v.name,v.last?(v.left>0?`nog ${f(v.left,0)} km`:`${f(-v.left,0)} km over tijd`):'laatste keer onbekend'])].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
  const RS=rAll?R.rides:R.rides.slice(0,5);   // v1.51: eerst de laatste 5, met "meer" de rest
@@ -1091,9 +1107,9 @@ function tripRender(s,charging,soc){const tp=s.trip,tb=$('tripBlk'),show=!chargi
  else if(gl){km=rd.km;how='gps'}else if(act){km=act.kwh*1000/wh;how='geschat'}
  $('tSoc').textContent=km!=null?f(km,km<10?1:0):'–';
  // v1.50: gebruikte % groot in een eigen tegel; rijtijd onder de km, Wh/km onder de kWh
- if(act){const d=dur(act.s);$('tKm').textContent=how+' · '+d[0]+' '+d[1];$('tKwh').textContent=f(act.kwh,2);$('tWh').textContent=km>0.5?f(act.kwh*1000/km,0)+' Wh/km':''}else{$('tKm').textContent='';$('tWh').textContent=''}
+ if(act){const d=dur(act.s);$('tKm').textContent=how+(tp.on?' · '+d[0]+' '+d[1]:'');$('tKwh').textContent=f(act.kwh,2);$('tWh').textContent=km>0.5?f(act.kwh*1000/km,0)+' Wh/km':''}else{$('tKm').textContent='';$('tWh').textContent=''}
  $('tUse').textContent=used!=null?f(used,0):'–';$('tUseS').textContent=s0>=0&&s1>=0?`${f(s0,0)} → ${f(s1,0)} %`:'';
- nowTile(tp.on,liveWh(tp.on&&s.tgps,s.tkm,act?act.kwh:null));   // v1.53
+ nowTile(tp.on,liveWh(tp.on&&s.tgps,s.tkm,act?act.kwh:null),!tp.on&&act?act.s:0);   // v1.53
  const pa=tp.on?tp.pa:L.pa,pk=pa>0?`, piek ${f(pa,0)} A`:'';
  const sx=tp.on?(tp.s0>=0&&soc!=null?`SOC ${f(tp.s0,0)} naar ${f(soc,0)} % (± ${f(Math.max(0,tp.s0-soc),0)} km)${pk}. `:pk?`Piek ${f(pa,0)} A. `:''):L.ok&&L.s0>=0?`SOC ${f(L.s0,0)} naar ${f(L.s1,0)} % (± ${f(Math.max(0,L.s0-L.s1),0)} km)${pk}. `:'';
  $('tripNote').textContent=(act?sx:'Nog geen rit herkend. ')+(tp.on&&s.tpre?`Daarvan ca. ${f(s.tpre,1)} km geschat: het stuk voor de eerste gps-plek. `:'')+`Sinds laden ${f(tp.since,1)} kWh uit de accu. ${tp.on?'Nu is het verbruik over de laatste kilometer. ':''}Kilometers komen van de gps; zonder gps-plek een schatting uit de kWh en het verbruik (${f(wh,0)} Wh/km).`}
@@ -1503,10 +1519,19 @@ let LW=[];function liveWh(on,km,kwh){const t=Date.now();if(!on||km==null||kwh==n
  if(LW.length&&km<LW[LW.length-1][1]-0.05)LW=[];LW.push([t,km,kwh]);while(LW.length>2&&(t-LW[0][0]>300000||km-LW[1][1]>=1))LW.shift();
  const a=LW[0],dk=km-a[1];return dk>=0.3?(kwh-a[2])*1000/dk:null}
 // v1.53: tegel Nu bij een rit: verbruik van de laatste km, streepje zolang er te weinig gereden is
-function nowTile(on,w){$('tNowB').classList.toggle('hide',!on);$('tVt').classList.toggle('v4',!!on);$('tNow').textContent=w!=null?f(Math.max(0,w),0):'–'}
+// v1.57: na de rit staat hier de rijtijd in minuten
+function nowTile(on,w,sec){const b=$('tNowB'),sh=on||sec>0;b.classList.toggle('hide',!sh);$('tVt').classList.toggle('v4',!!sh);b.querySelector('small').textContent=on?'Nu':'Duur';b.querySelector('em').textContent=on?'Wh/km':'min';$('tNow').textContent=on?(w!=null?f(Math.max(0,w),0):'–'):sec>0?Math.max(1,Math.round(sec/60)):'–'}
+// v1.57: na Stop, Pauze of klaar de laadmeter nog even laten staan: tot de stroom op nul is en dan nog 5 s. Geeft '' of de tekst.
+let CHW=null,CHH=null,CHT=0;function chgHold(ch,a,on){const t=Date.now();if(ch){CHW=true;CHH=null;return ''}
+ if(CHW&&on)CHH={t,z:0};CHW=false;if(!CHH)return '';
+ if(a<1){if(!CHH.z)CHH.z=t}else CHH.z=0;
+ if(!on||t-CHH.t>30000||CHH.z&&t-CHH.z>=5000){CHH=null;return ''}
+ clearTimeout(CHT);CHT=setTimeout(render,1000);return CHH.z?'Gestopt':'Stopt…'}
+function homeTxt(g){return g.home>g.km?' <span class="bad">haal je niet</span>':g.home>g.lo?' <span class="warn">krap</span>':''}   // v1.57
 // v1.52: afstand naar huis onder de actieradius (eigen regel, niet thuis), oranje als het krap wordt
 function homeLine(s){const e=$('etaH');if(!e)return;const g=s.rng,on=!!(g&&g.home!=null&&!s.home&&g.home>0.3);e.classList.toggle('hide',!on);if(!on)return;
- e.classList.toggle('warn',g.lo<g.home*1.5);const km=f(g.home,g.home<1?1:0);e.innerHTML=sIc('to','x')+sIc('home','x')+km+' km';e.setAttribute('aria-label',km+' km naar huis')}   // v1.53: alleen icoontjes en km
+ const no=g.home>g.km;e.classList.toggle('bad',no);e.classList.toggle('warn',!no&&g.lo<g.home*1.5);   // v1.57: rood = dat haal je niet
+ const km=f(g.home,g.home<1?1:0);e.innerHTML=sIc('to','x')+sIc('home','x')+km+' km';e.setAttribute('aria-label',km+' km naar huis')}   // v1.53: alleen icoontjes en km
 // v1.52: tekstkleur van het SOC-getal iets donkerder dan de balk (leesbaar op de lichte kaart); in het donker juist lichter
 function socTxt(p){p=Math.max(12,Math.min(100,p));let k=0;while(k<SOCC.length-2&&p>SOCC[k+1][0])k++;const a=SOCC[k],b=SOCC[k+1],u=(p-a[0])/(b[0]-a[0]),dk=document.documentElement.classList.contains('dark');
  return oklch(a[2]+(b[2]-a[2])*u+(dk?0.1:-0.13),a[3]+(b[3]-a[3])*u,a[1]+(b[1]-a[1])*u)}
@@ -1524,10 +1549,11 @@ function sesConf(){document.querySelectorAll('svg.cfs').forEach(g=>{if(g._d)retu
 // v1.51: na het laden blijft de laatste laadbeurt (s.ls, tot 24 uur) staan met grafiekje, zoals in de Tap-app.
 // Niet aan het laden en geen laatste laadbeurt: de kaart verdwijnt. Geeft true als ls getoond wordt.
 function sesLast(s,ch,names){const c=$('sesCard');let L=s.ls,hh=8;try{const v=localStorage.getItem('lsH');if(v!=null&&v!=='')hh=+v}catch(e){}if(L&&Date.now()/1000-L.end>hh*3600)L=null;if(!c)return false;c.classList.toggle('hide',!ch&&!L);if(ch||!L)return false;   // v1.52: standaard 8 uur, instelbaar
- $('sessT').textContent='Laadbeurt';$('kwh').textContent=f(L.kwh,2);$('kwhAc').textContent=f(L.kwh/(s.eff>0.5?s.eff:0.9),2);$('dur').textContent=hms(L.s);$('ah').textContent=f(L.ah,1);
+ $('sessT').textContent='Laadbeurt';sesPct(L.pct);$('kwh').textContent=f(L.kwh,2);$('kwhAc').textContent=f(L.kwh/(s.eff>0.5?s.eff:0.9),2);$('dur').textContent=hms(L.s);$('ah').textContent=f(L.ah,1);
  if(names&&names[L.pr])$('prof').textContent=names[L.pr];const ago=Date.now()/1000-L.end;
  $('sesEta').textContent=' · klaar '+(ago<3600?Math.max(1,Math.round(ago/60))+' min geleden':clock(L.end*1000));
  sesDraw({iv:L.iv,s:L.s,a:L.a,v:L.v,t1:L.t1,t2:L.t2,fc:{},done:L.end});return true}
+function sesPct(p){const on=p>=0.5;$('sesPB').classList.toggle('hide',!on);$('sesV').classList.toggle('v4',on);if(on)$('sesPct').textContent='+'+f(p,0)}   // v1.57: hoeveel % erbij geladen; onbekend = tegel weg
 function sesDraw(sc){const box=$('sesChart');box.classList.toggle('hide',!sc);if(!sc)return;sesConf();
  const D=!!sc.done,F=sc.fc||{},T=sc.s||0,num=x=>x!=null&&isFinite(x),hasF=num(F.tb),lim=num(F.tl),t0=D?(sc.done-T)*1000:Date.now()-T*1000;   // v1.51: done = einde (epoch) van een afgelopen laadbeurt
  const P=[];for(let i=0;i<(sc.a||[]).length;i++)P.push([(i+.5)*sc.iv,sc.a[i]/10,sc.v[i]/10]);if(!D)P.push([T,F.i,F.v]);
