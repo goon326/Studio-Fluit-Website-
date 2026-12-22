@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light only">
+<meta name="theme-color" content="#BBD4BE">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self'; media-src https://www.dropbox.com https://*.dropboxusercontent.com; base-uri 'none'; form-action 'none'">
+<title>Studio Fluit</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+/* Downloadpagina voor opnames. Deze pagina bewaart niets: alles over de zending zit in de link, achter het #-teken,
+   ondertekend door het boekhoudprogramma. sleutel.txt bevat de openbare sleutel waarmee dat wordt gecontroleerd. */
+:root{color-scheme:light only;--mint:#BBD4BE;--zwart:#141414;--papier:#F4F2ED;--grijs:#5C625E;--rood:#D2452E}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--papier);color:var(--zwart);font:400 17px/26px Jost,Futura,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.in{width:100%;max-width:1040px;margin:0 auto}
+header{position:relative;overflow:hidden;background:var(--mint);padding:40px max(6%,20px) 52px}
+header .ringen{position:absolute;right:-150px;top:-270px;width:640px;height:640px}
+header .in{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:40px}
+.logo{height:52px;width:auto;display:block}
+h1{margin:0 0 8px;font-size:clamp(36px,6vw,60px);line-height:1.07;font-weight:500;overflow-wrap:anywhere}
+header p{margin:0;font-size:20px;line-height:28px}
+main{flex:1;padding:44px max(6%,20px) 48px}
+main .in{display:flex;flex-direction:column;gap:40px}
+section{border-top:2px solid var(--zwart);padding-top:18px;display:flex;flex-direction:column;gap:22px}
+h2{margin:0;font-size:26px;line-height:34px;font-weight:500}
+p{margin:0}
+.speler{display:flex;align-items:center;gap:22px}
+.speel{width:68px;height:68px;border-radius:50%;border:0;padding:0;background:var(--zwart);color:#fff;display:grid;place-items:center;flex:none;cursor:pointer}
+.speel svg{width:28px;height:28px;fill:currentColor}
+.baan{flex:1}
+.golf{position:relative;height:80px}
+.golf svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.golf input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.golf:focus-within,:focus-visible{outline:2px solid var(--zwart);outline-offset:4px}
+.tijd{display:flex;justify-content:space-between;margin-top:6px;font-size:15px;line-height:22px;color:var(--grijs);font-variant-numeric:tabular-nums}
+.knoppen{display:flex;flex-wrap:wrap;gap:12px}
+.knop{min-height:50px;padding:12px 22px;border:1px solid var(--zwart);background:#fff;color:var(--zwart);font-weight:500;line-height:24px;text-decoration:none;overflow-wrap:anywhere}
+.knop:hover{background:#E9F1EA}
+.knop.hoofd{background:var(--zwart);color:#fff;font-weight:600}.knop.hoofd:hover{background:#2E3530}
+.licht{border-color:#C9C6BE;font-weight:400}
+.klein{font-size:15px;line-height:23px;color:var(--grijs);max-width:56ch}
+.multi{flex-direction:row;flex-wrap:wrap;justify-content:space-between;gap:20px 48px}
+.multi>div:first-child{flex:1 1 340px;display:flex;flex-direction:column;gap:8px}
+.multi .knoppen{flex-direction:column;flex-wrap:nowrap}
+footer{background:var(--zwart);color:#fff;padding:22px max(6%,20px);font-size:15px;line-height:22px}
+footer .in{display:flex;flex-wrap:wrap;gap:6px 28px}
+footer a{color:inherit;text-decoration:none}footer a:hover{text-decoration:underline}
+@media(max-width:700px){header{padding-bottom:36px}header .in{gap:32px}header .ringen{right:-300px;top:-330px}.speler{gap:16px}.speel{width:56px;height:56px}.knop{flex:1 1 100%;text-align:center}.multi .knoppen{flex:1 1 100%}.multi .knop{flex:none}}
+</style>
+</head>
+<body>
+<header>
+<svg class="ringen" viewBox="0 0 600 600" aria-hidden="true" fill="none"><circle cx="300" cy="300" r="190" fill="#E0EBE1"/><circle cx="300" cy="300" r="222" stroke="#D2452E" stroke-width="2"/><circle cx="300" cy="300" r="258" stroke="#141414" stroke-opacity=".3" stroke-width="1.5"/><circle cx="300" cy="300" r="296" stroke="#141414" stroke-opacity=".18" stroke-width="1.5"/></svg>
+<div class="in">
+<a href="https://studiofluit.nl/" aria-label="studio fluit"><svg class="logo" viewBox="0 0 652.3 180" aria-hidden="true"><g transform="translate(-13.692 -34.231) scale(3.42308)"><path fill="#141414" fill-rule="evenodd" d="M4,36 A26,26 0 1 1 56,36 A26,26 0 1 1 4,36 Z M21,36 A9,9 0 1 1 39,36 A9,9 0 1 1 21,36 Z"/><rect x="30" y="10" width="66" height="17" fill="#141414"/></g><g font-family="Jost, sans-serif" font-weight="600" font-size="100" fill="#141414"><text x="381.52" y="78">studio</text><text x="381.52" y="178">fluit</text></g><circle cx="509.37" cy="114.2" r="8.6" fill="#D2452E"/></svg></a>
+<div><h1 id="wie">Opnames</h1><p id="wat"></p></div>
+</div>
+</header>
+<main><div class="in">
+<p id="melding" role="status" hidden></p>
+<section id="mix" hidden>
+<h2 id="mixkop"></h2>
+<div class="speler" id="speler" hidden>
+<button class="speel" id="speel" type="button"><svg viewBox="0 0 22 22" aria-hidden="true"><path id="teken" d="M6 3 L19 11 L6 19 Z"/></svg></button>
+<div class="baan"><div class="golf"><svg id="golf" viewBox="0 0 864 80" preserveAspectRatio="none" aria-hidden="true"></svg><input id="plek" type="range" min="0" max="1000" value="0" step="1"></div><div class="tijd"><span id="nu">0:00</span><span id="duur"></span></div></div>
+<audio id="audio" preload="none"></audio>
+</div>
+<p class="klein" id="speelfout" hidden></p>
+<div class="knoppen" id="mixknoppen"></div>
+</section>
+<div id="multis" hidden style="display:flex;flex-direction:column;gap:40px"></div>
+<p class="klein" id="einde" hidden></p>
+</div></main>
+<footer><div class="in"><span>Gonard Fluit, audio engineer</span><a href="mailto:info@studiofluit.nl">info@studiofluit.nl</a><a href="https://studiofluit.nl/">studiofluit.nl</a></div></footer>
+<noscript><p style="padding:20px">Zet JavaScript aan om de opnames te zien.</p></noscript>
+<script>
+{
+const $ = id => document.getElementById(id);
+const T = {
+  nl: {mix: 'de opname', down: 'Download', kan: n => `${n} kanalen`, samen: ', samen ', alles: 'Download alles', los: 'Losse kanalen in Dropbox', open: 'Openen in Dropbox',
+    tip: u => 'Download deze op een computer met genoeg vrije ruimte.' + (u ? ` Met 100 Mbit/s duurt het ongeveer ${u}.` : ''), uur: n => `${n} uur`, min: n => `${n} minuten`,
+    tot: d => `Te downloaden tot en met ${d}.`, voorbij: d => `Deze opnames waren te downloaden tot en met ${d}. Heb je ze nog nodig? Stuur dan even een mail.`,
+    fout: 'Deze link klopt niet. Open hem opnieuw vanuit de mail, of vraag om een nieuwe.', stil: 'Beluisteren lukt nu niet in deze browser. Downloaden kan wel.',
+    speel: 'Afspelen', pauze: 'Pauzeren', plek: 'Plek in de opname'},
+  en: {mix: 'the recording', down: 'Download', kan: n => `${n} channels`, samen: ', ', alles: 'Download all', los: 'Single channels in Dropbox', open: 'Open in Dropbox',
+    tip: u => 'Download these on a computer with enough free space.' + (u ? ` At 100 Mbit/s this takes about ${u}.` : ''), uur: n => n === 1 ? '1 hour' : `${n} hours`, min: n => `${n} minutes`,
+    tot: d => `Available until ${d}.`, voorbij: d => `These recordings were available until ${d}. Still need them? Just send an email.`,
+    fout: 'This link is not valid. Open it again from the email, or ask for a new one.', stil: 'Listening does not work in this browser right now. Downloading does.',
+    speel: 'Play', pauze: 'Pause', plek: 'Position in the recording'}
+};
+const bytes = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+const datum = (iso, l) => /^\d{4}-\d\d-\d\d$/.test(iso) ? new Date(iso + 'T12:00:00').toLocaleDateString(l === 'en' ? 'en-GB' : 'nl-NL', {day: 'numeric', month: 'long', year: 'numeric'}) : '';
+const groot = (b, l) => !b ? '' : b >= 1e9 ? (b / 1e9).toFixed(1).replace('.0', '').replace('.', l === 'en' ? '.' : ',') + ' GB' : Math.max(1, Math.round(b / 1e6)) + ' MB';
+const klok = s => { s = Math.max(0, Math.floor(s || 0)); const u = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, r = String(s % 60).padStart(2, '0'); return u ? `${u}:${String(m).padStart(2, '0')}:${r}` : `${m}:${r}`; };
+
+// Alleen adressen van Dropbox. Een Transfer-link (/t/) blijft zoals hij is: die opent de pagina van Dropbox.
+function adres(url, hoe) {
+  const u = new URL(url);
+  if (u.protocol !== 'https:' || !/^(www\.)?dropbox\.com$/.test(u.hostname)) throw new Error('geen Dropbox-link');
+  if (u.pathname.startsWith('/t/')) return u.href;
+  u.searchParams.delete('raw'); u.searchParams.delete('dl');
+  u.searchParams.set(hoe === 'speel' ? 'raw' : 'dl', hoe === 'bekijk' ? '0' : '1');
+  return u.href;
+}
+const transfer = url => new URL(url).pathname.startsWith('/t/');
+
+async function lees() {
+  const [deel, sig, rest] = location.hash.slice(1).split('.');
+  if (!deel || !sig || rest !== undefined) throw new Error('geen gegevens');
+  const r = await fetch('sleutel.txt', {cache: 'no-cache'});
+  if (!r.ok) throw new Error('geen sleutel');
+  const alg = {name: 'ECDSA', namedCurve: 'P-256'};
+  const sleutel = await crypto.subtle.importKey('raw', bytes((await r.text()).trim()), alg, false, ['verify']);
+  if (!await crypto.subtle.verify({name: 'ECDSA', hash: 'SHA-256'}, sleutel, bytes(sig), new TextEncoder().encode(deel))) throw new Error('handtekening klopt niet');
+  return JSON.parse(new TextDecoder().decode(bytes(deel)));
+}
+
+function knop(tekst, href, klas) {
+  const a = document.createElement('a');
+  a.className = 'knop ' + (klas || ''); a.textContent = tekst; a.href = href; a.rel = 'noopener noreferrer';
+  return a;
+}
+
+function speler(url, z, t) {
+  const audio = $('audio'), plek = $('plek'), svg = $('golf'), NS = 'http://www.w3.org/2000/svg';
+  const g = /^[0-9a-z]{144}$/.test(z.g) ? [...z.g].map(c => parseInt(c, 36) / 35) : null;
+  const staven = Array.from({length: g ? 144 : 1}, (_, i) => {
+    const r = document.createElementNS(NS, 'rect'), h = g ? Math.max(4, g[i] * 76) : 6;
+    r.setAttribute('x', i * 6); r.setAttribute('y', 40 - h / 2); r.setAttribute('height', h); r.setAttribute('width', g ? 3.5 : 864);
+    r.setAttribute('fill', '#8FAA94'); svg.append(r); return r;
+  });
+  const vol = document.createElementNS(NS, 'rect');
+  if (!g) { for (const [k, v] of Object.entries({x: 0, y: 37, height: 6, width: 0, fill: '#141414'})) vol.setAttribute(k, v); svg.append(vol); }
+  let duur = z.s || 0, sleept = false, wil = null;
+  const teken = () => {
+    const deel = duur ? (sleept ? plek.value / 1000 : audio.currentTime / duur) : 0;
+    if (g) staven.forEach((r, i) => r.setAttribute('fill', deel && i / 144 < deel ? '#141414' : '#8FAA94')); else vol.setAttribute('width', 864 * deel);
+    if (!sleept) plek.value = Math.round(deel * 1000);
+    $('nu').textContent = klok(deel * duur); $('duur').textContent = duur ? klok(duur) : '';
+    plek.setAttribute('aria-valuetext', klok(deel * duur));
+  };
+  const stand = () => { $('teken').setAttribute('d', audio.paused ? 'M6 3 L19 11 L6 19 Z' : 'M5 4h4v14H5z M13 4h4v14h-4z'); $('speel').setAttribute('aria-label', audio.paused ? t.speel : t.pauze); };
+  audio.src = url; plek.setAttribute('aria-label', t.plek);
+  $('speel').onclick = () => audio.paused ? audio.play().catch(() => {}) : audio.pause();
+  audio.onplay = audio.onpause = audio.onended = stand;
+  audio.onloadedmetadata = () => { if (isFinite(audio.duration)) duur = audio.duration; if (wil !== null) { audio.currentTime = wil * duur; wil = null; } teken(); };
+  audio.ontimeupdate = teken;
+  audio.onerror = () => { $('speler').hidden = true; $('speelfout').textContent = t.stil; $('speelfout').hidden = false; };
+  plek.oninput = () => { sleept = true; teken(); };
+  plek.onchange = () => { sleept = false; const d = plek.value / 1000; if (audio.readyState) audio.currentTime = d * duur; else { wil = d; audio.preload = 'metadata'; audio.load(); } };
+  stand(); teken(); $('speler').hidden = false;
+}
+
+function toon(z) {
+  const t = T[z.l] || T.nl;
+  document.documentElement.lang = z.l === 'en' ? 'en' : 'nl';
+  document.title = `${z.w} · Studio Fluit`;
+  $('wie').textContent = z.w;
+  $('wat').textContent = [z.t, datum(z.d, z.l)].filter(Boolean).join(', ');
+  const nu = new Date(), vandaag = [nu.getFullYear(), String(nu.getMonth() + 1).padStart(2, '0'), String(nu.getDate()).padStart(2, '0')].join('-');
+  if (z.e < vandaag) { $('melding').textContent = t.voorbij(datum(z.e, z.l)); $('melding').hidden = false; return; }
+  const b = z.b.map(([soort, naam, grootte, kanalen, url]) => ({soort, naam, grootte, kanalen, url, down: adres(url, 'down')}));
+  const mixen = b.filter(x => x.soort !== 'multi'), multi = b.filter(x => x.soort === 'multi');
+  if (mixen.length) {
+    $('mixkop').textContent = t.mix;
+    mixen.forEach((x, i) => {
+      const type = (x.naam.split('.').pop() || '').toUpperCase(), dubbel = mixen.filter(y => y.soort === x.soort).length > 1;
+      $('mixknoppen').append(knop([`${t.down} ${dubbel ? x.naam : type}`, groot(x.grootte, z.l)].filter(Boolean).join(', '), x.down, i ? '' : 'hoofd'));
+    });
+    $('mix').hidden = false;
+    const hoor = mixen.find(x => x.soort === 'mp3' && !transfer(x.url)) || mixen.find(x => /\.wav$/i.test(x.naam) && x.grootte < 5e8 && !transfer(x.url));
+    if (hoor) speler(adres(hoor.url, 'speel'), z, t);
+  }
+  for (const x of multi) {
+    const s = document.createElement('section'), links = document.createElement('div'), rechts = document.createElement('div');
+    s.className = 'multi'; rechts.className = 'knoppen';
+    const kop = document.createElement('h2'), wat = document.createElement('p'), tip = document.createElement('p');
+    kop.textContent = multi.length > 1 ? x.naam : 'multitracks';
+    wat.textContent = x.kanalen ? t.kan(x.kanalen) + (x.grootte ? t.samen + groot(x.grootte, z.l) : '') : groot(x.grootte, z.l);
+    const sec = x.grootte / 12.5e6 * 1.1;
+    tip.className = 'klein'; tip.textContent = t.tip(sec > 5400 ? t.uur(Math.round(sec / 3600)) : sec > 300 ? t.min(Math.round(sec / 300) * 5) : '');
+    links.append(kop, wat, tip);
+    if (transfer(x.url)) rechts.append(knop([t.open, groot(x.grootte, z.l)].filter(Boolean).join(', '), x.down));
+    else {
+      rechts.append(knop([t.alles, groot(x.grootte, z.l)].filter(Boolean).join(', '), x.down));
+      if (x.kanalen) rechts.append(knop(t.los, adres(x.url, 'bekijk'), 'licht'));
+    }
+    s.append(links, rechts); $('multis').append(s);
+  }
+  $('multis').hidden = !multi.length;
+  $('einde').textContent = t.tot(datum(z.e, z.l)); $('einde').hidden = false;
+}
+
+lees().then(toon).catch(() => {
+  const t = T[(navigator.language || 'nl').startsWith('nl') ? 'nl' : 'en'];
+  $('mix').hidden = $('multis').hidden = true;
+  $('melding').textContent = t.fout; $('melding').hidden = false;
+});
+addEventListener('hashchange', () => location.reload());
+}
+</script>
+</body>
+</html>

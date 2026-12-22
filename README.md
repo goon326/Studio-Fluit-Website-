@@ -7,3 +7,4 @@ De website van studiofluit.nl, gehost op Netlify. Netlify zet automatisch online
 - `bron/build.py`: bouwt `site/index.html`. Draai het in `bron/` met `python3 build.py`.
 - `bron/img/`: de foto's in zwart-mint duotoon.
 - `bron/fonts.css`: Jost 400/500/600 als base64.
+- `site/opnames/`: downloadpagina voor opnames. Bewaart niets: alles staat in de ondertekende link uit het boekhoudprogramma. Nodig bij het live zetten: `sleutel.txt` met de openbare sleutel uit het programma (Opnames versturen, "Sleutel voor de website").
