@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#ffffff"><meta name="robots" content="noindex,nofollow">
 <link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-180.png">
 <title>&#8203;</title>
-<!-- Gebouwd uit de app in de auto, firmware 1.58. Online app van de Elettra (bron: repo elettra-lader, map online/; gebouwd met online/build.py).
+<!-- Gebouwd uit de app in de auto, firmware 1.59. Online app van de Elettra (bron: repo elettra-lader, map online/; gebouwd met online/build.py).
      Stijl, logo's, streepjes en meter komen rechtstreeks uit de app in de auto (ElettraLader/web/index.html).
      Zonder vrijgave (geheime link) blijft de pagina wit. -->
 <script>
@@ -196,7 +196,7 @@ pre{margin:12px 0 0;padding:12px;background:#fff;border-radius:12px;font:12px/1.
 .card.main{padding:18px 18px 12px}
 .socRow{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
 .socLab{display:block;font-size:15px;font-weight:650;color:var(--mut);transition:color .4s}
-.socBig{display:flex;align-items:baseline;gap:3px;margin-top:1px}.socBig b{font-size:54px;line-height:.95;font-weight:750;letter-spacing:-.035em;font-variant-numeric:tabular-nums;transition:color .4s}.socBig span{font-size:22px;font-weight:600;color:var(--mut)}
+.socBig{display:flex;align-items:baseline;gap:3px;margin-top:1px}.socBig b{font-size:54px;line-height:.95;font-weight:750;letter-spacing:-.035em;font-variant-numeric:tabular-nums;transition:color .4s}.reason::first-letter{text-transform:uppercase}.socBig b .noSoc{font-size:26px;letter-spacing:-.01em;color:var(--fg)}.socBig span{font-size:22px;font-weight:600;color:var(--mut)}
 .eta{text-align:right;min-width:0}.eta small{display:block;font-size:14px;color:var(--mut)}.eta b{display:block;font-size:30px;line-height:1.05;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .eta em{display:block;font-style:normal;font-size:14px;color:var(--mut);margin-top:2px;white-space:nowrap}
 .smeter{display:block;width:100%;height:26px;margin:12px 0 2px}
@@ -291,6 +291,7 @@ var splT0=Date.now();function splashOff(){splP(14);var e=document.getElementById
     <div class="hide" id="tNowB"><small>Nu</small><b id="tNow">–</b><em class="vkm">Wh/km</em></div>
    </div>
   </div></div>
+  <p class="warnL hide" id="warnL"></p>
   <div class="ph"><span id="phase"></span><button class="info" data-i="mainInfo" aria-label="Uitleg" aria-expanded="false">i</button></div>
   <div class="infoTxt hide" id="mainInfo"><p class="note" id="etaNote"></p><p class="note">Netwaarden zijn berekend met 220 V en 90 % rendement, net als in de app in de auto. Dit is de stand die de auto op het prikbord zette; de tijd staat onderaan.</p></div>
  </div>
@@ -333,7 +334,7 @@ var splT0=Date.now();function splashOff(){splP(14);var e=document.getElementById
   <div class="infoTxt hide" id="profPick"><p class="note">Een profiel kiezen geldt bij het insteken; tijdens het laden wisselt hij meteen. Dat blijft op het prikbord klaarstaan tot de auto verbinding heeft.</p><p class="note">Starten, pauzeren en stoppen vervallen na 5 minuten als de auto in die tijd geen verbinding had. Pauze: de lader stopt, de paal blijft ingeschakeld (accuverwarming blijft werken). Stop: de sessie eindigt en start niet vanzelf opnieuw.</p></div>
  </div>
  <i id="sesLow" class="hide"></i>
- <footer class="foot"><svg class="fiat" role="img" aria-label="Fiat"><use href="#lgF"/></svg><b>Fiat Panda Elettra 1992</b>Online app · 1.58<span id="foot"></span></footer>
+ <footer class="foot"><svg class="fiat" role="img" aria-label="Fiat"><use href="#lgF"/></svg><b>Fiat Panda Elettra 1992</b>Online app · 1.59<span id="foot"></span></footer>
 </section>
 <section id="kaart" class="hide">
  <header><div class="hero"><svg class="cf" aria-hidden="true"></svg><b class="wm" role="img" aria-label="elettra"><svg class="lgE" aria-hidden="true"><use href="#lgE"/></svg></b></div>
@@ -368,7 +369,7 @@ var splT0=Date.now();function splashOff(){splP(14);var e=document.getElementById
   <div class="tiles"><div><small>Prikbord</small><b id="sBrk">–</b></div><div><small>Auto</small><b id="sCar">–</b></div><div><small>Laatste stand</small><b id="sAt">–</b></div></div>
   <p class="note" style="margin-top:12px">De app werkt ook zonder verbinding, met de laatst bekende stand. Opdrachten blijven klaarstaan tot de auto verbinding heeft.</p>
  </div>
- <footer class="foot"><svg class="fiat" role="img" aria-label="Fiat"><use href="#lgF"/></svg><b>Fiat Panda Elettra 1992</b>Online app · 1.58</footer>
+ <footer class="foot"><svg class="fiat" role="img" aria-label="Fiat"><use href="#lgF"/></svg><b>Fiat Panda Elettra 1992</b>Online app · 1.59</footer>
 </section>
 </main>
 <nav><button class="on" data-t="st"><svg viewBox="0 0 24 24"><path d="M13.2 3 5.5 13.6h5.8L10.4 21l8.1-10.8h-6z"/></svg>Laden</button><button data-t="kaart"><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>Kaart</button><button data-t="set"><svg viewBox="0 0 24 24"><path d="M4 7h9m5 0h2M4 17h2m5 0h9"/><circle cx="15.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/></svg>Instellingen</button></nav>
@@ -428,6 +429,8 @@ function cutShow(why,st,tp,soc){const r=$('reason');if(!r||!(st==4||st==5)||!/CP
  const bms=/BMS stopte|BMS opende|door de BMS/.test(why),full=/vasthouden/.test(why)||(soc!=null&&soc>=95),lik=/waarschijnlijk BMS/.test(why)||(soc!=null&&soc>=90&&tp!=null&&tp>=10);let k='warn',t,ic='cut';
  if(bms||(full&&(tp==null||tp>=10))){k='ok';t='BMS · cel vol';ic='bat'}else if(lik){k='ok';t='Waarschijnlijk BMS';ic='bat'}else if(tp!=null&&tp<=5){t=`Te koud · ${f(tp,0)} °C`;ic='snow'}else t='BMS of temp'+(tp!=null?` · ${f(tp,0)} °C`:'');
  r.innerHTML=`<button class="cut ${k}" onclick="this.nextElementSibling.classList.toggle('hide')">${sIc(ic,'x')}${t}</button><span class="cutD hide" style="display:block">${esc(why.replace(/\s*\([\d.,]+ Ah, [\d.,]+ kWh\)/,''))}${lik&&!bms?' Het kan ook de paal zijn. Was het de BMS, dan laadt hij pas weer na contact even aan en uit.':''}</span>`;return true}
+function acOffTxt(st){return st==4||st==5?'Geen 230 V: de 12 V-accu laadt nu niet, ook al zit de kabel erin.':''}
+function socNone(){$('socLab').textContent='Accustand onbekend';$('socLab').style.color=$('sBig').style.color='';$('sBig').innerHTML='<span class="noSoc">Eerst vol laden</span>';$('sUnit').textContent=''}
 let LW=[];function liveWh(on,km,kwh){const t=Date.now();if(!on||km==null||kwh==null){LW=[];return null}
  if(LW.length&&km<LW[LW.length-1][1]-0.05)LW=[];LW.push([t,km,kwh]);while(LW.length>2&&(t-LW[0][0]>300000||km-LW[1][1]>=1))LW.shift();
  const a=LW[0],dk=km-a[1];return dk>=0.3?(kwh-a[2])*1000/dk:null}
@@ -591,7 +594,7 @@ const ELNET=window.ELNET={fetch:rpcFetch,tab:'st',hold(ms){holdTo=Date.now()+ms}
 $('bFull').onclick=()=>{fullOff=false;fullRetry=0;$('bFull').classList.add('hide');render()};
 function saSet(){const d=frame&&frame.contentDocument;if(!d||!d.documentElement)return;const c=getComputedStyle($('sa'));for(const k of ['top','right','bottom','left'])d.documentElement.style.setProperty('--sa-'+k,c['padding-'+k])}
 addEventListener('resize',()=>setTimeout(saSet,60));
-function fullOpen(){if(frame)return;rpcOk=Date.now();rpcBad=0;ELNET.tab={st:'st',kaart:'map',set:'st'}[curTab]||'st';frame=document.createElement('iframe');frame.id='full';frame.title='Elettra';frame.src='vol.html?v=1.58';frame.onload=saSet;document.body.appendChild(frame);
+function fullOpen(){if(frame)return;rpcOk=Date.now();rpcBad=0;ELNET.tab={st:'st',kaart:'map',set:'st'}[curTab]||'st';frame=document.createElement('iframe');frame.id='full';frame.title='Elettra';frame.src='vol.html?v=1.59';frame.onload=saSet;document.body.appendChild(frame);
  frameTm=setTimeout(()=>{if(!FULL){fullDrop();fullRetry=Date.now()+60000;splDone()}},20000)}
 function fullDrop(){clearTimeout(frameTm);if(frame)frame.remove();frame=null;for(const w of rpcW.values())clearTimeout(w.tm);rpcW.clear()}
 function fullLeave(){const was=FULL;fullDrop();FULL=false;document.documentElement.classList.remove('full');if(was){const t={st:'st',map:'kaart',set:'st',tel:'st',log:'st'}[ELNET.tab]||'st';if(!fullOff&&t!=curTab)showTab(t);drawConfetti();drawMeter(true);live();render()}}
@@ -626,7 +629,7 @@ function render(){
  else{
   const c=s.chg||{},waiting=!!(s.pw||s.tw),charging=s.st===2&&!waiting,v=s.vic&&s.vic.ok?s.vic:null,soc=v&&v.soc>=0?v.soc:null,held=chgHold(charging&&!old,c.a||0,c.on&&!old),meterOn=charging||!!held;   // v1.57
   $('state').textContent=s.sn||'–';$('state').className='state '+(waiting?'warn':STATE_COL[s.st]||'mut')+(s.st==1&&!waiting?' hide':'');   // v1.52: zonder kabel geen titel
-  if(!cutShow(s.why,s.st,s.tp!=null?s.tp:null,v?v.soc:null))$('reason').textContent=(s.why||'').replace(/\s*\([\d.,]+ Ah, [\d.,]+ kWh\)/,'');
+  if(!cutShow(s.why,s.st,s.tp!=null?s.tp:null,v?v.soc:null))$('reason').textContent=(s.why||'').replace(/\s*\([\d.,]+ Ah, [\d.,]+ kWh\)/,'').replace(/^Geen 230 V: /,'');
   // lampjes
   const L=s.lv,al=[];if(!c.on)al.push('Lader reageert niet');if(s.vic&&!v)al.push('Accumeter geeft geen meting');   // v1.52: statusregel zoals in de auto
   ctlPlace(c.on&&(c.cc==2||s.st==2||s.st==3));   // v1.50: s.st (online heet het zo)
@@ -634,18 +637,19 @@ function render(){
   statusRow({plug:c.on&&c.cc==2?{a:c.cpA>=1?c.cpA:0}:null,conn:s.via=='4g'?{k:'g4',b:s.md?sig4g(s.md):0,t:'Via 4G'}:{k:'wifi',b:wb,t:'Via wifi'},
    gps:s.gs!=null&&s.gs>=0?sigGps(s.gs):null,lv:L?{v:L.v,cls:(L.lvl==2?'bad':L.lvl==1?'warn':'')+(L.chg?' pulse':''),t:'12 V-accu '+f(L.v,2)+' V'}:null,tp:s.tp!=null?s.tp:null,al});
   // SOC, meter en eindtijd
-  const E=eta(s);$('socBlk').classList.toggle('hide',soc==null&&!E);
-  if(soc!=null){const col=charging&&soc<99.95?CHG_COL:socColor(soc);$('socLab').textContent='SOC accu';$('sBig').textContent=f(soc,soc>=99.95?0:1);$('sUnit').textContent='%';$('socLab').style.color=$('sBig').style.color=charging&&soc<99.95?col:socTxt(soc);meterVal={p:soc,col,run:charging&&!old}}else meterVal=null;
+  const E=eta(s);const noSoc=!!v&&soc==null;$('socBlk').classList.toggle('hide',soc==null&&!noSoc);   // v1.59
+  if(soc!=null){const col=charging&&soc<99.95?CHG_COL:socColor(soc);$('socLab').textContent='SOC accu';$('sBig').textContent=f(soc,soc>=99.95?0:1);$('sUnit').textContent='%';$('socLab').style.color=$('sBig').style.color=charging&&soc<99.95?col:socTxt(soc);meterVal={p:soc,col,run:charging&&!old}}else{meterVal=null;if(noSoc)socNone()}
+  {const w=c.on&&c.cc==2&&c.ac===0&&!old?acOffTxt(s.st):'';$('warnL').textContent=w;$('warnL').classList.toggle('hide',!w)}   // v1.59
   if(!limDrag){LIM=s.lim||100;$('lim').value=pend.limit&&!pend.limit.done?pend.limit.m.p:LIM;$('limL').textContent=limText(+$('lim').value)}
   $('limBox').classList.toggle('hide',!((c.on&&c.cc==2)||(s.st>=2&&s.st<=4)));drawMeter();
   const rng=!charging&&soc!=null;$('etaBlk').classList.toggle('hide',!E&&!rng);
   if(rng&&!E){const g=s.rng;$('etaLab').textContent='Actieradius';$('etaT').textContent='± '+(g?Math.round(g.km):Math.round(soc))+' km';$('etaR').textContent=g?`${Math.round(g.lo)}–${Math.round(g.hi)} km`:'';homeLine(s)}   // v1.52: naar huis weer onder de actieradius   // v1.49: tot leeg, geen reserve   // v1.48: tot 10 % reserve groot, tot leeg klein
   else if(E){$('etaH').classList.add('hide');if(E.full){$('etaLab').textContent='Balanceert';$('etaT').textContent=s.hold?hms(s.hold):'vol';$('etaR').textContent='accu is vol'}
    else{const r=new Date(Math.round((carT+E.s*1000)/300000)*300000),tom=r.getDate()!=new Date().getDate();$('etaLab').textContent=E.s<90?'Bijna':tom?'Morgen '+(E.lim?E.lim+' % om':'vol om'):(E.lim?E.lim+' % om':'Vol om');$('etaT').textContent=E.s<90?(E.lim?'op '+E.lim+' %':'vol'):'± '+clock(r);$('etaR').textContent=E.s<90?'':'nog '+hm(E.s)}}
-  $('etaNote').textContent=E?E.why:charging?'Een eindtijd volgt zodra de Victron een SOC meldt.':rng?(s.rng?`Actieradius tot de accu leeg is (0 %), marge ${Math.round(s.rng.lo)}–${Math.round(s.rng.hi)} km. Verbruik ${f(s.rng.wh,0)} Wh/km: ${s.rng.n>=3&&s.rng.rkm>=20?'uit je laatste '+s.rng.n+' ritten met gps':'nog deels het startverbruik van 160 Wh/km, want er zijn pas '+(s.rng.n||0)+' ritten met gps ('+f(s.rng.rkm||0,0)+' km)'}${s.rng.live?'; de laatste '+f(s.rng.rck||0,0)+' km (rit van nu en ritten van de laatste 3 uur) tellen zwaar mee':''}${s.rng.w10?', en vooral de laatste 10 km van je rit ('+f(s.rng.w10,0)+' Wh/km)':''}. Onder 10 °C rekent hij meer verbruik. Hoeveel kWh er in een procent zit, komt uit je laatste ritten. Leeg = 0 % op de accumeter: 160 Ah bruikbaar van het pakket van 200 Ah; onder 0 % zit nog een buffer.`:'Actieradius: grove schatting uit de SOC. Koud weer, snelweg en heuvels kosten meer.'):'';
+  $('etaNote').textContent=E?E.why:charging?'Een eindtijd volgt zodra de Victron een accustand meldt.':rng?(s.rng?`Actieradius tot de accu leeg is (0 %), marge ${Math.round(s.rng.lo)}–${Math.round(s.rng.hi)} km. Verbruik ${f(s.rng.wh,0)} Wh/km: ${s.rng.n>=3&&s.rng.rkm>=20?'uit je laatste '+s.rng.n+' ritten met gps':'nog deels het startverbruik van 160 Wh/km, want er zijn pas '+(s.rng.n||0)+' ritten met gps ('+f(s.rng.rkm||0,0)+' km)'}${s.rng.live?'; de laatste '+f(s.rng.rck||0,0)+' km (rit van nu en ritten van de laatste 3 uur) tellen zwaar mee':''}${s.rng.w10?', en vooral de laatste 10 km van je rit ('+f(s.rng.w10,0)+' Wh/km)':''}. Onder 10 °C rekent hij meer verbruik. Hoeveel kWh er in een procent zit, komt uit je laatste ritten. Leeg = 0 % op de accumeter: 160 Ah bruikbaar van het pakket van 200 Ah; onder 0 % zit nog een buffer.`:'Actieradius: grove schatting uit de SOC. Koud weer, snelweg en heuvels kosten meer.'):'';
   // lader
   const kw=c.v*c.a/1000,live=c.on&&c.a>0.2,acKw=live?kw/EFF:0;let acA=acKw*1000/ACV;if(c.cpA>0&&acA>c.cpA)acA=c.cpA;
-  $('a').textContent=f(c.a,1);$('kw').textContent=f(kw,2);$('v').textContent=f(c.v,1);$('na').textContent='≈ '+f(acA,1);$('nkw').textContent='≈ '+f(acKw,2);$('nv').textContent='≈ '+ACV;
+  $('a').textContent=f(c.a,1);$('kw').textContent=f(kw,2);$('v').textContent=f(c.ac===0?(v?v.v:null):c.v,1);$('na').textContent='≈ '+f(acA,1);$('nkw').textContent='≈ '+f(acKw,2);$('nv').textContent=c.ac===0?'0':'≈ '+ACV;
   const paal=c.on&&c.cpA>=1;$('paal').classList.toggle('hide',!paal);if(paal){$('pA').textContent='≈ '+f(acA,1);$('pMax').textContent=f(c.cpA,1);$('pBar').style.width=Math.min(100,acA/c.cpA*100)+'%'}
   // accumeter: niet aan het laden bovenaan, lader eronder (zoals in de auto)
   const vb=$('vicBlk'),cb=$('chgBlk');vb.classList.toggle('hide',!s.vic);

@@ -196,7 +196,7 @@ pre{margin:12px 0 0;padding:12px;background:#fff;border-radius:12px;font:12px/1.
 .card.main{padding:18px 18px 12px}
 .socRow{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
 .socLab{display:block;font-size:15px;font-weight:650;color:var(--mut);transition:color .4s}
-.socBig{display:flex;align-items:baseline;gap:3px;margin-top:1px}.socBig b{font-size:54px;line-height:.95;font-weight:750;letter-spacing:-.035em;font-variant-numeric:tabular-nums;transition:color .4s}.socBig span{font-size:22px;font-weight:600;color:var(--mut)}
+.socBig{display:flex;align-items:baseline;gap:3px;margin-top:1px}.socBig b{font-size:54px;line-height:.95;font-weight:750;letter-spacing:-.035em;font-variant-numeric:tabular-nums;transition:color .4s}.reason::first-letter{text-transform:uppercase}.socBig b .noSoc{font-size:26px;letter-spacing:-.01em;color:var(--fg)}.socBig span{font-size:22px;font-weight:600;color:var(--mut)}
 .eta{text-align:right;min-width:0}.eta small{display:block;font-size:14px;color:var(--mut)}.eta b{display:block;font-size:30px;line-height:1.05;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .eta em{display:block;font-style:normal;font-size:14px;color:var(--mut);margin-top:2px;white-space:nowrap}
 .smeter{display:block;width:100%;height:26px;margin:12px 0 2px}
@@ -703,17 +703,18 @@ const NA='<span class="mut">lader meldt niets</span>';function yn(b,good){return
 const ONL=!!window.ELNET;let FW0='';splP(7);
 function fwNew(v){if(!v)return false;if(!ONL)return PAGE_FW.indexOf('__')<0&&v!=PAGE_FW;if(!FW0)FW0=v;return v!=FW0}
 async function poll(){try{const r=await fetch('/api/status');ST=await r.json();splashOff();darkApply(ST);$('conn').textContent=ONL?'via wifi':ST.via=='ap'||!ST.staName?'via de hotspot':'via wifi '+(ST.staName||'');render()}catch(e){$('conn').textContent='Geen verbinding met de auto'}}
-const PAGE_FW='1.58';   // v1.20: door tools_make_ui.py ingevuld met de firmwareversie
+const PAGE_FW='1.59';   // v1.20: door tools_make_ui.py ingevuld met de firmwareversie
 function render(){const s=ST,c=s.chg;if(fwNew(s.fw)){let t=0;try{t=+sessionStorage.getItem('fwReload')||0}catch(e){}if(Date.now()-t>60000){try{sessionStorage.setItem('fwReload',Date.now())}catch(e){}location.reload();return}}{const fw=$('flashWarn'),bad=s.flash&&!s.flash.ok;fw.classList.toggle('hide',!bad);$('fwSum').textContent=s.fw?'versie '+s.fw:'';if(bad&&!fw.dataset.op){fw.dataset.op=1;$('fwCard').open=true}if(bad)fw.textContent=`Het bord is geflasht met ${s.flash.mb} MB flash en ${Math.round(s.flash.app/1024)} MB programmaruimte. Zet bij de volgende upload via USB in Arduino: Tools, Flash Size 16MB en Partition Scheme "16M Flash (3MB APP/9.9MB FATFS)".`}$('state').textContent=s.stateName;$('state').className='state '+((s.pw||s.tw)?'warn':STATE_COL[s.state])+(s.state==1&&!s.pw&&!s.tw?' hide':'');   // v1.52: zonder kabel geen titel
- if(!cutShow(s.reason,s.state,s.sens&&s.sens.tmin!=null?s.sens.tmin:null,s.vic&&s.vic.ok?s.vic.soc:null))$('reason').textContent=/^Lader online$|^Geen berichten van lader$|^Stekker eruit/.test(s.reason||'')?'':(s.reason||'').replace(/\s*\([\d.,]+ Ah, [\d.,]+ kWh\)/,'');   // v1.25: Ah/kWh staan onderin bij de sessie   // v1.25: zegt weinig
- $('v').textContent=f(c.v,1);$('a').textContent=f(c.a,1);$('kw').textContent=f(c.kw,2);$('ah').textContent=f(s.ah,1);$('kwh').textContent=f(s.kwh,2);
+ if(!cutShow(s.reason,s.state,s.sens&&s.sens.tmin!=null?s.sens.tmin:null,s.vic&&s.vic.ok?s.vic.soc:null))$('reason').textContent=/^Lader online$|^Geen berichten van lader$|^Stekker eruit/.test(s.reason||'')?'':(s.reason||'').replace(/\s*\([\d.,]+ Ah, [\d.,]+ kWh\)/,'').replace(/^Geen 230 V: /,'');   // v1.25: Ah/kWh staan onderin bij de sessie   // v1.25: zegt weinig
+ const noAc=c.online&&c.cc==2&&c.input==3;   // v1.59: zonder 230 V meldt de lader 0,0 V: dat zegt niets over de accu
+ $('v').textContent=f(noAc?(s.vic&&s.vic.ok?s.vic.v:null):c.v,1);$('a').textContent=f(c.a,1);$('kw').textContent=f(c.kw,2);$('ah').textContent=f(s.ah,1);$('kwh').textContent=f(s.kwh,2);
  $('dur').textContent=hms(s.sessionS);$('prof').textContent=s.profileName;
  // netkant: de lader meldt geen netspanning of netstroom, dus berekenen uit wat hij aan de accu levert
  const pz=s.sens&&s.sens.pz&&s.sens.pz.ok?s.sens.pz:null;   // v1.31: netmeter: gemeten in plaats van berekend
  const eff=s.eff||0.90,acV=pz?pz.v:(s.acV||220),live=c.online&&c.a>0.2,acKw=pz?pz.w/1000:live?c.kw/eff:0,paal=c.online&&c.cpOk&&c.cpA>=1,gap=!paal&&s.cpGap&&s.cpMem>0;
  // v1.21: de lader trekt nooit meer dan de paal toestaat; een berekende waarde erboven is een rekenfout (netspanning/rendement)
  let acA=pz?pz.a:acKw*1000/acV;const lim=paal?c.cpA:(gap?s.cpMem:0);if(!pz&&lim>0&&acA>lim)acA=lim;const ap=pz?'':'≈ ';
- $('nv').textContent=ap+f(acV,0);$('na').textContent=ap+f(acA,1);$('nkw').textContent=ap+f(acKw,2);
+ $('nv').textContent=noAc?'0':ap+f(acV,0);$('na').textContent=ap+f(acA,1);$('nkw').textContent=ap+f(acKw,2);
  $('paal').classList.toggle('hide',!(paal||gap));if(paal||gap){$('pA').textContent=ap+f(acA,1);$('pMax').textContent=f(lim,1);$('pBar').style.width=Math.min(100,acA/lim*100)+'%'}
  $('paalGap').classList.toggle('hide',!gap);if(gap)$('paalGap').textContent=`De paal geeft nu geen CP-signaal, maar wel stroom (sommige palen doen dat als de auto weinig vraagt). De regeling houdt de laatst geziene ${f(s.cpMem,1)} A aan.`;
  $('netNote').textContent=pz?`Netwaarden gemeten door de netmeter (PZEM-016): ${f(pz.v,1)} V, ${f(pz.a,2)} A, ${f(pz.w,0)} W, ${f(pz.hz,1)} Hz, arbeidsfactor ${f(pz.pf,2)}. Dat is lader en accuverwarming samen.`+(live&&pz.w>50&&!(s.sens&&s.sens.lint)?` Rendement lader nu ongeveer ${Math.round(Math.min(100,c.kw*1000/pz.w*100))} %${s.sens&&s.sens.lint===false?'':' (als de verwarming uit staat)'}.`:''):`Netwaarden zijn berekend met ${f(acV,0)} V (${s.acVm?'geschat voor deze paal':'aangenomen'}) en ${Math.round(eff*100)} % rendement; aan te passen bij Instellingen. De netstroom komt nooit boven de paalstroom uit. De lader meldt alleen of de netspanning in orde is: ${c.online?INP[c.input]:'nu onbekend'}.`;
@@ -729,13 +730,12 @@ function render(){const s=ST,c=s.chg;if(fwNew(s.fw)){let t=0;try{t=+sessionStora
  // SOC en verwachte eindtijd bovenaan
  const E=eta(s),waiting=!!(s.pw||s.tw),charging=s.state==2&&!waiting,held=chgHold(charging,c.a,c.online),meterOn=charging||!!held;   // v1.57
  {const g=s.rng,h=$('mapHm');if(h){const on=g&&g.home!=null&&!(s.home);h.classList.toggle('hide',!on);if(on)h.innerHTML=`<b>Naar huis ${f(g.home,0)} km</b> · actieradius ± ${Math.round(g.km)} km${homeTxt(g)}`}}   // v1.51   // v1.22: wachten op paal/temperatuur telt niet als laden
- $('socBlk').classList.toggle('hide',soc==null&&!E);
+ const noSoc=soc==null&&vok;$('socBlk').classList.toggle('hide',soc==null&&!noSoc);   // v1.59: accumeter meet wel, maar weet de accustand niet
  if(soc!=null){$('socLab').textContent='SOC accu';$('sBig').textContent=f(soc,soc>=99.95?0:1);$('sUnit').textContent='%';
   const col=charging&&soc<99.95?CHG_COL:socColor(soc);   // v1.22: op 100 % groen, ook tijdens laden (de streepjes blijven bewegen)
  const low=!charging&&soc<5;$('sBig').classList.toggle('lowb',low);   // v1.51: onder 5 % knippert het getal en het lege deel
  $('socLab').style.color=$('sBig').style.color=low?'var(--bad)':charging&&soc<99.95?col:socTxt(soc);meterVal={p:soc,col:low?'#e5484d':col,run:charging,low}}
- else if(E){const p=E.full?100:Math.round(100*s.sessionS/(s.sessionS+E.s));$('socLab').textContent='Voortgang';$('socLab').style.color=$('sBig').style.color='';$('sBig').textContent=p;$('sUnit').textContent='%';meterVal={p,col:E.full?socColor(100):CHG_COL,run:true}}
- else meterVal=null;
+ else{meterVal=null;if(noSoc)socNone()}
  if(soc==null)$('sBig').classList.remove('lowb');
  limRender(s);drawMeter();
  const rng=!charging&&soc!=null;$('etaBlk').classList.toggle('hide',!E&&!rng);
@@ -743,7 +743,7 @@ function render(){const s=ST,c=s.chg;if(fwNew(s.fw)){let t=0;try{t=+sessionStora
  else if(E){$('etaH').classList.add('hide');const t=Date.now()+E.s*1000,r=new Date(Math.round(t/300000)*300000),tom=r.getDate()!=new Date().getDate();
   if(E.full){$('etaLab').textContent=s.balOn?'Balanceert, hooguit':'Balanceert nog';$('etaT').textContent=hms(E.bal);$('etaR').textContent='accu is vol'}
   else{$('etaLab').textContent=E.s<90?'Bijna':tom?'Morgen '+(E.lim?E.lim+' % om':'vol om'):(E.lim?E.lim+' % om':'Vol om');$('etaT').textContent=E.s<90?(E.lim?'op '+E.lim+' %':'vol'):(E.ca?'± ':'')+clock(r);$('etaR').textContent=E.s<90?'':'nog '+hm(E.s)}}
- $('etaNote').textContent=E?E.why:charging?'Een eindtijd volgt zodra er genoeg bekend is (SOC van de Victron, of de afbouw is begonnen).':rng?(s.rng?`Actieradius tot de accu leeg is (0 %), marge ${Math.round(s.rng.lo)}–${Math.round(s.rng.hi)} km. Verbruik ${f(s.rng.wh,0)} Wh/km: ${s.rng.n>=3&&s.rng.rkm>=20?'uit je laatste '+s.rng.n+' ritten met gps':'nog deels het startverbruik van 160 Wh/km, want er zijn pas '+(s.rng.n||0)+' ritten met gps ('+f(s.rng.rkm||0,0)+' km)'}${s.rng.live?'; de laatste '+f(s.rng.rck||0,0)+' km (rit van nu en ritten van de laatste 3 uur) tellen zwaar mee':''}${s.rng.w10?', en vooral de laatste 10 km van je rit ('+f(s.rng.w10,0)+' Wh/km)':''}. Onder 10 °C rekent hij meer verbruik. Hoeveel kWh er in een procent zit, komt uit je laatste ritten. Leeg = 0 % op de accumeter: 160 Ah bruikbaar van het pakket van 200 Ah; onder 0 % zit nog een buffer.`:'Actieradius: grove schatting uit de SOC. Koud weer, snelweg en heuvels kosten meer.'):'';
+ $('etaNote').textContent=E?E.why:charging?'Een eindtijd volgt zodra er genoeg bekend is (accustand van de Victron).':rng?(s.rng?`Actieradius tot de accu leeg is (0 %), marge ${Math.round(s.rng.lo)}–${Math.round(s.rng.hi)} km. Verbruik ${f(s.rng.wh,0)} Wh/km: ${s.rng.n>=3&&s.rng.rkm>=20?'uit je laatste '+s.rng.n+' ritten met gps':'nog deels het startverbruik van 160 Wh/km, want er zijn pas '+(s.rng.n||0)+' ritten met gps ('+f(s.rng.rkm||0,0)+' km)'}${s.rng.live?'; de laatste '+f(s.rng.rck||0,0)+' km (rit van nu en ritten van de laatste 3 uur) tellen zwaar mee':''}${s.rng.w10?', en vooral de laatste 10 km van je rit ('+f(s.rng.w10,0)+' Wh/km)':''}. Onder 10 °C rekent hij meer verbruik. Hoeveel kWh er in een procent zit, komt uit je laatste ritten. Leeg = 0 % op de accumeter: 160 Ah bruikbaar van het pakket van 200 Ah; onder 0 % zit nog een buffer.`:'Actieradius: grove schatting uit de SOC. Koud weer, snelweg en heuvels kosten meer.'):'';
  // v1.16: niet aan het laden -> accumeter bovenaan, lader eronder
  const vb=$('vicBlk'),cb=$('chgBlk'),top=!meterOn&&vc?vb:cb,bot=top==vb?cb:vb;vb.classList.toggle('hide',!vc);
  if(top.parentNode!=$('slotA')){$('slotA').appendChild(top);$('slotB').appendChild(bot)}
@@ -753,7 +753,7 @@ function render(){const s=ST,c=s.chg;if(fwNew(s.fw)){let t=0;try{t=+sessionStora
  $('phase').textContent=held?held:charging&&!s.vwait?(s.useSoc?`Opslag: laden tot ${s.socTarget} %${s.socLive?'':' (geteld in Ah)'}`:['Laden op vaste stroom','Afbouw','',''][s.phase]||(s.holdMin>0?(s.balOn&&s.balStableS>0?`Vol, balanceren: stroom ${Math.floor(s.balStableS/60)} van 20 min stabiel`:`Vol, balanceren nog ${hm(s.holdLeftS)}${s.holdCap?`, hooguit ${f(s.holdA,1)} A`:''}`):'Eindspanning, stroom zakt'))+(s.useSoc?'':', profiel '+s.profileName):s.profileName&&s.state>=2&&s.state<=4?'Profiel '+s.profileName:'';
  {const ph=$('phase'),row=ph.parentNode,emp=!ph.textContent.trim();row.classList.toggle('hide',emp);$('etaI').classList.toggle('hide',!emp)}   // v1.50: één i: zonder laden zit de uitleg bij de actieradius
  const ht=$('homeT');ht.innerHTML=s.counting?'+'+f(s.homeSessKwh,2)+' <small>kWh</small>':s.home?'thuis':'niet thuis';ht.className=s.counting?'ok':s.home?'':'mut';
- const warn=s.vwait&&!c.online?'Even geen bericht van de lader; het laden gaat vanzelf verder.':s.vwait?`Laadt niet: de gemeten accuspanning (${f(c.v,1)} V) valt buiten 72–111 V. Controleer of de accu aan de lader hangt en de bytevolgorde bij Instellingen, CAN.`:s.can.listen?'Alleen uitlezen staat aan: er gaan geen commando\'s naar de lader.':'';
+ const warn=noAc?acOffTxt(s.state):s.vwait&&!c.online?'Even geen bericht van de lader; het laden gaat vanzelf verder.':s.vwait?`Laadt niet: de gemeten accuspanning (${f(c.v,1)} V) valt buiten 72–111 V. Controleer of de accu aan de lader hangt en de bytevolgorde bij Instellingen, CAN.`:s.can.listen?'Alleen uitlezen staat aan: er gaan geen commando\'s naar de lader.':'';
  $('warnL').textContent=warn;$('warnL').classList.toggle('hide',!warn);
  $('tgt').textContent=(s.useSoc&&charging?(s.socLive?`Opslag stopt zodra de Victron ${s.socTarget} % meet. `:s.targetAh>0?`Opslag: geen Victron-waarde, dus hij telt: stopt na ${f(s.targetAh,1)} Ah bijladen (nu ${f(s.ah,1)} Ah). `:''):'')+(charging&&!s.vwait?['Laden op vaste stroom. ','Afbouw: de stroom neemt geleidelijk af naarmate de spanning stijgt. ',(s.holdMin>0&&s.phase==2?`Eindspanning bereikt: vasthouden om te balanceren, nog ${hm(s.holdLeftS)}${s.holdCap?`, met hooguit ${f(s.holdA,1)} A zodat de BMS-bordjes het bijhouden`:''}. De stroom mag naar 0 zakken. `:'Eindspanning bereikt (CV): de stroom zakt vanzelf. ')][s.phase]||'':'');
  const i=s.in;$('plFw').textContent=s.fw||'–';$('fwNow').textContent=`Nu: versie ${s.fw||'?'}${s.uptime!=null?', draait '+hm(s.uptime):''}.`;$('bPause').textContent=s.state==3?'Hervat':'Pauze';$('bStop').disabled=s.state==7||s.state==0;
@@ -803,7 +803,9 @@ function drawMeter(force){const g=$('sMeter');g.classList.toggle('hide',!meterVa
 // v1.18: de vasthoudtijd voor het balanceren telt niet mee; die staat apart in de toelichting.
 // Uit de logboeken: na de vaste stroom duurt het stuk tot de eindspanning ongeveer een half uur (en ongeveer 6 Ah).
 const END_S=1800,END_AH=6;
-function eta(s){if(!S||s.state!=2||s.vwait||s.pw||s.tw)return null;const c=s.chg,p=S.profiles[s.profile];if(!p||!c.online)return null;
+// v1.59: geen accustand = geen eindtijd en geen voortgang (22 dec: "nog 20 min" terwijl het nog anderhalf uur duurde)
+function socNone(){$('socLab').textContent='Accustand onbekend';$('socLab').style.color=$('sBig').style.color='';$('sBig').innerHTML='<span class="noSoc">Eerst vol laden</span>';$('sUnit').textContent=''}
+function eta(s){if(!S||s.state!=2||s.vwait||s.pw||s.tw)return null;if(s.phase!=2&&!(s.vic&&s.vic.ok&&s.vic.soc>=0))return null;const c=s.chg,p=S.profiles[s.profile];if(!p||!c.online)return null;
  const vc=s.vic,soc=vc&&vc.ok&&vc.soc>=0?vc.soc:null,cap=s.capAh||S.capacityAh||160,L=s.lim>0&&s.lim<100&&soc!=null?s.lim:0;   // v1.37: laadgrens
  let I=vc&&vc.ok&&vc.a>0.5?vc.a:c.a;   // v1.36: de Victron meet wat er echt in de accu gaat (lader 7 A, Victron 5,4 A in de afbouw)
  if(s.phase==0&&GC&&GC.P&&GC.P.length>=4){const l=GC.P.slice(-10).map(x=>x.a).filter(x=>x!=null&&x>1);   // v1.33: was H (bestaat niet meer sinds 1.30) → fout, geen eindtijd
@@ -1525,6 +1527,8 @@ function statusRow(o){let h='';
  $('lamps').innerHTML=h;$('lamps').style.columnGap=o.plug?'12px':'';const a=$('salert');if(a){a.classList.toggle('hide',!o.al.length);a.innerHTML=o.al.map(x=>`<span>${esc(x)}</span>`).join('')}}
 // v1.52: waarom stopte het laden? De ESP ziet BMS en temperatuurprint niet apart; met de accutemperatuur en hoe vol hij is
 // een korte gok: warm en vol = BMS (cel vol), koud = temperatuurprint. Tik = de volledige tekst.
+// v1.59: na Klaar (of beveiliging) geen 230 V meer: dan staat de DC-DC uit
+function acOffTxt(st){return st==4||st==5?'Geen 230 V: de 12 V-accu laadt nu niet, ook al zit de kabel erin.':''}
 function cutShow(why,st,tp,soc){const r=$('reason');if(!r||!(st==4||st==5)||!/CP-lijn geopend|BMS of temperatuurprint|temperatuurprint of contact|BMS stopte|BMS opende|door de BMS/.test(why||''))return false;
  const bms=/BMS stopte|BMS opende|door de BMS/.test(why),full=/vasthouden/.test(why)||(soc!=null&&soc>=95),lik=/waarschijnlijk BMS/.test(why)||(soc!=null&&soc>=90&&tp!=null&&tp>=10);let k='warn',t,ic='cut';
  if(bms||(full&&(tp==null||tp>=10))){k='ok';t='BMS · cel vol';ic='bat'}else if(lik){k='ok';t='Waarschijnlijk BMS';ic='bat'}else if(tp!=null&&tp<=5){t=`Te koud · ${f(tp,0)} °C`;ic='snow'}else t='BMS of temp'+(tp!=null?` · ${f(tp,0)} °C`:'');
