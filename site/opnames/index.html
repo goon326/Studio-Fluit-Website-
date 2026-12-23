@@ -105,6 +105,8 @@ function adres(url, hoe) {
   if (u.pathname.startsWith('/t/')) return u.href;
   u.searchParams.delete('raw'); u.searchParams.delete('dl');
   u.searchParams.set(hoe === 'speel' ? 'raw' : 'dl', hoe === 'bekijk' ? '0' : '1');
+  // Bij een los bestand geeft dit adres meteen het bestand, zonder tussenpagina van Dropbox. Voor mappen bestaat dat niet.
+  if (hoe !== 'bekijk' && /^\/(s|scl\/fi)\//.test(u.pathname)) u.hostname = 'dl.dropboxusercontent.com';
   return u.href;
 }
 const transfer = url => new URL(url).pathname.startsWith('/t/');
@@ -123,6 +125,7 @@ async function lees() {
 function knop(tekst, href, klas) {
   const a = document.createElement('a');
   a.className = 'knop ' + (klas || ''); a.textContent = tekst; a.href = href; a.rel = 'noopener noreferrer';
+  if (a.hostname !== 'dl.dropboxusercontent.com') a.target = '_blank';   // een pagina van Dropbox: deze pagina blijft open
   return a;
 }
 
