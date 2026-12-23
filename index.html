@@ -8,7 +8,16 @@
 <meta name="description" content="Studio Fluit — Gonard Fluit. Sound engineering, tour management and production. Utrecht, the Netherlands.">
 <meta property="og:title" content="Studio Fluit — audio engineer">
 <meta property="og:description" content="Sound engineering · Tour management · Production">
-<meta property="og:url" content="https://studiofluit.nl/">
+<meta property="og:url" content="https://www.studiofluit.nl/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Studio Fluit">
+<meta property="og:image" content="https://www.studiofluit.nl/img/deel.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Studio Fluit logo with a mirror ball">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://www.studiofluit.nl/">
+<link rel="apple-touch-icon" href="/img/icoon-180.png">
 <meta name="theme-color" content="#BBD4BE">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 72'%3E%3Cpath fill='%23141414' fill-rule='evenodd' d='M4,36 A26,26 0 1 1 56,36 A26,26 0 1 1 4,36 Z M21,36 A9,9 0 1 1 39,36 A9,9 0 1 1 21,36 Z'/%3E%3Crect x='30' y='10' width='66' height='17' fill='%23141414'/%3E%3C/svg%3E">
 <style>
@@ -23,15 +32,15 @@ LAYOUT: één scherm compositie, mint fotovlak, zwarte band met contactformulier
 :root{color-scheme:light only;--mint:#BBD4BE;--black:#141414;--paper:#F4F2ED;--red:#D2452E}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--paper)}
-body{margin:0;background:var(--paper);color:var(--black);font:400 17px/1.6 Jost,Futura,"Century Gothic",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--paper);color:var(--black);font:400 15px/1.6 Jost,Futura,"Century Gothic",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--black);outline-offset:4px}
 
 /* ---------- compositie ---------- */
 .hero{position:relative;overflow:hidden;background:
  radial-gradient(120% 90% at 20% 10%,#faf9f6 0%,var(--paper) 55%,#e9e6df 100%)}
-.stage{position:relative;container-type:inline-size;width:min(100%,1400px);margin:0 auto;height:60cqw;min-height:520px;max-height:100svh}
-.stage{height:auto;aspect-ratio:100/60;max-height:100svh;min-height:0}
+/* breedte volgt ook de hoogte van het venster, zodat de tekst onderin nooit wordt afgesneden */
+.stage{position:relative;container-type:inline-size;width:min(100%,1400px,max(780px,166svh));margin:0 auto;aspect-ratio:100/60}
 .l{position:absolute;left:calc(var(--x)*1cqw);top:calc(var(--y)*1cqw);width:calc(var(--w)*1cqw)}
 .l>.in{width:100%;height:100%;will-change:transform;opacity:0;transform:translate3d(0,3cqw,0);animation:rise 1.1s cubic-bezier(.2,.7,.1,1) forwards;animation-delay:var(--d,0s)}
 @keyframes rise{to{opacity:1;transform:none}}
@@ -55,24 +64,23 @@ a{color:inherit}
 .ring{--x:28;--y:30;--w:20;--d:.7s;aspect-ratio:1}
 .ring svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 1.4cqw 1.8cqw rgba(0,0,0,.32)) drop-shadow(0 .2cqw .3cqw rgba(0,0,0,.3))}
 
-.tag{--x:72;--y:49;--w:24;--d:.9s}
-.tag p{margin:0;font-weight:500;font-size:max(15px,1.5cqw);line-height:1.4}
-.tag span{display:block;font-weight:400;color:#5C625E;font-size:max(13px,1.05cqw)}
+.tag{--y:49;--d:.9s;left:auto;right:6cqw;width:max-content}
+.tag p{margin:0;font-weight:500;font-size:clamp(15px,1.25cqw,17px);line-height:1.5}
+.tag span{display:block;font-weight:400;color:#5C625E;font-size:13px;white-space:nowrap}
 
 /* ---------- contact ---------- */
-.contact{position:relative;overflow:hidden;background:#141414;color:#fff;padding:clamp(64px,9vw,128px) max(6vw,20px)}
+.contact{position:relative;overflow:hidden;background:#141414;color:#fff;padding:clamp(56px,7vw,104px) max(6vw,20px)}
 .contact .rings{position:absolute;left:-18vw;bottom:-34vw;width:52vw;aspect-ratio:1;pointer-events:none}
 .contact .cw{z-index:1}
-.contact .cw{z-index:1}
+.contact :focus-visible{outline-color:var(--mint)}
 .card a.in,.disc a.in{cursor:pointer}
 /* artiesten: mint vlak met afdrukken */
-.artists{position:relative;overflow:hidden;background:radial-gradient(120% 120% at 15% 0%,#d6e5d8 0%,#BBD4BE 45%,#adc8b1 100%);padding:clamp(64px,9vw,128px) max(6vw,20px) clamp(80px,11vw,150px)}
+.artists{position:relative;overflow:hidden;background:radial-gradient(120% 120% at 15% 0%,#d6e5d8 0%,#BBD4BE 45%,#adc8b1 100%);padding:clamp(56px,7vw,104px) max(6vw,20px)}
 .aw{max-width:1120px;margin:0 auto}
-.aw h2{font-weight:500;font-size:24px;line-height:32px;margin:0 0 clamp(32px,5vw,64px);padding-top:16px;border-top:2px solid #141414}
 .pr .ph:hover{transform:translateY(-4px)}
-.ig{display:inline-flex;align-items:center;gap:12px;margin-top:clamp(40px,6vw,72px);padding:14px 22px;background:#141414;color:#fff;text-decoration:none;font-size:16px;font-weight:500;min-height:52px}
-.ig svg{width:22px;height:22px;flex:none;color:var(--mint)}
-.ig b{font-weight:600;color:var(--mint)}
+.ig{display:inline-flex;align-items:center;gap:10px;margin-top:clamp(36px,4.5vw,56px);padding:8px 18px;background:#141414;color:#fff;text-decoration:none;font-size:14px;font-weight:500;min-height:40px}
+.ig svg{width:18px;height:18px;flex:none;color:var(--mint)}
+.ig b{font-weight:500;color:var(--mint)}
 .ig .ar{transition:transform .2s}.ig:hover .ar{transform:translateX(4px)}
 .prints{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.6vw,36px);list-style:none;margin:0;padding:0}
 .pr{margin:0}
@@ -81,29 +89,26 @@ a{color:inherit}
 .pr .ph{display:block;transition:transform .25s,box-shadow .25s;position:relative;background:#fff;padding:clamp(6px,.8vw,12px);box-shadow:0 .25vw .5vw rgba(20,30,22,.12),0 1.8vw 3.5vw rgba(20,30,22,.22)}
 .pr img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
 .cr{display:block;margin-top:8px;font-size:8px;line-height:1;color:rgba(20,20,20,.38)}
-.disc .cr{position:absolute;margin:0;left:50%;bottom:6%;transform:translateX(-50%);color:rgba(255,255,255,.45)}
-.pr figcaption{margin-top:14px;font-size:15px;line-height:22px;font-weight:500}
-.pr figcaption span{display:block;font-weight:400;font-size:13px;line-height:20px;color:#3f4a42}
+.disc .cr{position:absolute;margin:0;left:50%;bottom:4%;transform:translateX(-50%);color:rgba(255,255,255,.45)}
 .cw{position:relative;max-width:1120px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px clamp(32px,6vw,96px)}
-.cw h2{grid-column:1/-1;font-weight:500;font-size:24px;line-height:32px;margin:0;padding-top:16px;border-top:2px solid #fff;color:#fff}
-.lead{margin:0;font-size:17px;line-height:1.55;color:#C9CFCB;max-width:30ch}
+.cw h2{grid-column:1/-1;font-weight:500;font-size:18px;line-height:26px;margin:0;padding-top:14px;border-top:1px solid rgba(255,255,255,.35);color:#fff}
+.lead{margin:0;font-size:15px;line-height:1.6;color:#C9CFCB;max-width:30ch}
 form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 24px}
 .f{display:flex;flex-direction:column;gap:6px}
 .f.w{grid-column:1/-1}
 .f label{font-size:13px;color:#A9B0AB}
-.f .opt{color:#6f7672}
-.f input,.f textarea{font:inherit;font-size:16px;color:#fff;background:transparent;border:0;border-bottom:1px solid #4a4d4b;border-radius:0;padding:8px 0;outline:none;transition:border-color .2s}
+.f input,.f textarea{font:inherit;font-size:15px;color:#fff;background:transparent;border:0;border-bottom:1px solid #6B706D;border-radius:0;padding:8px 0;outline:none;transition:border-color .2s}
 .f textarea{resize:vertical;min-height:96px}
 .f input:focus,.f textarea:focus{border-bottom-color:var(--mint)}
 .hp{position:absolute;left:-9999px}
 .send{grid-column:1/-1;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.send button{font:inherit;font-weight:600;font-size:15px;color:#141414;background:var(--mint);border:0;border-radius:0;min-height:48px;padding:0 28px;cursor:pointer}
+.send button{font:inherit;font-weight:500;font-size:14px;color:#141414;background:var(--mint);border:0;border-radius:0;min-height:40px;padding:0 24px;cursor:pointer}
 .send button:hover{background:#d6e4d8}
 .send button:disabled{opacity:.6;cursor:default}
 .msg{font-size:14px;color:var(--mint)}
 footer{background:var(--mint);padding:24px max(6vw,20px)}
 .fw{max-width:1120px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px 32px;flex-wrap:wrap;font-size:13px;line-height:1.6}
-.fi{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;list-style:none;margin:0;padding:0;color:#5C625E;font-size:13px;letter-spacing:.01em}
+.fi{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;list-style:none;margin:0;padding:0;color:#4A504C;font-size:13px;letter-spacing:.01em}
 .fi li{display:flex;align-items:center}
 .fi li+li::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--red);margin:0 14px}
 .fi a{text-decoration:none;color:inherit}.fi a:hover{color:#141414}
@@ -116,11 +121,15 @@ footer svg{height:30px;width:auto;display:block}
  .waves{--x:26;--y:42;--w:80}
  .card{--x:8;--y:18;--w:58}
  .ring{--x:46;--y:62;--w:40}
- .tag{--x:8;--y:128;--w:84}
- .tag p{font-size:6cqw}.tag span{font-size:max(13px,3.5cqw);white-space:nowrap}
+ .disc .cr{left:62%;bottom:17%}
+ .tag{--x:8;--y:129;left:calc(var(--x)*1cqw);right:auto}
+ .tag p{font-size:18px}.tag span{font-size:min(13px,3.9cqw)}
+ .lead{font-size:16px}.ig,.send button{font-size:15px;min-height:46px}
+ .f input,.f textarea{font-size:16px} /* kleiner dan 16px laat de iPhone inzoomen */
  .cw{grid-template-columns:minmax(0,1fr)}
  form{grid-template-columns:minmax(0,1fr)}
- .fi{flex-direction:column;align-items:flex-start;row-gap:4px}
+ .fi{flex-direction:column;align-items:flex-start}
+ .fi li{min-height:30px}.fi a{padding:4px 0}
  .fi li::before,.fi li+li::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--red);margin:0 10px 0 0}
  .prints{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
@@ -186,7 +195,7 @@ footer svg{height:30px;width:auto;display:block}
     <input type="hidden" name="access_key" value="588c4ccb-796e-40b0-807f-94ae7c84c647">
     <input type="hidden" name="subject" value="Nieuw bericht via studiofluit.nl">
     <input type="hidden" name="from_name" value="studiofluit.nl">
-    <p class="hp"><label>Leave empty <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label></p>
+    <p class="hp" aria-hidden="true"><label>Leave empty <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label></p>
     <div class="f w"><label for="n">Name</label><input id="n" name="name" autocomplete="name" required></div>
     <div class="f"><label for="e">Email</label><input id="e" name="email" type="email" autocomplete="email" required></div>
     <div class="f"><label for="t">Phone</label><input id="t" name="phone" type="tel" autocomplete="tel" inputmode="tel"></div>
@@ -231,23 +240,22 @@ footer svg{height:30px;width:auto;display:block}
  const stage=document.getElementById('stage');
  const layers=[...stage.querySelectorAll('.l')].map(el=>({el,d:+el.dataset.depth,box:el.firstElementChild}));
  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
- let tx=0,ty=0,cx=0,cy=0,sy=0,ready=false;
- setTimeout(()=>{ready=true;for(const l of layers){l.box.style.animation='none';l.box.style.opacity=1}},1900);
+ let tx=0,ty=0,cx=0,cy=0,ready=false,busy=false;
+ setTimeout(()=>{ready=true;for(const l of layers){l.box.style.animation='none';l.box.style.opacity=1}if(!still)wake()},1900);
+ const tick=()=>{
+  cx+=(tx-cx)*.06;cy+=(ty-cy)*.06;
+  const u=stage.clientWidth/100,sy=scrollY;
+  for(const l of layers){
+   const x=-cx*1.6*u*l.d, y=-cy*1.6*u*l.d - sy*.12*l.d;
+   l.box.style.transform=`translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0)`;
+  }
+  busy=Math.abs(tx-cx)+Math.abs(ty-cy)>.001;
+  if(busy)requestAnimationFrame(tick);
+ };
+ const wake=()=>{if(ready&&!busy){busy=true;requestAnimationFrame(tick)}};
  if(!still){
-  addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;tx=(e.clientX/innerWidth-.5);ty=(e.clientY/innerHeight-.5)},{passive:true});
-  addEventListener('scroll',()=>{sy=scrollY},{passive:true});
-  const tick=()=>{
-   cx+=(tx-cx)*.06;cy+=(ty-cy)*.06;
-   if(ready){
-    const u=stage.clientWidth/100;
-    for(const l of layers){
-     const x=-cx*1.6*u*l.d, y=-cy*1.6*u*l.d - sy*.12*l.d;
-     l.box.style.transform=`translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0)`;
-    }
-   }
-   requestAnimationFrame(tick);
-  };
-  requestAnimationFrame(tick);
+  addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;tx=(e.clientX/innerWidth-.5);ty=(e.clientY/innerHeight-.5);wake()},{passive:true});
+  addEventListener('scroll',wake,{passive:true});
  }
 }
 </script>
