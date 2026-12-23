@@ -659,6 +659,9 @@ let S=null,ST=null,selProf=0;
 const STATE_COL=['bad','mut','chg','warn','ok','bad','bad','mut'];   // v1.19: Laden in blauw
 function toast(t){const e=$('toast');e.textContent=t;e.style.opacity=1;setTimeout(()=>e.style.opacity=0,1800)}
 async function post(u,d){const r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(d||{})});return r.ok}
+// v1.60: opdracht aan de auto: geeft true als hij is aangekomen, en zegt het als dat niet zo is
+async function doe(u,d,msg){let ok=false;try{ok=await Promise.race([post(u,d),new Promise(r=>setTimeout(()=>r(false),15000))])}catch(e){}
+ if(!ok)toast('Niet gelukt: geen antwoord van de auto');else if(msg)toast(msg);return ok}
 // v1.15: snel maar soepel naar boven, en vegen over de balk wisselt van pagina
 const TABS=['st','tel','map','log','set'],RM=matchMedia('(prefers-reduced-motion: reduce)');
 let curTab='st',scrollAnim=0;
@@ -703,7 +706,7 @@ const NA='<span class="mut">lader meldt niets</span>';function yn(b,good){return
 const ONL=!!window.ELNET;let FW0='';splP(7);
 function fwNew(v){if(!v)return false;if(!ONL)return PAGE_FW.indexOf('__')<0&&v!=PAGE_FW;if(!FW0)FW0=v;return v!=FW0}
 async function poll(){try{const r=await fetch('/api/status');ST=await r.json();splashOff();darkApply(ST);$('conn').textContent=ONL?'via wifi':ST.via=='ap'||!ST.staName?'via de hotspot':'via wifi '+(ST.staName||'');render()}catch(e){$('conn').textContent='Geen verbinding met de auto'}}
-const PAGE_FW='1.59';   // v1.20: door tools_make_ui.py ingevuld met de firmwareversie
+const PAGE_FW='1.60';   // v1.20: door tools_make_ui.py ingevuld met de firmwareversie
 function render(){const s=ST,c=s.chg;if(fwNew(s.fw)){let t=0;try{t=+sessionStorage.getItem('fwReload')||0}catch(e){}if(Date.now()-t>60000){try{sessionStorage.setItem('fwReload',Date.now())}catch(e){}location.reload();return}}{const fw=$('flashWarn'),bad=s.flash&&!s.flash.ok;fw.classList.toggle('hide',!bad);$('fwSum').textContent=s.fw?'versie '+s.fw:'';if(bad&&!fw.dataset.op){fw.dataset.op=1;$('fwCard').open=true}if(bad)fw.textContent=`Het bord is geflasht met ${s.flash.mb} MB flash en ${Math.round(s.flash.app/1024)} MB programmaruimte. Zet bij de volgende upload via USB in Arduino: Tools, Flash Size 16MB en Partition Scheme "16M Flash (3MB APP/9.9MB FATFS)".`}$('state').textContent=s.stateName;$('state').className='state '+((s.pw||s.tw)?'warn':STATE_COL[s.state])+(s.state==1&&!s.pw&&!s.tw?' hide':'');   // v1.52: zonder kabel geen titel
  if(!cutShow(s.reason,s.state,s.sens&&s.sens.tmin!=null?s.sens.tmin:null,s.vic&&s.vic.ok?s.vic.soc:null))$('reason').textContent=/^Lader online$|^Geen berichten van lader$|^Stekker eruit/.test(s.reason||'')?'':(s.reason||'').replace(/\s*\([\d.,]+ Ah, [\d.,]+ kWh\)/,'').replace(/^Geen 230 V: /,'');   // v1.25: Ah/kWh staan onderin bij de sessie   // v1.25: zegt weinig
  const noAc=c.online&&c.cc==2&&c.input==3;   // v1.59: zonder 230 V meldt de lader 0,0 V: dat zegt niets over de accu
@@ -833,7 +836,7 @@ function limRender(s){const plug=s.chg&&s.chg.online&&s.chg.cc==2;$('limBox').cl
  $('limNote').textContent=t;$('limNote').classList.toggle('hide',!t)}
 $('lim').addEventListener('input',()=>{limDrag=true;LIM=+$('lim').value;$('limL').textContent=limText(LIM);drawMeter()});
 $('lim').addEventListener('change',async()=>{LIM=+$('lim').value;$('limL').textContent=limText(LIM);drawMeter();
- const ok=await post('/api/limit',{p:LIM});limDrag=false;toast(ok?(LIM>=100?'Laadgrens uit: laadt tot vol':'Laadt tot '+LIM+' %'):'Niet gelukt, probeer opnieuw');if(ok)poll&&poll()});
+ const ok=await doe('/api/limit',{p:LIM},LIM>=100?'Laadgrens uit: laadt tot vol':'Laadt tot '+LIM+' %');limDrag=false;if(!ok&&ST){LIM=ST.lim||100;$('lim').value=LIM;$('limL').textContent=limText(LIM);drawMeter()}poll&&poll()});
 async function loadSettings(){const r=await fetch('/api/settings');S=await r.json();
  $('profBtns').innerHTML=S.profiles.map((p,k)=>`<button class="opt" data-k="${k}"><span>${p.name}</span><small>${(p.cellV*30).toFixed(1)} V</small></button>`).join('');
  document.querySelectorAll('#profBtns button').forEach(b=>b.onclick=()=>{selProf=+b.dataset.k;$('socBox').classList.toggle('hide',!S.profiles[selProf].soc);render&&ST&&render()});
@@ -842,12 +845,12 @@ async function loadSettings(){const r=await fetch('/api/settings');S=await r.jso
 function spdLabel(){const a=+$('spd').value,ac=+$('ac').value;$('spdL').textContent=`${a} A ≈ ${(a*100/1000).toFixed(1)} kW`;
  $('acL').textContent=ac?`${ac} A ≈ ${(ac*(S&&S.acVoltage||220)/1000).toFixed(1)} kW uit het net`:'de laadpaal bepaalt'}
 $('spd').oninput=$('ac').oninput=spdLabel;
-$('spd').onchange=$('ac').onchange=async()=>{await post('/api/speed',{a:$('spd').value,ac:$('ac').value});toast('Snelheid ingesteld')};
+$('spd').onchange=$('ac').onchange=async()=>{await doe('/api/speed',{a:$('spd').value,ac:$('ac').value},'Snelheid ingesteld')};
 document.querySelectorAll('[data-sp]').forEach(b=>b.onclick=async()=>{const[a,ac]=b.dataset.sp.split(',');$('spd').value=a;$('ac').value=ac;spdLabel();
- await post('/api/speed',{a,ac});toast('Snelheid ingesteld')});
-$('bStart').onclick=async()=>{const d={c:'start',p:selProf};if(S.profiles[selProf].soc){const vs=ST&&ST.vic&&ST.vic.ok&&ST.vic.soc>=0?Math.round(ST.vic.soc):'',sv=$('soc').value!==''?$('soc').value:vs;if(sv!=='')d.soc=sv}const sw=ST&&ST.state==2;await post('/api/cmd',d);toast((sw?'Profiel gewisseld: ':'Gestart: ')+S.profiles[selProf].name);poll()};
-$('bPause').onclick=async()=>{await post('/api/cmd',{c:ST&&ST.state==3?'resume':'pause'});poll()};
-$('bStop').onclick=async()=>{const r=ST&&ST.cpr&&ST.cpr.pin>0;if(!confirm(r?'Laden stoppen? De CP gaat open, zodat de laadpaal de sessie beëindigt en de kabel vrijgeeft.':'Laden stoppen? De sessie eindigt en start niet vanzelf opnieuw. Zonder CP-relais blijft de paal zelf ingeschakeld.'))return;await post('/api/cmd',{c:'stop'});toast('Gestopt');poll()};
+ await doe('/api/speed',{a,ac},'Snelheid ingesteld')});
+$('bStart').onclick=async()=>{const d={c:'start',p:selProf};if(S.profiles[selProf].soc){const vs=ST&&ST.vic&&ST.vic.ok&&ST.vic.soc>=0?Math.round(ST.vic.soc):'',sv=$('soc').value!==''?$('soc').value:vs;if(sv!=='')d.soc=sv}const sw=ST&&ST.state==2;await doe('/api/cmd',d,(sw?'Profiel gewisseld: ':'Gestart: ')+S.profiles[selProf].name);poll()};
+$('bPause').onclick=async()=>{const h=ST&&ST.state==3;await doe('/api/cmd',{c:h?'resume':'pause'},h?'Hervat':'Gepauzeerd');poll()};
+$('bStop').onclick=async()=>{const r=ST&&ST.cpr&&ST.cpr.pin>0;if(!confirm(r?'Laden stoppen? De CP gaat open, zodat de laadpaal de sessie beëindigt en de kabel vrijgeeft.':'Laden stoppen? De sessie eindigt en start niet vanzelf opnieuw. Zonder CP-relais blijft de paal zelf ingeschakeld.'))return;await doe('/api/cmd',{c:'stop'},'Gestopt');poll()};
 function fillSettings(){if(!S)return;$('defaultProfile').innerHTML=S.profiles.map((p,k)=>`<option value="${k}">${p.name}</option>`).join('');
  ['defaultProfile','capacityAh','socTarget','storageDefaultAh','acVoltage','bmsInput','tempInput','apSsid'].forEach(k=>$(k).value=S[k]??'');
  ['autoStart','latchOnCpLoss','listenOnly','bigEndian','voltCheck','balStable'].forEach(k=>$(k).checked=S[k]);$('effPct').value=Math.round((S.efficiency||0.93)*100);
@@ -978,13 +981,13 @@ $('mdQ').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$
 setInterval(()=>slSet(false),2000);
 
 // ---------- v1.46: 4G, gps, ritten, laden per plek ----------
-let G=null,gFill=false;
+let G=null,gFill=false,svcOk=false;   // v1.60: svcOk = onderhoud is opgehaald
 const hrsM=m=>m?f(m/60,m%60?1:0):'–',num=v=>String(v).replace(',','.');
 async function gSet(fill){if($('set').classList.contains('hide'))return;try{G=await(await fetch('/api/gps')).json();const h=G.hb;
  if(fill){$('gOn').checked=G.g4;$('gHb').checked=h.on;$('gVHi').value=f(h.vHi,2);$('gVMid').value=f(h.vMid,2);$('gVLo').value=f(h.vLo,2);$('gHi').value=h.hi/60;$('gHbW').value=h.w;$('gMid').value=h.mid/60;$('gLo').value=h.lo/60;$('gHbD').value=h.day||0;$('gDF').value=h.dF;$('gDT').value=h.dT;
   $('gBud').value=f(G.budget,1);$('gNtfy').value=G.ntfy;$('gPL').value=f(G.pL,2);$('gPE').value=f(G.pE,2);$('gBz').value=f(G.bz,2);$('gKmL').value=f(G.kmL,1);$('gCo2').value=f(G.co2k,2);$('gOdo').value='';
   $('gSvc').innerHTML=[0,1,2].map(i=>`<div class="g2"><div><input id="gsn${i}" placeholder="Onderdeel"></div><div><input id="gse${i}" type="number" inputmode="numeric" placeholder="elke … km"></div></div>`).join('');
-  fetch('/api/rides').then(r=>r.json()).then(R=>{for(const v of R.svc){$('gsn'+v.i).value=v.name;$('gse'+v.i).value=v.every||''}}).catch(()=>{})}
+  svcOk=false;fetch('/api/rides').then(r=>r.json()).then(R=>{for(const v of R.svc){$('gsn'+v.i).value=v.name;$('gse'+v.i).value=v.every||''}svcOk=true}).catch(()=>{})}
  $('gSum').textContent=G.g4?(G.g4Conn?'4G verbonden':'aan'):'uit';
  $('gMsg').textContent=G.over?'Databudget van deze maand is op: levensteken en standen gaan half zo vaak.':'';
  const fx=G.fix.ok&&G.fix.age>=0?`${G.fix.sats} satellieten, ${G.fix.age<90?G.fix.age+' s':Math.round(G.fix.age/60)+' min'} geleden`:G.gpsOn?'zoekt…':'uit';
@@ -995,7 +998,7 @@ async function gSet(fill){if($('set').classList.contains('hide'))return;try{G=aw
 $('bGSave').onclick=async()=>{const d={g4:$('gOn').checked?1:0,hbOn:$('gHb').checked?1:0,vHi:num($('gVHi').value),vMid:num($('gVMid').value),vLo:num($('gVLo').value),
  hi:Math.round(num($('gHi').value)*60),mid:Math.round(num($('gMid').value)*60),lo:Math.round(num($('gLo').value)*60),budget:num($('gBud').value),hbW:$('gHbW').value||0,hbD:$('gHbD').value||0,dF:$('gDF').value||7,dT:$('gDT').value||23,ntfy:$('gNtfy').value.trim()};
  if($('gOdo').value.trim())d.odo=num($('gOdo').value);
- for(const i of [0,1,2]){d['sn'+i]=$('gsn'+i).value.trim();d['se'+i]=$('gse'+i).value||0}
+ if(svcOk)for(const i of [0,1,2]){d['sn'+i]=$('gsn'+i).value.trim();d['se'+i]=$('gse'+i).value||0}
  try{toast(await post('/api/gps',d)?'Opgeslagen':'Niet gelukt');setTimeout(()=>gSet(true),800)}catch(e){toast('Opslaan mislukt')}};
 // v1.56: thuis/loods op de plek van nu (gps) zetten; oude laadbeurten "elders" op die plek gaan dan goed
 [['bGHome',1,'thuis'],['bGLoods',2,'de loods']].forEach(([id,k,n])=>$(id).onclick=async()=>{if(!confirm(`De plek van nu (gps, anders de parkeerplek) wordt ${n}?`))return;
@@ -1095,8 +1098,8 @@ function savings(C){const A=C.all,L=C.kmL||17,bz=C.bz||0,co=C.co2k,cl=C.co2l||2.
  $('svT').innerHTML=ms.length?'<tr><td></td><td>Gereden</td><td>Bespaard</td></tr>'+ms.map(m=>row(new Date(Math.floor(m.ym/100),m.ym%100-1).toLocaleDateString('nl-NL',{month:'long'}),m.km,m.rk!=null?m.rk:m.kwh[0]+m.kwh[1]+m.kwh[2])).join(''):'';
  $('svNote').textContent=`Per rit met gps-kilometers: wat een benzine-Panda (${f(L,0)} km op een liter, € ${f(bz,2)} per liter) voor dezelfde km kost, min wat de stroom voor die rit kostte. Stroom = kWh uit de accu gedeeld door ${f(ef*100,0)} % laadrendement, maal de gemiddelde prijs die je betaalde (€ ${f(pk,2)} per kWh). CO2: ${f(cl,1)} kg per liter benzine tegen ${f(co,2)} kg per kWh. Prijzen en verbruik pas je aan bij Instellingen > Teller en prijzen.`}
 async function charges(){try{const C=await(await fetch('/api/charges')).json(),N=['Thuis','Loods','Elders'];savings(C);
- if(!C.months.length){$('cT').innerHTML='<tr><td>Nog geen laadbeurten geteld</td></tr>';return}
- $('cT').innerHTML='<tr><td>Maand</td>'+N.map(n=>`<td>${n}</td>`).join('')+'</tr>'+C.months.map(m=>`<tr><td>${new Date(Math.floor(m.ym/100),m.ym%100-1).toLocaleDateString('nl-NL',{month:'short',year:'2-digit'})}</td>`+[0,1,2].map(i=>`<td>${m.n[i]?f(m.kwh[i],1)+' kWh<br><small>€ '+f(m.eur[i],2)+'</small>':'–'}</td>`).join('')+'</tr>').join('');
+ if(!C.months.some(m=>m.n[0]+m.n[1]+m.n[2])){$('cT').innerHTML='<tr><td>Nog geen laadbeurten geteld</td></tr>';return}
+ $('cT').innerHTML='<tr><td>Maand</td>'+N.map(n=>`<td>${n}</td>`).join('')+'</tr>'+C.months.filter(m=>m.n[0]+m.n[1]+m.n[2]).map(m=>`<tr><td>${new Date(Math.floor(m.ym/100),m.ym%100-1).toLocaleDateString('nl-NL',{month:'short',year:'2-digit'})}</td>`+[0,1,2].map(i=>`<td>${m.n[i]?f(m.kwh[i],1)+' kWh<br><small>€ '+f(m.eur[i],2)+'</small>':'–'}</td>`).join('')+'</tr>').join('');
  const LS=C.last||[];$('cLastD').classList.toggle('hide',!LS.length);   // v1.56: plek per laadbeurt met de hand wijzigen
  $('cLast').innerHTML=LS.map(x=>`<tr><td>${x.t?new Date(x.t*1000).toLocaleDateString('nl-NL',{day:'numeric',month:'short'}):'?'}<br><small>${f(x.kwh,1)} kWh</small></td><td><select data-t="${x.t}">${[1,2,0].map(p=>`<option value="${p}"${p==x.p?' selected':''}>${['Elders','Thuis','Loods'][p]}</option>`).join('')}</select></td></tr>`).join('');
  $('cLast').querySelectorAll('select').forEach(e=>e.onchange=async()=>{toast(await post('/api/gps',{chgT:e.dataset.t,chgP:e.value})?'Plek gewijzigd':'Niet gelukt');setTimeout(charges,600)})}catch(e){}}
@@ -1110,7 +1113,7 @@ $('bMqSave').onclick=async()=>{const d={on:$('mqOn').checked?1:0,host:$('mqHost'
  try{toast(await post('/api/mqtt',d)?'Opgeslagen':'Niet gelukt');setTimeout(()=>mqSet(true),800)}catch(e){toast('Opslaan mislukt')}};
 setInterval(()=>mqSet(false),4000);
 $('bReboot').onclick=async()=>{if(confirm('ESP32 herstarten? De lader stopt dan kort.'))await post('/api/cmd',{c:'reboot'})};
-$('bDef').onclick=async()=>{if(confirm('Alle profielen terug naar standaardwaarden?')){await post('/api/cmd',{c:'defaults'});await loadSettings();fillSettings();toast('Standaardwaarden')}};
+$('bDef').onclick=async()=>{if(confirm('Alle profielen terug naar standaardwaarden? De andere instellingen blijven zoals ze zijn.')&&await doe('/api/cmd',{c:'defaults'},'Profielen op standaard')){await loadSettings();fillSettings()}};
 const p2=n=>String(n).padStart(2,'0');
 function tripRender(s,charging,soc){const tp=s.trip,tb=$('tripBlk'),show=!charging&&!!tp;tb.classList.toggle('hide',!show);if(!show)return;
  const L=tp.last,act=tp.on?{s:tp.s,kwh:tp.kwh}:L.ok?L:null,dur=x=>x<3600?[Math.max(1,Math.round(x/60)),'min']:[Math.floor(x/3600)+':'+p2(Math.round(x%3600/60)),'u'];
