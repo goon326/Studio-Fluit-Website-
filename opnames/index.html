@@ -7,12 +7,21 @@
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light only">
 <meta name="theme-color" content="#BBD4BE">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self'; media-src https://www.dropbox.com https://*.dropboxusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://raw.githubusercontent.com; media-src https://www.dropbox.com https://*.dropboxusercontent.com; base-uri 'none'; form-action 'none'">
 <title>Studio Fluit</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Studio Fluit">
+<meta property="og:title" content="De opnames staan klaar">
+<meta property="og:description" content="Beluisteren en downloaden. Studio Fluit">
+<meta property="og:url" content="https://www.studiofluit.nl/opnames/">
+<meta property="og:image" content="https://www.studiofluit.nl/opnames/deel.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <link rel="stylesheet" href="fonts.css">
 <style>
 /* Downloadpagina voor opnames. Deze pagina bewaart niets: alles over de zending zit in de link, achter het #-teken,
-   ondertekend door het boekhoudprogramma. sleutel.txt bevat de openbare sleutel waarmee dat wordt gecontroleerd. */
+   ondertekend door het boekhoudprogramma. Bij een korte link staat daar een code: dan komen de gegevens versleuteld uit de
+   opslagplek in opslag.txt, en de code is de sleutel. sleutel.txt bevat de openbare sleutel waarmee dat wordt gecontroleerd. */
 :root{color-scheme:light only;--mint:#BBD4BE;--zwart:#141414;--papier:#F4F2ED;--grijs:#5C625E;--rood:#D2452E}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -87,12 +96,12 @@ const T = {
   nl: {mix: 'de opname', down: 'Download', kan: n => `${n} kanalen`, samen: ', samen ', alles: 'Download alles', los: 'Losse kanalen in Dropbox', open: 'Openen in Dropbox',
     tip: u => 'Download deze op een computer met genoeg vrije ruimte.' + (u ? ` Met 100 Mbit/s duurt het ongeveer ${u}.` : ''), uur: n => `${n} uur`, min: n => `${n} minuten`,
     tot: d => `Te downloaden tot en met ${d}.`, voorbij: d => `Deze opnames waren te downloaden tot en met ${d}. Heb je ze nog nodig? Stuur dan even een mail.`,
-    fout: 'Deze link klopt niet. Open hem opnieuw vanuit de mail, of vraag om een nieuwe.', stil: 'Beluisteren lukt nu niet in deze browser. Downloaden kan wel.',
+    fout: 'Deze link klopt niet. Open hem opnieuw vanuit het bericht, of vraag om een nieuwe.', stil: 'Beluisteren lukt nu niet in deze browser. Downloaden kan wel.',
     speel: 'Afspelen', pauze: 'Pauzeren', plek: 'Plek in de opname'},
   en: {mix: 'the recording', down: 'Download', kan: n => `${n} channels`, samen: ', ', alles: 'Download all', los: 'Single channels in Dropbox', open: 'Open in Dropbox',
     tip: u => 'Download these on a computer with enough free space.' + (u ? ` At 100 Mbit/s this takes about ${u}.` : ''), uur: n => n === 1 ? '1 hour' : `${n} hours`, min: n => `${n} minutes`,
     tot: d => `Available until ${d}.`, voorbij: d => `These recordings were available until ${d}. Still need them? Just send an email.`,
-    fout: 'This link is not valid. Open it again from the email, or ask for a new one.', stil: 'Listening does not work in this browser right now. Downloading does.',
+    fout: 'This link is not valid. Open it again from the message, or ask for a new one.', stil: 'Listening does not work in this browser right now. Downloading does.',
     speel: 'Play', pauze: 'Pause', plek: 'Position in the recording'}
 };
 const bytes = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
@@ -113,8 +122,22 @@ function adres(url, hoe) {
 }
 const transfer = url => new URL(url).pathname.startsWith('/t/');
 
+// Korte link: uit de code volgen met een trage afleiding de bestandsnaam en de sleutel (zie korte_links.py in het programma).
+async function haalKort(code) {
+  const tekst = s => new TextEncoder().encode(s);
+  const plek = await fetch('opslag.txt', {cache: 'no-cache'});
+  const basis = await crypto.subtle.importKey('raw', tekst(code), 'PBKDF2', false, ['deriveBits']);
+  const d = new Uint8Array(await crypto.subtle.deriveBits({name: 'PBKDF2', hash: 'SHA-512', salt: tekst('studiofluit/opnames/v1'), iterations: 210000}, basis, 512));
+  const naam = [...d.slice(0, 16)].map(x => x.toString(16).padStart(2, '0')).join('');
+  const r = plek.ok && await fetch(`https://raw.githubusercontent.com/${(await plek.text()).trim()}/HEAD/x/${naam}`, {cache: 'no-cache'});
+  if (!r || !r.ok) throw new Error('niet gevonden');
+  const ruw = bytes((await r.text()).trim()), sleutel = await crypto.subtle.importKey('raw', d.slice(16, 48), 'AES-GCM', false, ['decrypt']);
+  return new TextDecoder().decode(await crypto.subtle.decrypt({name: 'AES-GCM', iv: ruw.slice(0, 12)}, sleutel, ruw.slice(12)));
+}
+
 async function lees() {
-  const [deel, sig, rest] = location.hash.slice(1).split('.');
+  const hek = location.hash.slice(1);
+  const [deel, sig, rest] = (/^[A-Za-z0-9]{12}$/.test(hek) ? await haalKort(hek) : hek).split('.');
   if (!deel || !sig || rest !== undefined) throw new Error('geen gegevens');
   const r = await fetch('sleutel.txt', {cache: 'no-cache'});
   if (!r.ok) throw new Error('geen sleutel');
