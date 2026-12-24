@@ -400,6 +400,16 @@ nav .pill{position:absolute;z-index:0;left:0;top:6px;bottom:6px;border-radius:26
   <div class="ph"><span></span><button class="info" data-i="fwInfo" aria-label="Uitleg firmware bijwerken" aria-expanded="false">i</button></div>
   <div class="infoTxt hide" id="fwInfo"><p class="note">Zoek update: de auto haalt de nieuwe versie zelf op. Dat kan alleen als de auto wifi met internet heeft (thuis of bij de loods) en niet tijdens laden of rijden. Valt de wifi even weg, dan gaat hij vanzelf verder. Mislukt het, dan blijft de oude versie draaien.</p><p class="note">Zelf uploaden: het .bin-bestand staat bij de nieuwste release op GitHub (ElettraLader_v….ino.bin). Houd het scherm aan tot er "Klaar" staat. Valt de verbinding even weg (slecht bereik, scherm kort uit), dan gaat hij vanzelf verder waar hij was, zolang dat binnen 3 minuten is. Het duurt 1 tot 3 minuten; bluetooth luistert dan even niet, zodat de wifi sneller is.</p><p class="note">Tijdens het uploaden pauzeert het laden. Daarna herstart de regelaar en gaat het laden vanzelf verder. Mislukt het, dan blijft de oude versie draaien en gaat het laden meteen weer verder.</p></div>
  </details>
+ <details class="card sec" id="lbCard" data-k="lb"><summary><h3>Logboek delen</h3><span class="sumR" id="lbSum"></span></summary>
+  <p class="reason" id="lbMsg" role="status" style="margin:4px 0 10px"></p>
+  <button class="b grn wide hide" id="bLb">Nu versturen</button>
+  <details class="dg ghd noOnl" id="lbKeyD"><summary>Sleutel van GitHub <span class="mut" id="lbHas"></span></summary>
+   <p class="note">Dit is een andere sleutel dan die van de update. Maak hem op github.com: je foto rechtsboven &gt; Settings &gt; Developer settings &gt; Personal access tokens &gt; Fine-grained tokens &gt; Generate new token. Kies bij Repository access: Only select repositories, alleen <b>elettra-logboek</b>. Bij Permissions: Contents, <b>Read and write</b>. Plak hem hier en deel hem met niemand.</p>
+   <input type="password" id="lbTok" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="github_pat_…">
+   <div class="g2" style="margin-top:10px"><button class="b grn" id="bLbTok">Opslaan</button><button class="b" id="bLbDel">Wissen</button></div></details>
+  <div class="ph"><span></span><button class="info" data-i="lbInfo" aria-label="Uitleg logboek delen" aria-expanded="false">i</button></div>
+  <div class="infoTxt hide" id="lbInfo"><p class="note">Na een rit of laadbeurt, en anders één keer per dag, zet de auto zijn nieuwe logboekregels in je eigen privé-repo elettra-logboek op GitHub. Zo kan Claude ze lezen. Alleen via wifi met internet, niet tijdens rijden of laden, en pas als de app een minuut dicht is.</p><p class="note">Wel erin: tijden, ritten, laadbeurten, meldingen en foutmeldingen. Niet erin: gps-plekken, namen van wifi-netwerken (daar staat thuis, loods of elders) en CAN-berichten. De auto kijkt elke keer eerst of de repo privé is; zo niet, dan verstuurt hij niets. Sleutel wissen = uit.</p></div>
+ </details>
  <details class="card sec" data-k="alg"><summary><h3>Algemeen</h3></summary>
   <label style="margin-top:4px">Standaardprofiel bij insteken</label><select id="defaultProfile"></select>
   <div class="sws">
@@ -710,8 +720,9 @@ const NA='<span class="mut">lader meldt niets</span>';function yn(b,good){return
 // v1.55: deze pagina draait ook online (via het prikbord, in een frame van de online app); window.ELNET is dan gezet
 const ONL=!!window.ELNET;let FW0='';splP(7);
 function fwNew(v){if(!v)return false;if(!ONL)return PAGE_FW.indexOf('__')<0&&v!=PAGE_FW;if(!FW0)FW0=v;return v!=FW0}
-async function poll(){try{const r=await fetchT('/api/status',{},12000);ST=await r.json();splashOff();darkApply(ST);$('conn').textContent=ONL?'via wifi':ST.via=='ap'||!ST.staName?'via de hotspot':'via wifi '+(ST.staName||'');render()}catch(e){$('conn').textContent='Geen verbinding met de auto'}}
-const PAGE_FW='1.61';   // v1.20: door tools_make_ui.py ingevuld met de firmwareversie
+let POK=0,PMS=0;   // v1.62: pas na 3 missers op rij "Geen verbinding", met de tijd van de laatste stand
+async function poll(){try{const r=await fetchT('/api/status',{},12000);ST=await r.json();splashOff();darkApply(ST);$('conn').textContent=ONL?'via wifi':ST.via=='ap'||!ST.staName?'via de hotspot':'via wifi '+(ST.staName||'');POK=Date.now();PMS=0;render()}catch(e){if(/achtergrond/.test(e&&e.message||''))return;if(++PMS>=3||!POK)$('conn').textContent='Geen verbinding met de auto'+(POK?' · stand van '+clock(POK):'')}}
+const PAGE_FW='1.62';   // v1.20: door tools_make_ui.py ingevuld met de firmwareversie
 function render(){const s=ST,c=s.chg;if(fwNew(s.fw)){let t=0;try{t=+sessionStorage.getItem('fwReload')||0}catch(e){}if(Date.now()-t>60000){try{sessionStorage.setItem('fwReload',Date.now())}catch(e){}location.reload();return}}{const fw=$('flashWarn'),bad=s.flash&&!s.flash.ok;fw.classList.toggle('hide',!bad);$('fwSum').textContent=s.fw?'versie '+s.fw:'';if(bad&&!fw.dataset.op){fw.dataset.op=1;$('fwCard').open=true}if(bad)fw.textContent=`Het bord is geflasht met ${s.flash.mb} MB flash en ${Math.round(s.flash.app/1024)} MB programmaruimte. Zet bij de volgende upload via USB in Arduino: Tools, Flash Size 16MB en Partition Scheme "16M Flash (3MB APP/9.9MB FATFS)".`}$('state').textContent=s.stateName;$('state').className='state '+((s.pw||s.tw)?'warn':STATE_COL[s.state])+(s.state==1&&!s.pw&&!s.tw?' hide':'');   // v1.52: zonder kabel geen titel
  if(!cutShow(s.reason,s.state,s.sens&&s.sens.tmin!=null?s.sens.tmin:null,s.vic&&s.vic.ok?s.vic.soc:null))$('reason').textContent=/^Lader online$|^Geen berichten van lader$|^Stekker eruit/.test(s.reason||'')?'':(s.reason||'').replace(/\s*\([\d.,]+ Ah, [\d.,]+ kWh\)/,'').replace(/^Geen 230 V: /,'');   // v1.25: Ah/kWh staan onderin bij de sessie   // v1.25: zegt weinig
  const noAc=c.online&&c.cc==2&&c.input==3;   // v1.59: zonder 230 V meldt de lader 0,0 V: dat zegt niets over de accu
@@ -737,7 +748,7 @@ function render(){const s=ST,c=s.chg;if(fwNew(s.fw)){let t=0;try{t=+sessionStora
   $('vNote').textContent=(vok&&vc.a<-0.5&&vc.ttg<65535?`Bij dit verbruik is de accu over ongeveer ${Math.floor(vc.ttg/60)} u ${String(vc.ttg%60).padStart(2,'0')} leeg. `:'')+'Gemeten door de BMV-700H en meegelezen via '+(vc.src=='kabel'?'de kabel (elke seconde)':'bluetooth')+'. De stroom is hier nauwkeuriger dan bij de lader (0,01 A); plus is laden, min is verbruik. Verbruikt is wat er sinds de laatste keer vol uit de accu is gehaald.';
   const so=$('soc');if(so)so.placeholder=soc!=null?'leeg = Victron: '+Math.round(soc):'bijv. 35'}
  // SOC en verwachte eindtijd bovenaan
- const E=eta(s),waiting=!!(s.pw||s.tw),charging=s.state==2&&!waiting,held=chgHold(charging,c.a,c.online),meterOn=charging||!!held;   // v1.57
+ const E=eta(s),waiting=!!(s.pw||s.tw),charging=s.state==2&&!waiting,held=chgHold(charging,c.a,c.online,s.state),meterOn=charging||!!held;   // v1.57
  {const g=s.rng,h=$('mapHm');if(h){const on=g&&g.home!=null&&!(s.home);h.classList.toggle('hide',!on);if(on)h.innerHTML=`<b>Naar huis ${f(g.home,0)} km</b> · actieradius ± ${Math.round(g.km)} km${homeTxt(g)}`}}   // v1.51   // v1.22: wachten op paal/temperatuur telt niet als laden
  const noSoc=sd==null&&vok;$('socBlk').classList.toggle('hide',sd==null&&!noSoc);   // v1.59: accumeter meet wel, maar weet de accustand niet
  if(sd!=null){$('socLab').textContent=est?'SOC geschat':'SOC accu';$('sBig').textContent=f(sd,est||sd>=99.95?0:1);$('sUnit').textContent='%';
@@ -791,6 +802,7 @@ function render(){const s=ST,c=s.chg;if(fwNew(s.fw)){let t=0;try{t=+sessionStora
   ['Laatste herstart',s.rst?esc(s.rst)+(s.rstN?` <span class="${s.rstN>2?'bad':'warn'}">(${s.rstN}× vastgelopen; gaat op nul na een update of 7 dagen zonder)</span>`:''):'–'],['Vrij geheugen',s.heap!=null?s.heap+' kB':'–'],['Bluetooth',s.bt&&s.bt.off?'uit':s.bt?(s.bt.paused?'<span class="warn">wacht op vrij geheugen</span>':'luistert in rondes')+` (${s.bt.rounds||0} rondes${s.bt.n?`, ${s.bt.n}× afgebroken`:''})`:'–'],['Extra geheugen (PSRAM)',s.psram==null?'–':s.psram?Math.round(s.psram/1024)+' MB':'<span class="warn">uit: zet in Arduino Tools, PSRAM op "OPI PSRAM"</span>'],['Flash',s.flash?`${s.flash.mb} MB, programma ${Math.round(s.flash.app/1024)} MB`+(s.flash.ok?'':' <span class="bad">verwacht 16 MB en 3 MB</span>'):'–'],
   ['Stopknop (CP-relais)',s.cpr&&s.cpr.pin?`GPIO${s.cpr.pin}, CP ${s.cpr.open?'<span class="warn">open</span>':'dicht'}`:'<span class="mut">niet aangesloten</span>'],['Firmwareversie',s.fw||'1.0']].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
  document.querySelectorAll('#profBtns button').forEach((b,k)=>b.classList.toggle('sel',k==selProf));
+ $('bStart').disabled=s.state==2&&!!s.pw&&noAc&&selProf==s.profile;   // v1.62: wacht al op 230 V met dit profiel
 }
 // ---------- v1.15: SOC-kleur, streepjesmeter en verwachte eindtijd ----------
 // v1.19: positiever: vanaf 50 % groen, 20-35 % oranje, alleen onder 12 % rood. Tijdens laden alles blauw.
@@ -968,6 +980,18 @@ async function ghInst(busy){if(ghI)return;const g=ghI={st:0,at:[Date.now()],txt:
 $('bGhGo').onclick=()=>{if(!updBusy&&confirm('Nu installeren? De regelaar herstart daarna; dat duurt een paar minuten.'))ghInst()};
 $('bGhTok').onclick=async()=>{const t=$('ghTok').value.trim();if(!t)return;if(await ghPost({tok:t})){$('ghTok').value='';toast('Sleutel opgeslagen');ghGet()}};
 $('bGhDel').onclick=async()=>{if(confirm('Sleutel van GitHub wissen uit de auto?')&&await ghPost({tok:''})){toast('Gewist');ghGet()}};
+// v1.62: logboek delen
+let lbTm=0;
+async function lbGet(){clearTimeout(lbTm);if(!$('lbCard').open)return;let v;try{v=await(await fetchT('/api/lb',{},8000)).json()}catch(e){lbTm=setTimeout(lbGet,4000);return}
+ const w=v.last?new Date(v.last*1000).toLocaleString('nl-NL',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'';
+ $('lbHas').textContent=v.has?'· ingevuld':'· nog niet ingevuld';$('lbSum').textContent=!v.has?'uit':v.run?'bezig':v.err?'fout':w?w:'aan';
+ $('lbMsg').textContent=!v.has?'Uit. '+(ONL?'Vul de sleutel in met de app in de auto.':'Vul hieronder de sleutel in.'):v.run?'Bezig met versturen…':v.err?'Niet gelukt: '+v.err+'.':(w?'Laatst verstuurd: '+w+'.'+(v.more?' De rest volgt vanzelf.':''):'Nog niet verstuurd.')+(v.why?' Nu wachten: '+v.why+'.':'');
+ $('lbMsg').classList.toggle('bad',!!(v.has&&v.err&&!v.run));$('bLb').classList.toggle('hide',!v.has);$('bLb').disabled=v.run;if(!v.has&&!ONL)$('lbKeyD').open=true;
+ lbTm=setTimeout(lbGet,v.run?2000:10000)}
+$('bLb').onclick=async()=>{if(await doe('/api/lb',{act:'send'},'Versturen begonnen'))$('lbMsg').textContent='Bezig met versturen…';setTimeout(lbGet,1500)};
+$('bLbTok').onclick=async()=>{const t=$('lbTok').value.trim();if(!t)return;if(await doe('/api/lb',{tok:t},'Sleutel opgeslagen')){$('lbTok').value='';$('lbKeyD').open=false}setTimeout(lbGet,500)};
+$('bLbDel').onclick=async()=>{if(confirm('Sleutel wissen? De auto verstuurt dan geen logboek meer.')&&await doe('/api/lb',{tok:''},'Gewist'))lbGet()};
+$('lbCard').addEventListener('toggle',lbGet);
 $('fwCard').addEventListener('toggle',()=>{if($('fwCard').open)ghGet()});
 // ---------- v1.31: sensoren ----------
 async function sensSet(fill){if($('set').classList.contains('hide'))return;try{const v=await(await fetch('/api/sens')).json();
@@ -1578,11 +1602,11 @@ let LW=[];function liveWh(on,km,kwh){const t=Date.now();if(!on||km==null||kwh==n
 // v1.57: na de rit staat hier de rijtijd in minuten
 function nowTile(on,w,sec){const b=$('tNowB'),sh=on||sec>0;b.classList.toggle('hide',!sh);$('tVt').classList.toggle('v4',!!sh);b.querySelector('small').textContent=on?'Nu':'Duur';b.querySelector('em').textContent=on?'Wh/km':'min';$('tNow').textContent=on?(w!=null?f(Math.max(0,w),0):'–'):sec>0?Math.max(1,Math.round(sec/60)):'–'}
 // v1.57: na Stop, Pauze of klaar de laadmeter nog even laten staan: tot de stroom op nul is en dan nog 5 s. Geeft '' of de tekst.
-let CHW=null,CHH=null,CHT=0;function chgHold(ch,a,on){const t=Date.now();if(ch){CHW=true;CHH=null;return ''}
- if(CHW&&on)CHH={t,z:0};CHW=false;if(!CHH)return '';
+let CHW=null,CHH=null,CHT=0,CHA=false;function chgHold(ch,a,on,st){const t=Date.now();if(ch){CHW=true;CHH=null;if(on&&a>0.3)CHA=true;return ''}
+ if(CHW&&on&&CHA)CHH={t,z:0};CHW=CHA=false;if(!CHH)return '';
  if(a<1){if(!CHH.z)CHH.z=t}else CHH.z=0;
  if(!on||t-CHH.t>30000||CHH.z&&t-CHH.z>=5000){CHH=null;return ''}
- clearTimeout(CHT);CHT=setTimeout(render,1000);return CHH.z?'Gestopt':'Stopt…'}
+ clearTimeout(CHT);CHT=setTimeout(render,1000);return !CHH.z?'Stopt…':st==4?'Klaar':st==3?'Pauze':'Gestopt'}   // v1.62: zelfde woord als de titel, en alleen als er echt stroom liep
 function homeTxt(g){return g.home>g.km?' <span class="bad">haal je niet</span>':g.home>g.lo?' <span class="warn">krap</span>':''}   // v1.57
 // v1.52: afstand naar huis onder de actieradius (eigen regel, niet thuis), oranje als het krap wordt
 function homeLine(s){const e=$('etaH');if(!e)return;const g=s.rng,on=!!(g&&g.home!=null&&!s.home&&g.home>0.3);e.classList.toggle('hide',!on);if(!on)return;

@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#ffffff"><meta name="robots" content="noindex,nofollow">
 <link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-180.png">
 <title>&#8203;</title>
-<!-- Gebouwd uit de app in de auto, firmware 1.61. Online app van de Elettra (bron: repo elettra-lader, map online/; gebouwd met online/build.py).
+<!-- Gebouwd uit de app in de auto, firmware 1.62. Online app van de Elettra (bron: repo elettra-lader, map online/; gebouwd met online/build.py).
      Stijl, logo's, streepjes en meter komen rechtstreeks uit de app in de auto (ElettraLader/web/index.html).
      Zonder vrijgave (geheime link) blijft de pagina wit. -->
 <script>
@@ -335,7 +335,7 @@ var splT0=Date.now();function splashOff(){splP(14);var e=document.getElementById
   <div class="infoTxt hide" id="profPick"><p class="note">Een profiel kiezen geldt bij het insteken; tijdens het laden wisselt hij meteen. Dat blijft op het prikbord klaarstaan tot de auto verbinding heeft.</p><p class="note">Starten, pauzeren en stoppen vervallen na 5 minuten als de auto in die tijd geen verbinding had. Pauze: de lader stopt, de paal blijft ingeschakeld (accuverwarming blijft werken). Stop: de sessie eindigt en start niet vanzelf opnieuw.</p></div>
  </div>
  <i id="sesLow" class="hide"></i>
- <footer class="foot"><svg class="fiat" role="img" aria-label="Fiat"><use href="#lgF"/></svg><b>Fiat Panda Elettra 1992</b>Online app · 1.61<span id="foot"></span></footer>
+ <footer class="foot"><svg class="fiat" role="img" aria-label="Fiat"><use href="#lgF"/></svg><b>Fiat Panda Elettra 1992</b>Online app · 1.62<span id="foot"></span></footer>
 </section>
 <section id="kaart" class="hide">
  <header><div class="hero"><svg class="cf" aria-hidden="true"></svg><b class="wm" role="img" aria-label="elettra"><svg class="lgE" aria-hidden="true"><use href="#lgE"/></svg></b></div>
@@ -370,7 +370,7 @@ var splT0=Date.now();function splashOff(){splP(14);var e=document.getElementById
   <div class="tiles"><div><small>Prikbord</small><b id="sBrk">–</b></div><div><small>Auto</small><b id="sCar">–</b></div><div><small>Laatste stand</small><b id="sAt">–</b></div></div>
   <p class="note" style="margin-top:12px">De app werkt ook zonder verbinding, met de laatst bekende stand. Opdrachten blijven klaarstaan tot de auto verbinding heeft.</p>
  </div>
- <footer class="foot"><svg class="fiat" role="img" aria-label="Fiat"><use href="#lgF"/></svg><b>Fiat Panda Elettra 1992</b>Online app · 1.61</footer>
+ <footer class="foot"><svg class="fiat" role="img" aria-label="Fiat"><use href="#lgF"/></svg><b>Fiat Panda Elettra 1992</b>Online app · 1.62</footer>
 </section>
 </main>
 <nav><button class="on" data-t="st"><svg viewBox="0 0 24 24"><path d="M13.2 3 5.5 13.6h5.8L10.4 21l8.1-10.8h-6z"/></svg>Laden</button><button data-t="kaart"><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>Kaart</button><button data-t="set"><svg viewBox="0 0 24 24"><path d="M4 7h9m5 0h2M4 17h2m5 0h9"/><circle cx="15.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/></svg>Instellingen</button></nav>
@@ -440,11 +440,11 @@ function homeLine(s){const e=$('etaH');if(!e)return;const g=s.rng,on=!!(g&&g.hom
  const no=g.home>g.km;e.classList.toggle('bad',no);e.classList.toggle('warn',!no&&g.lo<g.home*1.5);   // v1.57: rood = dat haal je niet
  const km=f(g.home,g.home<1?1:0);e.innerHTML=sIc('to','x')+sIc('home','x')+km+' km';e.setAttribute('aria-label',km+' km naar huis')}   // v1.53: alleen icoontjes en km
 function homeTxt(g){return g.home>g.km?' <span class="bad">haal je niet</span>':g.home>g.lo?' <span class="warn">krap</span>':''}   // v1.57
-let CHW=null,CHH=null,CHT=0;function chgHold(ch,a,on){const t=Date.now();if(ch){CHW=true;CHH=null;return ''}
- if(CHW&&on)CHH={t,z:0};CHW=false;if(!CHH)return '';
+let CHW=null,CHH=null,CHT=0,CHA=false;function chgHold(ch,a,on,st){const t=Date.now();if(ch){CHW=true;CHH=null;if(on&&a>0.3)CHA=true;return ''}
+ if(CHW&&on&&CHA)CHH={t,z:0};CHW=CHA=false;if(!CHH)return '';
  if(a<1){if(!CHH.z)CHH.z=t}else CHH.z=0;
  if(!on||t-CHH.t>30000||CHH.z&&t-CHH.z>=5000){CHH=null;return ''}
- clearTimeout(CHT);CHT=setTimeout(render,1000);return CHH.z?'Gestopt':'Stopt…'}
+ clearTimeout(CHT);CHT=setTimeout(render,1000);return !CHH.z?'Stopt…':st==4?'Klaar':st==3?'Pauze':'Gestopt'}   // v1.62: zelfde woord als de titel, en alleen als er echt stroom liep
 function sesPct(p){const on=p>=0.5;$('sesPB').classList.toggle('hide',!on);$('sesV').classList.toggle('v4',on);if(on)$('sesPct').textContent='+'+f(p,0)}   // v1.57: hoeveel % erbij geladen; onbekend = tegel weg
 function socTxt(p){p=Math.max(12,Math.min(100,p));let k=0;while(k<SOCC.length-2&&p>SOCC[k+1][0])k++;const a=SOCC[k],b=SOCC[k+1],u=(p-a[0])/(b[0]-a[0]),dk=document.documentElement.classList.contains('dark');
  return oklch(a[2]+(b[2]-a[2])*u+(dk?0.1:-0.13),a[3]+(b[3]-a[3])*u,a[1]+(b[1]-a[1])*u)}
@@ -595,7 +595,7 @@ const ELNET=window.ELNET={fetch:rpcFetch,tab:'st',hold(ms){holdTo=Date.now()+ms}
 $('bFull').onclick=()=>{fullOff=false;fullRetry=0;$('bFull').classList.add('hide');render()};
 function saSet(){const d=frame&&frame.contentDocument;if(!d||!d.documentElement)return;const c=getComputedStyle($('sa'));for(const k of ['top','right','bottom','left'])d.documentElement.style.setProperty('--sa-'+k,c['padding-'+k])}
 addEventListener('resize',()=>setTimeout(saSet,60));
-function fullOpen(){if(frame)return;rpcOk=Date.now();rpcBad=0;ELNET.tab={st:'st',kaart:'map',set:'st'}[curTab]||'st';frame=document.createElement('iframe');frame.id='full';frame.title='Elettra';frame.src='vol.html?v=1.61';frame.onload=saSet;document.body.appendChild(frame);
+function fullOpen(){if(frame)return;rpcOk=Date.now();rpcBad=0;ELNET.tab={st:'st',kaart:'map',set:'st'}[curTab]||'st';frame=document.createElement('iframe');frame.id='full';frame.title='Elettra';frame.src='vol.html?v=1.62';frame.onload=saSet;document.body.appendChild(frame);
  frameTm=setTimeout(()=>{if(!FULL){fullDrop();fullRetry=Date.now()+60000;splDone()}},20000)}
 function fullDrop(){clearTimeout(frameTm);if(frame)frame.remove();frame=null;for(const w of rpcW.values())clearTimeout(w.tm);rpcW.clear()}
 function fullLeave(){const was=FULL;fullDrop();FULL=false;document.documentElement.classList.remove('full');if(was){const t={st:'st',map:'kaart',set:'st',tel:'st',log:'st'}[ELNET.tab]||'st';if(!fullOff&&t!=curTab)showTab(t);drawConfetti();drawMeter(true);live();render()}}
@@ -628,9 +628,10 @@ function render(){
  if(!s){$('state').textContent=cfg?'Wacht op de auto':'Nog geen stand';$('state').className='state mut';$('reason').textContent=cfg?'De auto zet zijn stand op het prikbord zodra hij wifi met internet heeft.':'Log hieronder in op het prikbord.';
   $('lamps').innerHTML='';meterVal=null;drawMeter();['etaBlk','limBox','card2','lvCard','tripBlk','paal'].forEach(i=>$(i).classList.add('hide'))}
  else{
-  const c=s.chg||{},waiting=!!(s.pw||s.tw),charging=s.st===2&&!waiting,v=s.vic&&s.vic.ok?s.vic:null,soc=v&&v.soc>=0?v.soc:null,est=soc==null&&s.socE!=null,sd=est?s.socE:soc,held=chgHold(charging&&!old,c.a||0,c.on&&!old),meterOn=charging||!!held;   // v1.57
-  $('state').textContent=s.sn||'–';$('state').className='state '+(waiting?'warn':STATE_COL[s.st]||'mut')+(s.st==1&&!waiting?' hide':'');   // v1.52: zonder kabel geen titel
-  if(!cutShow(s.why,s.st,s.tp!=null?s.tp:null,v?v.soc:null))$('reason').textContent=(s.why||'').replace(/\s*\([\d.,]+ Ah, [\d.,]+ kWh\)/,'').replace(/^Geen 230 V: /,'');
+  const c=s.chg||{},noAc=!!c.on&&c.ac===0,waiting=!!(s.pw||s.tw)||(s.st===2&&noAc),charging=s.st===2&&!waiting,v=s.vic&&s.vic.ok?s.vic:null,soc=v&&v.soc>=0?v.soc:null,est=soc==null&&s.socE!=null,sd=est?s.socE:soc,held=chgHold(charging&&!old,c.a||0,c.on&&!old,s.st),meterOn=charging||!!held;   // v1.57
+  $('state').textContent=s.st===2&&noAc&&!s.pw&&!s.tw?'Wacht op 230 V':s.sn||'–';$('state').className='state '+(waiting?'warn':STATE_COL[s.st]||'mut')+(s.st==1&&!waiting?' hide':'');   // v1.52: zonder kabel geen titel
+  if(!cutShow(s.why,s.st,s.tp!=null?s.tp:null,v?v.soc:null))$('reason').textContent=(s.st===2&&noAc&&/gaat verder na/.test(s.why||'')?'Laden begint vanzelf zodra er 230 V is':s.why||'')   // v1.62: zonder 230 V nooit "Laden"
+   .replace(/\s*\([\d.,]+ Ah, [\d.,]+ kWh\)/,'').replace(/^Geen 230 V: /,'');
   // lampjes
   const L=s.lv,al=[];if(!c.on)al.push('Lader reageert niet');if(s.vic&&!v)al.push('Accumeter geeft geen meting');   // v1.52: statusregel zoals in de auto
   ctlPlace(c.on&&(c.cc==2||s.st==2||s.st==3));   // v1.50: s.st (online heet het zo)
