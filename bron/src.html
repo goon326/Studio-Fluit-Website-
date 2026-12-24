@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light only">
 <title>Studio Fluit — audio engineer</title>
-<meta name="description" content="Studio Fluit — Gonard Fluit. Sound engineering, tour management and production. Utrecht, the Netherlands.">
+<meta name="description" content="Studio Fluit is Gonard Fluit, audio engineer from Utrecht, the Netherlands. Live sound, tour management and production.">
 <meta property="og:title" content="Studio Fluit — audio engineer">
 <meta property="og:description" content="Sound engineering · Tour management · Production">
 <meta property="og:url" content="https://www.studiofluit.nl/">
@@ -20,6 +20,12 @@
 <link rel="apple-touch-icon" href="/img/icoon-180.png">
 <meta name="theme-color" content="#BBD4BE">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 72'%3E%3Cpath fill='%23141414' fill-rule='evenodd' d='M4,36 A26,26 0 1 1 56,36 A26,26 0 1 1 4,36 Z M21,36 A9,9 0 1 1 39,36 A9,9 0 1 1 21,36 Z'/%3E%3Crect x='30' y='10' width='66' height='17' fill='%23141414'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"WebSite","@id":"https://www.studiofluit.nl/#website","name":"Studio Fluit","alternateName":"studiofluit.nl","url":"https://www.studiofluit.nl/","inLanguage":"en","publisher":{"@id":"https://www.studiofluit.nl/#studio"}},
+ {"@type":"Organization","@id":"https://www.studiofluit.nl/#studio","name":"Studio Fluit","url":"https://www.studiofluit.nl/","logo":"https://www.studiofluit.nl/img/icoon-180.png","image":"https://www.studiofluit.nl/img/deel.jpg","description":"Live sound engineering, tour management and production.","telephone":"+31652214177","iso6523Code":"0106:73168084","address":{"@type":"PostalAddress","addressLocality":"Utrecht","addressCountry":"NL"},"founder":{"@type":"Person","name":"Gonard Fluit","jobTitle":"Audio engineer"},"sameAs":["https://www.instagram.com/goonydestoereboy/"]}
+]}
+</script>
 <style>
 /*
 VOICE: (Engelse site) stil en zelfverzekerd: bijna geen tekst, alleen het merk en hoe je me bereikt.
@@ -77,6 +83,9 @@ a{color:inherit}
 /* artiesten: mint vlak met afdrukken */
 .artists{position:relative;overflow:hidden;background:radial-gradient(120% 120% at 15% 0%,#d6e5d8 0%,#BBD4BE 45%,#adc8b1 100%);padding:clamp(56px,7vw,104px) max(6vw,20px)}
 .aw{max-width:1120px;margin:0 auto}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:12px clamp(32px,6vw,96px);margin-bottom:clamp(40px,5vw,72px);padding-top:14px;border-top:1px solid rgba(20,20,20,.35)}
+.about h1{font-weight:500;font-size:18px;line-height:26px;margin:0}
+.about p{margin:0;max-width:56ch}
 .pr .ph:hover{transform:translateY(-4px)}
 .ig{display:inline-flex;align-items:center;gap:10px;margin-top:clamp(36px,4.5vw,56px);padding:8px 18px;background:#141414;color:#fff;text-decoration:none;font-size:14px;font-weight:500;min-height:40px}
 .ig svg{width:18px;height:18px;flex:none;color:var(--mint)}
@@ -126,7 +135,8 @@ footer svg{height:30px;width:auto;display:block}
  .tag p{font-size:18px}.tag span{font-size:min(13px,3.9cqw)}
  .lead{font-size:16px}.ig,.send button{font-size:15px;min-height:46px}
  .f input,.f textarea{font-size:16px} /* kleiner dan 16px laat de iPhone inzoomen */
- .cw{grid-template-columns:minmax(0,1fr)}
+ .cw,.about{grid-template-columns:minmax(0,1fr)}
+ .about p{font-size:16px}
  form{grid-template-columns:minmax(0,1fr)}
  .fi{flex-direction:column;align-items:flex-start}
  .fi li{min-height:30px}.fi a{padding:4px 0}
@@ -174,8 +184,12 @@ footer svg{height:30px;width:auto;display:block}
   </div>
  </section>
 
- <section class="artists" aria-label="Photos">
+ <section class="artists" aria-label="About and photos">
   <div class="aw">
+   <div class="about">
+    <h1>Studio Fluit</h1>
+    <p>Studio Fluit is Gonard Fluit, an audio engineer from Utrecht, the Netherlands. I mix live shows, front of house and monitors, and take care of tour management and production.</p>
+   </div>
    <ul class="prints">
     <li class="pr"><figure><a class="ph" href="https://www.instagram.com/goonydestoereboy/" target="_blank" rel="noopener" aria-label="More photos on Instagram"><img src="/*IMG_ELAINE*/" alt="Singer and band on stage"></a><span class="cr">Photo @munaychaz</span></figure></li>
     <li class="pr"><figure><a class="ph" href="https://www.instagram.com/goonydestoereboy/" target="_blank" rel="noopener" aria-label="More photos on Instagram"><img src="/*IMG_SPILL*/" alt="Band on stage, drummer in the foreground"></a><span class="cr">Photo @lisannelentink</span></figure></li>
