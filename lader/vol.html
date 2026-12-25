@@ -40,6 +40,12 @@ html.dark input[type=file]::file-selector-button{background:#353944;color:var(--
 
 body{margin:0;font:16px/1.4 var(--sans);background:var(--bg);color:var(--fg);-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased}
 main{max-width:560px;margin:auto;padding:calc(10px + var(--sa-top,0px)) 16px calc(112px + var(--sa-bottom,0px))}
+/* v1.65: omlaag trekken om te verversen, met de streepjes van de sticker */
+html{overscroll-behavior-y:contain}
+#ptr{height:0;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:9px;color:var(--mut);font-size:13px;line-height:1.3;text-align:center}#ptr small{font-size:inherit;padding-bottom:8px}#ptr.bad small{color:var(--warn)}
+#ptr .pb{display:flex;gap:12px;flex:none;padding-top:10px}#ptr .pb i{width:7px;height:24px;transform:skewX(-35deg);opacity:0;transition:opacity .15s}#ptr .pb i.s{opacity:1}
+#ptr .pb i:nth-child(4n+1){background:#8f6fd0}#ptr .pb i:nth-child(4n+2){background:#17967f}#ptr .pb i:nth-child(4n+3){background:#e0709a}#ptr .pb i:nth-child(4n){background:#4a90d9}
+#ptr.run .pb i{animation:ptw 1.2s ease-in-out infinite}@keyframes ptw{0%,60%,100%{opacity:.3;transform:translateY(0) skewX(-35deg)}30%{opacity:1;transform:translateY(-9px) skewX(-35deg)}}
 header{position:relative;padding:0 4px 12px}
 .hero{position:relative;height:68px}
 .cf{position:absolute;left:0;top:0;width:100%;height:100%}
@@ -241,6 +247,7 @@ nav .pill{position:absolute;z-index:0;left:0;top:6px;bottom:6px;border-radius:26
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <main>
+<div id="ptr" role="status"><div class="pb" aria-hidden="true"></div><small></small></div>
 <p class="warnL hide" id="lvBan" role="alert"></p>
 <section id="st">
  <header><div class="hero"><svg class="cf" aria-hidden="true"></svg><b class="wm" role="img" aria-label="elettra"><svg class="lgE" aria-hidden="true"><use href="#lgE"/></svg></b></div>
@@ -737,7 +744,10 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='
 window.addEventListener('pageshow',e=>{if(e.persisted)resume()});window.addEventListener('online',resume);
 setInterval(()=>{const now=Date.now(),gap=now-beat;beat=now;if(document.visibilityState!='visible'||updBusy)return;if(gap>8000)resume();   // stilgezet zonder dat de telefoon het meldde
  else if(POK&&now-POK>15000&&PMS<3)$('conn').textContent='Wacht op de auto'+stand()},1000);
-const PAGE_FW='1.64';   // v1.20: door tools_make_ui.py ingevuld met de firmwareversie
+pullRefresh(async()=>{if(updBusy)return{t:'Even wachten, de update loopt nog',bad:true};const t0=Date.now();resAt=0;resume();   // v1.65
+ while(POK<t0&&Date.now()-t0<9000)await sleep(100);
+ return POK>=t0?{t:'Stand van '+clock(POK)}:{t:'Geen nieuwe stand, auto niet bereikbaar'+stand(),bad:true}});
+const PAGE_FW='1.65';   // v1.20: door tools_make_ui.py ingevuld met de firmwareversie
 function render(){const s=ST,c=s.chg;if(fwNew(s.fw)){let t=0;try{t=+sessionStorage.getItem('fwReload')||0}catch(e){}if(Date.now()-t>60000){try{sessionStorage.setItem('fwReload',Date.now())}catch(e){}location.reload();return}}{const fw=$('flashWarn'),bad=s.flash&&!s.flash.ok;fw.classList.toggle('hide',!bad);$('fwSum').textContent=s.fw?'versie '+s.fw:'';if(bad&&!fw.dataset.op){fw.dataset.op=1;$('fwCard').open=true}if(bad)fw.textContent=`Het bord is geflasht met ${s.flash.mb} MB flash en ${Math.round(s.flash.app/1024)} MB programmaruimte. Zet bij de volgende upload via USB in Arduino: Tools, Flash Size 16MB en Partition Scheme "16M Flash (3MB APP/9.9MB FATFS)".`}$('state').textContent=s.stateName;$('state').className='state '+((s.pw||s.tw)?'warn':STATE_COL[s.state])+(s.state==1&&!s.pw&&!s.tw?' hide':'');   // v1.52: zonder kabel geen titel
  if(!cutShow(s.reason,s.state,s.sens&&s.sens.tmin!=null?s.sens.tmin:null,s.vic&&s.vic.ok?s.vic.soc:null))$('reason').textContent=/^Lader online$|^Geen berichten van lader$|^Stekker eruit/.test(s.reason||'')?'':(s.reason||'').replace(/\s*\([\d.,]+ Ah, [\d.,]+ kWh\)/,'').replace(/^Geen 230 V: /,'');   // v1.25: Ah/kWh staan onderin bij de sessie   // v1.25: zegt weinig
  const noAc=c.online&&c.cc==2&&c.input==3;   // v1.59: zonder 230 V meldt de lader 0,0 V: dat zegt niets over de accu
@@ -1615,7 +1625,7 @@ const sig4g=d=>!d?0:d>=-85?4:d>=-95?3:d>=-105?2:1,sigGps=n=>n<0?0:n>=8?4:n>=6?3:
 const SIC={to:'<path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/>',wifi:'<path d="M4.5 9.5a11 11 0 0 1 15 0"/><path d="M7.5 12.8a6.8 6.8 0 0 1 9 0"/><path d="M10.4 16a2.5 2.5 0 0 1 3.2 0"/><path d="M12 19.3v.01"/>',g4:'<path d="M12 21V11"/><path d="M9.2 7.8a4 4 0 0 0 0 5.4"/><path d="M14.8 7.8a4 4 0 0 1 0 5.4"/><path d="M6.4 5a8 8 0 0 0 0 11"/><path d="M17.6 5a8 8 0 0 1 0 11"/>',gps:'<path d="M12 21s-6-5.5-6-10.5a6 6 0 0 1 12 0C18 15.5 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.2"/>',temp:'<path d="M14 14.6V5.5a2 2 0 0 0-4 0v9.1a3.8 3.8 0 1 0 4 0z"/><path d="M12 11v5"/>',plug:'<path d="M9 3v5M15 3v5"/><path d="M7 8h10v3a5 5 0 0 1-10 0z"/><path d="M12 16v5"/>',home:'<path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10v9h11v-9"/>',bat:'<rect x="3" y="7" width="16" height="10" rx="2"/><path d="M21 11v2"/><path d="M7 12l2.2 2.2L14 10"/>',snow:'<path d="M12 3v18M4.5 7.5l15 9M19.5 7.5l-15 9"/>',cut:'<path d="M9 3v5M15 3v5"/><path d="M7 8h10v3a5 5 0 0 1-10 0z"/><path d="M4 20 20 4"/>'};
 function sIc(k,c){return `<svg class="${c||'ic'}" viewBox="0 0 24 24" aria-hidden="true">${SIC[k]}</svg>`}
 function statusRow(o){let h='';
- if(o.plug)h+=`<span class="si${o.plug.a?'':' mut'}" title="${o.plug.a?'Laadpaal geeft '+f(o.plug.a,0)+' A':'Stekker erin'}">${sIc('plug')}${o.plug.a?'Paal '+f(o.plug.a,0)+' A':'Stekker'}</span>`;
+ if(o.plug)h+=`<span class="si${o.plug.a?'':' mut'}" title="${o.plug.a?'Laadpaal geeft '+f(o.plug.a,0)+' A':'Stekker erin'}">${sIc('plug')}${o.plug.a?'Paal '+f(o.plug.a,0)+'A':'Stekker'}</span>`;
  if(o.conn)h+=`<span class="si${o.conn.k?'':' mut'}" title="${esc(o.conn.t||'')}">${sIc(o.conn.k||'wifi')}${o.conn.k?sigBars(o.conn.b):'geen'}</span>`;
  if(o.gps!=null&&o.gps>=0)h+=`<span class="si" title="Gps">${sIc('gps')}${sigBars(o.gps)}</span>`;
  if(o.lv)h+=`<span class="si ${o.lv.cls}" data-go="lv" title="${esc(o.lv.t)}"><i class="d"></i>${o.lv.v>0?f(o.lv.v,1):12} V</span>`;
@@ -1657,6 +1667,21 @@ function appTag(k){const t=$('appTag');if(!t)return;const A={auto:['#1D9E75','au
  const o=k=='online'?['http://elettra.local/','auto','#1D9E75']:['https://www.studiofluit.nl/lader/','online','#7F77DD'];let l=$('appGo');
  if(!l){l=document.createElement('a');l.id='appGo';l.className='apptag appgo';t.after(l)}l.href=o[0];l.style.setProperty('--appc',o[2]);l.innerHTML='naar '+o[1]+' ›';
  l.title=k=='online'?'Alleen thuis (eigen wifi) of op de hotspot van de auto':'Online app (via 4G of wifi van de auto)'}
+// v1.65: omlaag trekken om te verversen (beide apps). fn haalt alles op en geeft {t: tekst, bad: niet gelukt}.
+// Eigen gebaar, want op het beginscherm doet iOS het niet zelf. Alleen bovenaan de pagina, en niet op de kaart, een grafiek, een schuif of de menubalk.
+function pullRefresh(fn){const el=$('ptr'),pb=el.querySelector('.pb'),tx=el.querySelector('small'),GO=74;let x0=0,y0=0,md=0,h=0,busy=false,tm=0;   // md: 0 niets, 1 kijken, 2 trekken
+ pb.innerHTML='<i></i>'.repeat(8);[...pb.children].forEach((b,i)=>b.style.animationDelay=i/10+'s');
+ const size=(v,an)=>{h=v;el.style.transition=an?'height .25s ease':'none';el.style.height=v+'px'},
+  bars=n=>[...pb.children].forEach((b,i)=>b.classList.toggle('s',i<n)),
+  shut=()=>{size(0,true);md=0},
+  go=async()=>{busy=true;clearTimeout(tm);bars(8);el.classList.add('run');tx.textContent='Stand ophalen…';size(GO,true);const t0=Date.now();let r;try{r=await fn()}catch(e){r={t:'Verversen is niet gelukt',bad:true}}
+   const w=700-(Date.now()-t0);if(w>0)await new Promise(k=>setTimeout(k,w));   // anders flitst het voorbij
+   el.classList.remove('run');el.classList.toggle('bad',!!r.bad);tx.textContent=r.t;tm=setTimeout(()=>{shut();busy=false;setTimeout(()=>{if(!busy)el.classList.remove('bad')},260)},r.bad?3500:1500)};
+ window.addEventListener('touchstart',e=>{md=0;if(busy||e.touches.length!=1||window.scrollY>0||e.target.closest('nav,canvas,input,select,textarea,.leaflet-container,.gx,.askB,#spl,#appErr'))return;x0=e.touches[0].clientX;y0=e.touches[0].clientY;md=1},{passive:true});
+ window.addEventListener('touchmove',e=>{if(!md)return;if(e.touches.length!=1){shut();return}const dx=e.touches[0].clientX-x0,dy=e.touches[0].clientY-y0;
+  if(md==1){if(Math.abs(dx)<5&&Math.abs(dy)<5)return;if(dy<=0||Math.abs(dx)>dy||window.scrollY>0||!e.cancelable){md=0;return}md=2}
+  if(e.cancelable)e.preventDefault();const v=Math.max(0,Math.min(104,dy*.5));size(v,false);bars(Math.floor(v/GO*8));tx.textContent=v>=GO?'Laat los om te verversen':'Trek om te verversen'},{passive:false});
+ window.addEventListener('touchend',()=>{if(md!=2)return;md=0;if(h>=GO)go();else shut()});window.addEventListener('touchcancel',()=>{if(md==2)shut();md=0})}
 // v1.49: kaart Sessie. sc = {iv,s,t1,t2,a[],v[],fc{tb,tt,th,tl,i,ie,ih,v,vt,ve}} van de regelaar (alleen tijdens laden).
 // Gemeten: getrokken lijn; verwacht volgens het profiel: stippellijn. Fasebalk zoals bij Victron, maar met onze fases.
 function sesConf(){document.querySelectorAll('svg.cfs').forEach(g=>{if(g._d)return;g._d=1;g.setAttribute('viewBox','0 0 10 14');   // v1.51: één streepje i.p.v. een rij
