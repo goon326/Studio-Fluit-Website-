@@ -149,6 +149,7 @@ canvas{display:block;width:100%;height:132px;touch-action:pan-y}#chc{height:190p
 canvas.tap{cursor:zoom-in}.gxo{display:flex;align-items:center;gap:6px;border:0;background:var(--in);color:var(--fg);font-size:14px;font-weight:600;padding:7px 12px;border-radius:10px}
 .gxo svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .gleg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mut);margin-top:8px}.gleg i{display:inline-block;width:12px;height:6px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.askB{position:fixed;inset:0;z-index:1200;background:rgba(10,12,16,.55);display:flex;align-items:center;justify-content:center;padding:20px}.ask{background:var(--card);color:var(--fg);border-radius:22px;padding:20px;width:100%;max-width:380px;box-sizing:border-box}.ask h3{margin:0 0 6px}.ask .b{margin-top:12px}
 .gx{position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;flex-direction:column;padding:calc(8px + var(--sa-top,0px)) calc(14px + var(--sa-right,0px)) calc(10px + var(--sa-bottom,0px)) calc(14px + var(--sa-left,0px))}
 .gxh{display:flex;align-items:center;gap:10px;margin-bottom:8px}.gxh h3{margin:0}.gxw{flex:1;font-size:14px;color:var(--mut);text-align:right;font-variant-numeric:tabular-nums}
 .gxc{flex:none;border:0;background:var(--card);width:38px;height:38px;border-radius:50%;font-size:16px;color:var(--fg)}
@@ -400,7 +401,7 @@ nav .pill{position:absolute;z-index:0;left:0;top:6px;bottom:6px;border-radius:26
    <input type="file" id="fwFile" accept=".bin,application/octet-stream">
    <button class="b wide" id="bUpd" style="margin-top:10px">Uploaden</button></details>
   <div class="ph"><span></span><button class="info" data-i="fwInfo" aria-label="Uitleg firmware bijwerken" aria-expanded="false">i</button></div>
-  <div class="infoTxt hide" id="fwInfo"><p class="note">Zoek update: de auto haalt de nieuwe versie zelf op. Dat kan alleen als de auto wifi met internet heeft (thuis of bij de loods) en niet tijdens laden of rijden. Valt de wifi even weg, dan gaat hij vanzelf verder. Mislukt het, dan blijft de oude versie draaien.</p><p class="note">Zelf uploaden: het .bin-bestand staat bij de nieuwste release op GitHub (ElettraLader_v….ino.bin). Houd het scherm aan tot er "Klaar" staat. Valt de verbinding even weg (slecht bereik, scherm kort uit), dan gaat hij vanzelf verder waar hij was, zolang dat binnen 3 minuten is. Het duurt 1 tot 3 minuten; bluetooth luistert dan even niet, zodat de wifi sneller is.</p><p class="note">Tijdens het uploaden pauzeert het laden. Daarna herstart de regelaar en gaat het laden vanzelf verder. Mislukt het, dan blijft de oude versie draaien en gaat het laden meteen weer verder.</p></div>
+  <div class="infoTxt hide" id="fwInfo"><p class="note">Zoek update: de auto haalt de nieuwe versie zelf op. Dat kan alleen als de auto wifi met internet heeft (thuis of bij de loods) en niet tijdens het rijden. Is hij aan het laden, dan vraagt de app eerst of het laden mag stoppen; na de update laadt hij vanzelf verder. Valt de wifi even weg, dan gaat hij vanzelf verder. Mislukt het, dan blijft de oude versie draaien.</p><p class="note">Zelf uploaden: het .bin-bestand staat bij de nieuwste release op GitHub (ElettraLader_v….ino.bin). Houd het scherm aan tot er "Klaar" staat. Valt de verbinding even weg (slecht bereik, scherm kort uit), dan gaat hij vanzelf verder waar hij was, zolang dat binnen 3 minuten is. Het duurt 1 tot 3 minuten; bluetooth luistert dan even niet, zodat de wifi sneller is.</p><p class="note">Tijdens het uploaden pauzeert het laden. Daarna herstart de regelaar en gaat het laden vanzelf verder. Mislukt het, dan blijft de oude versie draaien en gaat het laden meteen weer verder.</p></div>
  </details>
  <details class="card sec" id="lbCard" data-k="lb"><summary><h3>Logboek delen</h3><span class="sumR" id="lbSum"></span></summary>
   <p class="reason" id="lbMsg" role="status" style="margin:4px 0 10px"></p>
@@ -686,7 +687,11 @@ function toTop(){cancelAnimationFrame(scrollAnim);const y0=window.scrollY;if(y0<
  const dur=Math.min(380,160+y0/12),t0=performance.now(),ease=k=>1-Math.pow(1-k,3);
  const step=t=>{const k=Math.min(1,(t-t0)/dur);window.scrollTo(0,y0*(1-ease(k)));if(k<1)scrollAnim=requestAnimationFrame(step)};scrollAnim=requestAnimationFrame(step)}
 ['wheel','touchstart'].forEach(e=>window.addEventListener(e,()=>cancelAnimationFrame(scrollAnim),{passive:true}));
-function showTab(t,dir){if(t==curTab){toTop();return}
+// v1.64: een tik op de menubalk sluit alles wat open staat: grafiek, uitleg en een rit op de kaart
+function closeAll(){if(!$('gx').classList.contains('hide'))gxClose();
+ document.querySelectorAll('button.info[aria-expanded="true"]').forEach(b=>{$(b.dataset.i).classList.add('hide');b.setAttribute('aria-expanded','false')});
+ if($('mapT').textContent=='Rit')showPark()}
+function showTab(t,dir){closeAll();if(t==curTab){toTop();return}
  const y=window.scrollY;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x.dataset.t==t));placePill(TABS.indexOf(t),true);
  TABS.forEach(k=>{const e=$(k);e.classList.toggle('hide',k!=t);e.classList.remove('in-l','in-r')});
  if(dir&&!RM.matches){const e=$(t);void e.offsetWidth;e.classList.add(dir>0?'in-r':'in-l')}
@@ -724,7 +729,15 @@ const ONL=!!window.ELNET;let FW0='';splP(7);
 function fwNew(v){if(!v)return false;if(!ONL)return PAGE_FW.indexOf('__')<0&&v!=PAGE_FW;if(!FW0)FW0=v;return v!=FW0}
 let POK=0,PMS=0;   // v1.62: pas na 3 missers op rij "Geen verbinding", met de tijd van de laatste stand
 async function poll(){try{const r=await fetchT('/api/status',{},12000);ST=await r.json();splashOff();darkApply(ST);$('conn').textContent=ONL?'via wifi':ST.via=='ap'||!ST.staName?'via de hotspot':'via wifi '+(ST.staName||'');POK=Date.now();PMS=0;render()}catch(e){if(/achtergrond/.test(e&&e.message||''))return;if(++PMS>=3||!POK)$('conn').textContent='Geen verbinding met de auto'+(POK?' · stand van '+clock(POK):'')}}
-const PAGE_FW='1.63';   // v1.20: door tools_make_ui.py ingevuld met de firmwareversie
+// v1.64: terug in de app (de telefoon zette hem op de achtergrond stil): hangende verzoeken weg en meteen alles opnieuw ophalen
+let resAt=0,beat=Date.now();const stand=()=>POK?' · stand van '+clock(POK):'';
+function resume(){const now=Date.now();if(updBusy||now-resAt<1500)return;resAt=now;GETS.forEach(c=>c.abort());PMS=0;if(now-POK>5000)$('conn').textContent='Verversen…'+stand();
+ poll();chart();if(!$('gx').classList.contains('hide'))gxLoad(true);if(curTab=='log'){loadLog();canStat()}if(curTab=='tel'){meter();charges()}if(curTab=='map'){rides();gRx()}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='visible')resume()});
+window.addEventListener('pageshow',e=>{if(e.persisted)resume()});window.addEventListener('online',resume);
+setInterval(()=>{const now=Date.now(),gap=now-beat;beat=now;if(document.visibilityState!='visible'||updBusy)return;if(gap>8000)resume();   // stilgezet zonder dat de telefoon het meldde
+ else if(POK&&now-POK>15000&&PMS<3)$('conn').textContent='Wacht op de auto'+stand()},1000);
+const PAGE_FW='1.64';   // v1.20: door tools_make_ui.py ingevuld met de firmwareversie
 function render(){const s=ST,c=s.chg;if(fwNew(s.fw)){let t=0;try{t=+sessionStorage.getItem('fwReload')||0}catch(e){}if(Date.now()-t>60000){try{sessionStorage.setItem('fwReload',Date.now())}catch(e){}location.reload();return}}{const fw=$('flashWarn'),bad=s.flash&&!s.flash.ok;fw.classList.toggle('hide',!bad);$('fwSum').textContent=s.fw?'versie '+s.fw:'';if(bad&&!fw.dataset.op){fw.dataset.op=1;$('fwCard').open=true}if(bad)fw.textContent=`Het bord is geflasht met ${s.flash.mb} MB flash en ${Math.round(s.flash.app/1024)} MB programmaruimte. Zet bij de volgende upload via USB in Arduino: Tools, Flash Size 16MB en Partition Scheme "16M Flash (3MB APP/9.9MB FATFS)".`}$('state').textContent=s.stateName;$('state').className='state '+((s.pw||s.tw)?'warn':STATE_COL[s.state])+(s.state==1&&!s.pw&&!s.tw?' hide':'');   // v1.52: zonder kabel geen titel
  if(!cutShow(s.reason,s.state,s.sens&&s.sens.tmin!=null?s.sens.tmin:null,s.vic&&s.vic.ok?s.vic.soc:null))$('reason').textContent=/^Lader online$|^Geen berichten van lader$|^Stekker eruit/.test(s.reason||'')?'':(s.reason||'').replace(/\s*\([\d.,]+ Ah, [\d.,]+ kWh\)/,'').replace(/^Geen 230 V: /,'');   // v1.25: Ah/kWh staan onderin bij de sessie   // v1.25: zegt weinig
  const noAc=c.online&&c.cc==2&&c.input==3;   // v1.59: zonder 230 V meldt de lader 0,0 V: dat zegt niets over de accu
@@ -857,7 +870,7 @@ function limRender(s){const plug=s.chg&&s.chg.online&&s.chg.cc==2;$('limBox').cl
 $('lim').addEventListener('input',()=>{limDrag=true;LIM=+$('lim').value;$('limL').textContent=limText(LIM);drawMeter()});
 $('lim').addEventListener('change',async()=>{LIM=+$('lim').value;$('limL').textContent=limText(LIM);drawMeter();
  const ok=await doe('/api/limit',{p:LIM},LIM>=100?'Laadgrens uit: laadt tot vol':'Laadt tot '+LIM+' %');limDrag=false;if(!ok&&ST){LIM=ST.lim||100;$('lim').value=LIM;$('limL').textContent=limText(LIM);drawMeter()}poll&&poll()});
-async function loadSettings(){const r=await fetch('/api/settings');S=await r.json();
+async function loadSettings(){const r=await fetchT('/api/settings',{},12000);S=await r.json();
  $('profBtns').innerHTML=S.profiles.map((p,k)=>`<button class="opt" data-k="${k}"><span>${p.name}</span><small>${(p.cellV*30).toFixed(1)} V</small></button>`).join('');
  document.querySelectorAll('#profBtns button').forEach(b=>b.onclick=()=>{selProf=+b.dataset.k;$('socBox').classList.toggle('hide',!S.profiles[selProf].soc);render&&ST&&render()});
  selProf=ST&&ST.state>=2&&ST.state<=4?ST.profile:S.defaultProfile;$('socBox').classList.toggle('hide',!S.profiles[selProf].soc);
@@ -899,9 +912,13 @@ function updShow(pct,txt,cls){$('updBox').classList.remove('hide');const b=$('up
 let updBusy=false;
 // v1.32: in stukjes van 32 kB; valt de verbinding weg, dan zelf verder vanaf waar de regelaar is (eigenaar 25 nov)
 const UPD_CH=32768,sleep=ms=>new Promise(r=>setTimeout(r,ms));
-async function fetchT(u,o,ms){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);try{return await fetch(u,{...(o||{}),signal:c.signal,cache:'no-store'})}finally{clearTimeout(t)}}
+// v1.64: de tijdslimiet geldt ook voor de inhoud. Viel de verbinding weg na de eerste regel van het antwoord, dan bleef de app tot 1.63 voor altijd wachten
+const GETS=new Set();
+async function fetchT(u,o,ms){const c=new AbortController(),get=!o||!o.method||o.method=='GET',t=setTimeout(()=>c.abort(),ms);if(get)GETS.add(c);
+ try{const r=await fetch(u,{...(o||{}),signal:c.signal,cache:'no-store'}),b=await r.arrayBuffer();return new Response(b.byteLength?b:null,{status:r.status,headers:r.headers})}finally{clearTimeout(t);GETS.delete(c)}}
 $('bUpd').onclick=async()=>{if(updBusy)return;const fl=$('fwFile').files[0];if(!fl){toast('Kies eerst het .bin-bestand');return}
  if(!/\.bin$/i.test(fl.name)&&!confirm(`"${fl.name}" eindigt niet op .bin. Toch uploaden?`))return;
+ if(charging()&&!await askStop()||updBusy)return;
  updBusy=true;$('bUpd').disabled=true;$('fwCard').open=true;
  const fail=t=>{updBusy=false;$('bUpd').disabled=false;updShow(100,t,'fail')},kb=n=>Math.round(n/1024);
  let id=0,off=0,lastOk=Date.now(),tries=0,sent=0;const t0=Date.now();updShow(0,'Uploaden… houd het scherm aan.');
@@ -927,8 +944,13 @@ $('bUpd').onclick=async()=>{if(updBusy)return;const fl=$('fwFile').files[0];if(!
   catch(e){try{const r=await fetchT('/api/status',{},5000);if(r.ok){const j=await r.json();if(fwNew(j.fw)){location.reload();return}}}catch(_){}await sleep(2000)}}
  updWait(Date.now())};
 async function updWait(t0){   // wachten tot de regelaar terug is; render() herlaadt de pagina bij een nieuwe versie
- for(;;){await new Promise(r=>setTimeout(r,2000));const w=Math.round((Date.now()-t0)/1000);updShow(100,`Klaar, herstarten… wacht op de regelaar (${w} s). De app laadt vanzelf opnieuw.`,'done');try{const r=await fetch('/api/status',{cache:'no-store'});if(r.ok){const j=await r.json();if(fwNew(j.fw)){location.reload();return}if(j.uptime<60){location.reload();return}}}catch(e){}
+ for(;;){await new Promise(r=>setTimeout(r,2000));const w=Math.round((Date.now()-t0)/1000);updShow(100,`Klaar, herstarten… wacht op de regelaar (${w} s). De app laadt vanzelf opnieuw.`,'done');try{const r=await fetchT('/api/status',{},8000);if(r.ok){const j=await r.json();if(fwNew(j.fw)){location.reload();return}if(j.uptime<60){location.reload();return}}}catch(e){}
   if(Date.now()-t0>120000){updShow(100,'De regelaar is nog niet terug. Herlaad de app over een minuut; zit je op de hotspot, controleer dan of de telefoon er weer mee verbonden is.','fail');updBusy=false;$('bUpd').disabled=false;return}}}
+// v1.64: vraag met eigen knoppen; true = ja
+function ask(t,txt,yes){return new Promise(ok=>{const d=document.createElement('div');d.className='askB';d.innerHTML=`<div class="ask" role="alertdialog" aria-modal="true" aria-labelledby="askT" aria-describedby="askP"><h3 id="askT">${t}</h3><p class="note" id="askP">${txt}</p><button class="b grn wide">${yes}</button><button class="b wide">Annuleren</button></div>`;
+ const bs=d.querySelectorAll('button'),end=v=>{document.removeEventListener('keydown',key);d.remove();ok(v)},key=e=>{if(e.key=='Escape')end(false)};bs[0].onclick=()=>end(true);bs[1].onclick=()=>end(false);d.onclick=e=>{if(e.target==d)end(false)};
+ document.addEventListener('keydown',key);document.body.appendChild(d);bs[1].focus({preventScroll:true})})}
+const charging=()=>!!ST&&ST.state==2&&!ST.pw,askStop=()=>ask('Laden stoppen voor de update?','De auto is aan het laden. Hij stopt het laden, werkt bij en laadt daarna vanzelf verder met hetzelfde profiel. Dat duurt een paar minuten.','Laden stoppen en bijwerken');
 // ---------- v1.54: de auto haalt de update zelf van GitHub ----------
 let ghTm=0,ghI=null,ghWait=0,ghN=0,ghSay='';   // ghI = er loopt een installatie; ghWait = zo lang wachten op het antwoord op "Zoek update"
 function ghText(t,bad){const e=$('ghMsg');e.textContent=t;e.classList.toggle('hide',!t);e.style.color=bad?'var(--bad)':''}
@@ -956,11 +978,12 @@ function ghDraw(){const g=ghI;if(!g)return;const now=Date.now(),end=GH_ST.length
  $('ghIn').textContent=g.txt}
 function ghStep(k,txt){const g=ghI;for(let i=g.st+1;i<=k;i++)g.at[i]=Date.now();g.st=k;g.txt=txt;ghDraw()}
 function ghEnd(msg,bad){ghI=null;updBusy=false;$('ghI').classList.add('hide');$('updBox').classList.add('hide');ghBtns(false);ghText(msg,bad);if(bad)$('ghNew').classList.toggle('hide',!$('ghV').textContent);if(ONL)ELNET.hold(0)}
-async function ghInst(busy){if(ghI)return;const g=ghI={st:0,fw:ST&&ST.fw||'',at:[Date.now()],txt:'Wachten op antwoord van de auto…'};updBusy=true;ghWait=0;clearTimeout(ghTm);ghText('');ghBtns(true);
+async function ghInst(busy,stop){if(ghI)return;const g=ghI={st:0,stop,fw:ST&&ST.fw||'',at:[Date.now()],txt:'Wachten op antwoord van de auto…'};updBusy=true;ghWait=0;clearTimeout(ghTm);ghText('');ghBtns(true);
  $('ghNew').classList.add('hide');$('updBox').classList.add('hide');$('ghI').classList.remove('hide');$('fwCard').open=true;
  try{sessionStorage.setItem('updFrom',ST&&ST.fw||'')}catch(e){}
- const last=GH_ST.length-1,t0=Date.now(),tick=setInterval(()=>ghI===g?ghDraw():clearInterval(tick),1000);let n=0,sent=0,lost=0;ghDraw();
- const send=async()=>{n++;sent=Date.now();const k=await ghPost({act:'install'});sent=Date.now();if(k===false){ghEnd(ghSay,true);return false}if(k===true)ghStep(1,ONL?'De auto haalt de update op en is zolang niet bereikbaar. Je mag de app sluiten.':'De auto begint.');return true};
+ const last=GH_ST.length-1,t0=Date.now(),tick=setInterval(()=>ghI===g?ghDraw():clearInterval(tick),1000);let n=0,sent=0,lost=0;const charging0=charging();ghDraw();
+ const send=async()=>{n++;sent=Date.now();const k=await ghPost(stop?{act:'install',stop:1}:{act:'install'});sent=Date.now();
+  if(k===false){const L=!stop&&/tijdens het laden/.test(ghSay);ghEnd(L?'':ghSay,!L);if(L){$('ghNew').classList.remove('hide');if(await(ST&&ST.state==3?ask('Bijwerken?','Het laden staat op pauze en blijft na de update op pauze.','Bijwerken'):askStop()))ghInst(false,true)}return false}if(k===true)ghStep(1,ONL?'De auto haalt de update op en is zolang niet bereikbaar. Je mag de app sluiten.':'De auto begint.');return true};
  if(busy)ghStep(1,'');else if(!await send())return;
  for(;;){await sleep(ONL?3000:1000);if(ghI!==g)return;if(ONL)ELNET.hold(60000);let v=null,own=false;
   try{v=await(await fetchT('/api/gh',{},6000)).json()}catch(e){own=/achtergrond|geen prikbord/.test(e&&e.message||'')}   // own = de telefoon zelf heeft geen verbinding
@@ -972,15 +995,15 @@ async function ghInst(busy){if(ghI)return;const g=ghI={st:0,fw:ST&&ST.fw||'',at:
    else if(g.st>=1&&w>3000)ghStep(2,'De auto herstart. De app laadt vanzelf opnieuw.');
    continue}
   lost=0;
-  if(v.st==6){ghEnd('Niet gelukt: '+v.err+'. De oude versie draait gewoon door.',true);return}
+  if(v.st==6){ghEnd('Niet gelukt: '+v.err+'. De oude versie draait gewoon door'+(stop&&charging0?' en het laden gaat verder':'')+'.',true);return}
   if(v.st==2){ghEnd('Je hebt de nieuwste versie ('+v.ver+').');return}
   if(v.st==0&&g.fw&&v.fw===g.fw){ghEnd('De auto is opnieuw opgestart, maar draait nog versie '+v.fw+'. Zoek de update nog eens.',true);return}   // v1.63
   if(v.st==0){ghStep(last,'De nieuwe versie draait.');$('updBox').classList.add('hide');setTimeout(()=>location.reload(),1500);return}   // opnieuw opgestart
   if(v.st==3){if(now-sent<10000)continue;if(n>=5){ghEnd('De auto pakt de opdracht niet op. Probeer het over een paar minuten opnieuw.',true);return}
    g.st=0;g.txt=`Nog niet aangekomen, opnieuw verstuurd (poging ${n+1}).`;ghDraw();if(!await send())return;continue}
   if(v.st==5&&!ONL){$('updBox').classList.add('hide');ghStep(2,'De auto herstart. De app laadt vanzelf opnieuw.');continue}
-  const p=v.st==4&&v.size?Math.min(99,Math.round(v.off/v.size*100)):0;ghStep(1,v.st==4?`Versie ${v.ver}: ${p} % binnen. Je mag de app sluiten.`:'De auto kijkt op GitHub.');if(v.st==4&&p)updShow(p,'')}}
-$('bGhGo').onclick=()=>{if(!updBusy&&confirm('Nu installeren? De regelaar herstart daarna; dat duurt een paar minuten.'))ghInst()};
+  const p=v.st==4&&v.size?Math.min(99,Math.round(v.off/v.size*100)):0;ghStep(1,v.st==4?`Versie ${v.ver}: ${p} % binnen. Je mag de app sluiten.`:v.stop?'De auto stopt het laden.':'De auto kijkt op GitHub.');if(v.st==4&&p)updShow(p,'')}}
+$('bGhGo').onclick=async()=>{if(updBusy)return;if(charging()){if(await askStop()&&!updBusy)ghInst(false,true)}else if(confirm('Nu installeren? De regelaar herstart daarna; dat duurt een paar minuten.'))ghInst()};
 $('bGhTok').onclick=async()=>{const t=$('ghTok').value.trim();if(!t)return;if(await ghPost({tok:t})){$('ghTok').value='';toast('Sleutel opgeslagen');ghGet()}};
 $('bGhDel').onclick=async()=>{if(confirm('Sleutel van GitHub wissen uit de auto?')&&await ghPost({tok:''})){toast('Gewist');ghGet()}};
 // v1.62: logboek delen
@@ -997,7 +1020,7 @@ $('bLbDel').onclick=async()=>{if(confirm('Sleutel wissen? De auto verstuurt dan 
 $('lbCard').addEventListener('toggle',lbGet);
 $('fwCard').addEventListener('toggle',()=>{if($('fwCard').open)ghGet()});
 // ---------- v1.31: sensoren ----------
-async function sensSet(fill){if($('set').classList.contains('hide'))return;try{const v=await(await fetch('/api/sens')).json();
+async function sensSet(fill){if($('set').classList.contains('hide'))return;try{const v=await(await fetchT('/api/sens',{},12000)).json();
  const opt=(cur)=>'<option value="-1">Niet aangesloten</option>'+v.pins.map(x=>`<option value="${x}"${x==cur?' selected':''}>GPIO${x}</option>`).join('');
  if(fill){$('snDs').innerHTML=opt(v.ds);$('snOpt').innerHTML=opt(v.opt);$('snOptLow').value=v.optLow?'1':'0';$('snPz').checked=!!v.pz;$('snPzAddr').value=String(v.pzAddr)}
  const parts=[];if(v.ds>=0)parts.push(v.dsN?`${v.dsN} temperatuursensor${v.dsN>1?'en':''} op GPIO${v.ds}`:`temperatuur op GPIO${v.ds}: nog geen sensor gevonden`);
@@ -1026,7 +1049,7 @@ function slLs(l){$('slLs').classList.toggle('hide',!l);if(!l)return;
  if(l.v!=6)r.push(['4G-modem',md]);
  if(l.v1!=null&&l.v2!=null)r.push(['12 V',`${f(l.v1,2)} → ${f(l.v2,2)} V${l.mv!=null?`, ${l.mv>=0?'daalt':'stijgt'} ca. ${Math.abs(l.mv)} mV per uur`:''}`]);
  $('slT').innerHTML=r.map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td></tr>`).join('')}
-async function slSet(fill){if($('set').classList.contains('hide'))return;try{const v=await(await fetch('/api/sleep')).json();
+async function slSet(fill){if($('set').classList.contains('hide'))return;try{const v=await(await fetchT('/api/sleep',{},12000)).json();
  if(fill){$('slOn').checked=!!v.on;$('slAfter').value=v.after;$('slCheck').value=v.check;$('slWk').value=v.wk;$('slCsw').checked=!!v.csw;$('slDv').value=v.dv;$('slA').value=v.a;$('mdApn').value=v.md.apn||''}
  $('slMsg').textContent=v.msg;$('slLast').textContent=v.ls?'':v.last||'';slLs(v.ls);$('slTm').textContent=v.tm||'';$('slTm').classList.toggle('hide',!v.tm);$('slSum').textContent=v.on?'aan':'uit';
  const m=v.md,net=m.oper?`${m.oper}${m.act?' '+m.act:''}`:'–';
@@ -1045,7 +1068,7 @@ setInterval(()=>slSet(false),2000);
 // ---------- v1.46: 4G, gps, ritten, laden per plek ----------
 let G=null,gFill=false,svcOk=false;   // v1.60: svcOk = onderhoud is opgehaald
 const hrsM=m=>m?f(m/60,m%60?1:0):'–',num=v=>String(v).replace(',','.');
-async function gSet(fill){if($('set').classList.contains('hide'))return;try{G=await(await fetch('/api/gps')).json();const h=G.hb;
+async function gSet(fill){if($('set').classList.contains('hide'))return;try{G=await(await fetchT('/api/gps',{},12000)).json();const h=G.hb;
  if(fill){$('gOn').checked=G.g4;$('gHb').checked=h.on;$('gVHi').value=f(h.vHi,2);$('gVMid').value=f(h.vMid,2);$('gVLo').value=f(h.vLo,2);$('gHi').value=h.hi/60;$('gHbW').value=h.w;$('gMid').value=h.mid/60;$('gLo').value=h.lo/60;$('gHbD').value=h.day||0;$('gDF').value=h.dF;$('gDT').value=h.dT;
   $('gBud').value=f(G.budget,1);$('gNtfy').value=G.ntfy;$('gPL').value=G.pL>=0?f(G.pL,2):'';$('gPE').value=G.pE>=0?f(G.pE,2):'';$('gBz').value=f(G.bz,2);$('gKmL').value=f(G.kmL,1);$('gCo2').value=f(G.co2k,2);$('gOdo').value='';
   $('gSvc').innerHTML=[0,1,2].map(i=>`<div class="g2"><div><input id="gsn${i}" placeholder="Onderdeel"></div><div><input id="gse${i}" type="number" inputmode="numeric" placeholder="elke … km"></div></div>`).join('');
@@ -1115,7 +1138,7 @@ function showPark(){const gp=GPSX&&GPSX.park,gf=GPSX&&GPSX.fix,p=R0?R0.park:gp&&
  else if(p&&p[0])mapShow([p[0],p[1]],null,old?'Laatst bekende plek':'Geparkeerd',p[2]?dstr(p[2]):'');
  else{$('mapT').textContent='Kaart';$('rMap').style.display='none';$('mapN').textContent=R0||GPSX?'Nog geen plek bekend. Na een rit met gps, of met "Ontvangst testen" hieronder (buiten), staat hier waar de auto staat.':rTry?'De plek ophalen lukt nog niet, hij probeert het opnieuw…':'Plek wordt opgehaald…'}}
 const q3=(v,a,b,w)=>v>=a?'goed':v>=b?'matig':w;
-async function gRx(){if($('map').classList.contains('hide'))return;try{const G=await(await fetch('/api/gps')).json();const hadGX=!!GPSX;GPSX=G;if((!hadGX||!R0)&&$('mapT').textContent!='Rit'&&(!mapPt||!hadGX))showPark();const x=G.fix,m=G.md;
+async function gRx(){if($('map').classList.contains('hide'))return;try{const G=await(await fetchT('/api/gps',{},12000)).json();const hadGX=!!GPSX;GPSX=G;if((!hadGX||!R0)&&$('mapT').textContent!='Rit'&&(!mapPt||!hadGX))showPark();const x=G.fix,m=G.md;
  const gps=!G.gpsOn&&!(x.ok&&x.age>=0&&x.age<600)?'uit (gaat aan bij rijden)':x.ok&&x.age>=0&&x.age<30?`${x.sats} satellieten, HDOP ${f(x.hdop,1)} – ${x.hdop<2?'goed':x.hdop<5?'matig':'slecht'}`:G.gpsOn?'zoekt…':`laatste plek ${Math.round(x.age/60)} min geleden`;
  {const mw=$('mapGs');if(mw)mw.innerHTML=G.gpsOn||x.ok&&x.age>=0&&x.age<30?'gps'+sigBars(x.ok&&x.age>=0&&x.age<30?sigGps(x.sats):0):''}   // v1.51
  const g4=m.on?(m.dbm?`${m.dbm} dBm – ${q3(m.dbm,-85,-100,'slecht')}${m.net?' ('+m.net+')':''}`:'zoekt netwerk…'):'modem uit';
@@ -1128,7 +1151,7 @@ setInterval(gRx,3000);
 try{$('dkMode').value=localStorage.getItem('dkMode')||'auto'}catch(e){}
 {const e=$('lsH');try{const v=localStorage.getItem('lsH');e.value=v!=null&&v!==''?v:8}catch(x){e.value=8}e.onchange=()=>{let v=Math.max(0,Math.min(24,Math.round(+e.value||0)));e.value=v;try{localStorage.setItem('lsH',v)}catch(x){}if(ST)render()}}
 $('dkMode').onchange=()=>{try{localStorage.setItem('dkMode',$('dkMode').value)}catch(e){}darkApply(ST)};
-async function showRoute(t){try{const r=await(await fetch('/api/route?t='+t)).json(),x=R0&&R0.rides.find(v=>v.end==t);
+async function showRoute(t){try{const r=await(await fetchT('/api/route?t='+t,{},15000)).json(),x=R0&&R0.rides.find(v=>v.end==t);
  await mapShow(x&&x.la?[x.la,x.lo]:null,r.pts,'Rit',dstr(t)+(x?` · ${f(x.km,1)} km`:''));$('rMap').scrollIntoView({behavior:'smooth',block:'center'})}catch(e){}}
 let rAll=false,rTry=0,rTm=0;
 async function rides(){clearTimeout(rTm);let R;if(!R0)showPark();
@@ -1159,14 +1182,14 @@ function savings(C){const A=C.all,L=C.kmL||17,bz=C.bz||0,co=C.co2k,cl=C.co2l||2.
  const ms=C.months.filter(m=>m.km>0).slice(0,4);
  $('svT').innerHTML=ms.length?'<tr><td></td><td>Gereden</td><td>Bespaard</td></tr>'+ms.map(m=>row(new Date(Math.floor(m.ym/100),m.ym%100-1).toLocaleDateString('nl-NL',{month:'long'}),m.km,m.rk!=null?m.rk:m.kwh[0]+m.kwh[1]+m.kwh[2])).join(''):'';
  $('svNote').textContent=`Per rit met gps-kilometers: wat een benzine-Panda (${f(L,0)} km op een liter, € ${f(bz,2)} per liter) voor dezelfde km kost, min wat de stroom voor die rit kostte. Stroom = kWh uit de accu gedeeld door ${f(ef*100,0)} % laadrendement, maal de gemiddelde prijs van al je laadbeurten (€ ${f(pk,2)} per kWh). Elke laadbeurt telt met de prijs van zijn plek, ook als die gratis is.${C.nop>0.05?` ${f(C.nop,1)} kWh telt niet mee in dat gemiddelde: daarvoor is geen prijs ingevuld.`:''} CO2: ${f(cl,1)} kg per liter benzine tegen ${f(co,2)} kg per kWh. Prijzen en verbruik pas je aan bij Instellingen > Teller en prijzen.`}
-async function charges(){try{const C=await(await fetch('/api/charges')).json(),N=['Thuis','Loods','Elders'];savings(C);
+async function charges(){try{const C=await(await fetchT('/api/charges',{},12000)).json(),N=['Thuis','Loods','Elders'];savings(C);   // v1.64: de auto stuurt elders, thuis, loods (0, 1, 2)
  if(!C.months.some(m=>m.n[0]+m.n[1]+m.n[2])){$('cT').innerHTML='<tr><td>Nog geen laadbeurten geteld</td></tr>';return}
- $('cT').innerHTML='<tr><td>Maand</td>'+N.map(n=>`<td>${n}</td>`).join('')+'</tr>'+C.months.filter(m=>m.n[0]+m.n[1]+m.n[2]).map(m=>`<tr><td>${new Date(Math.floor(m.ym/100),m.ym%100-1).toLocaleDateString('nl-NL',{month:'short',year:'2-digit'})}</td>`+[0,1,2].map(i=>`<td>${m.n[i]?f(m.kwh[i],1)+' <span class="u">kWh</span><br><small>'+(m.nop&&m.nop[i]>=m.kwh[i]-.05?'geen prijs':m.nop&&m.eur[i]==0?'gratis':'€ '+f(m.eur[i],2))+'</small>':'–'}</td>`).join('')+'</tr>').join('');
+ $('cT').innerHTML='<tr><td>Maand</td>'+N.map(n=>`<td>${n}</td>`).join('')+'</tr>'+C.months.filter(m=>m.n[0]+m.n[1]+m.n[2]).map(m=>`<tr><td>${new Date(Math.floor(m.ym/100),m.ym%100-1).toLocaleDateString('nl-NL',{month:'short',year:'2-digit'})}</td>`+[1,2,0].map(i=>`<td>${m.n[i]?f(m.kwh[i],1)+' <span class="u">kWh</span><br><small>'+(m.nop&&m.nop[i]>=m.kwh[i]-.05?'geen prijs':m.nop&&m.eur[i]==0?'gratis':'€ '+f(m.eur[i],2))+'</small>':'–'}</td>`).join('')+'</tr>').join('');
  const LS=C.last||[];$('cLastD').classList.toggle('hide',!LS.length);   // v1.56: plek per laadbeurt met de hand wijzigen
  $('cLast').innerHTML=LS.map(x=>`<tr><td>${x.t?new Date(x.t*1000).toLocaleDateString('nl-NL',{day:'numeric',month:'short'}):'?'}<br><small>${f(x.kwh,1)} kWh</small></td><td><select data-t="${x.t}">${[1,2,0].map(p=>`<option value="${p}"${p==x.p?' selected':''}>${['Elders','Thuis','Loods'][p]}</option>`).join('')}</select></td></tr>`).join('');
  $('cLast').querySelectorAll('select').forEach(e=>e.onchange=async()=>{await doe('/api/gps',{chgT:e.dataset.t,chgP:e.value},'Plek gewijzigd');setTimeout(charges,600)})}catch(e){}}
 // ---------- v1.40: op afstand (prikbord/MQTT) ----------
-async function mqSet(fill){if($('set').classList.contains('hide'))return;try{const v=await(await fetch('/api/mqtt')).json();
+async function mqSet(fill){if($('set').classList.contains('hide'))return;try{const v=await(await fetchT('/api/mqtt',{},12000)).json();
  if(fill){$('mqOn').checked=!!v.on;$('mqHost').value=v.host||'';$('mqPort').value=v.port||8883;$('mqUser').value=v.user||'';$('mqPass').value='';$('mqPass').placeholder=v.hasPass?'ongewijzigd':'nog niet ingevuld'}
  const ago=s=>s<0?'':s<90?s+' s':Math.round(s/60)+' min';
  $('mqMsg').textContent=v.conn?`Verbonden${v.since>=0?' sinds '+ago(v.since):''}. ${v.sent} keer de stand verstuurd${v.lastAgo>=0?', laatst '+ago(v.lastAgo)+' geleden':''}${v.live?'; de online app kijkt nu mee':''}.`:('Niet verbonden: '+v.msg+'.');
@@ -1230,7 +1253,7 @@ function snRender(s){const n=s.sens,c=$('snCard');c.classList.toggle('hide',!n);
  $('snNote').textContent=(n.ds?(n.dsN?`Temperatuur: ${ts}. `:'Temperatuur: nog geen sensor gevonden (zie Instellingen, Sensoren). '):'')+(n.lint!=null?`Lint: ${n.lint?'krijgt 230 V (na de clixon)':'geen 230 V'}. `:'')+(n.pz?(pz?`Netmeter: ${f(pz.v,1)} V, ${f(pz.a,2)} A, teller ${f(pz.kwh,2)} kWh.`:'Netmeter: geen antwoord. Zonder 230 V staat hij uit; met de kabel erin: A en B omwisselen.'):'')}
 $('lamps').addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g)return;const el=$(g.dataset.go=='lv'?'lvCard':'snCard');if(el&&!el.classList.contains('hide'))el.scrollIntoView({behavior:RM.matches?'auto':'smooth',block:'center'})});
 $('lvBan').onclick=()=>{showTab('st');setTimeout(()=>$('lvCard').scrollIntoView({behavior:RM.matches?'auto':'smooth',block:'center'}),60)};
-async function lvSet(fill){if($('set').classList.contains('hide'))return;try{const v=await(await fetch('/api/lv')).json();
+async function lvSet(fill){if($('set').classList.contains('hide'))return;try{const v=await(await fetchT('/api/lv',{},12000)).json();
  $('lvMsg').textContent=v.pin==0?'Niet aangesloten. Kies een pin zodra de spanningsdeler erop zit.':v.have?`Meet ${f(v.v,2)} V (op de pin ${Math.round(v.pinMv)} mV, correctie ${f(v.cal,3)}).`:`Geen meting: op de pin ${v.pinMv>=0?Math.round(v.pinMv)+' mV':'nog niets'}. Zit de deler goed?`;
  const rp=ST&&ST.cpr?ST.cpr.pin:0;$('bmsInput').disabled=v.pin==1||rp==1;$('tempInput').disabled=v.pin==2||rp==2;[...$('lvPin').options].forEach(o=>o.disabled=o.value!='0'&&+o.value==rp);
  if(fill){$('lvPin').value=v.pin;$('lvWarn').value=v.warnV;$('lvCrit').value=v.critV;$('lvChg').value=v.chargeV;$('lvRatio').value=v.ratio;$('lvMeas').value=''}}catch(e){}}
@@ -1238,7 +1261,7 @@ $('bLvSave').onclick=async()=>{const d={pin:$('lvPin').value,warnV:$('lvWarn').v
  try{const j=await postJ('/api/lv',d);toast(j.ok?(m?'Gekalibreerd en opgeslagen':'Opgeslagen'):j.msg);setTimeout(()=>lvSet(true),1200)}catch(e){toast('Niet gelukt: geen antwoord van de auto',3500)}};
 setInterval(()=>lvSet(false),4000);
 // v1.18: stopknop / CP-relais
-async function cpSet(fill){try{const v=await(await fetch('/api/cprel')).json();
+async function cpSet(fill){try{const v=await(await fetchT('/api/cprel',{},12000)).json();
  $('cpMsg').textContent=v.pin==0?'Niet aangesloten: Stop stopt de lader via CAN, de paal blijft ingeschakeld.':`Relais op GPIO${v.pin}, schakelt bij ${v.high?'hoog':'laag'}. CP nu ${v.open?'open (gestopt)':'dicht'}.`;
  [...$('cpPin').options].forEach(o=>o.disabled=o.value!='0'&&+o.value==v.lvPin);
  if(fill){$('cpPin').value=v.pin;$('cpHigh').value=v.high?'1':'0'}}catch(e){}}
@@ -1261,7 +1284,7 @@ let GC=null;
 // v1.53: accutemperatuur (punten elke 5 min, in de slaap elke 30 min) op de tijd van een grafiekpunt; gat tot 70 min ertussen
 function tempAt(T){let k=0;return t=>{if(!T.length)return null;while(k<T.length-1&&T[k+1][0]<=t)k++;const a=T[k],b=T[k+1];
  if(t<a[0])return a[0]-t<=600?a[1]:null;if(b&&b[0]-a[0]<=4200)return a[1]+(b[1]-a[1])*(t-a[0])/(b[0]-a[0]);return t-a[0]<=600?a[1]:b&&b[0]-t<=600?b[1]:null}}
-async function gget(a,b,n){const r=await fetch(`/api/graph?from=${Math.floor(a/1000)}&to=${Math.ceil(b/1000)}&n=${n}`);if(!r.ok)throw 0;const j=await r.json(),tp=tempAt(j.tp||[]);
+async function gget(a,b,n){const r=await fetchT(`/api/graph?from=${Math.floor(a/1000)}&to=${Math.ceil(b/1000)}&n=${n}`,{},20000);if(!r.ok)throw 0;const j=await r.json(),tp=tempAt(j.tp||[]);
  return{P:j.b.map(x=>{const t=(j.from+x[0]*j.step+j.step/2)*1000;return{t,v:x[1],a:x[2],lo:x[3],hi:x[4],s:x[5],st:x[6],lv:x[7]==null?null:x[7],tp:tp(t/1000)}}),step:j.step*1000,first:j.first*1000,a,b}}
 async function chart(){const W=$('chc').clientWidth||340,now=Date.now();try{GC=await gget(now-43200e3,now+60e3,Math.min(900,Math.round(W)));drawCard()}catch(e){if(!GC)$('chE').textContent='Grafiek nog niet geladen (geen antwoord van de regelaar). Hij probeert het elke 30 s opnieuw; via Meer kun je het ook proberen.'}}
 function nice(lo,hi,cnt,fine){const r=Math.max(hi-lo,1e-9),c=fine?[.05,.1,.2,.25,.5,1,2]:[.5,1,2,5,10,20,25,50,100,200],t=c.find(x=>r/x<=cnt)||500;return[Math.floor(lo/t+1e-9)*t,Math.ceil(hi/t-1e-9)*t,t]}
@@ -1447,7 +1470,7 @@ function canDecode(dir,id,hx,be){const b=[];for(let i=0;i+1<hx.length;i+=2)b.pus
  if(id=='1806E5F4'&&b.length>=6)return `Vset=${(w(0)/10).toFixed(1)}V Iset=${(w(2)/10).toFixed(1)}A control=${['start charging','stop output','stop and sleep'][b[4]]||'invalid'} mode=${['charging','heating'][b[5]]||'invalid'}`;
  return ''}
 // Haalt de regels op van nieuw naar oud en stopt zodra de gevraagde periode binnen is. mins = 0: alles.
-async function canFetch(mins,prog){await syncTime();const info=await(await fetch('/api/canlog/info')).json();
+async function canFetch(mins,prog){await syncTime();const info=await(await fetchT('/api/canlog/info',{},12000)).json();
  const nowE=info.epoch||Date.now()/1000,cut=mins>0?nowE-mins*60:-Infinity,CH=16000,base={},est={},parts=[],
   full=l=>l[1]==';',ms0=ls=>{for(const l of ls)if(full(l))return +l.split(';')[1];return NaN},msL=ls=>{for(let k=ls.length-1;k>=0;k--)if(full(ls[k]))return +ls[k].split(';')[1];return NaN};
  base[info.boot]=nowE-info.up/1000;const files=info.files.slice().sort((a,b)=>a.b-b.b||a.p-b.p);let prevStart=null,got=0;
@@ -1516,7 +1539,7 @@ $('bCanRaw').onclick=async()=>{if(canBusy)return;canBusy=true;const m=+$('canPer
 $('bCanMark').onclick=async()=>{if(await doe('/api/cmd',{c:'mark'},'Moment gemarkeerd'))loadLog()};
 $('bCanClr').onclick=async()=>{if(confirm('Het hele CAN-logboek wissen?'))if(await doe('/api/cmd',{c:'canclear'},'Gewist')){$('canPre').classList.add('hide');$('canMsg').textContent='';canStat()}};
 function sig(r){return r>=-60?'<span class="ok">sterk</span>':r>=-72?'<span class="ok">goed</span>':r>=-80?'<span class="warn">zwak</span>':'<span class="bad">te zwak</span>'}
-async function wifi(){if($('set').classList.contains('hide'))return;try{const w=await(await fetch('/api/wifi')).json();
+async function wifi(){if($('set').classList.contains('hide'))return;try{const w=await(await fetchT('/api/wifi',{},12000)).json();
  const ph=['wacht'+(w.next>0?` (zoekt over ${w.next} s)`:''),'zoekt netwerken…',`verbindt met ${esc(w.try)}…`,'<span class="ok">verbonden</span>'][w.phase];
  $('wifiT').innerHTML=[['Jij bekijkt dit',w.via=='ap'?'via de hotspot van de auto':'via je wifi-netwerk'],
   ['Auto op wifi',w.known?ph:'<span class="mut">geen netwerk ingesteld</span>'],
@@ -1530,7 +1553,7 @@ async function wifi(){if($('set').classList.contains('hide'))return;try{const w=
  }catch(e){}}
 // ---------- v1.55: lijst met wifi-netwerken ----------
 let netJ='',NETS=[];
-async function netGet(force){try{const t=await(await fetch('/api/nets')).text();if(t==netJ&&!force)return;if(!force&&$('netL').contains(document.activeElement))return;netJ=t;const v=JSON.parse(t);NETS=v.nets;
+async function netGet(force){try{const t=await(await fetchT('/api/nets',{},12000)).text();if(t==netJ&&!force)return;if(!force&&$('netL').contains(document.activeElement))return;netJ=t;const v=JSON.parse(t);NETS=v.nets;
  $('netL').innerHTML=v.nets.map(n=>`<tr data-i="${n.i}"><td><b>${esc(n.s)}</b><small>${n.on?'<span class="ok">verbonden</span>':n.r?'in de buurt':'niet in de buurt'}${n.pw?'':' · geen wachtwoord'}</small></td><td><select aria-label="Waar is ${esc(n.s)}">${['Anders','Thuis','Loods'].map((x,k)=>`<option value="${k}"${k==n.pl?' selected':''}>${x}</option>`).join('')}</select></td><td class="noOnl"><button class="nx" aria-label="${esc(n.s)} wissen">✕</button></td></tr>`).join('')||'<tr><td class="mut">Nog geen netwerken</td></tr>';
  $('netN').textContent=v.nets.length>=v.max-5?`${v.nets.length} van de ${v.max} plekken gebruikt.`:'';$('bNetAdd').disabled=v.nets.length>=v.max;
  $('netL').querySelectorAll('tr[data-i]').forEach(r=>{const n=NETS.find(x=>x.i==r.dataset.i);r.querySelector('b').onclick=()=>{if(!ONL)netForm(n.s)};
@@ -1544,7 +1567,7 @@ $('bNetAdd').onclick=()=>netForm('');$('bNfX').onclick=netShut;
 $('bNfS').onclick=async()=>{if(await netPost({c:'set',s:$('nfS').value.trim(),pw:$('nfP').value,pl:$('nfPl').value})){toast('Bewaard');netShut();netGet(true)}};
 $('bScan').onclick=async()=>{if(await doe('/api/cmd',{c:'wifiscan'},'Zoeken gestart'))setTimeout(wifi,1500)};setInterval(wifi,3000);
 // ---------- Victron ----------
-async function vicSet(fill){if($('set').classList.contains('hide'))return;try{const v=await(await fetch('/api/victron')).json();$('vMsg').textContent=v.msg;$('vCnt').textContent=v.vd?`Kabel: ${v.vdOk} blokken goed, ${v.vdBad} afgekeurd sinds het opstarten.`:`Bluetooth: ${v.n} berichten ontvangen sinds het opstarten.`;   // v1.36: tellers achter de i
+async function vicSet(fill){if($('set').classList.contains('hide'))return;try{const v=await(await fetchT('/api/victron',{},12000)).json();$('vMsg').textContent=v.msg;$('vCnt').textContent=v.vd?`Kabel: ${v.vdOk} blokken goed, ${v.vdBad} afgekeurd sinds het opstarten.`:`Bluetooth: ${v.n} berichten ontvangen sinds het opstarten.`;   // v1.36: tellers achter de i
  $('pkMsg').textContent=v.park===undefined?'':v.parked?('Nu in de parkeerstand'+(v.apOff?', hotspot uit':'')+'.'):(v.park?'Nu niet in de parkeerstand (iemand kijkt in de app, of de auto rijdt/laadt).':'Uitgezet.');
  if(fill){$('vOn').checked=v.on;$('vOn').disabled=!v.built;$('vVd').checked=!!v.vd;$('vRest').value=v.rest??0;$('vWin').value=v.win||120;$('vMac').value=v.mac;$('pkOn').checked=v.park!==false;$('pkAp').checked=!!v.pap;$('vKey').value='';$('vKey').placeholder=v.keySet?'ingesteld (leeg = behouden)':'uit VictronConnect'}}catch(e){}}
 $('bPkSave').onclick=async()=>{if(await doe('/api/victron',{park:$('pkOn').checked?1:0,pap:$('pkAp').checked?1:0},'Opgeslagen'))vicSet(true)};   // v1.29
@@ -1558,7 +1581,7 @@ setInterval(()=>vicSet(false),4000);
 let M=null,mDirty=false;
 const eur=x=>Number(x).toFixed(2).replace('.',','),ago=s=>s<90?s+' s':Math.round(s/60)+' min';
 function day(t){const d=new Date(t*1000);return d.toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long',year:d.getFullYear()!=new Date().getFullYear()?'numeric':undefined})+', '+clock(t*1000)}
-async function meter(){if($('tel').classList.contains('hide')&&$('set').classList.contains('hide'))return;try{M=await(await fetch('/api/meter')).json();renderMeter()}catch(e){}}
+async function meter(){if($('tel').classList.contains('hide')&&$('set').classList.contains('hide'))return;try{M=await(await fetchT('/api/meter',{},12000)).json();renderMeter()}catch(e){}}
 function renderMeter(){const m=M,ss=esc(m.ssid),how=m.homeConn?`Verbonden met ${ss}.`:`${ss} is in de buurt (${m.seenRssi} dBm, ${ago(m.seenAgo)} geleden gezien).`;
  let cls='',txt;
  if(!m.ssid)txt='Geen thuisnetwerk gekozen: de teller staat uit.';
@@ -1622,7 +1645,7 @@ let CHW=null,CHH=null,CHT=0,CHA=false;function chgHold(ch,a,on,st){const t=Date.
 function homeTxt(g){return g.home>g.km?' <span class="bad">haal je niet</span>':g.home>g.lo?' <span class="warn">krap</span>':''}   // v1.57
 // v1.52: afstand naar huis onder de actieradius (eigen regel, niet thuis), oranje als het krap wordt
 function homeLine(s){const e=$('etaH');if(!e)return;const g=s.rng,on=!!(g&&g.home!=null&&!s.home&&g.home>0.3);e.classList.toggle('hide',!on);if(!on)return;
- const no=g.home>g.km;e.classList.toggle('bad',no);e.classList.toggle('warn',!no&&g.lo<g.home*1.5);   // v1.57: rood = dat haal je niet
+ const no=g.home>g.km;e.classList.toggle('bad',no);e.classList.toggle('warn',!no&&g.lo<g.home*1.2);   // v1.57: rood = dat haal je niet; v1.64: oranje bij minder dan 20 % over (was 50 %); home is al over de weg (x 1,3)
  const km=f(g.home,g.home<1?1:0);e.innerHTML=sIc('to','x')+sIc('home','x')+km+' km';e.setAttribute('aria-label',km+' km naar huis')}   // v1.53: alleen icoontjes en km
 // v1.52: tekstkleur van het SOC-getal iets donkerder dan de balk (leesbaar op de lichte kaart); in het donker juist lichter
 function socTxt(p){p=Math.max(12,Math.min(100,p));let k=0;while(k<SOCC.length-2&&p>SOCC[k+1][0])k++;const a=SOCC[k],b=SOCC[k+1],u=(p-a[0])/(b[0]-a[0]),dk=document.documentElement.classList.contains('dark');

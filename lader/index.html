@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#ffffff"><meta name="robots" content="noindex,nofollow">
 <link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-180.png">
 <title>&#8203;</title>
-<!-- Gebouwd uit de app in de auto, firmware 1.63. Online app van de Elettra (bron: repo elettra-lader, map online/; gebouwd met online/build.py).
+<!-- Gebouwd uit de app in de auto, firmware 1.64. Online app van de Elettra (bron: repo elettra-lader, map online/; gebouwd met online/build.py).
      Stijl, logo's, streepjes en meter komen rechtstreeks uit de app in de auto (ElettraLader/web/index.html).
      Zonder vrijgave (geheime link) blijft de pagina wit. -->
 <script>
@@ -149,6 +149,7 @@ canvas{display:block;width:100%;height:132px;touch-action:pan-y}#chc{height:190p
 canvas.tap{cursor:zoom-in}.gxo{display:flex;align-items:center;gap:6px;border:0;background:var(--in);color:var(--fg);font-size:14px;font-weight:600;padding:7px 12px;border-radius:10px}
 .gxo svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .gleg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mut);margin-top:8px}.gleg i{display:inline-block;width:12px;height:6px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.askB{position:fixed;inset:0;z-index:1200;background:rgba(10,12,16,.55);display:flex;align-items:center;justify-content:center;padding:20px}.ask{background:var(--card);color:var(--fg);border-radius:22px;padding:20px;width:100%;max-width:380px;box-sizing:border-box}.ask h3{margin:0 0 6px}.ask .b{margin-top:12px}
 .gx{position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;flex-direction:column;padding:calc(8px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left))}
 .gxh{display:flex;align-items:center;gap:10px;margin-bottom:8px}.gxh h3{margin:0}.gxw{flex:1;font-size:14px;color:var(--mut);text-align:right;font-variant-numeric:tabular-nums}
 .gxc{flex:none;border:0;background:var(--card);width:38px;height:38px;border-radius:50%;font-size:16px;color:var(--fg)}
@@ -337,7 +338,7 @@ var splT0=Date.now();function splashOff(){splP(14);var e=document.getElementById
   <div class="infoTxt hide" id="profPick"><p class="note">Een profiel kiezen geldt bij het insteken; tijdens het laden wisselt hij meteen. Dat blijft op het prikbord klaarstaan tot de auto verbinding heeft.</p><p class="note">Starten, pauzeren en stoppen vervallen na 5 minuten als de auto in die tijd geen verbinding had. Pauze: de lader stopt, de paal blijft ingeschakeld (accuverwarming blijft werken). Stop: de sessie eindigt en start niet vanzelf opnieuw.</p></div>
  </div>
  <i id="sesLow" class="hide"></i>
- <footer class="foot"><svg class="fiat" role="img" aria-label="Fiat"><use href="#lgF"/></svg><b>Fiat Panda Elettra 1992</b>Online app · 1.63<span id="foot"></span></footer>
+ <footer class="foot"><svg class="fiat" role="img" aria-label="Fiat"><use href="#lgF"/></svg><b>Fiat Panda Elettra 1992</b>Online app · 1.64<span id="foot"></span></footer>
 </section>
 <section id="kaart" class="hide">
  <header><div class="hero"><svg class="cf" aria-hidden="true"></svg><b class="wm" role="img" aria-label="elettra"><svg class="lgE" aria-hidden="true"><use href="#lgE"/></svg></b></div>
@@ -372,7 +373,7 @@ var splT0=Date.now();function splashOff(){splP(14);var e=document.getElementById
   <div class="tiles"><div><small>Prikbord</small><b id="sBrk">–</b></div><div><small>Auto</small><b id="sCar">–</b></div><div><small>Laatste stand</small><b id="sAt">–</b></div></div>
   <p class="note" style="margin-top:12px">De app werkt ook zonder verbinding, met de laatst bekende stand. Opdrachten blijven klaarstaan tot de auto verbinding heeft.</p>
  </div>
- <footer class="foot"><svg class="fiat" role="img" aria-label="Fiat"><use href="#lgF"/></svg><b>Fiat Panda Elettra 1992</b>Online app · 1.63</footer>
+ <footer class="foot"><svg class="fiat" role="img" aria-label="Fiat"><use href="#lgF"/></svg><b>Fiat Panda Elettra 1992</b>Online app · 1.64</footer>
 </section>
 </main>
 <nav><button class="on" data-t="st"><svg viewBox="0 0 24 24"><path d="M13.2 3 5.5 13.6h5.8L10.4 21l8.1-10.8h-6z"/></svg>Laden</button><button data-t="kaart"><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>Kaart</button><button data-t="set"><svg viewBox="0 0 24 24"><path d="M4 7h9m5 0h2M4 17h2m5 0h9"/><circle cx="15.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/></svg>Instellingen</button></nav>
@@ -439,7 +440,7 @@ let LW=[];function liveWh(on,km,kwh){const t=Date.now();if(!on||km==null||kwh==n
  const a=LW[0],dk=km-a[1];return dk>=0.3?(kwh-a[2])*1000/dk:null}
 function nowTile(on,w,sec){const b=$('tNowB'),sh=on||sec>0;b.classList.toggle('hide',!sh);$('tVt').classList.toggle('v4',!!sh);b.querySelector('small').textContent=on?'Nu':'Duur';b.querySelector('em').textContent=on?'Wh/km':'min';$('tNow').textContent=on?(w!=null?f(Math.max(0,w),0):'–'):sec>0?Math.max(1,Math.round(sec/60)):'–'}
 function homeLine(s){const e=$('etaH');if(!e)return;const g=s.rng,on=!!(g&&g.home!=null&&!s.home&&g.home>0.3);e.classList.toggle('hide',!on);if(!on)return;
- const no=g.home>g.km;e.classList.toggle('bad',no);e.classList.toggle('warn',!no&&g.lo<g.home*1.5);   // v1.57: rood = dat haal je niet
+ const no=g.home>g.km;e.classList.toggle('bad',no);e.classList.toggle('warn',!no&&g.lo<g.home*1.2);   // v1.57: rood = dat haal je niet; v1.64: oranje bij minder dan 20 % over (was 50 %); home is al over de weg (x 1,3)
  const km=f(g.home,g.home<1?1:0);e.innerHTML=sIc('to','x')+sIc('home','x')+km+' km';e.setAttribute('aria-label',km+' km naar huis')}   // v1.53: alleen icoontjes en km
 function homeTxt(g){return g.home>g.km?' <span class="bad">haal je niet</span>':g.home>g.lo?' <span class="warn">krap</span>':''}   // v1.57
 let CHW=null,CHH=null,CHT=0,CHA=false;function chgHold(ch,a,on,st){const t=Date.now();if(ch){CHW=true;CHH=null;if(on&&a>0.3)CHA=true;return ''}
@@ -523,27 +524,36 @@ async function gate(){const m=location.hash.match(/k=([\w-]+)/);if(m&&crypto.sub
 
 // ---------- prikbord ----------
 function connect(){
- if(cli){try{cli.end(true)}catch(e){}cli=null}
+ if(cli){const o=cli;cli=null;try{o.end(true)}catch(e){}}
+ for(const w of [...rpcW.values()])w.end(new TypeError('network: geen prikbord'));   // v1.64: wat nog wachtte komt niet meer
  brokerUp=false;if(!cfg||!cfg.host){render();showTab('set');return}
  const port=/emqx/i.test(cfg.host)?8084:8884,url=/^wss?:\/\//.test(cfg.host)?cfg.host:`wss://${cfg.host}:${port}/mqtt`;
- cli=mqtt.connect(url,{username:cfg.user,password:cfg.pass,clientId:'tel-'+Math.random().toString(16).slice(2,10),clean:true,keepalive:60,reconnectPeriod:5000,connectTimeout:12000,protocolVersion:4});
- cli.on('connect',()=>{brokerUp=true;$('pSet').textContent='';cli.subscribe([ROOT+'status',ROOT+'online',ROOT+'ack/#',ROOT+'rides',ROOT+'route'],{qos:1});cli.subscribe(ROOT+'rs/'+CID,{qos:0});splStep(8);flush();live();render()});
- cli.on('message',(t,m,pk)=>{if(t===ROOT+'rs/'+CID){rpcIn(m);return}const s=m.toString(),ret=!!(pk&&pk.retain);   // v1.56: blijvend bericht = oude stand, niet als vers tellen
+ const c=cli=mqtt.connect(url,{username:cfg.user,password:cfg.pass,clientId:'tel-'+Math.random().toString(16).slice(2,10),clean:true,keepalive:60,reconnectPeriod:5000,connectTimeout:12000,protocolVersion:4});
+ cli.on('connect',()=>{if(c!==cli)return;brokerUp=true;$('pSet').textContent='';cli.subscribe([ROOT+'status',ROOT+'online',ROOT+'ack/#',ROOT+'rides',ROOT+'route'],{qos:1});cli.subscribe(ROOT+'rs/'+CID,{qos:0});splStep(8);flush();live();render()});
+ cli.on('message',(t,m,pk)=>{if(c!==cli)return;if(t===ROOT+'rs/'+CID){rpcIn(m);return}const s=m.toString(),ret=!!(pk&&pk.retain);   // v1.56: blijvend bericht = oude stand, niet als vers tellen
   if(t===ROOT+'online'){carOn=s==='1';sv('on',carOn)}
   else if(t===ROOT+'status'){try{st=JSON.parse(s);const n=Date.now();stAt=ret?Math.min(n,st&&st.t?st.t*1000:0):n;if(!ret)liveAt=n;sv('st',st);sv('stAt',stAt);histDirty=true;splStep(10)}catch(e){}}
   else if(t===ROOT+'rides'||t===ROOT+'route'){sv(t.slice(ROOT.length),s);histDirty=true}
   else if(t.startsWith(ROOT+'ack/')){try{const a=JSON.parse(s),k=t.slice(ROOT.length+4),p=pend[k];if(p&&a.t===p.t){p.done={ok:a.ok,msg:a.msg,at:Date.now()};sv('pend',pend);toast(a.ok?'Uitgevoerd':'Niet uitgevoerd')}}catch(e){}}
   render()});
- cli.on('close',()=>{brokerUp=false;render()});cli.on('offline',()=>{brokerUp=false;render()});
- cli.on('error',e=>{const m=String(e&&e.message||e);if(/auth|Not authorized|Bad user/i.test(m)){$('pSet').className='pend bad';$('pSet').textContent='Inloggen mislukt: gebruiker of wachtwoord klopt niet.';showTab('set');try{cli.end(true)}catch(x){}}render()});
+ cli.on('close',()=>{if(c!==cli)return;brokerUp=false;render()});cli.on('offline',()=>{if(c!==cli)return;brokerUp=false;render()});
+ cli.on('error',e=>{if(c!==cli)return;const m=String(e&&e.message||e);if(/auth|Not authorized|Bad user/i.test(m)){$('pSet').className='pend bad';$('pSet').textContent='Inloggen mislukt: gebruiker of wachtwoord klopt niet.';showTab('set');try{cli.end(true)}catch(x){}}render()});
 }
 function flush(){if(!cli||!brokerUp)return;
  for(const k of ['limit','profile','act','wake']){const p=pend[k];if(!p||p.sent||p.done)continue;if(k==='act'&&Date.now()-p.t>ACT_MAX)continue;
   cli.publish(k==='act'?ROOT+'act':ROOT+'set/'+k,JSON.stringify(p.m),{qos:1,retain:true},err=>{if(!err){p.sent=true;sv('pend',pend);render()}})}}
 function send(k,m){m.t=Date.now();pend[k]={t:m.t,m,sent:false};sv('pend',pend);flush();render();toast(brokerUp?'Verstuurd naar de auto':'Klaargezet, wordt verstuurd')}
 let liveTm=0;function live(){clearTimeout(liveTm);if(!FULL&&cli&&brokerUp&&document.visibilityState==='visible')cli.publish(ROOT+'live',JSON.stringify({t:Date.now()}),{qos:0});liveTm=setTimeout(live,20000)}
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){rpcOk=Date.now();rpcBad=0;if(cli&&!brokerUp)cli.reconnect();live();render()}});
-addEventListener('online',()=>{if(cli&&!brokerUp)cli.reconnect()});
+// v1.64: terug in de app. De telefoon verbreekt de verbinding op de achtergrond zonder dat de app het merkt: dan leek hij verbonden,
+// maar kwam er tot anderhalve minuut niets binnen. Langer dan 10 s weg: opnieuw verbinden. Korter: vragen of het prikbord nog antwoordt.
+function probe(){const c=cli;if(!c||!brokerUp)return;const t=setTimeout(()=>{if(c===cli)connect()},5000);c.unsubscribe(ROOT+'rs/'+CID+'-x',()=>clearTimeout(t))}   // het prikbord antwoordt altijd, ook op een onderwerp dat niet bestaat
+let hidAt=0,resAt=0,beat=Date.now();
+function resume(away){const now=Date.now();if(!cfg||!cfg.host||!cli||now-resAt<1500)return;resAt=now;rpcOk=upSince=now;rpcBad=0;if(away>10000||!brokerUp)connect();else probe();live();render()}
+document.addEventListener('visibilitychange',()=>{const now=Date.now();if(document.visibilityState==='hidden'){hidAt=now;return}resume(hidAt?now-hidAt:0)});
+addEventListener('pageshow',e=>{if(e.persisted)resume(1e9)});
+setInterval(()=>{const now=Date.now(),gap=now-beat;beat=now;if(document.visibilityState==='visible'&&gap>10000)resume(gap)},1000);   // stilgezet zonder melding
+setInterval(()=>{if(document.visibilityState==='visible')probe()},25000);
+addEventListener('online',()=>resume(1e9));
 
 // ---------- verwachte eindtijd (zoals in de auto, met wat het prikbord meegeeft) ----------
 const END_S=1800,END_AH=6;
@@ -580,12 +590,13 @@ function wakeLine(s,up,nx){const e=$('pWake'),p=pend.wake;
 const CID='t'+[...crypto.getRandomValues(new Uint8Array(6))].map(x=>x.toString(16).padStart(2,'0')).join('');
 let FULL=false,frame=null,frameTm=0,fullRetry=0,fullOff=false,rpcId=Math.floor(Math.random()*1e6),rpcW=new Map(),rpcOk=0,rpcBad=0,holdTo=0,upSince=0;
 async function rpcKey(){if(locKey)return locKey;const k=ld('p');if(!k)throw new Error('geen sleutel');return locKey=await crypto.subtle.importKey('raw',new Uint8Array(k.match(/../g).map(x=>parseInt(x,16))),'AES-GCM',false,['decrypt','encrypt'])}
-async function rpcFetch(u,o){o=o||{};if(document.visibilityState==='hidden')throw new TypeError('network: app op de achtergrond');if(!cli||!brokerUp)throw new TypeError('network: geen prikbord');
+async function rpcFetch(u,o){o=o||{};if(document.visibilityState==='hidden')throw new TypeError('network: app op de achtergrond');for(let k=0;k<20&&cfg&&!(cli&&brokerUp);k++)await new Promise(r=>setTimeout(r,250));   // v1.64: net terug in de app: even wachten op de verbinding
+ if(!cli||!brokerUp)throw new TypeError('network: geen prikbord');
  const i=u.indexOf('?'),path=i<0?u:u.slice(0,i),post=(o.method||'GET')==='POST',args=post?String(o.body||''):i<0?'':u.slice(i+1),id=++rpcId;
  const iv=crypto.getRandomValues(new Uint8Array(12)),ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:new TextEncoder().encode('rq')},await rpcKey(),new TextEncoder().encode([Date.now(),CID,id,post?'POST':'GET',path,args].join('\n'))));
  let b='';for(const x of iv)b+=String.fromCharCode(x);for(const x of ct)b+=String.fromCharCode(x);
  return new Promise((res,rej)=>{const end=e=>{const w=rpcW.get(id);if(!w)return;rpcW.delete(id);clearTimeout(w.tm);rej(e)};
-  const tm=setTimeout(()=>{rpcBad++;end(new TypeError('network: de auto antwoordt niet'));fullCheck()},12000);rpcW.set(id,{res,tm});
+  const tm=setTimeout(()=>{rpcBad++;end(new TypeError('network: de auto antwoordt niet'));fullCheck()},12000);rpcW.set(id,{res,tm,end});
   if(o.signal){if(o.signal.aborted)return end(new DOMException('gestopt','AbortError'));o.signal.addEventListener('abort',()=>end(new DOMException('gestopt','AbortError')))}
   cli.publish(ROOT+'rq',btoa(b),{qos:0},e=>{if(e)end(new TypeError('network: versturen mislukt'))})})}
 async function rpcIn(m){try{const a=new Uint8Array(m),p=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:a.slice(0,12),additionalData:new TextEncoder().encode('rs')},await rpcKey(),a.slice(12)));
@@ -597,7 +608,7 @@ const ELNET=window.ELNET={fetch:rpcFetch,tab:'st',hold(ms){holdTo=Date.now()+ms}
 $('bFull').onclick=()=>{fullOff=false;fullRetry=0;$('bFull').classList.add('hide');render()};
 function saSet(){const d=frame&&frame.contentDocument;if(!d||!d.documentElement)return;const c=getComputedStyle($('sa'));for(const k of ['top','right','bottom','left'])d.documentElement.style.setProperty('--sa-'+k,c['padding-'+k])}
 addEventListener('resize',()=>setTimeout(saSet,60));
-function fullOpen(){if(frame)return;rpcOk=Date.now();rpcBad=0;ELNET.tab={st:'st',kaart:'map',set:'st'}[curTab]||'st';frame=document.createElement('iframe');frame.id='full';frame.title='Elettra';frame.src='vol.html?v=1.63';frame.onload=saSet;document.body.appendChild(frame);
+function fullOpen(){if(frame)return;rpcOk=Date.now();rpcBad=0;ELNET.tab={st:'st',kaart:'map',set:'st'}[curTab]||'st';frame=document.createElement('iframe');frame.id='full';frame.title='Elettra';frame.src='vol.html?v=1.64';frame.onload=saSet;document.body.appendChild(frame);
  frameTm=setTimeout(()=>{if(!FULL){fullDrop();fullRetry=Date.now()+60000;splDone()}},20000)}
 function fullDrop(){clearTimeout(frameTm);if(frame)frame.remove();frame=null;for(const w of rpcW.values())clearTimeout(w.tm);rpcW.clear()}
 function fullLeave(){const was=FULL;fullDrop();FULL=false;document.documentElement.classList.remove('full');if(was){const t={st:'st',map:'kaart',set:'st',tel:'st',log:'st'}[ELNET.tab]||'st';if(!fullOff&&t!=curTab)showTab(t);drawConfetti();drawMeter(true);live();render()}}
@@ -768,7 +779,9 @@ function fillSet(){$('fHost').value=cfg?cfg.host:'';$('fUser').value=cfg?cfg.use
 const TABS=['st','kaart','set'],RM=matchMedia('(prefers-reduced-motion: reduce)');let curTab='st';   // v1.50: Kaart als eigen tab
 const pill=document.createElement('i');pill.className='pill';document.querySelector('nav').prepend(pill);
 function placePill(i,anim){const b=document.querySelectorAll('nav button')[i];if(!b)return;pill.style.transition=anim&&!RM.matches?'transform .3s cubic-bezier(.25,.8,.3,1)':'none';pill.style.width=b.offsetWidth+'px';pill.style.transform=`translateX(${b.offsetLeft}px)`}
-function showTab(t,dir){if(t==curTab){window.scrollTo({top:0,behavior:RM.matches?'auto':'smooth'});return}
+// v1.64: een tik op de menubalk sluit open uitleg en een rit op de kaart
+function closeAll(){document.querySelectorAll('button.info[aria-expanded="true"]').forEach(b=>{$(b.dataset.i).classList.add('hide');b.setAttribute('aria-expanded','false')});if(routeOn){routeOn=false;locLast='';renderLoc()}}
+function showTab(t,dir){closeAll();if(t==curTab){window.scrollTo({top:0,behavior:RM.matches?'auto':'smooth'});return}
  document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x.dataset.t==t));placePill(TABS.indexOf(t),true);
  TABS.forEach(k=>{const e=$(k);e.classList.toggle('hide',k!=t);e.classList.remove('in-l','in-r')});if(dir&&!RM.matches){const e=$(t);void e.offsetWidth;e.classList.add(dir>0?'in-r':'in-l')}curTab=t;window.scrollTo(0,0);if(t=='kaart'&&map)setTimeout(()=>{map.invalidateSize();if(mline)map.fitBounds(mline.getBounds(),{padding:[20,20]});else if(mark)map.setView(mark.getLatLng(),map.getZoom())},60);document.querySelectorAll('svg.cf').forEach(g=>g._w=0);drawConfetti();if(t=='st')drawMeter(true);if(t=='set')fillSet();render()}
 // v1.49: vegen over de tabbalk wisselt van pagina, zoals in de app in de auto (het paarse vlak schuift mee met je vinger)
