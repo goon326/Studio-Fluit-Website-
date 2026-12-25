@@ -134,7 +134,9 @@ label.sw input:focus-visible{outline:2px solid var(--slog);outline-offset:2px}
 .prof{padding:16px 0;border-top:1px solid var(--line)}.prof:first-child{border:0;padding-top:0}.prof>b{font-size:17px;font-weight:600}.prof>b small{font-size:14px;font-weight:400}
 table{width:100%;border-collapse:collapse;font-size:15px;table-layout:fixed}td{padding:10px 0;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
 td:first-child{color:var(--mut);padding-right:12px;width:50%}td:last-child{text-align:right;font-variant-numeric:tabular-nums}tr:last-child td{border:0}td:first-child{overflow-wrap:normal;-webkit-hyphens:auto;hyphens:auto}
-#logT td:first-child{color:var(--fg);width:auto}#logT td:last-child{white-space:nowrap;width:5.5em}#wifiN td:first-child{width:58%}
+#logT td:first-child{color:var(--fg);width:auto;text-align:left}#logT td+td{white-space:nowrap;width:5.5em}
+/* v1.63: tabellen op de Teller: eerste kolom smal, getallen even breed en rechts onder elkaar */
+#cT td,#svT td{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}#cT td:first-child,#svT td:first-child{text-align:left;padding-right:4px}#cT td:first-child{width:3.4em}#svT td:first-child{width:36%}#cT td+td,#svT td+td{padding-left:6px}#cT small,#svT small{color:var(--mut)}#cT .u{font-size:12px}#wifiN td:first-child{width:58%}
 .ok{color:var(--ok)}.chg{color:var(--slog)}.warn{color:var(--warn)}.bad{color:var(--bad)}.mut{color:var(--mut)}a{color:var(--slog)}
 canvas{display:block;width:100%;height:132px;touch-action:pan-y}#chc{height:190px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .chw{position:relative}.chE{position:absolute;left:44px;right:44px;top:50px;margin:0;text-align:center;font-size:14px;color:var(--mut);pointer-events:none}
@@ -365,7 +367,7 @@ nav .pill{position:absolute;z-index:0;left:0;top:6px;bottom:6px;border-radius:26
   <div class="infoTxt hide" id="svInfo"><p class="note" id="svNote"></p></div></div>
  <div class="card"><div class="hd"><h3>Laden per plek</h3><button class="info" data-i="cInfo" aria-label="Uitleg laden per plek" aria-expanded="false">i</button></div><table id="cT"></table>
   <details id="cLastD" class="hide"><summary>Laatste laadbeurten (plek wijzigen)</summary><table id="cLast"></table></details>
-  <div class="infoTxt hide" id="cInfo"><p class="note">Elke laadbeurt, thuis, in de loods of elders, met de stroom uit het net en wat die kostte. Thuis herkent hij zoals de teller hierboven, de loods aan de wifi of de gps-plek. Prijzen staan bij Instellingen &gt; Teller en prijzen. Deze totalen zet je niet op nul.</p><p class="note">Zonder wifi kijkt hij naar de gps: binnen ca. 150 m van thuis of de loods telt als thuis of loods. Die plekken leert hij vanzelf (rit eindigt en daarna op die wifi), of je zet ze bij Instellingen &gt; 4G en gps met "Hier is thuis" of "Hier is de loods"; oudere laadbeurten "elders" op die plek gaan dan vanzelf goed. Staat er een toch verkeerd, kies dan de plek bij Laatste laadbeurten.</p></div></div>
+  <div class="infoTxt hide" id="cInfo"><p class="note">Elke laadbeurt, thuis, in de loods of elders, met de stroom uit het net en wat die kostte. Thuis herkent hij zoals de teller hierboven, de loods aan de wifi of de gps-plek. Prijzen staan bij Instellingen &gt; Teller en prijzen; elders is de prijs van een laadpaal. Vul 0 in als de stroom gratis is; een leeg vak telt niet mee. Verander je een prijs, dan vraagt de app of de eerdere laadbeurten mee veranderen. Deze totalen zet je niet op nul.</p><p class="note">Zonder wifi kijkt hij naar de gps: binnen ca. 150 m van thuis of de loods telt als thuis of loods. Die plekken leert hij vanzelf (rit eindigt en daarna op die wifi), of je zet ze bij Instellingen &gt; 4G en gps met "Hier is thuis" of "Hier is de loods"; oudere laadbeurten "elders" op die plek gaan dan vanzelf goed. Staat er een toch verkeerd, kies dan de plek bij Laatste laadbeurten.</p></div></div>
  <div class="card"><div class="hd"><h3>Eerder afgerekend</h3><button class="info" data-i="mInfo" aria-label="Uitleg teller" aria-expanded="false">i</button></div><table id="mHist"></table><div class="infoTxt hide" id="mInfo"><p class="note" id="mNote"></p></div></div>
 </section>
 
@@ -494,7 +496,7 @@ nav .pill{position:absolute;z-index:0;left:0;top:6px;bottom:6px;border-radius:26
   <p class="note">Welk netwerk thuis is, kies je bij <b>Wifi-netwerken</b>.</p>
   <div class="sws"><label class="sw"><span>Ook tellen als het thuisnetwerk alleen in de buurt is</span><input type="checkbox" id="mSeen"></label></div>
   <div class="g2"><div><label>Stroom thuis (€/kWh)</label><input id="mPrice" type="text" inputmode="decimal" autocomplete="off" placeholder="bijv. 0,28"></div><div><label>Stroom loods (€/kWh)</label><input id="gPL" type="text" inputmode="decimal"></div>
-   <div><label>Stroom elders (€/kWh)</label><input id="gPE" type="text" inputmode="decimal"></div><div><label>Benzine (€/liter)</label><input id="gBz" type="text" inputmode="decimal"></div>
+   <div><label>Stroom laadpaal (€/kWh)</label><input id="gPE" type="text" inputmode="decimal"></div><div><label>Benzine (€/liter)</label><input id="gBz" type="text" inputmode="decimal"></div>
    <div><label>Benzine-Panda: km per liter</label><input id="gKmL" type="text" inputmode="decimal"></div><div><label>CO2 per kWh stroom (kg)</label><input id="gCo2" type="text" inputmode="decimal"></div></div>
   <button class="b grn wide" id="bMSave" style="margin-top:12px">Opslaan</button>
  </details>
@@ -722,7 +724,7 @@ const ONL=!!window.ELNET;let FW0='';splP(7);
 function fwNew(v){if(!v)return false;if(!ONL)return PAGE_FW.indexOf('__')<0&&v!=PAGE_FW;if(!FW0)FW0=v;return v!=FW0}
 let POK=0,PMS=0;   // v1.62: pas na 3 missers op rij "Geen verbinding", met de tijd van de laatste stand
 async function poll(){try{const r=await fetchT('/api/status',{},12000);ST=await r.json();splashOff();darkApply(ST);$('conn').textContent=ONL?'via wifi':ST.via=='ap'||!ST.staName?'via de hotspot':'via wifi '+(ST.staName||'');POK=Date.now();PMS=0;render()}catch(e){if(/achtergrond/.test(e&&e.message||''))return;if(++PMS>=3||!POK)$('conn').textContent='Geen verbinding met de auto'+(POK?' · stand van '+clock(POK):'')}}
-const PAGE_FW='1.62';   // v1.20: door tools_make_ui.py ingevuld met de firmwareversie
+const PAGE_FW='1.63';   // v1.20: door tools_make_ui.py ingevuld met de firmwareversie
 function render(){const s=ST,c=s.chg;if(fwNew(s.fw)){let t=0;try{t=+sessionStorage.getItem('fwReload')||0}catch(e){}if(Date.now()-t>60000){try{sessionStorage.setItem('fwReload',Date.now())}catch(e){}location.reload();return}}{const fw=$('flashWarn'),bad=s.flash&&!s.flash.ok;fw.classList.toggle('hide',!bad);$('fwSum').textContent=s.fw?'versie '+s.fw:'';if(bad&&!fw.dataset.op){fw.dataset.op=1;$('fwCard').open=true}if(bad)fw.textContent=`Het bord is geflasht met ${s.flash.mb} MB flash en ${Math.round(s.flash.app/1024)} MB programmaruimte. Zet bij de volgende upload via USB in Arduino: Tools, Flash Size 16MB en Partition Scheme "16M Flash (3MB APP/9.9MB FATFS)".`}$('state').textContent=s.stateName;$('state').className='state '+((s.pw||s.tw)?'warn':STATE_COL[s.state])+(s.state==1&&!s.pw&&!s.tw?' hide':'');   // v1.52: zonder kabel geen titel
  if(!cutShow(s.reason,s.state,s.sens&&s.sens.tmin!=null?s.sens.tmin:null,s.vic&&s.vic.ok?s.vic.soc:null))$('reason').textContent=/^Lader online$|^Geen berichten van lader$|^Stekker eruit/.test(s.reason||'')?'':(s.reason||'').replace(/\s*\([\d.,]+ Ah, [\d.,]+ kWh\)/,'').replace(/^Geen 230 V: /,'');   // v1.25: Ah/kWh staan onderin bij de sessie   // v1.25: zegt weinig
  const noAc=c.online&&c.cc==2&&c.input==3;   // v1.59: zonder 230 V meldt de lader 0,0 V: dat zegt niets over de accu
@@ -954,7 +956,7 @@ function ghDraw(){const g=ghI;if(!g)return;const now=Date.now(),end=GH_ST.length
  $('ghIn').textContent=g.txt}
 function ghStep(k,txt){const g=ghI;for(let i=g.st+1;i<=k;i++)g.at[i]=Date.now();g.st=k;g.txt=txt;ghDraw()}
 function ghEnd(msg,bad){ghI=null;updBusy=false;$('ghI').classList.add('hide');$('updBox').classList.add('hide');ghBtns(false);ghText(msg,bad);if(bad)$('ghNew').classList.toggle('hide',!$('ghV').textContent);if(ONL)ELNET.hold(0)}
-async function ghInst(busy){if(ghI)return;const g=ghI={st:0,at:[Date.now()],txt:'Wachten op antwoord van de auto…'};updBusy=true;ghWait=0;clearTimeout(ghTm);ghText('');ghBtns(true);
+async function ghInst(busy){if(ghI)return;const g=ghI={st:0,fw:ST&&ST.fw||'',at:[Date.now()],txt:'Wachten op antwoord van de auto…'};updBusy=true;ghWait=0;clearTimeout(ghTm);ghText('');ghBtns(true);
  $('ghNew').classList.add('hide');$('updBox').classList.add('hide');$('ghI').classList.remove('hide');$('fwCard').open=true;
  try{sessionStorage.setItem('updFrom',ST&&ST.fw||'')}catch(e){}
  const last=GH_ST.length-1,t0=Date.now(),tick=setInterval(()=>ghI===g?ghDraw():clearInterval(tick),1000);let n=0,sent=0,lost=0;ghDraw();
@@ -972,6 +974,7 @@ async function ghInst(busy){if(ghI)return;const g=ghI={st:0,at:[Date.now()],txt:
   lost=0;
   if(v.st==6){ghEnd('Niet gelukt: '+v.err+'. De oude versie draait gewoon door.',true);return}
   if(v.st==2){ghEnd('Je hebt de nieuwste versie ('+v.ver+').');return}
+  if(v.st==0&&g.fw&&v.fw===g.fw){ghEnd('De auto is opnieuw opgestart, maar draait nog versie '+v.fw+'. Zoek de update nog eens.',true);return}   // v1.63
   if(v.st==0){ghStep(last,'De nieuwe versie draait.');$('updBox').classList.add('hide');setTimeout(()=>location.reload(),1500);return}   // opnieuw opgestart
   if(v.st==3){if(now-sent<10000)continue;if(n>=5){ghEnd('De auto pakt de opdracht niet op. Probeer het over een paar minuten opnieuw.',true);return}
    g.st=0;g.txt=`Nog niet aangekomen, opnieuw verstuurd (poging ${n+1}).`;ghDraw();if(!await send())return;continue}
@@ -1044,7 +1047,7 @@ let G=null,gFill=false,svcOk=false;   // v1.60: svcOk = onderhoud is opgehaald
 const hrsM=m=>m?f(m/60,m%60?1:0):'–',num=v=>String(v).replace(',','.');
 async function gSet(fill){if($('set').classList.contains('hide'))return;try{G=await(await fetch('/api/gps')).json();const h=G.hb;
  if(fill){$('gOn').checked=G.g4;$('gHb').checked=h.on;$('gVHi').value=f(h.vHi,2);$('gVMid').value=f(h.vMid,2);$('gVLo').value=f(h.vLo,2);$('gHi').value=h.hi/60;$('gHbW').value=h.w;$('gMid').value=h.mid/60;$('gLo').value=h.lo/60;$('gHbD').value=h.day||0;$('gDF').value=h.dF;$('gDT').value=h.dT;
-  $('gBud').value=f(G.budget,1);$('gNtfy').value=G.ntfy;$('gPL').value=f(G.pL,2);$('gPE').value=f(G.pE,2);$('gBz').value=f(G.bz,2);$('gKmL').value=f(G.kmL,1);$('gCo2').value=f(G.co2k,2);$('gOdo').value='';
+  $('gBud').value=f(G.budget,1);$('gNtfy').value=G.ntfy;$('gPL').value=G.pL>=0?f(G.pL,2):'';$('gPE').value=G.pE>=0?f(G.pE,2):'';$('gBz').value=f(G.bz,2);$('gKmL').value=f(G.kmL,1);$('gCo2').value=f(G.co2k,2);$('gOdo').value='';
   $('gSvc').innerHTML=[0,1,2].map(i=>`<div class="g2"><div><input id="gsn${i}" placeholder="Onderdeel"></div><div><input id="gse${i}" type="number" inputmode="numeric" placeholder="elke … km"></div></div>`).join('');
   svcOk=false;fetch('/api/rides').then(r=>r.json()).then(R=>{for(const v of R.svc){$('gsn'+v.i).value=v.name;$('gse'+v.i).value=v.every||''}svcOk=true}).catch(()=>{})}
  $('gSum').textContent=G.g4?(G.g4Conn?'4G verbonden':'aan'):'uit';
@@ -1144,7 +1147,7 @@ function sohShow(s){const o=s.soh,c=$('sohCard');if(!c)return;c.classList.toggle
  $('sohP').textContent=o.c>0?f(o.c/2,0):'–';$('sohC').textContent=o.c>0?f(o.c,0):'–';$('sohR').textContent=o.rn?f(o.r,0):'–';
  $('sohD').textContent=(o.c>0?`Capaciteit gemeten ${dd(o.ct)}.`:'Capaciteit nog niet gemeten.')+(o.rn?` Weerstand ${o.rn}x gemeten${o.tp>-90?', laatst bij '+f(o.tp,0)+' °C':''}, laatst ${dd(o.rt)}.`:' Weerstand nog niet gemeten.')}   // v1.56: eigen kopje onderaan Laden
 // v1.50: besparing per rit: benzine voor dezelfde km tegen de stroom die de rit kostte (kWh uit de accu / laadrendement x betaalde prijs)
-function savings(C){const A=C.all,L=C.kmL||17,bz=C.bz||0,co=C.co2k,cl=C.co2l||2.2,pk=C.pk||0.25,ef=C.eff||0.9;
+function savings(C){const A=C.all,L=C.kmL||17,bz=C.bz||0,co=C.co2k,cl=C.co2l||2.2,pk=C.pk==null?0.25:C.pk,ef=C.eff||0.9;
  const calc=(km,rk)=>{const lit=km/L,ben=lit*bz,el=rk/ef*pk;return{ben,el,sav:ben-el,co2:lit*cl-rk/ef*co}};
  const rk=A.rk!=null?A.rk:A.kwh,T=calc(A.km,rk);
  const since=A.since?new Date(A.since*1000).toLocaleDateString('nl-NL',{day:'numeric',month:'long'}):'';
@@ -1155,10 +1158,10 @@ function savings(C){const A=C.all,L=C.kmL||17,bz=C.bz||0,co=C.co2k,cl=C.co2l||2.
  const row=(lab,km,r)=>{const x=calc(km,r);return `<tr><td>${lab}</td><td>${f(km,0)} km<br><small class="mut">${f(r,1)} kWh</small></td><td><b>€ ${f(x.sav,2)}</b><br><small class="mut">${f(x.co2,0)} kg CO2</small></td></tr>`};
  const ms=C.months.filter(m=>m.km>0).slice(0,4);
  $('svT').innerHTML=ms.length?'<tr><td></td><td>Gereden</td><td>Bespaard</td></tr>'+ms.map(m=>row(new Date(Math.floor(m.ym/100),m.ym%100-1).toLocaleDateString('nl-NL',{month:'long'}),m.km,m.rk!=null?m.rk:m.kwh[0]+m.kwh[1]+m.kwh[2])).join(''):'';
- $('svNote').textContent=`Per rit met gps-kilometers: wat een benzine-Panda (${f(L,0)} km op een liter, € ${f(bz,2)} per liter) voor dezelfde km kost, min wat de stroom voor die rit kostte. Stroom = kWh uit de accu gedeeld door ${f(ef*100,0)} % laadrendement, maal de gemiddelde prijs die je betaalde (€ ${f(pk,2)} per kWh). CO2: ${f(cl,1)} kg per liter benzine tegen ${f(co,2)} kg per kWh. Prijzen en verbruik pas je aan bij Instellingen > Teller en prijzen.`}
+ $('svNote').textContent=`Per rit met gps-kilometers: wat een benzine-Panda (${f(L,0)} km op een liter, € ${f(bz,2)} per liter) voor dezelfde km kost, min wat de stroom voor die rit kostte. Stroom = kWh uit de accu gedeeld door ${f(ef*100,0)} % laadrendement, maal de gemiddelde prijs van al je laadbeurten (€ ${f(pk,2)} per kWh). Elke laadbeurt telt met de prijs van zijn plek, ook als die gratis is.${C.nop>0.05?` ${f(C.nop,1)} kWh telt niet mee in dat gemiddelde: daarvoor is geen prijs ingevuld.`:''} CO2: ${f(cl,1)} kg per liter benzine tegen ${f(co,2)} kg per kWh. Prijzen en verbruik pas je aan bij Instellingen > Teller en prijzen.`}
 async function charges(){try{const C=await(await fetch('/api/charges')).json(),N=['Thuis','Loods','Elders'];savings(C);
  if(!C.months.some(m=>m.n[0]+m.n[1]+m.n[2])){$('cT').innerHTML='<tr><td>Nog geen laadbeurten geteld</td></tr>';return}
- $('cT').innerHTML='<tr><td>Maand</td>'+N.map(n=>`<td>${n}</td>`).join('')+'</tr>'+C.months.filter(m=>m.n[0]+m.n[1]+m.n[2]).map(m=>`<tr><td>${new Date(Math.floor(m.ym/100),m.ym%100-1).toLocaleDateString('nl-NL',{month:'short',year:'2-digit'})}</td>`+[0,1,2].map(i=>`<td>${m.n[i]?f(m.kwh[i],1)+' kWh<br><small>€ '+f(m.eur[i],2)+'</small>':'–'}</td>`).join('')+'</tr>').join('');
+ $('cT').innerHTML='<tr><td>Maand</td>'+N.map(n=>`<td>${n}</td>`).join('')+'</tr>'+C.months.filter(m=>m.n[0]+m.n[1]+m.n[2]).map(m=>`<tr><td>${new Date(Math.floor(m.ym/100),m.ym%100-1).toLocaleDateString('nl-NL',{month:'short',year:'2-digit'})}</td>`+[0,1,2].map(i=>`<td>${m.n[i]?f(m.kwh[i],1)+' <span class="u">kWh</span><br><small>'+(m.nop&&m.nop[i]>=m.kwh[i]-.05?'geen prijs':m.nop&&m.eur[i]==0?'gratis':'€ '+f(m.eur[i],2))+'</small>':'–'}</td>`).join('')+'</tr>').join('');
  const LS=C.last||[];$('cLastD').classList.toggle('hide',!LS.length);   // v1.56: plek per laadbeurt met de hand wijzigen
  $('cLast').innerHTML=LS.map(x=>`<tr><td>${x.t?new Date(x.t*1000).toLocaleDateString('nl-NL',{day:'numeric',month:'short'}):'?'}<br><small>${f(x.kwh,1)} kWh</small></td><td><select data-t="${x.t}">${[1,2,0].map(p=>`<option value="${p}"${p==x.p?' selected':''}>${['Elders','Thuis','Loods'][p]}</option>`).join('')}</select></td></tr>`).join('');
  $('cLast').querySelectorAll('select').forEach(e=>e.onchange=async()=>{await doe('/api/gps',{chgT:e.dataset.t,chgP:e.value},'Plek gewijzigd');setTimeout(charges,600)})}catch(e){}}
@@ -1244,7 +1247,11 @@ function dayClock(ms){const d=new Date(ms),n=new Date(),y=new Date(n-864e5),same
  return (same(d,n)?'vandaag ':same(d,y)?'gisteren ':['zo','ma','di','wo','do','vr','za'][d.getDay()]+' '+d.getDate()+'-'+(d.getMonth()+1)+' ')+clock(ms)}
 function clock(ms){const d=new Date(ms);return p2(d.getHours())+':'+p2(d.getMinutes())}
 function when(ms){const d=new Date(ms),n=new Date();return (d.toDateString()==n.toDateString()?'':d.getDate()+'-'+(d.getMonth()+1)+' ')+clock(ms)}
-async function loadLog(){let l;try{const r=await fetch('/api/log');l=JSON.parse(await r.text())}catch(e){$('logT').innerHTML='<tr><td>Gebeurtenissen konden niet worden gelezen. Exporteer het CAN-logboek en stuur het op.</td></tr>';return}
+// v1.63: mislukt het lezen, dan elke 4 s opnieuw zolang het tabblad open is; een lijst die er al staat blijft staan
+let logTm=0,logOk=false,canTm=0,canOk=false;const NOCON='Geen verbinding met de auto, probeert het opnieuw…';
+async function loadLog(){clearTimeout(logTm);let l,t=null;try{const r=await fetchT('/api/log',{},15000);if(!r.ok)throw 0;t=await r.text();l=JSON.parse(t)}
+ catch(e){if(!logOk)$('logT').innerHTML='<tr><td>'+(t?'De gebeurtenissen zijn niet leesbaar, probeert het opnieuw… Blijft dit zo, exporteer dan het CAN-logboek en stuur het op.':NOCON)+'</td></tr>';clearTimeout(logTm);if(curTab=='log')logTm=setTimeout(loadLog,4000);return}
+ logOk=true;
  $('logT').innerHTML=l.map(e=>`<tr><td>${esc(e.m)}</td><td class="mut">${ST?when(Date.now()-(ST.uptime-e.t)*1000):hms(e.t)}</td></tr>`).join('')||'<tr><td>Nog niets</td></tr>'}
 // ---------- v1.30: grafiek doorlopend (laden, rijden, stilstaan); groot te openen en tot 7 dagen terug te scrollen ----------
 const CV='#2f7fd0',CA='#d4588a',CS='#1b8a52',CL='#8a69cc',CT='#d97a1f';let INK='#666a74',GRID='#e2e4ea',PAN='#f4f5f8';   // v1.48: let, voor de donkere modus
@@ -1482,10 +1489,11 @@ function canCsv(r,mins){const be=r.info.be!==false,o=['# Fiat Panda Elettra 1992
   o.push(x.k=='E'?hd+'EVENT;;;;'+x.txt:hd+`${CTYPE[x.dir]||x.dir};${x.id};${x.hx.replace(/(..)(?=.)/g,'$1 ')};${x.n};${canDecode(x.dir,x.id,x.hx,be)}`)}
  return o.join('\r\n')+'\r\n'}
 function hrs(h){return h>=20?Math.round(h/5)*5:Math.max(1,Math.round(h))}
-async function canStat(){try{const c=await(await fetch('/api/canlog/info')).json(),kb=v=>v>=1048576?(v/1048576).toFixed(1)+' MB':Math.round(v/1024)+' kB';
+async function canStat(){clearTimeout(canTm);try{const c=await(await fetchT('/api/canlog/info',{},10000)).json(),kb=v=>v>=1048576?(v/1048576).toFixed(1)+' MB':Math.round(v/1024)+' kB';
  $('canT').innerHTML=[['Bewaard',c.fs?'in het flashgeheugen':'<span class="warn">alleen tot een herstart</span>'],
   ['In gebruik',c.fs?`${kb(c.used)} van ${kb(c.budget)}`:kb(c.used)],['Ruimte',c.fs?'ongeveer '+hrs(c.budget/(c.rate>2000?c.rate:300000))+' uur laden'+(c.rate>2000?' (gemeten: '+Math.round(c.rate/1024)+' kB per uur)':''):'ongeveer een uur laden'],
-  ...(c.errs?[['Schrijffouten',`<span class="bad">${c.errs}</span>`]]:[])].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}catch(e){}}
+  ...(c.errs?[['Schrijffouten',`<span class="bad">${c.errs}</span>`]]:[])].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');canOk=true}
+ catch(e){if(!canOk)$('canT').innerHTML='<tr><td style="width:auto;text-align:left">'+NOCON+'</td></tr>';clearTimeout(canTm);if(curTab=='log')canTm=setTimeout(canStat,4000)}}   // v1.63
 function saveText(name,txt){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/csv'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},15000)}
 let canBusy=false;
 async function canGo(view){if(canBusy)return;canBusy=true;const m=view?3:+$('canPer').value,msg=$('canMsg');
@@ -1559,15 +1567,19 @@ function renderMeter(){const m=M,ss=esc(m.ssid),how=m.homeConn?`Verbonden met ${
  else txt='Telt niet: niet thuis. '+(m.conn?'De auto is met een ander netwerk verbonden.':!m.countSeen?`Alleen verbonden telt, en de auto is niet verbonden met ${ss}.`:m.seenAgo>=0?`${ss} het laatst gezien ${ago(m.seenAgo)} geleden.`:`${ss} nog niet gezien.`);
  $('mSt').className='mst '+cls;$('mSt').innerHTML='<i></i><span>'+txt+'</span>';
  $('mKwh').textContent=f(m.kwh,m.kwh<100?2:1);$('mSum').textContent=m.ssid?(m.counting?'telt mee':'aan'):'uit';
- $('mEur').innerHTML=m.price>0?`€ ${eur(m.kwh*m.price)} <small>bij € ${eur(m.price)} per kWh</small>`:'<small>Vul bij Instellingen &gt; Teller en prijzen je stroomprijs in, dan staat hier het bedrag.</small>';
+ $('mEur').innerHTML=m.price===0?'Gratis':m.price>0?`€ ${eur(m.kwh*m.price)} <small>bij € ${eur(m.price)} per kWh</small>`:'<small>Vul bij Instellingen &gt; Teller en prijzen je stroomprijs in, dan staat hier het bedrag.</small>';
  $('mSince').textContent=m.since?'sinds '+day(m.since):'sinds het begin';
  $('mSess').textContent=f(m.sessKwh,2);$('mDc').textContent=f(m.dcKwh,2);
  $('mHist').innerHTML=m.hist.map(h=>`<tr><td>${h.t?new Date(h.t*1000).toLocaleDateString('nl-NL',{day:'numeric',month:'short',year:'numeric'})+', '+clock(h.t*1000):'onbekende datum'}</td><td>${f(h.kwh,2)} kWh${h.p>0?'<br><span class="mut">€ '+eur(h.kwh*h.p)+'</span>':''}</td></tr>`).join('')||'<tr><td class="mut">Nog niet afgerekend</td><td></td></tr>';
  $('mNote').textContent=`Berekend: wat de lader aan de accu levert, gedeeld door het rendement (${Math.round(m.eff*100)} %, aan te passen bij Instellingen). De lader meet zelf geen netstroom en zijn stand-byverbruik telt niet mee. De stand wordt elke 20 Wh in de auto opgeslagen, dus een herstart kost hooguit 0,02 kWh.`;
  if(!mDirty){const nets=m.nets.slice();if(m.ssid&&!nets.includes(m.ssid))nets.unshift(m.ssid);
-  $('mPrice').value=m.price>0?eur(m.price):'';$('mSeen').checked=m.countSeen}}
+  $('mPrice').value=m.price>=0?eur(m.price):'';$('mSeen').checked=m.countSeen}}
 ['mPrice','mSeen','gPL','gPE','gBz','gKmL','gCo2'].forEach(k=>$(k).addEventListener('input',()=>mDirty=true));
-$('bMSave').onclick=async()=>{if(await doe('/api/meter',{c:'set',price:$('mPrice').value.replace(',','.')||0,countSeen:$('mSeen').checked?1:0},'Opgeslagen')&&await doe('/api/gps',{pL:num($('gPL').value)||0,pE:num($('gPE').value)||0,bz:num($('gBz').value)||0,kmL:num($('gKmL').value)||17,co2k:num($('gCo2').value)||0},'Opgeslagen')){mDirty=false;meter();gSet(true)}};   // v1.47: teller en alle prijzen op één plek
+// v1.63: leeg = geen prijs, 0 = gratis; bij een andere prijs vragen of de eerdere laadbeurten mee moeten
+const prc=id=>{const t=$(id).value.trim().replace(',','.');return /^\d*\.?\d+$/.test(t)?+t:''};
+$('bMSave').onclick=async()=>{const dif=(id,v)=>{const n=prc(id);return n===''?v>=0:Math.abs(n-v)>.004};let re=0;
+ if(M&&G&&G.re&&(dif('mPrice',M.price)||dif('gPL',G.pL)||dif('gPE',G.pE)))re=confirm('Andere stroomprijs. De eerdere laadbeurten ook met de nieuwe prijzen omrekenen?\n\nOK: alles omrekenen.\nAnnuleer: alleen vanaf nu.')?1:0;
+ if(await doe('/api/meter',{c:'set',price:prc('mPrice'),countSeen:$('mSeen').checked?1:0},'Opgeslagen')&&await doe('/api/gps',{pL:prc('gPL'),pE:prc('gPE'),bz:num($('gBz').value)||0,kmL:num($('gKmL').value)||17,co2k:num($('gCo2').value)||0,re},'Opgeslagen')){mDirty=false;meter();gSet(true)}};   // v1.47: teller en alle prijzen op één plek
 $('bSettle').onclick=async()=>{if(!M)return;const k=f(M.kwh,2)+' kWh'+(M.price>0?` = € ${eur(M.kwh*M.price)}`:'');
  if(confirm(`Afrekenen: ${k}.\n\nDe teller gaat naar nul. Deze stand blijft bewaard onder "Eerder afgerekend".`))if(await doe('/api/meter',{c:'settle',t:Math.floor(Date.now()/1000)},'Afgerekend, teller op nul'))meter()};
 setInterval(meter,3000);
