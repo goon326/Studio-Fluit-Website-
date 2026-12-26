@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#ffffff"><meta name="robots" content="noindex,nofollow">
 <link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-180.png">
 <title>&#8203;</title>
-<!-- Gebouwd uit de app in de auto, firmware 1.65. Online app van de Elettra (bron: repo elettra-lader, map online/; gebouwd met online/build.py).
+<!-- Gebouwd uit de app in de auto, firmware 1.66. Online app van de Elettra (bron: repo elettra-lader, map online/; gebouwd met online/build.py).
      Stijl, logo's, streepjes en meter komen rechtstreeks uit de app in de auto (ElettraLader/web/index.html).
      Zonder vrijgave (geheime link) blijft de pagina wit. -->
 <script>
@@ -143,6 +143,7 @@ td:first-child{color:var(--mut);padding-right:12px;width:50%}td:last-child{text-
 #logT td:first-child{color:var(--fg);width:auto;text-align:left}#logT td+td{white-space:nowrap;width:5.5em}
 /* v1.63: tabellen op de Teller: eerste kolom smal, getallen even breed en rechts onder elkaar */
 #cT td,#svT td{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}#cT td:first-child,#svT td:first-child{text-align:left;padding-right:4px}#cT td:first-child{width:3.4em}#svT td:first-child{width:36%}#cT td+td,#svT td+td{padding-left:6px}#cT small,#svT small{color:var(--mut)}#cT .u{font-size:12px}#wifiN td:first-child{width:58%}
+@media(max-width:350px){#cT td,#rL td,#hT td{font-size:12.5px;padding-left:5px}#cT small,#cT .u,#rL small,#hT small{font-size:11px}#cT .u{display:none}}
 .ok{color:var(--ok)}.chg{color:var(--slog)}.warn{color:var(--warn)}.bad{color:var(--bad)}.mut{color:var(--mut)}a{color:var(--slog)}
 canvas{display:block;width:100%;height:132px;touch-action:pan-y}#chc{height:190px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .chw{position:relative}.chE{position:absolute;left:44px;right:44px;top:50px;margin:0;text-align:center;font-size:14px;color:var(--mut);pointer-events:none}
@@ -349,7 +350,7 @@ var splT0=Date.now();function splashOff(){splP(14);var e=document.getElementById
   <div class="infoTxt hide" id="profPick"><p class="note">Een profiel kiezen geldt bij het insteken; tijdens het laden wisselt hij meteen. Dat blijft op het prikbord klaarstaan tot de auto verbinding heeft.</p><p class="note">Starten, pauzeren en stoppen vervallen na 5 minuten als de auto in die tijd geen verbinding had. Pauze: de lader stopt, de paal blijft ingeschakeld (accuverwarming blijft werken). Stop: de sessie eindigt en start niet vanzelf opnieuw.</p></div>
  </div>
  <i id="sesLow" class="hide"></i>
- <footer class="foot"><svg class="fiat" role="img" aria-label="Fiat"><use href="#lgF"/></svg><b>Fiat Panda Elettra 1992</b>Online app · 1.65<span id="foot"></span></footer>
+ <footer class="foot"><svg class="fiat" role="img" aria-label="Fiat"><use href="#lgF"/></svg><b>Fiat Panda Elettra 1992</b>Online app · 1.66<span id="foot"></span></footer>
 </section>
 <section id="kaart" class="hide">
  <header><div class="hero"><svg class="cf" aria-hidden="true"></svg><b class="wm" role="img" aria-label="elettra"><svg class="lgE" aria-hidden="true"><use href="#lgE"/></svg></b></div>
@@ -384,7 +385,7 @@ var splT0=Date.now();function splashOff(){splP(14);var e=document.getElementById
   <div class="tiles"><div><small>Prikbord</small><b id="sBrk">–</b></div><div><small>Auto</small><b id="sCar">–</b></div><div><small>Laatste stand</small><b id="sAt">–</b></div></div>
   <p class="note" style="margin-top:12px">De app werkt ook zonder verbinding, met de laatst bekende stand. Opdrachten blijven klaarstaan tot de auto verbinding heeft.</p>
  </div>
- <footer class="foot"><svg class="fiat" role="img" aria-label="Fiat"><use href="#lgF"/></svg><b>Fiat Panda Elettra 1992</b>Online app · 1.65</footer>
+ <footer class="foot"><svg class="fiat" role="img" aria-label="Fiat"><use href="#lgF"/></svg><b>Fiat Panda Elettra 1992</b>Online app · 1.66</footer>
 </section>
 </main>
 <nav><button class="on" data-t="st"><svg viewBox="0 0 24 24"><path d="M13.2 3 5.5 13.6h5.8L10.4 21l8.1-10.8h-6z"/></svg>Laden</button><button data-t="kaart"><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>Kaart</button><button data-t="set"><svg viewBox="0 0 24 24"><path d="M4 7h9m5 0h2M4 17h2m5 0h9"/><circle cx="15.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/></svg>Instellingen</button></nav>
@@ -528,6 +529,7 @@ function pullRefresh(fn){const el=$('ptr'),pb=el.querySelector('.pb'),tx=el.quer
   if(md==1){if(Math.abs(dx)<5&&Math.abs(dy)<5)return;if(dy<=0||Math.abs(dx)>dy||window.scrollY>0||!e.cancelable){md=0;return}md=2}
   if(e.cancelable)e.preventDefault();const v=Math.max(0,Math.min(104,dy*.5));size(v,false);bars(Math.floor(v/GO*8));tx.textContent=v>=GO?'Laat los om te verversen':'Trek om te verversen'},{passive:false});
  window.addEventListener('touchend',()=>{if(md!=2)return;md=0;if(h>=GO)go();else shut()});window.addEventListener('touchcancel',()=>{if(md==2)shut();md=0})}
+function rideSpd(km,s,mx){const a=km>=0.3&&s>=60?km*3600/s:0;return a||mx?`<br><small class="mut" style="white-space:normal">${a?'gem. '+f(a,0):''}${a&&mx?' · ':''}${mx?'max '+f(mx,0):''} km/u</small>`:''}
 // v1.48: met de kabel erin (of tijdens laden) staan Start/Pauze/Stop groot bovenaan, direct onder de SOC
 function ctlPlace(cable){const b=$('ctlBtns'),top=$('ctlTop'),home=$('profBtns')?$('profBtns').parentNode:null;if(!b||!top)return;
  if(cable&&b.parentNode!==top){top.appendChild(b);b.style.marginTop='10px'}else if(!cable&&home&&b.parentNode===top){const ref=$('socBox')||null;home.insertBefore(b,ref?ref.nextSibling:null);b.style.marginTop='14px'}
@@ -645,7 +647,7 @@ const ELNET=window.ELNET={fetch:rpcFetch,tab:'st',hold(ms){holdTo=Date.now()+ms}
 $('bFull').onclick=()=>{fullOff=false;fullRetry=0;$('bFull').classList.add('hide');render()};
 function saSet(){const d=frame&&frame.contentDocument;if(!d||!d.documentElement)return;const c=getComputedStyle($('sa'));for(const k of ['top','right','bottom','left'])d.documentElement.style.setProperty('--sa-'+k,c['padding-'+k])}
 addEventListener('resize',()=>setTimeout(saSet,60));
-function fullOpen(){if(frame)return;rpcOk=Date.now();rpcBad=0;ELNET.tab={st:'st',kaart:'map',set:'st'}[curTab]||'st';frame=document.createElement('iframe');frame.id='full';frame.title='Elettra';frame.src='vol.html?v=1.65';frame.onload=saSet;document.body.appendChild(frame);
+function fullOpen(){if(frame)return;rpcOk=Date.now();rpcBad=0;ELNET.tab={st:'st',kaart:'map',set:'st'}[curTab]||'st';frame=document.createElement('iframe');frame.id='full';frame.title='Elettra';frame.src='vol.html?v=1.66';frame.onload=saSet;document.body.appendChild(frame);
  frameTm=setTimeout(()=>{if(!FULL){fullDrop();fullRetry=Date.now()+60000;splDone()}},20000)}
 function fullDrop(){clearTimeout(frameTm);if(frame)frame.remove();frame=null;for(const w of rpcW.values())clearTimeout(w.tm);rpcW.clear()}
 function fullLeave(){const was=FULL;fullDrop();FULL=false;document.documentElement.classList.remove('full');if(was){const t={st:'st',map:'kaart',set:'st',tel:'st',log:'st'}[ELNET.tab]||'st';if(!fullOff&&t!=curTab)showTab(t);drawConfetti();drawMeter(true);live();render()}}
@@ -779,14 +781,14 @@ let hAll=false,hRows=null;
 async function renderHist(){if(!histDirty)return;histDirty=false;const a=ld('rides'),b=ld('route');
  try{hist=a&&ld('p')?await locDecrypt(a):null}catch(e){hist=null}try{hRoute=b&&ld('p')?await locDecrypt(b):null}catch(e){hRoute=null}
  // v1.51: ritten die de auto via 4G meestuurt (s.rl, laatste 5) aanvullen als de versleutelde lijst (alleen via wifi) ze nog niet heeft
- const H=hist?hist.r.slice():[];for(const x of (st&&st.rl)||[]){const h=H.find(r=>Math.abs(r[0]-x[0])<120);if(!h)H.push([x[0],0,x[1],x[2],x[1]>0.3?x[2]*1000/x[1]:0,0,0,0,x[3]]);else if(h[8]==null&&x[3]!=null)h[8]=x[3]}
+ const H=hist?hist.r.slice():[];for(const x of (st&&st.rl)||[]){const h=H.find(r=>Math.abs(r[0]-x[0])<120);if(!h)H.push([x[0],x[4]||0,x[1],x[2],x[1]>0.3?x[2]*1000/x[1]:0,0,0,0,x[3],x[5]||0]);else if(h[8]==null&&x[3]!=null)h[8]=x[3]}
  H.sort((a,b)=>b[0]-a[0]);hRows=H;
  $('histCard').classList.toggle('hide',!H.length);if(!H.length)return;
- $('hT').innerHTML='<tr><td>Rit</td><td>km</td><td>%</td><td>kWh</td><td>Wh/km</td></tr>'+(hAll?H:H.slice(0,5)).map((r,i)=>`<tr data-i="${i}" style="cursor:pointer"><td>${day(r[0]*1000)}${hRoute&&hRoute.t==r[0]?' ›':''}</td><td>${f(r[2],1)}</td><td>${r[8]>0?f(r[8],0):'–'}</td><td>${f(r[3],2)}</td><td>${r[4]?f(r[4],0):'–'}</td></tr>`).join('');
+ $('hT').innerHTML='<tr><td>Rit</td><td>km</td><td>%</td><td>kWh</td><td>Wh/km</td></tr>'+(hAll?H:H.slice(0,5)).map((r,i)=>`<tr data-i="${i}" style="cursor:pointer"><td>${day(r[0]*1000)}${hRoute&&hRoute.t==r[0]?' ›':''}${rideSpd(r[2],r[1],r[9])}</td><td>${f(r[2],1)}</td><td>${r[8]>0?f(r[8],0):'–'}</td><td>${f(r[3],2)}</td><td>${r[4]?f(r[4],0):'–'}</td></tr>`).join('');
  $('hMore').classList.toggle('hide',H.length<=5);$('hMore').textContent=hAll?'Minder ritten':`Alle ${H.length} ritten`;
  $('hN').textContent=(hist?`Km-teller ${f(hist.odo,0)} km. `:'')+'Tik op een rit om te zien waar hij eindigde; van de laatste rit (›) zie je de hele route. De volledige lijst komt mee als de auto wifi heeft.'}
 $('hT').addEventListener('click',e=>{const tr=e.target.closest('tr[data-i]');if(!tr||!hRows)return;const r=hRows[+tr.dataset.i];if(!r[5])return toast('Geen plek bij deze rit');
- routeOn=true;$('locCard').classList.remove('hide');const pts=hRoute&&hRoute.t==r[0]?hRoute.p:null;showMap({la:r[5],lo:r[6]},pts);$('locT').textContent='Rit';$('locW').textContent=day(r[0]*1000);$('locN').textContent=`${f(r[2],1)} km, ${f(r[3],2)} kWh. Tik op Plek om terug te gaan.`;
+ routeOn=true;$('locCard').classList.remove('hide');const pts=hRoute&&hRoute.t==r[0]?hRoute.p:null;showMap({la:r[5],lo:r[6]},pts);$('locT').textContent='Rit';$('locW').textContent=day(r[0]*1000);$('locN').textContent=`${f(r[2],1)} km, ${f(r[3],2)} kWh${r[9]?`, max ${r[9]} km/u`:''}. Tik op Plek om terug te gaan.`;
  $('locCard').scrollIntoView({behavior:'smooth',block:'center'})});
 $('locT').addEventListener('click',()=>{routeOn=false;locLast='';renderLoc()});
 async function renderLoc(){const s=st;renderHist();if(routeOn)return;
