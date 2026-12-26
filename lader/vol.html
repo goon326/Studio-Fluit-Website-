@@ -748,7 +748,7 @@ setInterval(()=>{const now=Date.now(),gap=now-beat;beat=now;if(document.visibili
 pullRefresh(async()=>{if(updBusy)return{t:'Even wachten, de update loopt nog',bad:true};const t0=Date.now();resAt=0;resume();   // v1.65
  while(POK<t0&&Date.now()-t0<9000)await sleep(100);
  return POK>=t0?{t:'Stand van '+clock(POK)}:{t:'Geen nieuwe stand, auto niet bereikbaar'+stand(),bad:true}});
-const PAGE_FW='1.66';   // v1.20: door tools_make_ui.py ingevuld met de firmwareversie
+const PAGE_FW='1.67';   // v1.20: door tools_make_ui.py ingevuld met de firmwareversie
 function render(){const s=ST,c=s.chg;if(fwNew(s.fw)){let t=0;try{t=+sessionStorage.getItem('fwReload')||0}catch(e){}if(Date.now()-t>60000){try{sessionStorage.setItem('fwReload',Date.now())}catch(e){}location.reload();return}}{const fw=$('flashWarn'),bad=s.flash&&!s.flash.ok;fw.classList.toggle('hide',!bad);$('fwSum').textContent=s.fw?'versie '+s.fw:'';if(bad&&!fw.dataset.op){fw.dataset.op=1;$('fwCard').open=true}if(bad)fw.textContent=`Het bord is geflasht met ${s.flash.mb} MB flash en ${Math.round(s.flash.app/1024)} MB programmaruimte. Zet bij de volgende upload via USB in Arduino: Tools, Flash Size 16MB en Partition Scheme "16M Flash (3MB APP/9.9MB FATFS)".`}$('state').textContent=s.stateName;$('state').className='state '+((s.pw||s.tw)?'warn':STATE_COL[s.state])+(s.state==1&&!s.pw&&!s.tw?' hide':'');   // v1.52: zonder kabel geen titel
  if(!cutShow(s.reason,s.state,s.sens&&s.sens.tmin!=null?s.sens.tmin:null,s.vic&&s.vic.ok?s.vic.soc:null))$('reason').textContent=/^Lader online$|^Geen berichten van lader$|^Stekker eruit/.test(s.reason||'')?'':(s.reason||'').replace(/\s*\([\d.,]+ Ah, [\d.,]+ kWh\)/,'').replace(/^Geen 230 V: /,'');   // v1.25: Ah/kWh staan onderin bij de sessie   // v1.25: zegt weinig
  const noAc=c.online&&c.cc==2&&c.input==3;   // v1.59: zonder 230 V meldt de lader 0,0 V: dat zegt niets over de accu
@@ -807,7 +807,7 @@ function render(){const s=ST,c=s.chg;if(fwNew(s.fw)){let t=0;try{t=+sessionStora
  {const L=s.lv,sn=s.sens;
   ctlPlace(c.online&&(c.cc==2||s.state==2||s.state==3));
   // v1.52: statusregel: verbinding, gps, 12 V en accutemperatuur; lader/accumeter alleen als melding als ze wegvallen
-  const al=[];if(!c.online)al.push('Lader reageert niet');if(s.vic&&!s.vic.ok)al.push('Accumeter geeft geen meting');
+  const al=[];if(!c.online)al.push('Lader reageert niet');if(s.vic&&!s.vic.ok)al.push('Accumeter geeft geen meting');if(s.mdx)al.push('Modem reageert niet');
   if(i.bmsKnown&&!i.bmsOk)al.push('BMS heeft de laadkabel afgekoppeld');if(i.tempKnown&&!i.tempOk)al.push('Temperatuurprint heeft afgekoppeld');
   const wb=s.wr?(s.wr>=-60?4:s.wr>=-70?3:s.wr>=-80?2:1):0,cable=c.online&&c.cc==2;
   statusRow({plug:cable?{a:c.cpOk&&c.cpA>=1?c.cpA:0}:null,
@@ -822,7 +822,7 @@ function render(){const s=ST,c=s.chg;if(fwNew(s.fw)){let t=0;try{t=+sessionStora
   ['Over-/onderspanning uit',yn(c.ov||c.uv,false)],['Overstroom/kortsluiting',yn(c.oc||c.sc,false)],['Laadcontact te heet',yn(c.sockOT,false)],
   ['BMS-ingang',i.bmsKnown?yn(i.bmsOk,true):'<span class="mut">niet aangesloten</span>'],['Temperatuurprint',i.tempKnown?yn(i.tempOk,true):'<span class="mut">niet aangesloten</span>'],
   ['Gevraagd aan lader',`${f(s.cmd.v,1)} V / ${f(s.cmd.a,1)} A / ${s.cmd.ctrl==0?'start':'stop'}`],
-  ['4G-ontvangst',s.md?`${s.md} dBm – ${s.md>=-85?'goed':s.md>=-100?'matig':'slecht'}`:'<span class="mut">modem uit</span>'],['Gps',s.gs==null||s.gs<0?'<span class="mut">uit</span>':s.gs?s.gs+' satellieten':'zoekt'],['Data 4G deze maand',s.mb!=null?`${f(s.mb,2)} van ${f(s.mbB,1)} MB`:'–'],
+  ['4G-ontvangst',s.md?`${s.md} dBm – ${s.md>=-85?'goed':s.md>=-100?'matig':'slecht'}`:s.mdx?'<span class="warn">modem reageert niet</span>':'<span class="mut">modem uit</span>'],['Gps',s.gs==null||s.gs<0?'<span class="mut">uit</span>':s.gs?s.gs+' satellieten':'zoekt'],['Data 4G deze maand',s.mb!=null?`${f(s.mb,2)} van ${f(s.mbB,1)} MB`:'–'],
   ['CAN tx/fout/rx',`${s.can.txOk} / ${s.can.txErr} / ${s.can.rx}`],['Ruwe bytes 5-7',c.raw],['Laatst verstuurd',s.cmd.bytes],
   ['Wifi-netwerk',s.sta?`${s.staName} (${s.sta})`:'alleen hotspot'],['Wakker sinds',sinds(Date.now()-s.uptime*1000)],
   ['Laatste herstart',s.rst?esc(s.rst)+(s.rstN?` <span class="${s.rstN>2?'bad':'warn'}">(${s.rstN}× vastgelopen; gaat op nul na een update of 7 dagen zonder)</span>`:''):'–'],['Vrij geheugen',s.heap!=null?s.heap+' kB':'–'],['Bluetooth',s.bt&&s.bt.off?'uit':s.bt?(s.bt.paused?'<span class="warn">wacht op vrij geheugen</span>':'luistert in rondes')+` (${s.bt.rounds||0} rondes${s.bt.n?`, ${s.bt.n}× afgebroken`:''})`:'–'],['Extra geheugen (PSRAM)',s.psram==null?'–':s.psram?Math.round(s.psram/1024)+' MB':'<span class="warn">uit: zet in Arduino Tools, PSRAM op "OPI PSRAM"</span>'],['Flash',s.flash?`${s.flash.mb} MB, programma ${Math.round(s.flash.app/1024)} MB`+(s.flash.ok?'':' <span class="bad">verwacht 16 MB en 3 MB</span>'):'–'],
@@ -852,7 +852,7 @@ function drawMeter(force){const g=$('sMeter');g.classList.toggle('hide',!meterVa
 const END_S=1800,END_AH=6;
 // v1.59: geen accustand = geen eindtijd en geen voortgang (22 dec: "nog 20 min" terwijl het nog anderhalf uur duurde)
 function socNone(){$('socLab').textContent='Accustand onbekend';$('socLab').style.color=$('sBig').style.color='';$('sBig').innerHTML='<span class="noSoc">Eerst vol laden</span>';$('sUnit').textContent=''}
-function eta(s){if(!S||s.state!=2||s.vwait||s.pw||s.tw)return null;if(s.phase!=2&&!(s.vic&&s.vic.ok&&s.vic.soc>=0))return null;const c=s.chg,p=S.profiles[s.profile];if(!p||!c.online)return null;
+function eta(s){if(!S||s.state!=2||s.vwait||s.pw||s.tw)return null;const est=!(s.vic&&s.vic.ok&&s.vic.soc>=0)&&s.socE!=null;if(s.phase!=2&&!est&&!(s.vic&&s.vic.ok&&s.vic.soc>=0))return null;const c=s.chg,p=S.profiles[s.profile];if(!p||!c.online)return null;
  const vc=s.vic,soc=vc&&vc.ok&&vc.soc>=0?vc.soc:null,cap=s.capAh||S.capacityAh||160,L=s.lim>0&&s.lim<100&&soc!=null?s.lim:0;   // v1.37: laadgrens
  let I=vc&&vc.ok&&vc.a>0.5?vc.a:c.a;   // v1.36: de Victron meet wat er echt in de accu gaat (lader 7 A, Victron 5,4 A in de afbouw)
  if(s.phase==0&&GC&&GC.P&&GC.P.length>=4){const l=GC.P.slice(-10).map(x=>x.a).filter(x=>x!=null&&x>1);   // v1.33: was H (bestaat niet meer sinds 1.30) → fout, geen eindtijd
@@ -865,10 +865,10 @@ function eta(s){if(!S||s.state!=2||s.vwait||s.pw||s.tw)return null;if(s.phase!=2
  if(s.phase==2){if(p.holdMin>0)return{s:0,full:true,bal:s.holdLeftS,ca:false,why:`Vol: de eindspanning is bereikt. Nog hooguit ${hm(s.holdLeftS)} balanceren (vasthouden, profiel ${p.name}).`+(s.balOn?` Proef aan: het stopt eerder als de stroom volgens de Victron 20 minuten gelijk blijft (na minstens 30 min vasthouden). Dat zegt niet zeker dat alle cellen gelijk zijn${s.balStableS>0?`; nu ${Math.floor(s.balStableS/60)} min stabiel`:''}.`:'')+' Slaat de BMS eerder af, dan stopt het ook eerder.'};
   const t=c.a<=p.tailA?60:Math.min(1800,600*Math.log(c.a/p.tailA))+60;return{s:t,ca:true,why:`Verwacht: de stroom zakt nog van ${f(c.a,1)} A naar ${f(p.tailA,1)} A.`}}
  // v1.35: afbouw rekent net als vaste stroom met wat er nog in moet (25 nov: bleef op 45 min staan; de stroom was nog bijna vol)
- if(s.phase==1&&(soc==null||I<1))return{s:1200,ca:true,why:'Verwacht: de afbouw duurt meestal 20 tot 45 minuten, dan is hij vol.'+bal};
- if(soc==null||I<1)return null;
- const remAh=(100-soc)/100*cap,t=Math.max(300,Math.max(0,remAh-END_AH)/I*3600+END_S*Math.min(1,remAh/END_AH));   // laatste stuk (END_AH) duurt END_S, naar rato
- return lim(t)?{s:t,ca:true,why:`Verwacht: nog ${f(remAh,0)} Ah tot vol (${f(cap,0)} Ah × ${f(100-soc,0)} %), bij gemiddeld ${f(I,1)} A, plus ongeveer een half uur afbouw. Een schatting: hij wordt nauwkeuriger naarmate het laden vordert.`+bal}:null}
+ if(s.phase==1&&(I<1||soc==null&&!(est&&s.socE<98)))return{s:1200,ca:true,why:'Verwacht: de afbouw duurt meestal 20 tot 45 minuten, dan is hij vol.'+bal};
+ const so=est?s.socE:soc;if(so==null||I<1||est&&so>=98&&s.phase==0)return null;   // v1.67: ook met de geschatte accustand; staat die al bijna op 100 terwijl hij nog vol laadt, dan klopt hij niet
+ const remAh=(100-so)/100*cap,t=Math.max(300,Math.max(0,remAh-END_AH)/I*3600+END_S*Math.min(1,remAh/END_AH));   // laatste stuk (END_AH) duurt END_S, naar rato
+ return lim(t)?{s:t,ca:true,why:`Verwacht: nog ${f(remAh,0)} Ah tot vol (${f(cap,0)} Ah × ${f(100-so,0)} %), bij gemiddeld ${f(I,1)} A, plus ongeveer een half uur afbouw.${est?' De accustand is zelf geschat, omdat de Victron hem nu niet geeft; de tijd kan er dus meer naast zitten.':''} Een schatting: hij wordt nauwkeuriger naarmate het laden vordert.`+bal}:null}
 // v1.37: laadgrens. Stopt zodra de Victron het percentage meet; 100 % = uit (laden volgens het profiel).
 function limText(v){return v>=100?'Vol (100 %)':v+' %'}
 function limRender(s){const plug=s.chg&&s.chg.online&&s.chg.cc==2;$('limBox').classList.toggle('hide',!(plug||s.state==2||s.state==3||s.state==4));   // v1.39: alleen met de laadkabel erin
@@ -1152,7 +1152,7 @@ const q3=(v,a,b,w)=>v>=a?'goed':v>=b?'matig':w;
 async function gRx(){if($('map').classList.contains('hide'))return;try{const G=await(await fetchT('/api/gps',{},12000)).json();const hadGX=!!GPSX;GPSX=G;if((!hadGX||!R0)&&$('mapT').textContent!='Rit'&&(!mapPt||!hadGX))showPark();const x=G.fix,m=G.md;
  const gps=!G.gpsOn&&!(x.ok&&x.age>=0&&x.age<600)?'uit (gaat aan bij rijden)':x.ok&&x.age>=0&&x.age<30?`${x.sats} satellieten, HDOP ${f(x.hdop,1)} – ${x.hdop<2?'goed':x.hdop<5?'matig':'slecht'}`:G.gpsOn?'zoekt…':`laatste plek ${Math.round(x.age/60)} min geleden`;
  {const mw=$('mapGs');if(mw)mw.innerHTML=G.gpsOn||x.ok&&x.age>=0&&x.age<30?'gps'+sigBars(x.ok&&x.age>=0&&x.age<30?sigGps(x.sats):0):''}   // v1.51
- const g4=m.on?(m.dbm?`${m.dbm} dBm – ${q3(m.dbm,-85,-100,'slecht')}${m.net?' ('+m.net+')':''}`:'zoekt netwerk…'):'modem uit';
+ const g4=m.on?(m.dbm?`${m.dbm} dBm – ${q3(m.dbm,-85,-100,'slecht')}${m.net?' ('+m.net+')':''}`:'zoekt netwerk…'):S&&S.mdx?'modem reageert niet':'modem uit';
  const wf=G.wr?`${G.wr} dBm – ${q3(G.wr,-70,-80,'zwak: de app is dan traag')}`:'niet verbonden';
  $('rxT').innerHTML=[['Gps'+sigBars(x.ok&&x.age>=0&&x.age<30?sigGps(x.sats):0),gps],['4G'+sigBars(m.on?sig4g(m.dbm):0),g4],['Wifi',wf]].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
  $('bRx').disabled=G.rx>0;$('bRx').textContent=G.rx>0?`Test loopt nog ${G.rx} s`:'Ontvangst testen (2 min)';
@@ -1253,7 +1253,7 @@ function lvRender(s){const L=s.lv,c=$('lvCard'),bn=$('lvBan');c.classList.toggle
   if(L.src>=2&&L.chgS>=180&&L.dv<0.08)n+=' De spanning stijgt nauwelijks: de DC-DC houdt ongeveer dezelfde spanning aan als de accu in rust. Met de laadkabel erin haalt hij ca. 14,0 V, tijdens het rijden ca. 13,8 V.'}
  else if(L.lvl==2){tv='nu te laag';n=`Onder ${f(L.critV,2)} V. Bijladen met het contact aan of de laadkabel erin.`}
  else if(L.h>=0){const lo=L.lo>0?L.lo:L.h*.75,hi=L.hi>0?L.hi:L.h*1.25;tv=lvRange(lo,hi,false);
-  n=`Zonder bijladen zakt hij over ${lvRange(lo,hi,true)} onder ${f(L.critV,2)} V (te laag). `+(L.rs?(L.lh>=1?`Gerekend met wat hij de afgelopen tijd echt zakte (${hm(L.lh*3600)} stilstaan): `:'Nog niets gemeten, gerekend met een beginwaarde: ')+`${f(L.rs,0)} mV per uur in de slaap, ${f(L.rw,0)} wakker${L.slp?'':' (de slaap staat uit)'}. Elke keer dat de auto langer dan een uur stilstaat, leert hij bij; een lange nacht telt het zwaarst. Onder 13,2 V zakt de accu sneller, dat telt mee.`:'')}
+  n=`Zonder bijladen zakt hij over ${lvRange(lo,hi,true)} onder ${f(L.critV,2)} V (te laag). `+(L.rs?(L.ln>=12?`Gerekend met wat hij de afgelopen tijd echt zakte (${hm(L.ln*3600)} stilstaan sinds de ombouw van 26 december): `:`Voorlopig: ${L.ln>=1?hm(L.ln*3600)+' stilstaan gemeten sinds de ombouw van 26 december, aangevuld':'gerekend'} met de gemeten stroom (62 mA in de slaap, 0,11 A wakker)${L.lh-L.ln>=1?' en de dagen daarvoor, omgerekend':''}. Dat geeft `)+`${f(L.rs,0)} mV per uur in de slaap, ${f(L.rw,0)} wakker${L.slp?'':' (de slaap staat uit)'}. Elke keer dat de auto langer dan een uur stilstaat, leert hij bij; een lange nacht telt het zwaarst. Onder 13,2 V zakt de accu sneller, dat telt mee.`:'')}
  else if(L.h==-3){tv='> 30 d';n='De spanning zakt nauwelijks: zonder bijladen blijft hij nog ruim een maand boven de grens.'}
  else n='Nog geen schatting.';
  $('lvTL').textContent=tl;$('lvT').textContent=tv;$('lvNote').textContent=n;
