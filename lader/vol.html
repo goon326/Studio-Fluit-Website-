@@ -419,7 +419,7 @@ nav .pill{position:absolute;z-index:0;left:0;top:6px;bottom:6px;border-radius:26
    <input type="password" id="lbTok" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="github_pat_…">
    <div class="g2" style="margin-top:10px"><button class="b grn" id="bLbTok">Opslaan</button><button class="b" id="bLbDel">Wissen</button></div></details>
   <div class="ph"><span></span><button class="info" data-i="lbInfo" aria-label="Uitleg logboek delen" aria-expanded="false">i</button></div>
-  <div class="infoTxt hide" id="lbInfo"><p class="note">Na een rit of laadbeurt, en anders één keer per dag, zet de auto zijn nieuwe logboekregels in je eigen privé-repo elettra-logboek op GitHub. Zo kan Claude ze lezen. Alleen via wifi met internet, niet tijdens rijden of laden, en pas als de app een minuut dicht is.</p><p class="note">Wel erin: tijden, ritten, laadbeurten, meldingen en foutmeldingen. Niet erin: gps-plekken, namen van wifi-netwerken (daar staat thuis, loods of elders) en CAN-berichten. De auto kijkt elke keer eerst of de repo privé is; zo niet, dan verstuurt hij niets. Sleutel wissen = uit.</p></div>
+  <div class="infoTxt hide" id="lbInfo"><p class="note">Na een rit of laadbeurt, en elke ochtend na 07:15, zet de auto zijn nieuwe logboekregels in je eigen privé-repo elettra-logboek op GitHub. Zo kan Claude ze lezen. Alleen via wifi met internet, niet tijdens rijden of laden, en pas als de app een minuut dicht is.</p><p class="note">Wel erin: tijden, ritten, laadbeurten, meldingen en foutmeldingen. Niet erin: gps-plekken, namen van wifi-netwerken (daar staat thuis, loods of elders) en CAN-berichten. De auto kijkt elke keer eerst of de repo privé is; zo niet, dan verstuurt hij niets. Sleutel wissen = uit.</p></div>
  </details>
  <details class="card sec" data-k="alg"><summary><h3>Algemeen</h3></summary>
   <label style="margin-top:4px">Standaardprofiel bij insteken</label><select id="defaultProfile"></select>
@@ -748,7 +748,7 @@ setInterval(()=>{const now=Date.now(),gap=now-beat;beat=now;if(document.visibili
 pullRefresh(async()=>{if(updBusy)return{t:'Even wachten, de update loopt nog',bad:true};const t0=Date.now();resAt=0;resume();   // v1.65
  while(POK<t0&&Date.now()-t0<9000)await sleep(100);
  return POK>=t0?{t:'Stand van '+clock(POK)}:{t:'Geen nieuwe stand, auto niet bereikbaar'+stand(),bad:true}});
-const PAGE_FW='1.67';   // v1.20: door tools_make_ui.py ingevuld met de firmwareversie
+const PAGE_FW='1.68';   // v1.20: door tools_make_ui.py ingevuld met de firmwareversie
 function render(){const s=ST,c=s.chg;if(fwNew(s.fw)){let t=0;try{t=+sessionStorage.getItem('fwReload')||0}catch(e){}if(Date.now()-t>60000){try{sessionStorage.setItem('fwReload',Date.now())}catch(e){}location.reload();return}}{const fw=$('flashWarn'),bad=s.flash&&!s.flash.ok;fw.classList.toggle('hide',!bad);$('fwSum').textContent=s.fw?'versie '+s.fw:'';if(bad&&!fw.dataset.op){fw.dataset.op=1;$('fwCard').open=true}if(bad)fw.textContent=`Het bord is geflasht met ${s.flash.mb} MB flash en ${Math.round(s.flash.app/1024)} MB programmaruimte. Zet bij de volgende upload via USB in Arduino: Tools, Flash Size 16MB en Partition Scheme "16M Flash (3MB APP/9.9MB FATFS)".`}$('state').textContent=s.stateName;$('state').className='state '+((s.pw||s.tw)?'warn':STATE_COL[s.state])+(s.state==1&&!s.pw&&!s.tw?' hide':'');   // v1.52: zonder kabel geen titel
  if(!cutShow(s.reason,s.state,s.sens&&s.sens.tmin!=null?s.sens.tmin:null,s.vic&&s.vic.ok?s.vic.soc:null))$('reason').textContent=/^Lader online$|^Geen berichten van lader$|^Stekker eruit/.test(s.reason||'')?'':(s.reason||'').replace(/\s*\([\d.,]+ Ah, [\d.,]+ kWh\)/,'').replace(/^Geen 230 V: /,'');   // v1.25: Ah/kWh staan onderin bij de sessie   // v1.25: zegt weinig
  const noAc=c.online&&c.cc==2&&c.input==3;   // v1.59: zonder 230 V meldt de lader 0,0 V: dat zegt niets over de accu
@@ -1225,10 +1225,10 @@ function tripRender(s,charging,soc){const tp=s.trip,tb=$('tripBlk'),show=!chargi
  // v1.50: gebruikte % groot in een eigen tegel; rijtijd onder de km, Wh/km onder de kWh
  if(act){const d=dur(act.s);$('tKm').textContent=how+(tp.on?' · '+d[0]+' '+d[1]:'');$('tKwh').textContent=f(act.kwh,2);$('tWh').textContent=km>0.5?f(act.kwh*1000/km,0)+' Wh/km':''}else{$('tKm').textContent='';$('tWh').textContent=''}
  $('tUse').textContent=used!=null?f(used,0):'–';$('tUseS').textContent=s0>=0&&s1>=0?`${f(s0,0)} → ${f(s1,0)} %`:'';
- nowTile(tp.on,liveWh(tp.on&&s.tgps,s.tkm,act?act.kwh:null),!tp.on&&act?act.s:0);   // v1.53
+ nowTile(tp.on,nowWh(s,tp.on,act?act.kwh:null),!tp.on&&act?act.s:0);   // v1.53
  const pa=tp.on?tp.pa:L.pa,pk=pa>0?`, piek ${f(pa,0)} A`:'';
  const sx=tp.on?(tp.s0>=0&&soc!=null?`SOC ${f(tp.s0,0)} naar ${f(soc,0)} % (± ${f(Math.max(0,tp.s0-soc),0)} km)${pk}. `:pk?`Piek ${f(pa,0)} A. `:''):L.ok&&L.s0>=0?`SOC ${f(L.s0,0)} naar ${f(L.s1,0)} % (± ${f(Math.max(0,L.s0-L.s1),0)} km)${pk}. `:'';
- $('tripNote').textContent=(act?sx:'Nog geen rit herkend. ')+(tp.on&&s.tpre?`Daarvan ca. ${f(s.tpre,1)} km geschat: het stuk voor de eerste gps-plek. `:'')+`Sinds laden ${f(tp.since,1)} kWh uit de accu. ${tp.on?'Nu is het verbruik over de laatste kilometer. ':''}Kilometers komen van de gps; zonder gps-plek een schatting uit de kWh en het verbruik (${f(wh,0)} Wh/km).`}
+ $('tripNote').textContent=(act?sx:'Nog geen rit herkend. ')+(tp.on&&s.tpre?`Daarvan ca. ${f(s.tpre,1)} km geschat: het stuk voor de eerste gps-plek. `:'')+`Sinds laden ${f(tp.since,1)} kWh uit de accu. ${tp.on?'Nu is het verbruik over de laatste kilometer; de eerste 300 meter staat er een streepje. ':''}Kilometers komen van de gps; zonder gps-plek een schatting uit de kWh en het verbruik (${f(wh,0)} Wh/km).`}
 // ---------- v1.17: 12 V-accu ----------
 // v1.66: snelheid onder een rit: gemiddeld (over de rijtijd) en de hoogste van de gps (vanaf 1.66)
 function rideSpd(km,s,mx){const a=km>=0.3&&s>=60?km*3600/s:0;return a||mx?`<br><small class="mut" style="white-space:normal">${a?'gem. '+f(a,0):''}${a&&mx?' · ':''}${mx?'max '+f(mx,0):''} km/u</small>`:''}
@@ -1649,6 +1649,8 @@ function cutShow(why,st,tp,soc){const r=$('reason');if(!r||!(st==4||st==5)||!/CP
 let LW=[];function liveWh(on,km,kwh){const t=Date.now();if(!on||km==null||kwh==null){LW=[];return null}
  if(LW.length&&km<LW[LW.length-1][1]-0.05)LW=[];LW.push([t,km,kwh]);while(LW.length>2&&(t-LW[0][0]>300000||km-LW[1][1]>=1))LW.shift();
  const a=LW[0],dk=km-a[1];return dk>=0.3?(kwh-a[2])*1000/dk:null}
+ // v1.68: de auto houdt de laatste km zelf bij (w1), dus meteen een getal bij het openen; oudere firmware: zelf meten
+ function nowWh(s,on,kwh){if(s.w1==null)return liveWh(on&&s.tgps,s.tkm,kwh);LW=[];return on&&s.w1>=0?s.w1:null}
 // v1.53: tegel Nu bij een rit: verbruik van de laatste km, streepje zolang er te weinig gereden is
 // v1.57: na de rit staat hier de rijtijd in minuten
 function nowTile(on,w,sec){const b=$('tNowB'),sh=on||sec>0;b.classList.toggle('hide',!sh);$('tVt').classList.toggle('v4',!!sh);b.querySelector('small').textContent=on?'Nu':'Duur';b.querySelector('em').textContent=on?'Wh/km':'min';$('tNow').textContent=on?(w!=null?f(Math.max(0,w),0):'–'):sec>0?Math.max(1,Math.round(sec/60)):'–'}
