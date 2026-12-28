@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#ffffff"><meta name="robots" content="noindex,nofollow">
 <link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-180.png">
 <title>&#8203;</title>
-<!-- Gebouwd uit de app in de auto, firmware 1.74. Online app van de Elettra (bron: repo elettra-lader, map online/; gebouwd met online/build.py).
+<!-- Gebouwd uit de app in de auto, firmware 1.75. Online app van de Elettra (bron: repo elettra-lader, map online/; gebouwd met online/build.py).
      Stijl, logo's, streepjes en meter komen rechtstreeks uit de app in de auto (ElettraLader/web/index.html).
      Zonder vrijgave (geheime link) blijft de pagina wit. -->
 <script>
@@ -354,7 +354,7 @@ var splT0=Date.now();function splashOff(){splP(14);var e=document.getElementById
   <div class="infoTxt hide" id="profPick"><div class="il"><div><b>Profiel</b><span>Geldt bij het insteken. Tijdens het laden wisselt hij meteen.</span></div><div><b>Pauze</b><span>Laden stopt, de paal blijft aan (accuverwarming werkt door).</span></div><div><b>Stop</b><span>Laden stopt en begint niet vanzelf opnieuw.</span></div><div><b>Auto niet verbonden</b><span>Een profiel blijft klaarstaan. Start, pauze en stop vervallen na 5 minuten.</span></div></div></div>
  </div>
  <i id="sesLow" class="hide"></i>
- <footer class="foot"><svg class="fiat" role="img" aria-label="Fiat"><use href="#lgF"/></svg><b>Fiat Panda Elettra 1992</b>Online app · 1.74<span id="foot"></span></footer>
+ <footer class="foot"><svg class="fiat" role="img" aria-label="Fiat"><use href="#lgF"/></svg><b>Fiat Panda Elettra 1992</b>Online app · 1.75<span id="foot"></span></footer>
 </section>
 <section id="kaart" class="hide">
  <header><div class="hero"><svg class="cf" aria-hidden="true"></svg><b class="wm" role="img" aria-label="elettra"><svg class="lgE" aria-hidden="true"><use href="#lgE"/></svg></b></div>
@@ -389,7 +389,7 @@ var splT0=Date.now();function splashOff(){splP(14);var e=document.getElementById
   <div class="tiles"><div><small>Prikbord</small><b id="sBrk">–</b></div><div><small>Auto</small><b id="sCar">–</b></div><div><small>Laatste stand</small><b id="sAt">–</b></div></div>
   <p class="note" style="margin-top:12px">Zonder verbinding zie je de laatste stand. Laadgrens en profiel blijven klaarstaan.</p>
  </div>
- <footer class="foot"><svg class="fiat" role="img" aria-label="Fiat"><use href="#lgF"/></svg><b>Fiat Panda Elettra 1992</b>Online app · 1.74</footer>
+ <footer class="foot"><svg class="fiat" role="img" aria-label="Fiat"><use href="#lgF"/></svg><b>Fiat Panda Elettra 1992</b>Online app · 1.75</footer>
 </section>
 </main>
 <nav><button class="on" data-t="st"><svg viewBox="0 0 24 24"><path d="M13.2 3 5.5 13.6h5.8L10.4 21l8.1-10.8h-6z"/></svg>Laden</button><button data-t="kaart"><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>Kaart</button><button data-t="set"><svg viewBox="0 0 24 24"><path d="M4 7h9m5 0h2M4 17h2m5 0h9"/><circle cx="15.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/></svg>Instellingen</button></nav>
@@ -439,7 +439,7 @@ function drawConfetti(){document.querySelectorAll('svg.cf,svg.cfl').forEach(g=>{
  g.innerHTML=`<g stroke-width="${CF_W}" stroke-linecap="butt">${out.join('')}</g>`})}
 function sigBars(n){let o='';for(let i=0;i<4;i++){const h=3+i*2.6;o+=`<rect x="${i*3.4}" y="${(11-h).toFixed(1)}" width="2.4" height="${h.toFixed(1)}" rx=".6"${i<n?' class="f"':''}/>`}return `<svg class="sig" viewBox="0 0 13 11" aria-hidden="true">${o}</svg>`}
 const sig4g=d=>!d?0:d>=-85?4:d>=-95?3:d>=-105?2:1,sigGps=n=>n<0?0:n>=8?4:n>=6?3:n>=4?2:n>0?1:0;
-const SIC={to:'<path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/>',wifi:'<path d="M4.5 9.5a11 11 0 0 1 15 0"/><path d="M7.5 12.8a6.8 6.8 0 0 1 9 0"/><path d="M10.4 16a2.5 2.5 0 0 1 3.2 0"/><path d="M12 19.3v.01"/>',g4:'<path d="M12 21V11"/><path d="M9.2 7.8a4 4 0 0 0 0 5.4"/><path d="M14.8 7.8a4 4 0 0 1 0 5.4"/><path d="M6.4 5a8 8 0 0 0 0 11"/><path d="M17.6 5a8 8 0 0 1 0 11"/>',gps:'<path d="M12 21s-6-5.5-6-10.5a6 6 0 0 1 12 0C18 15.5 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.2"/>',temp:'<path d="M14 14.6V5.5a2 2 0 0 0-4 0v9.1a3.8 3.8 0 1 0 4 0z"/><path d="M12 11v5"/>',plug:'<path d="M9 3v5M15 3v5"/><path d="M7 8h10v3a5 5 0 0 1-10 0z"/><path d="M12 16v5"/>',home:'<path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10v9h11v-9"/>',noplug:'<path d="M9 3v5M15 3v5"/><path d="M7 8h10v3a5 5 0 0 1-10 0z"/><path d="M12 16v5"/><path d="M4 4l16 16" style="stroke:var(--pb,var(--bg));stroke-width:5.5"/><path d="M4 4l16 16"/>',ok:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',next:'<path d="M19.5 12a7.5 7.5 0 1 1-2.3-5.4"/><path d="M19.5 3.5v4.4h-4.4"/>',slp:'<path d="M19.5 14.2A8 8 0 0 1 9.8 4.5a8 8 0 1 0 9.7 9.7z"/>',nowifi:'<path d="M4.5 9.5a11 11 0 0 1 15 0"/><path d="M7.5 12.8a6.8 6.8 0 0 1 9 0"/><path d="M10.4 16a2.5 2.5 0 0 1 3.2 0"/><path d="M12 19.3v.01"/><path d="M4 4l16 16" style="stroke:var(--pb,var(--bg));stroke-width:5.5"/><path d="M4 4l16 16"/>',bat:'<rect x="3" y="7" width="16" height="10" rx="2"/><path d="M21 11v2"/><path d="M7 12l2.2 2.2L14 10"/>',snow:'<path d="M12 3v18M4.5 7.5l15 9M19.5 7.5l-15 9"/>',cut:'<path d="M9 3v5M15 3v5"/><path d="M7 8h10v3a5 5 0 0 1-10 0z"/><path d="M4 20 20 4"/>'};
+const SIC={to:'<path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/>',wifi:'<path d="M4.5 9.5a11 11 0 0 1 15 0"/><path d="M7.5 12.8a6.8 6.8 0 0 1 9 0"/><path d="M10.4 16a2.5 2.5 0 0 1 3.2 0"/><path d="M12 19.3v.01"/>',g4:'<path d="M12 21V11"/><path d="M9.2 7.8a4 4 0 0 0 0 5.4"/><path d="M14.8 7.8a4 4 0 0 1 0 5.4"/><path d="M6.4 5a8 8 0 0 0 0 11"/><path d="M17.6 5a8 8 0 0 1 0 11"/>',gps:'<path d="M12 21s-6-5.5-6-10.5a6 6 0 0 1 12 0C18 15.5 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.2"/>',temp:'<path d="M14 14.6V5.5a2 2 0 0 0-4 0v9.1a3.8 3.8 0 1 0 4 0z"/><path d="M12 11v5"/>',plug:'<path d="M9 3v5M15 3v5"/><path d="M7 8h10v3a5 5 0 0 1-10 0z"/><path d="M12 16v5"/>',home:'<path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10v9h11v-9"/>',noplug:'<path d="M9 3v5M15 3v5"/><path d="M7 8h10v3a5 5 0 0 1-10 0z"/><path d="M12 16v5"/><path d="M4 4l16 16" style="stroke:var(--pb,var(--bg));stroke-width:5.5"/><path d="M4 4l16 16"/>',ok:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',next:'<path d="M19.5 12a7.5 7.5 0 1 1-2.3-5.4"/><path d="M19.5 3.5v4.4h-4.4"/>',slp:'<path d="M19.5 14.2A8 8 0 0 1 9.8 4.5a8 8 0 1 0 9.7 9.7z"/>',park:'<path d="M8.5 20.5v-16h5a4.7 4.7 0 0 1 0 9.4h-5"/>',nowifi:'<path d="M4.5 9.5a11 11 0 0 1 15 0"/><path d="M7.5 12.8a6.8 6.8 0 0 1 9 0"/><path d="M10.4 16a2.5 2.5 0 0 1 3.2 0"/><path d="M12 19.3v.01"/><path d="M4 4l16 16" style="stroke:var(--pb,var(--bg));stroke-width:5.5"/><path d="M4 4l16 16"/>',bat:'<rect x="3" y="7" width="16" height="10" rx="2"/><path d="M21 11v2"/><path d="M7 12l2.2 2.2L14 10"/>',snow:'<path d="M12 3v18M4.5 7.5l15 9M19.5 7.5l-15 9"/>',cut:'<path d="M9 3v5M15 3v5"/><path d="M7 8h10v3a5 5 0 0 1-10 0z"/><path d="M4 20 20 4"/>'};
 function sIc(k,c){return `<svg class="${c||'ic'}" viewBox="0 0 24 24" aria-hidden="true">${SIC[k]}</svg>`}
 function stPill(c,it,t){const e=$('stP');if(!e)return;const h=it.map(x=>`<span>${sIc(x[0])}${esc(x[1]||'')}</span>`).join('');e.className='stP'+(c?' '+c:'');if(e._h!==h)e.innerHTML=e._h=h;e.title=t||'';e.setAttribute('aria-label',t||'');e.onclick=()=>toast(e.title,4000)}
 const dayS=t=>{const d=new Date(t),n=new Date();return d.toDateString()===n.toDateString()?clock(t):Math.abs(n-d)<5184e5?d.toLocaleDateString('nl-NL',{weekday:'short'})+' '+clock(t):d.toLocaleDateString('nl-NL',{day:'numeric',month:'short'})};
@@ -623,7 +623,7 @@ function pendLine(id,k,lbl){const el=$(id),p=pend[k];if(!p){el.textContent='';el
 // v1.65: goMode = wat "naar auto" doet: go = openen, wake = eerst wekken (alleen als hij echt slaapt), no = kan niet (grijs, uitleg bij een tik)
 let goMode='go',g4At=0;
 function wakeLine(s,up,nx){const e=$('pWake'),p=pend.wake;
- if(!p){const h=g4At&&Date.now()-g4At<60000&&goMode=='no';e.className='pend';e.innerHTML=h?'<span>'+(up?'De auto zit op 4G':'De auto is nu niet bereikbaar')+'. Openen kan op dezelfde wifi of via zijn hotspot. <a href="http://elettra.local/" style="color:inherit">Toch openen</a></span>':'';return}
+ if(!p){const h=g4At&&Date.now()-g4At<60000&&goMode=='no';e.className='pend';e.innerHTML=h?'<span>'+(up?'De auto zit op 4G':parkS(s)?'De auto staat geparkeerd, zonder verbinding':'De auto is nu niet bereikbaar')+'. Openen kan op dezelfde wifi of via zijn hotspot. <a href="http://elettra.local/" style="color:inherit">Toch openen</a></span>':'';return}
  const now=Date.now(),drop=()=>{delete pend.wake;sv('pend',pend)};
  if(goMode=='no'&&!up){drop();e.textContent='';return}   // v1.65: hij laadt of rijdt, dus is wakker
  up=up&&liveAt>p.t;   // v1.56: alleen "wakker" na een verse (niet blijvende) stand van na de tik, of het antwoord op het wekverzoek
@@ -659,7 +659,7 @@ const ELNET=window.ELNET={fetch:rpcFetch,tab:'st',hold(ms){holdTo=Date.now()+ms}
 $('bFull').onclick=()=>{fullOff=false;fullRetry=0;$('bFull').classList.add('hide');render()};
 function saSet(){const d=frame&&frame.contentDocument;if(!d||!d.documentElement)return;const c=getComputedStyle($('sa'));for(const k of ['top','right','bottom','left'])d.documentElement.style.setProperty('--sa-'+k,c['padding-'+k])}
 addEventListener('resize',()=>setTimeout(saSet,60));
-function fullOpen(){if(frame)return;rpcOk=Date.now();rpcBad=0;ELNET.tab={st:'st',kaart:'map',set:'st'}[curTab]||'st';frame=document.createElement('iframe');frame.id='full';frame.title='Elettra';frame.src='vol.html?v=1.74';frame.onload=saSet;document.body.appendChild(frame);
+function fullOpen(){if(frame)return;rpcOk=Date.now();rpcBad=0;ELNET.tab={st:'st',kaart:'map',set:'st'}[curTab]||'st';frame=document.createElement('iframe');frame.id='full';frame.title='Elettra';frame.src='vol.html?v=1.75';frame.onload=saSet;document.body.appendChild(frame);
  frameTm=setTimeout(()=>{if(!FULL){fullDrop();fullRetry=Date.now()+60000;splDone()}},20000)}
 function fullDrop(){clearTimeout(frameTm);if(frame)frame.remove();frame=null;for(const w of rpcW.values())clearTimeout(w.tm);rpcW.clear()}
 function fullLeave(){const was=FULL;fullDrop();FULL=false;document.documentElement.classList.remove('full');if(was){const t={st:'st',map:'kaart',set:'st',tel:'st',log:'st'}[ELNET.tab]||'st';if(!fullOff&&t!=curTab)showTab(t);drawConfetti();drawMeter(true);live();render()}}
@@ -673,6 +673,8 @@ let splN=5,splGo=false,splTmr=0;setTimeout(()=>{if(!frame)splDone()},6000);
 function splStep(n){if(splGo)return;if(n>splN){splN=n;splP(n)}if(n>=14)splDone()}
 function splDone(){if(!splGo){splGo=true;splashOff()}}
 
+// v1.75: na een rit stopt 4G vanzelf: geparkeerd, geen storing. s.pk = uiterste tijd van de volgende stand (een kwartier speling)
+function parkS(s){return !!(s&&s.pk&&Date.now()<s.pk*1000+900000)}
 // v1.73: rechtsboven, alleen symbooltjes: laatste stand (klok van de auto) en de volgende. s.iv = zo vaak stuurt hij (vanaf 1.65), anders elke 5 min
 function whenPill(s,now,up,phoneUp,slp,lateS,nx,carT){
  const last=carT?dayS(carT):'',w=carT?'Laatste stand '+day(carT)+'. ':'';
@@ -681,6 +683,7 @@ function whenPill(s,now,up,phoneUp,slp,lateS,nx,carT){
  if(!phoneUp||!s)return stPill('mut',[['next',last]],w+(phoneUp?'Wacht op de auto.':'Verbinden…'));
  if(up&&s.via!='4g'&&liveAt&&now-liveAt<15000)return stPill('',[['wifi','live']],'Live verbonden met de auto.');
  const nt=slp?nx:up?carT+(s.iv||300)*1000:0,late=slp?lateS:nt&&now>nt+60000;
+ if(!nt&&parkS(s))return stPill('mut',[['park',last],['next',new Date(s.pk*1000).toDateString()==new Date(carT).toDateString()?clock(s.pk*1000):dayS(s.pk*1000)]],w+'De auto staat geparkeerd en spaart stroom. De volgende stand komt uiterlijk rond '+day(s.pk*1000)+'.');   // v1.75
  if(!nt)return stPill('off',[['nowifi',last]],w+'De auto heeft nu geen verbinding. De volgende stand komt zodra dat weer lukt.');
  stPill(late?'late':slp?'mut':'',[[slp?'slp':'ok',last],['next',carT&&new Date(nt).toDateString()==new Date(carT).toDateString()?clock(nt):dayS(nt)]],w+(slp?'De auto slaapt. ':'')+(late?'De volgende had om '+day(nt)+' moeten komen.':'De volgende komt rond '+day(nt)+'.'))}
 function render(){
@@ -725,7 +728,7 @@ function render(){
   $('a').textContent=f(c.a,1);$('kw').textContent=f(kw,2);$('v').textContent=f(c.ac===0?(v?v.v:null):c.v,1);$('na').textContent='≈ '+f(acA,1);$('nkw').textContent='≈ '+f(acKw,2);$('nv').textContent=c.ac===0?'0':'≈ '+ACV;
   const paal=c.on&&c.cpA>=1;$('paal').classList.toggle('hide',!paal);if(paal){$('pA').textContent='≈ '+f(acA,1);$('pMax').textContent=f(c.cpA,1);$('pBar').style.width=Math.min(100,acA/c.cpA*100)+'%'}
   // accumeter: niet aan het laden bovenaan, lader eronder (zoals in de auto)
-  const vb=$('vicBlk'),cb=$('chgBlk');vb.classList.toggle('hide',!s.vic);
+  const vb=$('vicBlk'),cb=$('chgBlk');vb.classList.toggle('hide',!s.vic||!(meterOn||s.trip&&s.trip.on));   // v1.75
   if(s.vic){$('vV').textContent=v?f(v.v,1):'–';$('vA').textContent=v?(Math.round(v.a)>0?'+':'')+f(Math.abs(v.a)<0.5?0:v.a,0):'–';$('vAh').textContent=v&&v.ah>=0?f(Math.round(v.ah)?-Math.abs(v.ah):0,0):'–'}
   const top=!meterOn&&s.vic?vb:cb,bot=top==vb?cb:vb;if(top.parentNode!=$('slotA')){$('slotA').appendChild(top);$('slotB').appendChild(bot)}
   {const C=s.chg||{},cab=C.on&&(C.cc==2||s.st==2||s.st==3);$('chgBlk').classList.toggle('hide',!meterOn&&!cab)}   // v1.50: laderwaarden alleen tijdens laden of met de kabel erin
@@ -817,6 +820,7 @@ async function renderLoc(){const s=st;renderHist();if(routeOn)return;
  if(r&&r.km>0)n.push(['Laatste rit',`${f(r.km,1)} km · ${f(r.kwh,2)} kWh${r.wh?' · '+f(r.wh,0)+' Wh/km':''}`]);
  if(s.odo)n.push(['Km-teller',f(s.odo,0)+' km']);
  if(s.slp||s.next)n.push([nl?'Te laat':'Volgende stand',s.next?(nl?'verwacht om ':'rond ')+clock(s.next*1000)+(!nl&&new Date(s.next*1000).getDate()!=new Date().getDate()?' (morgen)':''):'onbekend, hij slaapt']);
+ else if(parkS(s)&&!(carOn&&stAt&&Date.now()-stAt<360000))n.push(['Geparkeerd','volgende stand uiterlijk rond '+day(s.pk*1000)]);   // v1.75
  $('locN').innerHTML=iL(n);showMap(locPos)}
 
 // ---------- bediening ----------

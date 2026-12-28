@@ -458,15 +458,6 @@ nav .pill{position:absolute;z-index:0;left:0;top:6px;bottom:6px;border-radius:26
  <details class="card sec" data-k="vic"><summary><h3>Victron-accumeter</h3></summary>
   <div class="ph"><p class="reason" id="vMsg" style="margin:4px 0 6px">Laden…</p><button class="info" data-i="vCntI" aria-label="Tellers accumeter" aria-expanded="false">i</button></div>
   <div class="infoTxt hide" id="vCntI"><p class="note" id="vCnt"></p></div>
-  <div class="sws"><label class="sw"><span>Meelezen via bluetooth</span><input type="checkbox" id="vOn"></label>
-  <label class="sw"><span>Via de VE.Direct-kabel op GPIO2 (bluetooth gaat dan uit)</span><input type="checkbox" id="vVd"></label></div>
-  <div class="g2"><div><label>Rust tussen metingen (s, 0 = doorlopend)</label><input id="vRest" type="number" min="0" max="30" step="1"></div>
-  <div><label>Luistervenster (ms per 320 ms)</label><input id="vWin" type="number" min="20" max="320" step="10"></div></div>
-  <label>Adres van de dongle (MAC)</label><input id="vMac" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="12 tekens, bijv. xxxxxxxxxxxx">
-  <label>Sleutel (32 tekens)</label><input id="vKey" type="password" autocomplete="off">
-  <div class="ph"><span></span><button class="info" data-i="vSetInfo" aria-label="Uitleg Victron" aria-expanded="false">i</button></div>
-  <div class="infoTxt hide" id="vSetInfo"><div class="il"><div><b>Rust 0</b><span>Luistert steeds door (standaard). Hoger is zuiniger, maar minder vers.</span></div><div><b>Luistervenster</b><span>Groter vangt meer berichten, maar maakt de app iets trager.</span></div><div><b>Geen berichten</b><span>Sluit VictronConnect: dan zendt de dongle niets naar de auto.</span></div><div><b>Adres en sleutel</b><span>VictronConnect &gt; Productinformatie &gt; Details direct uitlezen &gt; Weergeven. Nieuwe pincode = nieuwe sleutel.</span></div></div><div class="il" id="vVdNote"><div><b>Kabel</b><span>TX van de BMV via de isolator naar GPIO2, elke seconde een meting. Aan of uit werkt na een herstart.</span></div></div></div>
-  <button class="b grn wide" id="bVSave" style="margin-top:12px">Opslaan</button>
  </details>
  <details class="card sec" data-k="lv"><summary><h3>12 V-accu</h3></summary>
   <p class="reason" id="lvMsg" style="margin:4px 0 6px">Laden…</p>
@@ -497,7 +488,7 @@ nav .pill{position:absolute;z-index:0;left:0;top:6px;bottom:6px;border-radius:26
   <div class="sws"><label class="sw"><span>Zuinig als de auto stilstaat (geen rit, geen laadkabel, 10 min, niemand in de app)</span><input type="checkbox" id="pkOn"></label>
   <label class="sw"><span>Hotspot dan uit zolang de auto op je eigen wifi zit</span><input type="checkbox" id="pkAp"></label></div>
   <div class="ph"><span></span><button class="info" data-i="pkInfo" aria-label="Uitleg parkeerstand" aria-expanded="false">i</button></div>
-  <div class="infoTxt hide" id="pkInfo"><div class="il"><div><b>Spaart stroom</b><span>Bluetooth meet elke 30 s en wifi zoekt elke 10 min.</span></div><div><b>Stopt vanzelf</b><span>Bij rijden, de laadkabel, stroom of als je de app opent.</span></div><div><b>Hotspot uit</b><span>Open de app thuis via <b>http://elettra.local</b>. Rijd je weg, dan gaat de hotspot weer aan.</span></div></div></div>
+  <div class="infoTxt hide" id="pkInfo"><div class="il"><div><b>Spaart stroom</b><span>Wifi zoekt nog maar elke 10 min.</span></div><div><b>Stopt vanzelf</b><span>Bij rijden, de laadkabel, stroom of als je de app opent.</span></div><div><b>Hotspot uit</b><span>Open de app thuis via <b>http://elettra.local</b>. Rijd je weg, dan gaat de hotspot weer aan.</span></div></div></div>
   <button class="b grn wide" id="bPkSave" style="margin-top:12px">Opslaan</button>
  </details>
  <details class="card sec" data-k="tel"><summary><h3>Teller en prijzen</h3><span class="sumR" id="mSum"></span></summary>
@@ -606,13 +597,6 @@ nav .pill{position:absolute;z-index:0;left:0;top:6px;bottom:6px;border-radius:26
   <label>GPIO1, BMS-signaal</label><select id="bmsInput"><option value="0">Niet aangesloten</option><option value="1">In orde als de ingang hoog is</option><option value="2">In orde als de ingang laag is</option></select>
   <label>GPIO2, temperatuurprint</label><select id="tempInput"><option value="0">Niet aangesloten</option><option value="1">In orde als de ingang hoog is</option><option value="2">In orde als de ingang laag is</option></select>
   <button class="b grn wide svAll" style="margin-top:12px">Opslaan</button>
-  <h3 style="margin:22px 0 6px;font-size:17px">Stopknop: CP-relais</h3>
-  <p class="reason" id="cpMsg" style="margin:0 0 6px">Laden…</p>
-  <div class="g2"><div><label>Relais op</label><select id="cpPin"><option value="0">Niet aangesloten</option><option value="1">GPIO1</option><option value="2">GPIO2</option></select></div>
-  <div><label>Schakelt bij</label><select id="cpHigh"><option value="1">Hoog</option><option value="0">Laag</option></select></div></div>
-  <div class="ph"><span></span><button class="info" data-i="cpInfo" aria-label="Uitleg CP-relais" aria-expanded="false">i</button></div>
-  <div class="infoTxt hide" id="cpInfo"><div class="il"><div><b>Stop</b><span>Het relais opent de CP: de paal stopt en geeft de kabel vrij.</span></div><div><b>Pauze</b><span>De CP blijft dicht.</span></div><div><b>Hoog of laag</b><span>Zoals het jumpertje op de module staat</span></div><div><b>Aansluiten</b><span>12 V-relaismodule met optocoupler. IN op GPIO1 of GPIO2, GND op GND, CP-draad via COM en NC.</span></div><div><b>Regelaar uit</b><span>Dan blijft de CP dicht en werken de BMS en temperatuurprint gewoon.</span></div></div></div>
-  <button class="b grn wide" id="bCpSave" style="margin-top:12px">Opslaan</button>
  </details>
  <button class="b wide" id="bReboot" style="margin-bottom:14px">Regelaar herstarten</button>
 </section>
@@ -698,7 +682,7 @@ function showTab(t,dir){closeAll();if(t==curTab){toTop();return}
  TABS.forEach(k=>{const e=$(k);e.classList.toggle('hide',k!=t);e.classList.remove('in-l','in-r')});
  if(dir&&!RM.matches){const e=$(t);void e.offsetWidth;e.classList.add(dir>0?'in-r':'in-l')}
  curTab=t;if(ONL)ELNET.tab=t;window.scrollTo(0,Math.min(y,document.documentElement.scrollHeight-innerHeight));toTop();drawConfetti();
- if(t=='log'){loadLog();canStat()}if(t=='set'){fillSettings();wifi();vicSet(true);lvSet(true);cpSet(true);sensSet(true);mqSet(true);slSet(true);gSet(true);mDirty=false;meter()}if(t=='tel'){meter();charges()}if(t=='map'){rides();gRx()}if(t=='st'){drawCard();drawMeter(true)}}
+ if(t=='log'){loadLog();canStat()}if(t=='set'){fillSettings();wifi();vicSet(true);lvSet(true);sensSet(true);mqSet(true);slSet(true);gSet(true);mDirty=false;meter()}if(t=='tel'){meter();charges()}if(t=='map'){rides();gRx()}if(t=='st'){drawCard();drawMeter(true)}}
 // v1.16: het paarse vlak schuift mee met je vinger; naar rechts vegen = pagina rechts ervan
 const pill=document.createElement('i');pill.className='pill';document.querySelector('nav').prepend(pill);
 function pillX(i){const b=document.querySelectorAll('nav button')[i];return b?b.offsetLeft:0}
@@ -742,7 +726,7 @@ setInterval(()=>{const now=Date.now(),gap=now-beat;beat=now;if(document.visibili
 pullRefresh(async()=>{if(updBusy)return{t:'Even wachten, de update loopt nog',bad:true};const t0=Date.now();resAt=0;resume();   // v1.65
  while(POK<t0&&Date.now()-t0<9000)await sleep(100);
  return POK>=t0?{t:'Stand van '+clock(POK)}:{t:'Geen nieuwe stand, auto niet bereikbaar'+stand(),bad:true}});
-const PAGE_FW='1.74';   // v1.20: door tools_make_ui.py ingevuld met de firmwareversie
+const PAGE_FW='1.75';   // v1.20: door tools_make_ui.py ingevuld met de firmwareversie
 function render(){const s=ST,c=s.chg;if(fwNew(s.fw)){let t=0;try{t=+sessionStorage.getItem('fwReload')||0}catch(e){}if(Date.now()-t>60000){try{sessionStorage.setItem('fwReload',Date.now())}catch(e){}location.reload();return}}{const fw=$('flashWarn'),bad=s.flash&&!s.flash.ok;fw.classList.toggle('hide',!bad);$('fwSum').textContent=s.fw?'versie '+s.fw:'';if(bad&&!fw.dataset.op){fw.dataset.op=1;$('fwCard').open=true}if(bad)fw.textContent=`Het bord is geflasht met ${s.flash.mb} MB flash en ${Math.round(s.flash.app/1024)} MB programmaruimte. Zet bij de volgende upload via USB in Arduino: Tools, Flash Size 16MB en Partition Scheme "16M Flash (3MB APP/9.9MB FATFS)".`}$('state').textContent=s.stateName;$('state').className='state '+((s.pw||s.tw)?'warn':STATE_COL[s.state])+(s.state==1&&!s.pw&&!s.tw?' hide':'');   // v1.52: zonder kabel geen titel
  if(!cutShow(s.reason,s.state,s.sens&&s.sens.tmin!=null?s.sens.tmin:null,s.vic&&s.vic.ok?s.vic.soc:null))$('reason').textContent=/^Lader online$|^Geen berichten van lader$|^Stekker eruit/.test(s.reason||'')?'':whyT(s.reason).replace(/\s*\([\d.,]+ Ah, [\d.,]+ kWh\)/,'').replace(/^Geen 230 V: /,'');   // v1.25: Ah/kWh staan onderin bij de sessie   // v1.25: zegt weinig
  const noAc=c.online&&c.cc==2&&c.input==3;   // v1.59: zonder 230 V meldt de lader 0,0 V: dat zegt niets over de accu
@@ -785,7 +769,8 @@ function render(){const s=ST,c=s.chg;if(fwNew(s.fw)){let t=0;try{t=+sessionStora
   else{$('etaLab').textContent=E.s<90?'Bijna':tom?'Morgen '+(E.lim?E.lim+' % om':'vol om'):(E.lim?E.lim+' % om':'Vol om');$('etaT').textContent=E.s<90?(E.lim?'op '+E.lim+' %':'vol'):(E.ca?'± ':'')+clock(r);$('etaR').textContent=E.s<90?'':'nog '+hm(E.s)}}
  $('etaNote').innerHTML=E?iL(E.why):charging?iL([['Eindtijd','Volgt zodra de accustand bekend is.']]):rng?rngL(s.rng):'';
  // v1.16: niet aan het laden -> accumeter bovenaan, lader eronder
- const vb=$('vicBlk'),cb=$('chgBlk'),top=!meterOn&&vc?vb:cb,bot=top==vb?cb:vb;vb.classList.toggle('hide',!vc);
+ const vb=$('vicBlk'),cb=$('chgBlk'),top=!meterOn&&vc?vb:cb,bot=top==vb?cb:vb;vb.classList.toggle('hide',!vc||!(meterOn||s.trip&&s.trip.on));   // v1.75: alleen bij rijden en laden, stilstaand is het toch 0 A
+
  if(top.parentNode!=$('slotA')){$('slotA').appendChild(top);$('slotB').appendChild(bot)}
  {const C=s.chg||{},cab=C.online&&(C.cc==2||s.state==2||s.state==3);$('chgBlk').classList.toggle('hide',!meterOn&&!cab)}   // v1.50: laderwaarden alleen tijdens laden of met de kabel erin
  $('card2').classList.toggle('hide',bot.classList.contains('hide'));
@@ -820,7 +805,7 @@ function render(){const s=ST,c=s.chg;if(fwNew(s.fw)){let t=0;try{t=+sessionStora
   ['CAN tx/fout/rx',`${s.can.txOk} / ${s.can.txErr} / ${s.can.rx}`],['Ruwe bytes 5-7',c.raw],['Laatst verstuurd',s.cmd.bytes],
   ['Wifi-netwerk',s.sta?`${s.staName} (${s.sta})`:'alleen hotspot'],['Wakker sinds',sinds(Date.now()-s.uptime*1000)],
   ['Laatste herstart',s.rst?esc(s.rst)+(s.rstN?` <span class="${s.rstN>2?'bad':'warn'}">(${s.rstN}× vastgelopen; gaat op nul na een update of 7 dagen zonder)</span>`:''):'–'],['Vrij geheugen',s.heap!=null?s.heap+' kB':'–'],['Bluetooth',s.bt&&s.bt.off?'uit':s.bt?(s.bt.paused?'<span class="warn">wacht op vrij geheugen</span>':'luistert in rondes')+` (${s.bt.rounds||0} rondes${s.bt.n?`, ${s.bt.n}× afgebroken`:''})`:'–'],['Extra geheugen (PSRAM)',s.psram==null?'–':s.psram?Math.round(s.psram/1024)+' MB':'<span class="warn">uit: zet in Arduino Tools, PSRAM op "OPI PSRAM"</span>'],['Flash',s.flash?`${s.flash.mb} MB, programma ${Math.round(s.flash.app/1024)} MB`+(s.flash.ok?'':' <span class="bad">verwacht 16 MB en 3 MB</span>'):'–'],
-  ['Stopknop (CP-relais)',s.cpr&&s.cpr.pin?`GPIO${s.cpr.pin}, CP ${s.cpr.open?'<span class="warn">open</span>':'dicht'}`:'<span class="mut">niet aangesloten</span>'],['Firmwareversie',s.fw||'1.0']].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
+  ['Firmwareversie',s.fw||'1.0']].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
  document.querySelectorAll('#profBtns button').forEach((b,k)=>b.classList.toggle('sel',k==selProf));
  $('bStart').disabled=s.state==2&&!!s.pw&&noAc&&selProf==s.profile;   // v1.62: wacht al op 230 V met dit profiel
 }
@@ -1041,7 +1026,7 @@ async function sensSet(fill){if($('set').classList.contains('hide'))return;try{c
  $('bSnSearch').disabled=v.ds<0}catch(e){}}
 async function sensSave(search){const d={ds:$('snDs').value,opt:$('snOpt').value,optLow:$('snOptLow').value,pz:$('snPz').checked?1:0,pzAddr:$('snPzAddr').value};if(search)d.search=1;
  try{const j=await postJ('/api/sens',d);
-  toast(j.ok?(search?'Zoeken gestart':'Opgeslagen'):j.msg);setTimeout(()=>{sensSet(true);lvSet(true);cpSet(true)},1500)}catch(e){toast('Niet gelukt: geen antwoord van de auto',3500)}}
+  toast(j.ok?(search?'Zoeken gestart':'Opgeslagen'):j.msg);setTimeout(()=>{sensSet(true);lvSet(true)},1500)}catch(e){toast('Niet gelukt: geen antwoord van de auto',3500)}}
 $('bSnSave').onclick=()=>sensSave(true);$('bSnSearch').onclick=()=>sensSave(true);
 setInterval(()=>sensSet(false),4000);
 // ---------- v1.45: diepe slaap en 4G-modem ----------
@@ -1341,12 +1326,6 @@ async function lvSet(fill){if($('set').classList.contains('hide'))return;try{con
 $('bLvSave').onclick=async()=>{const d={pin:$('lvPin').value,warnV:$('lvWarn').value,critV:$('lvCrit').value,chargeV:$('lvChg').value,ratio:$('lvRatio').value},m=$('lvMeas').value.replace(',','.').trim();if(m)d.meas=m;
  try{const j=await postJ('/api/lv',d);toast(j.ok?(m?'Gekalibreerd en opgeslagen':'Opgeslagen'):j.msg);setTimeout(()=>lvSet(true),1200)}catch(e){toast('Niet gelukt: geen antwoord van de auto',3500)}};
 setInterval(()=>lvSet(false),4000);
-// v1.18: stopknop / CP-relais
-async function cpSet(fill){try{const v=await(await fetchT('/api/cprel',{},12000)).json();
- $('cpMsg').textContent=v.pin==0?'Niet aangesloten: Stop stopt de lader via CAN, de paal blijft ingeschakeld.':`Relais op GPIO${v.pin}, schakelt bij ${v.high?'hoog':'laag'}. CP nu ${v.open?'open (gestopt)':'dicht'}.`;
- [...$('cpPin').options].forEach(o=>o.disabled=o.value!='0'&&+o.value==v.lvPin);
- if(fill){$('cpPin').value=v.pin;$('cpHigh').value=v.high?'1':'0'}}catch(e){}}
-$('bCpSave').onclick=async()=>{try{const j=await postJ('/api/cprel',{pin:$('cpPin').value,high:$('cpHigh').value});toast(j.ok?'Opgeslagen':j.msg);setTimeout(()=>{cpSet(true);lvSet(true)},800)}catch(e){toast('Niet gelukt: geen antwoord van de auto',3500)}};
 function dayClock(ms){const d=new Date(ms),n=new Date(),y=new Date(n-864e5),same=(a,b)=>a.toDateString()==b.toDateString();
  return (same(d,n)?'vandaag ':same(d,y)?'gisteren ':['zo','ma','di','wo','do','vr','za'][d.getDay()]+' '+d.getDate()+'-'+(d.getMonth()+1)+' ')+clock(ms)}
 function clock(ms){const d=new Date(ms);return p2(d.getHours())+':'+p2(d.getMinutes())}
@@ -1653,13 +1632,8 @@ $('bScan').onclick=async()=>{if(await doe('/api/cmd',{c:'wifiscan'},'Zoeken gest
 // ---------- Victron ----------
 async function vicSet(fill){if($('set').classList.contains('hide'))return;try{const v=await(await fetchT('/api/victron',{},12000)).json();$('vMsg').textContent=v.msg;$('vCnt').textContent=v.vd?`Kabel: ${v.vdOk} blokken goed, ${v.vdBad} afgekeurd sinds het opstarten.`:`Bluetooth: ${v.n} berichten ontvangen sinds het opstarten.`;   // v1.36: tellers achter de i
  $('pkMsg').textContent=v.park===undefined?'':v.parked?('Nu in de parkeerstand'+(v.apOff?', hotspot uit':'')+'.'):(v.park?'Nu niet in de parkeerstand (iemand kijkt in de app, of de auto rijdt/laadt).':'Uitgezet.');
- if(fill){$('vOn').checked=v.on;$('vOn').disabled=!v.built;$('vVd').checked=!!v.vd;$('vRest').value=v.rest??0;$('vWin').value=v.win||120;$('vMac').value=v.mac;$('pkOn').checked=v.park!==false;$('pkAp').checked=!!v.pap;$('vKey').value='';$('vKey').placeholder=v.keySet?'ingesteld (leeg = behouden)':'uit VictronConnect'}}catch(e){}}
+ if(fill){$('pkOn').checked=v.park!==false;$('pkAp').checked=!!v.pap}}catch(e){}}
 $('bPkSave').onclick=async()=>{if(await doe('/api/victron',{park:$('pkOn').checked?1:0,pap:$('pkAp').checked?1:0},'Opgeslagen'))vicSet(true)};   // v1.29
-$('bVSave').onclick=async()=>{const mac=$('vMac').value.replace(/[^0-9a-f]/gi,''),key=$('vKey').value.replace(/[^0-9a-f]/gi,'');
- if(mac.length&&mac.length!=12){toast('Adres: 12 tekens (0-9, a-f)');return}if(key.length&&key.length!=32){toast('Sleutel: 32 tekens (0-9, a-f)');return}
- try{const j=await postJ('/api/victron',{on:$('vOn').checked?1:0,vd:$('vVd').checked?1:0,rest:$('vRest').value===''?0:$('vRest').value,win:$('vWin').value||120,mac,key});
-  if(j.ok===false){toast(j.msg||'Niet opgeslagen');vicSet(true);return}
-  if(j.restart&&confirm('Opgeslagen. Wisselen tussen kabel en bluetooth, of bluetooth aan/uit, werkt pas na een herstart van de regelaar.\n\nNu herstarten? (Niet tijdens het laden.)'))await doe('/api/cmd',{c:'reboot'},'De auto herstart, even geduld');else toast('Opgeslagen');vicSet(true)}catch(e){toast('Niet gelukt: geen antwoord van de auto',3500)}};
 setInterval(()=>vicSet(false),4000);
 // ---------- teller thuis ----------
 let M=null,mDirty=false;
@@ -1696,7 +1670,7 @@ function sigBars(n){let o='';for(let i=0;i<4;i++){const h=3+i*2.6;o+=`<rect x="$
 const sig4g=d=>!d?0:d>=-85?4:d>=-95?3:d>=-105?2:1,sigGps=n=>n<0?0:n>=8?4:n>=6?3:n>=4?2:n>0?1:0;
 // v1.52: statusregel bovenaan Laden (i.p.v. de lampjes): icoontjes in de lijnstijl van de tabbalk; lader, stekker en
 // accumeter alleen nog als melding als ze wegvallen. o = {plug, conn:{k,b,t}, gps, lv:{cls,t}, tp, al:[]}
-const SIC={to:'<path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/>',wifi:'<path d="M4.5 9.5a11 11 0 0 1 15 0"/><path d="M7.5 12.8a6.8 6.8 0 0 1 9 0"/><path d="M10.4 16a2.5 2.5 0 0 1 3.2 0"/><path d="M12 19.3v.01"/>',g4:'<path d="M12 21V11"/><path d="M9.2 7.8a4 4 0 0 0 0 5.4"/><path d="M14.8 7.8a4 4 0 0 1 0 5.4"/><path d="M6.4 5a8 8 0 0 0 0 11"/><path d="M17.6 5a8 8 0 0 1 0 11"/>',gps:'<path d="M12 21s-6-5.5-6-10.5a6 6 0 0 1 12 0C18 15.5 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.2"/>',temp:'<path d="M14 14.6V5.5a2 2 0 0 0-4 0v9.1a3.8 3.8 0 1 0 4 0z"/><path d="M12 11v5"/>',plug:'<path d="M9 3v5M15 3v5"/><path d="M7 8h10v3a5 5 0 0 1-10 0z"/><path d="M12 16v5"/>',home:'<path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10v9h11v-9"/>',noplug:'<path d="M9 3v5M15 3v5"/><path d="M7 8h10v3a5 5 0 0 1-10 0z"/><path d="M12 16v5"/><path d="M4 4l16 16" style="stroke:var(--pb,var(--bg));stroke-width:5.5"/><path d="M4 4l16 16"/>',ok:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',next:'<path d="M19.5 12a7.5 7.5 0 1 1-2.3-5.4"/><path d="M19.5 3.5v4.4h-4.4"/>',slp:'<path d="M19.5 14.2A8 8 0 0 1 9.8 4.5a8 8 0 1 0 9.7 9.7z"/>',nowifi:'<path d="M4.5 9.5a11 11 0 0 1 15 0"/><path d="M7.5 12.8a6.8 6.8 0 0 1 9 0"/><path d="M10.4 16a2.5 2.5 0 0 1 3.2 0"/><path d="M12 19.3v.01"/><path d="M4 4l16 16" style="stroke:var(--pb,var(--bg));stroke-width:5.5"/><path d="M4 4l16 16"/>',bat:'<rect x="3" y="7" width="16" height="10" rx="2"/><path d="M21 11v2"/><path d="M7 12l2.2 2.2L14 10"/>',snow:'<path d="M12 3v18M4.5 7.5l15 9M19.5 7.5l-15 9"/>',cut:'<path d="M9 3v5M15 3v5"/><path d="M7 8h10v3a5 5 0 0 1-10 0z"/><path d="M4 20 20 4"/>'};
+const SIC={to:'<path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/>',wifi:'<path d="M4.5 9.5a11 11 0 0 1 15 0"/><path d="M7.5 12.8a6.8 6.8 0 0 1 9 0"/><path d="M10.4 16a2.5 2.5 0 0 1 3.2 0"/><path d="M12 19.3v.01"/>',g4:'<path d="M12 21V11"/><path d="M9.2 7.8a4 4 0 0 0 0 5.4"/><path d="M14.8 7.8a4 4 0 0 1 0 5.4"/><path d="M6.4 5a8 8 0 0 0 0 11"/><path d="M17.6 5a8 8 0 0 1 0 11"/>',gps:'<path d="M12 21s-6-5.5-6-10.5a6 6 0 0 1 12 0C18 15.5 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.2"/>',temp:'<path d="M14 14.6V5.5a2 2 0 0 0-4 0v9.1a3.8 3.8 0 1 0 4 0z"/><path d="M12 11v5"/>',plug:'<path d="M9 3v5M15 3v5"/><path d="M7 8h10v3a5 5 0 0 1-10 0z"/><path d="M12 16v5"/>',home:'<path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10v9h11v-9"/>',noplug:'<path d="M9 3v5M15 3v5"/><path d="M7 8h10v3a5 5 0 0 1-10 0z"/><path d="M12 16v5"/><path d="M4 4l16 16" style="stroke:var(--pb,var(--bg));stroke-width:5.5"/><path d="M4 4l16 16"/>',ok:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',next:'<path d="M19.5 12a7.5 7.5 0 1 1-2.3-5.4"/><path d="M19.5 3.5v4.4h-4.4"/>',slp:'<path d="M19.5 14.2A8 8 0 0 1 9.8 4.5a8 8 0 1 0 9.7 9.7z"/>',park:'<path d="M8.5 20.5v-16h5a4.7 4.7 0 0 1 0 9.4h-5"/>',nowifi:'<path d="M4.5 9.5a11 11 0 0 1 15 0"/><path d="M7.5 12.8a6.8 6.8 0 0 1 9 0"/><path d="M10.4 16a2.5 2.5 0 0 1 3.2 0"/><path d="M12 19.3v.01"/><path d="M4 4l16 16" style="stroke:var(--pb,var(--bg));stroke-width:5.5"/><path d="M4 4l16 16"/>',bat:'<rect x="3" y="7" width="16" height="10" rx="2"/><path d="M21 11v2"/><path d="M7 12l2.2 2.2L14 10"/>',snow:'<path d="M12 3v18M4.5 7.5l15 9M19.5 7.5l-15 9"/>',cut:'<path d="M9 3v5M15 3v5"/><path d="M7 8h10v3a5 5 0 0 1-10 0z"/><path d="M4 20 20 4"/>'};
 function sIc(k,c){return `<svg class="${c||'ic'}" viewBox="0 0 24 24" aria-hidden="true">${SIC[k]}</svg>`}
 // v1.73: de stand rechts onder de confetti: c = kleur ('' groen, off, late, mut), it = [[symbool, tekst], ...], t = uitleg bij een tik
 function stPill(c,it,t){const e=$('stP');if(!e)return;const h=it.map(x=>`<span>${sIc(x[0])}${esc(x[1]||'')}</span>`).join('');e.className='stP'+(c?' '+c:'');if(e._h!==h)e.innerHTML=e._h=h;e.title=t||'';e.setAttribute('aria-label',t||'');e.onclick=()=>toast(e.title,4000)}
