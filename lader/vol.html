@@ -531,6 +531,7 @@ nav .pill{position:absolute;z-index:0;left:0;top:6px;bottom:6px;border-radius:26
   <label>Meldingen op de iPhone: ntfy-onderwerp</label><input id="gNtfy" type="text" autocomplete="off" autocapitalize="off" spellcheck="false">
   <p class="note">Installeer de app <b>ntfy</b> en abonneer je op dit onderwerp. Je krijgt dan een melding als de auto zonder rit verplaatst is, de 12 V laag is of onderhoud nadert.</p>
   <label>Km-teller gelijkzetten (stand op het dashboard)</label><input id="gOdo" type="text" inputmode="decimal" placeholder="leeg laten = niet wijzigen">
+  <p class="note" id="gOdoN"></p>
   <label>Onderhoud</label><div id="gSvc"></div>
   <div class="g2" style="margin-top:12px"><button class="b grn" id="bGSave">Opslaan</button><button class="b" id="bGTest">Testmelding</button></div>
   <p class="note">Link voor de online app op je telefoon (bevat de sleutel voor de plek, deel hem niet):</p>
@@ -748,7 +749,7 @@ setInterval(()=>{const now=Date.now(),gap=now-beat;beat=now;if(document.visibili
 pullRefresh(async()=>{if(updBusy)return{t:'Even wachten, de update loopt nog',bad:true};const t0=Date.now();resAt=0;resume();   // v1.65
  while(POK<t0&&Date.now()-t0<9000)await sleep(100);
  return POK>=t0?{t:'Stand van '+clock(POK)}:{t:'Geen nieuwe stand, auto niet bereikbaar'+stand(),bad:true}});
-const PAGE_FW='1.70';   // v1.20: door tools_make_ui.py ingevuld met de firmwareversie
+const PAGE_FW='1.71';   // v1.20: door tools_make_ui.py ingevuld met de firmwareversie
 function render(){const s=ST,c=s.chg;if(fwNew(s.fw)){let t=0;try{t=+sessionStorage.getItem('fwReload')||0}catch(e){}if(Date.now()-t>60000){try{sessionStorage.setItem('fwReload',Date.now())}catch(e){}location.reload();return}}{const fw=$('flashWarn'),bad=s.flash&&!s.flash.ok;fw.classList.toggle('hide',!bad);$('fwSum').textContent=s.fw?'versie '+s.fw:'';if(bad&&!fw.dataset.op){fw.dataset.op=1;$('fwCard').open=true}if(bad)fw.textContent=`Het bord is geflasht met ${s.flash.mb} MB flash en ${Math.round(s.flash.app/1024)} MB programmaruimte. Zet bij de volgende upload via USB in Arduino: Tools, Flash Size 16MB en Partition Scheme "16M Flash (3MB APP/9.9MB FATFS)".`}$('state').textContent=s.stateName;$('state').className='state '+((s.pw||s.tw)?'warn':STATE_COL[s.state])+(s.state==1&&!s.pw&&!s.tw?' hide':'');   // v1.52: zonder kabel geen titel
  if(!cutShow(s.reason,s.state,s.sens&&s.sens.tmin!=null?s.sens.tmin:null,s.vic&&s.vic.ok?s.vic.soc:null))$('reason').textContent=/^Lader online$|^Geen berichten van lader$|^Stekker eruit/.test(s.reason||'')?'':(s.reason||'').replace(/\s*\([\d.,]+ Ah, [\d.,]+ kWh\)/,'').replace(/^Geen 230 V: /,'');   // v1.25: Ah/kWh staan onderin bij de sessie   // v1.25: zegt weinig
  const noAc=c.online&&c.cc==2&&c.input==3;   // v1.59: zonder 230 V meldt de lader 0,0 V: dat zegt niets over de accu
@@ -1079,6 +1080,11 @@ setInterval(()=>slSet(false),2000);
 // ---------- v1.46: 4G, gps, ritten, laden per plek ----------
 let G=null,gFill=false,svcOk=false;   // v1.60: svcOk = onderhoud is opgehaald
 const hrsM=m=>m?f(m/60,m%60?1:0):'–',num=v=>String(v).replace(',','.');
+const kmNum=v=>num(String(v).trim().replace(/[\s.](?=\d{3}(?!\d))/g,''));   // v1.71: 116.288 en 116 288 zijn 116288
+// v1.71: oc = [laatste uitkomst, verschil, factor, km waar de factor uit komt, km sinds het beginpunt]
+function odoNote(o){if(!o)return'';const[r,d,k,m,s]=o,ad=Math.abs(d),v=ad<1?'klopte de app precies':`liep de app ${f(ad,0)} km ${d>0?'achter':'voor'}`;
+ if(!r)return'Vul af en toe de stand van je dashboard in, het liefst als je stilstaat. De eerste keer is het beginpunt, vanaf de tweede keer leert de app ervan. Eens per paar honderd kilometer is genoeg.';
+ return(r==4?`Laatste keer ${v}. Dat is te veel om van te leren: klopte de stand, of is er een rit gemist?`:`Laatste keer ${v}.`)+' '+(m>=300?`Factor nu ${f(k,3)}, geleerd uit ${f(m,0)} km.`:`Nog geen factor: daar is samen 300 km voor nodig, nu ${f(m,0)} km.`)+` Sinds het vorige punt: ${f(s,0)} km.`+' Ritten zonder gps tellen geschat mee, uit het stroomverbruik.'}
 async function gSet(fill){if($('set').classList.contains('hide'))return;try{G=await(await fetchT('/api/gps',{},12000)).json();const h=G.hb;
  if(fill){$('gOn').checked=G.g4;$('gHb').checked=h.on;$('gVHi').value=f(h.vHi,2);$('gVMid').value=f(h.vMid,2);$('gVLo').value=f(h.vLo,2);$('gHi').value=h.hi/60;$('gHbW').value=h.w;$('gMid').value=h.mid/60;$('gLo').value=h.lo/60;$('gHbD').value=h.day||0;$('gDF').value=h.dF;$('gDT').value=h.dT;
   $('gBud').value=f(G.budget,1);$('gNtfy').value=G.ntfy;$('gPL').value=G.pL>=0?f(G.pL,2):'';$('gPE').value=G.pE>=0?f(G.pE,2):'';$('gBz').value=f(G.bz,2);$('gKmL').value=f(G.kmL,1);$('gCo2').value=f(G.co2k,2);$('gOdo').value='';
@@ -1090,10 +1096,12 @@ async function gSet(fill){if($('set').classList.contains('hide'))return;try{G=aw
  $('gT').innerHTML=[['Prikbord via 4G',G.g4Msg],['Data deze maand',`${f(G.mb,2)} van ${f(G.budget,1)} MB`],['Data totaal',`${f(G.totalMb,1)} MB van 500`],['Gps',fx],
   ['Levensteken nu',h.on&&h.now?`elke ${hrsM(h.now)} uur (12 V rust ${f(h.rest,2)} V)`:'geen'],['Km-teller',f(G.odo,0)+' km'],
   ['Thuis (gps)',G.home.la?'geleerd':'nog niet'],['Loods (gps)',G.loods.la?'geleerd':'nog niet']].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
+ $('gOdoN').textContent=odoNote(G.oc);
  $('gLink').textContent=`https://www.studiofluit.nl/lader/#p=${G.key}`}catch(e){}}
 $('bGSave').onclick=async()=>{const d={g4:$('gOn').checked?1:0,hbOn:$('gHb').checked?1:0,vHi:num($('gVHi').value),vMid:num($('gVMid').value),vLo:num($('gVLo').value),
  hi:Math.round(num($('gHi').value)*60),mid:Math.round(num($('gMid').value)*60),lo:Math.round(num($('gLo').value)*60),budget:num($('gBud').value),hbW:$('gHbW').value||0,hbD:$('gHbD').value||0,dF:$('gDF').value||7,dT:$('gDT').value||23,ntfy:$('gNtfy').value.trim()};
- if($('gOdo').value.trim())d.odo=num($('gOdo').value);
+ if($('gOdo').value.trim()){const o=+kmNum($('gOdo').value);if(!(o>0&&o<2e6)){toast('Vul de km-stand in als getal');return}
+  if(G&&Math.abs(o-G.odo)>200&&!confirm(`De app staat op ${f(G.odo,0)} km. Weet je zeker dat het ${f(o,0)} km is?`))return;d.odo=o}
  if(svcOk)for(const i of [0,1,2]){d['sn'+i]=$('gsn'+i).value.trim();d['se'+i]=$('gse'+i).value||0}
  if(await doe('/api/gps',d,'Opgeslagen'))setTimeout(()=>gSet(true),800)};
 // v1.56: thuis/loods op de plek van nu (gps) zetten; oude laadbeurten "elders" op die plek gaan dan goed
