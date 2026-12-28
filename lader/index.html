@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#ffffff"><meta name="robots" content="noindex,nofollow">
 <link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-180.png">
 <title>&#8203;</title>
-<!-- Gebouwd uit de app in de auto, firmware 1.71. Online app van de Elettra (bron: repo elettra-lader, map online/; gebouwd met online/build.py).
+<!-- Gebouwd uit de app in de auto, firmware 1.72. Online app van de Elettra (bron: repo elettra-lader, map online/; gebouwd met online/build.py).
      Stijl, logo's, streepjes en meter komen rechtstreeks uit de app in de auto (ElettraLader/web/index.html).
      Zonder vrijgave (geheime link) blijft de pagina wit. -->
 <script>
@@ -53,7 +53,9 @@ header{position:relative;padding:0 4px 12px}
 .wm{position:absolute;left:0;bottom:5px;color:var(--lila)}.wm svg{display:block}.wm .lgE{width:136px;height:23px}
 .foot .fiat{display:block;width:62px;height:14px;margin:0 auto 9px}
 .slog{margin:1px 0 0;font-size:15px;font-style:italic;font-weight:600;color:var(--slog)}
-.sl2{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.sl2{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}.sl2 .cw{flex:1 0 100%}
+/* v1.72: stekker rechts onder de confetti */
+.plugS{display:inline-flex;align-items:center;gap:5px;font-size:15px;font-weight:500;color:var(--mut);white-space:nowrap}.plugS:empty{display:none}.plugS.on{color:var(--slog)}.plugS svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 #conn{font-size:13px;color:var(--mut)}
 /* v1.52: statusregel i.p.v. de lampjes: icoontjes op één regel, meldingen alleen als er iets mis is */
 .srow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin:2px 0 14px;font-size:15px;font-weight:500;color:var(--fg)}
@@ -211,6 +213,9 @@ pre{margin:12px 0 0;padding:12px;background:#fff;border-radius:12px;font:12px/1.
 .eta{text-align:right;min-width:0}.eta small{display:block;font-size:14px;color:var(--mut)}.eta b{display:block;font-size:30px;line-height:1.05;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .eta em{display:block;font-style:normal;font-size:14px;color:var(--mut);margin-top:2px;white-space:nowrap}
 .smeter{display:block;width:100%;height:26px;margin:12px 0 2px}
+/* v1.72: tik op de accubalk = venstertje boven Maps. Het filmpje ligt onzichtbaar over de balk, want Safari zet beeld buiten het scherm stil */
+.mRow{position:relative;display:flex;align-items:center;gap:12px;margin:12px 0 2px}.mRow .smeter{flex:1;width:auto;min-width:0;margin:0}.mRow.tap{cursor:pointer}.mRow video{position:absolute;left:0;top:0;width:58px;height:26px;opacity:.01;pointer-events:none}
+.pipB{flex:none;width:30px;height:30px;margin:-2px 0;padding:0;border:0;border-radius:50%;background:var(--in);color:var(--purp);display:grid;place-items:center;cursor:pointer}.pipB.hide{display:none}.pipB.on{background:var(--purp);color:#fff}.pipB svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}.pipB rect{fill:currentColor;stroke:none}
 .lim{margin:8px 0 4px}.limH{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.limH small{color:var(--mut,#6b7080)}.limH b{font-size:17px;font-variant-numeric:tabular-nums}
 .lim .note{margin:2px 0 0}.limR{display:flex;align-items:center;gap:10px}
 .smeter line{stroke-width:4.6;stroke-linecap:butt;transition:stroke .4s}
@@ -275,7 +280,7 @@ var splT0=Date.now();function splashOff(){splP(14);var e=document.getElementById
 <div id="ptr" role="status"><div class="pb" aria-hidden="true"></div><small></small></div>
 <section id="st">
  <header><div class="hero"><svg class="cf" aria-hidden="true"></svg><b class="wm" role="img" aria-label="elettra"><svg class="lgE" aria-hidden="true"><use href="#lgE"/></svg></b></div>
-  <div class="sl2"><p class="slog">”ik rij op een stekker”</p><div class="cw"><span id="appTag" class="apptag"></span><span id="conn">Openen…</span></div></div>
+  <div class="sl2"><p class="slog">”ik rij op een stekker”</p><span class="plugS" id="plugS"></span><div class="cw"><span id="appTag" class="apptag"></span><span id="conn">Openen…</span></div></div>
   <p id="when"></p>
   <p class="pend" id="pWake"></p><p class="pend" id="pFull"></p>
   <h1 class="state" id="state">–</h1><p class="reason" id="reason"></p></header>
@@ -350,7 +355,7 @@ var splT0=Date.now();function splashOff(){splP(14);var e=document.getElementById
   <div class="infoTxt hide" id="profPick"><p class="note">Een profiel kiezen geldt bij het insteken; tijdens het laden wisselt hij meteen. Dat blijft op het prikbord klaarstaan tot de auto verbinding heeft.</p><p class="note">Starten, pauzeren en stoppen vervallen na 5 minuten als de auto in die tijd geen verbinding had. Pauze: de lader stopt, de paal blijft ingeschakeld (accuverwarming blijft werken). Stop: de sessie eindigt en start niet vanzelf opnieuw.</p></div>
  </div>
  <i id="sesLow" class="hide"></i>
- <footer class="foot"><svg class="fiat" role="img" aria-label="Fiat"><use href="#lgF"/></svg><b>Fiat Panda Elettra 1992</b>Online app · 1.71<span id="foot"></span></footer>
+ <footer class="foot"><svg class="fiat" role="img" aria-label="Fiat"><use href="#lgF"/></svg><b>Fiat Panda Elettra 1992</b>Online app · 1.72<span id="foot"></span></footer>
 </section>
 <section id="kaart" class="hide">
  <header><div class="hero"><svg class="cf" aria-hidden="true"></svg><b class="wm" role="img" aria-label="elettra"><svg class="lgE" aria-hidden="true"><use href="#lgE"/></svg></b></div>
@@ -385,7 +390,7 @@ var splT0=Date.now();function splashOff(){splP(14);var e=document.getElementById
   <div class="tiles"><div><small>Prikbord</small><b id="sBrk">–</b></div><div><small>Auto</small><b id="sCar">–</b></div><div><small>Laatste stand</small><b id="sAt">–</b></div></div>
   <p class="note" style="margin-top:12px">De app werkt ook zonder verbinding, met de laatst bekende stand. Opdrachten blijven klaarstaan tot de auto verbinding heeft.</p>
  </div>
- <footer class="foot"><svg class="fiat" role="img" aria-label="Fiat"><use href="#lgF"/></svg><b>Fiat Panda Elettra 1992</b>Online app · 1.71</footer>
+ <footer class="foot"><svg class="fiat" role="img" aria-label="Fiat"><use href="#lgF"/></svg><b>Fiat Panda Elettra 1992</b>Online app · 1.72</footer>
 </section>
 </main>
 <nav><button class="on" data-t="st"><svg viewBox="0 0 24 24"><path d="M13.2 3 5.5 13.6h5.8L10.4 21l8.1-10.8h-6z"/></svg>Laden</button><button data-t="kaart"><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>Kaart</button><button data-t="set"><svg viewBox="0 0 24 24"><path d="M4 7h9m5 0h2M4 17h2m5 0h9"/><circle cx="15.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/></svg>Instellingen</button></nav>
@@ -435,12 +440,12 @@ const sig4g=d=>!d?0:d>=-85?4:d>=-95?3:d>=-105?2:1,sigGps=n=>n<0?0:n>=8?4:n>=6?3:
 const SIC={to:'<path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/>',wifi:'<path d="M4.5 9.5a11 11 0 0 1 15 0"/><path d="M7.5 12.8a6.8 6.8 0 0 1 9 0"/><path d="M10.4 16a2.5 2.5 0 0 1 3.2 0"/><path d="M12 19.3v.01"/>',g4:'<path d="M12 21V11"/><path d="M9.2 7.8a4 4 0 0 0 0 5.4"/><path d="M14.8 7.8a4 4 0 0 1 0 5.4"/><path d="M6.4 5a8 8 0 0 0 0 11"/><path d="M17.6 5a8 8 0 0 1 0 11"/>',gps:'<path d="M12 21s-6-5.5-6-10.5a6 6 0 0 1 12 0C18 15.5 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.2"/>',temp:'<path d="M14 14.6V5.5a2 2 0 0 0-4 0v9.1a3.8 3.8 0 1 0 4 0z"/><path d="M12 11v5"/>',plug:'<path d="M9 3v5M15 3v5"/><path d="M7 8h10v3a5 5 0 0 1-10 0z"/><path d="M12 16v5"/>',home:'<path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10v9h11v-9"/>',bat:'<rect x="3" y="7" width="16" height="10" rx="2"/><path d="M21 11v2"/><path d="M7 12l2.2 2.2L14 10"/>',snow:'<path d="M12 3v18M4.5 7.5l15 9M19.5 7.5l-15 9"/>',cut:'<path d="M9 3v5M15 3v5"/><path d="M7 8h10v3a5 5 0 0 1-10 0z"/><path d="M4 20 20 4"/>'};
 function sIc(k,c){return `<svg class="${c||'ic'}" viewBox="0 0 24 24" aria-hidden="true">${SIC[k]}</svg>`}
 function statusRow(o){let h='';
- if(o.plug)h+=`<span class="si${o.plug.a?'':' mut'}" title="${o.plug.a?'Laadpaal geeft '+f(o.plug.a,0)+' A':'Stekker erin'}">${sIc('plug')}${o.plug.a?'Paal '+f(o.plug.a,0)+'A':'Stekker'}</span>`;
+ {const p=$('plugS'),q=o.plug;if(p){p.className='plugS'+(q&&!q.out?' on':'');p.innerHTML=q?sIc('plug')+(q.out?'Stekker eruit':q.a?'Paal '+f(q.a,0)+' A':'Stekker erin'):''}}   // v1.72: null = onbekend (lader zwijgt)
  if(o.conn)h+=`<span class="si${o.conn.k?'':' mut'}" title="${esc(o.conn.t||'')}">${sIc(o.conn.k||'wifi')}${o.conn.k?sigBars(o.conn.b):'geen'}</span>`;
  if(o.gps!=null&&o.gps>=0)h+=`<span class="si" title="Gps">${sIc('gps')}${sigBars(o.gps)}</span>`;
  if(o.lv)h+=`<span class="si ${o.lv.cls}" data-go="lv" title="${esc(o.lv.t)}"><i class="d"></i>${o.lv.v>0?f(o.lv.v,1):12} V</span>`;
  if(o.tp!=null)h+=`<span class="si${o.tp<0?' bad':o.tp<=5?' warn':''}" data-go="sn" title="Accutemperatuur">${sIc('temp')}${f(o.tp,1)} °C</span>`;   // v1.56: 1 decimaal
- $('lamps').innerHTML=h;$('lamps').style.columnGap=o.plug?'12px':'';const a=$('salert');if(a){a.classList.toggle('hide',!o.al.length);a.innerHTML=o.al.map(x=>`<span>${esc(x)}</span>`).join('')}}
+ $('lamps').innerHTML=h;const a=$('salert');if(a){a.classList.toggle('hide',!o.al.length);a.innerHTML=o.al.map(x=>`<span>${esc(x)}</span>`).join('')}}
 function cutShow(why,st,tp,soc){const r=$('reason');if(!r||!(st==4||st==5)||!/CP-lijn geopend|BMS of temperatuurprint|temperatuurprint of contact|BMS stopte|BMS opende|door de BMS/.test(why||''))return false;
  const bms=/BMS stopte|BMS opende|door de BMS/.test(why),full=/vasthouden/.test(why)||(soc!=null&&soc>=95),lik=/waarschijnlijk BMS/.test(why)||(soc!=null&&soc>=90&&tp!=null&&tp>=10);let k='warn',t,ic='cut';
  if(bms||(full&&(tp==null||tp>=10))){k='ok';t='BMS · cel vol';ic='bat'}else if(lik){k='ok';t='Waarschijnlijk BMS';ic='bat'}else if(tp!=null&&tp<=5){t=`Te koud · ${f(tp,0)} °C`;ic='snow'}else t='BMS of temp'+(tp!=null?` · ${f(tp,0)} °C`:'');
@@ -649,7 +654,7 @@ const ELNET=window.ELNET={fetch:rpcFetch,tab:'st',hold(ms){holdTo=Date.now()+ms}
 $('bFull').onclick=()=>{fullOff=false;fullRetry=0;$('bFull').classList.add('hide');render()};
 function saSet(){const d=frame&&frame.contentDocument;if(!d||!d.documentElement)return;const c=getComputedStyle($('sa'));for(const k of ['top','right','bottom','left'])d.documentElement.style.setProperty('--sa-'+k,c['padding-'+k])}
 addEventListener('resize',()=>setTimeout(saSet,60));
-function fullOpen(){if(frame)return;rpcOk=Date.now();rpcBad=0;ELNET.tab={st:'st',kaart:'map',set:'st'}[curTab]||'st';frame=document.createElement('iframe');frame.id='full';frame.title='Elettra';frame.src='vol.html?v=1.71';frame.onload=saSet;document.body.appendChild(frame);
+function fullOpen(){if(frame)return;rpcOk=Date.now();rpcBad=0;ELNET.tab={st:'st',kaart:'map',set:'st'}[curTab]||'st';frame=document.createElement('iframe');frame.id='full';frame.title='Elettra';frame.src='vol.html?v=1.72';frame.onload=saSet;document.body.appendChild(frame);
  frameTm=setTimeout(()=>{if(!FULL){fullDrop();fullRetry=Date.now()+60000;splDone()}},20000)}
 function fullDrop(){clearTimeout(frameTm);if(frame)frame.remove();frame=null;for(const w of rpcW.values())clearTimeout(w.tm);rpcW.clear()}
 function fullLeave(){const was=FULL;fullDrop();FULL=false;document.documentElement.classList.remove('full');if(was){const t={st:'st',map:'kaart',set:'st',tel:'st',log:'st'}[ELNET.tab]||'st';if(!fullOff&&t!=curTab)showTab(t);drawConfetti();drawMeter(true);live();render()}}
@@ -687,17 +692,17 @@ function render(){
  $('pFull').textContent=carUp&&s&&s.rp&&!ld('p')?'De auto heeft wifi. Plak bij Instellingen de link uit de app in de auto, dan zie je hier de volledige app.':'';
  const names=(s&&s.prof)||PROF0;
  if(!s){$('state').textContent=cfg?'Wacht op de auto':'Nog geen stand';$('state').className='state mut';$('reason').textContent=cfg?'De auto zet zijn stand op het prikbord zodra hij wifi met internet heeft.':'Log hieronder in op het prikbord.';
-  $('lamps').innerHTML='';meterVal=null;drawMeter();['etaBlk','limBox','card2','lvCard','tripBlk','paal'].forEach(i=>$(i).classList.add('hide'))}
+  $('lamps').innerHTML=$('plugS').innerHTML='';meterVal=null;drawMeter();['etaBlk','limBox','card2','lvCard','tripBlk','paal'].forEach(i=>$(i).classList.add('hide'))}
  else{
   const c=s.chg||{},noAc=!!c.on&&c.ac===0,waiting=!!(s.pw||s.tw)||(s.st===2&&noAc),charging=s.st===2&&!waiting,v=s.vic&&s.vic.ok?s.vic:null,soc=v&&v.soc>=0?v.soc:null,est=soc==null&&s.socE!=null,sd=est?s.socE:soc,held=chgHold(charging&&!old,c.a||0,c.on&&!old,s.st),meterOn=charging||!!held;   // v1.57
   $('state').textContent=s.st===2&&noAc&&!s.pw&&!s.tw?'Wacht op 230 V':s.sn||'–';$('state').className='state '+(waiting?'warn':STATE_COL[s.st]||'mut')+(s.st==1&&!waiting?' hide':'');   // v1.52: zonder kabel geen titel
   if(!cutShow(s.why,s.st,s.tp!=null?s.tp:null,v?v.soc:null))$('reason').textContent=(s.st===2&&noAc&&/gaat verder na/.test(s.why||'')?'Laden begint vanzelf zodra er 230 V is':s.why||'')   // v1.62: zonder 230 V nooit "Laden"
-   .replace(/^.*gaat verder \(wachtte 0 min\)$/,'').replace(/\s*\([\d.,]+ Ah, [\d.,]+ kWh\)/,'').replace(/^Geen 230 V: /,'');
+   .replace(/^Stekker eruit.*$/,'').replace(/^.*gaat verder \(wachtte 0 min\)$/,'').replace(/\s*\([\d.,]+ Ah, [\d.,]+ kWh\)/,'').replace(/^Geen 230 V: /,'');
   // lampjes
   const L=s.lv,al=[];if(!c.on)al.push('Lader reageert niet');if(s.vic&&!v)al.push('Accumeter geeft geen meting');if(s.mdx)al.push('Modem reageert niet');   // v1.52: statusregel zoals in de auto
   ctlPlace(c.on&&(c.cc==2||s.st==2||s.st==3));   // v1.50: s.st (online heet het zo)
   const wb=s.rssi?(s.rssi>=-60?4:s.rssi>=-70?3:s.rssi>=-80?2:1):0;
-  statusRow({plug:c.on&&c.cc==2?{a:c.cpA>=1?c.cpA:0}:null,conn:s.via=='4g'?{k:'g4',b:s.md?sig4g(s.md):0,t:'Via 4G'}:{k:'wifi',b:wb,t:'Via wifi'},
+  statusRow({plug:!c.on?null:c.cc==2?{a:c.cpA>=1?c.cpA:0}:{out:1},conn:s.via=='4g'?{k:'g4',b:s.md?sig4g(s.md):0,t:'Via 4G'}:{k:'wifi',b:wb,t:'Via wifi'},
    gps:s.gs!=null&&s.gs>=0?sigGps(s.gs):null,lv:L?{v:L.v,cls:(L.lvl==2?'bad':L.lvl==1?'warn':'')+(L.chg?' pulse':''),t:'12 V-accu '+f(L.v,2)+' V'}:null,tp:s.tp!=null?s.tp:null,al});
   // SOC, meter en eindtijd
   const E=eta(s);const noSoc=!!v&&sd==null;$('socBlk').classList.toggle('hide',sd==null&&!noSoc);   // v1.59
