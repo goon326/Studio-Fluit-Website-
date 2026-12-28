@@ -232,6 +232,8 @@ pre{margin:12px 0 0;padding:12px;background:#fff;border-radius:12px;font:12px/1.
 .info{flex:none;width:30px;height:30px;border-radius:50%;border:0;padding:0;background:var(--in);color:var(--mut);font:italic 700 16px/1 Georgia,"Times New Roman",serif;margin-left:auto;display:inline-flex;align-items:center;justify-content:center}
 .info[aria-expanded=true]{background:var(--fg);color:#fff}
 .infoTxt{border-top:1px solid var(--line);margin-top:10px;padding-bottom:6px}.infoTxt .note:first-child{margin-top:10px}
+/* v1.74: uitleg als lijstje: label links, waarde rechts; past dat niet, dan eronder */
+.il{font-size:14px;line-height:1.4}.il:empty{display:none}.il>div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1px 14px;padding:8px 0;border-top:1px solid var(--line)}.infoTxt>.il:first-child>div:first-child{border-top:0}.il>div>b{font-weight:500;color:var(--fg)}.il>div>span{color:var(--mut)}.il>div>span b{font-weight:500;color:var(--fg)}.il>p{margin:0;padding:8px 0;color:var(--mut)}
 .warnL{margin:12px 0 0;padding:9px 12px;border-radius:12px;background:#fbefe6;color:#8a4d0b;font-size:14px}
 .hd{display:flex;align-items:center;justify-content:space-between;margin:-4px 0 10px}.hd h3{margin:0}
 .vt{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.vt div{min-width:0}.vt small{display:block;font-size:13px;color:var(--mut);margin-bottom:2px}
@@ -271,7 +273,7 @@ nav .pill{position:absolute;z-index:0;left:0;top:6px;bottom:6px;border-radius:26
   <div class="lim" id="limBox"><div class="limH"><small>Laden tot</small><span class="limR"><b id="limL">–</b><button class="info" data-i="limInfo" aria-label="Uitleg laadgrens" aria-expanded="false">i</button></span></div>
    <input type="range" id="lim" min="20" max="100" step="5" value="100" aria-label="Laden tot percentage">
    <p class="note hide" id="limNote"></p>
-   <div class="infoTxt hide" id="limInfo"><p class="note">Het laden stopt zodra de Victron dit percentage meet, bij elk profiel. Op 100 % laadt hij volgens het profiel. Schuif je hoger nadat hij op de grens stopte, dan laadt hij verder. Werkt alleen als de Victron meeleest.</p><p class="note">Balanceren gebeurt alleen als je tot 100 % laadt. De Victron zet zijn SOC alleen op 100 % als de accu echt vol is; laad daarom af en toe tot 100 %, anders gaat zijn percentage afwijken.</p></div></div>
+   <div class="infoTxt hide" id="limInfo"><div class="il"><div><b>Tot het gekozen percentage</b><span>Dan stopt het laden, bij elk profiel.</span></div><div><b>Op 100 %</b><span>Laadt tot vol. Alleen dan wordt er gebalanceerd.</span></div><div><b>Schuif je hoger</b><span>Dan laadt hij vanzelf verder.</span></div><div><b>Tip</b><span>Laad af en toe tot 100 %, anders klopt het percentage steeds minder.</span></div><div><b>Nodig</b><span>De Victron-accumeter moet meelezen.</span></div></div></div></div>
   <div id="slotA" class="slot"><div id="chgBlk">
   <div class="read">
    <div class="lead"><small><i class="dash" style="background:var(--ca)"></i>Laadstroom</small><b id="a">–</b><span>A</span><em>net <b id="na">–</b> A</em></div>
@@ -288,11 +290,11 @@ nav .pill{position:absolute;z-index:0;left:0;top:6px;bottom:6px;border-radius:26
     <div><small>Uit de accu</small><b><span id="tKwh">–</span><span class="u">kWh</span></b><em class="vkm" id="tWh"></em></div>
     <div class="hide" id="tNowB"><small>Nu</small><b id="tNow">–</b><em class="vkm">Wh/km</em></div>
    </div>
-   <div class="infoTxt hide" id="tripInfo"><p class="note" id="tripNote"></p></div>
+   <div class="infoTxt hide" id="tripInfo"><div class="il" id="tripNote"></div></div>
   </div></div>
   <p class="warnL hide" id="warnL"></p>
   <div class="ph"><span id="phase"></span><button class="info" data-i="mainInfo" aria-label="Uitleg" aria-expanded="false">i</button></div>
-  <div class="infoTxt hide" id="mainInfo"><p id="tgt" class="note"></p><p class="note" id="etaNote"></p><p class="note" id="netNote"></p></div>
+  <div class="infoTxt hide" id="mainInfo"><div class="il" id="tgt"></div><div class="il" id="etaNote"></div><div class="il" id="netNote"></div></div>
  </div>
  <div class="card hide" id="ctlTop"><h3 style="margin:0 0 2px">Laden bedienen</h3></div>   <!-- v1.48: Start/Pauze/Stop bovenaan zolang de kabel erin zit -->
  <div class="card hide" id="card2"><div id="slotB"><div id="vicBlk" class="hide">
@@ -303,7 +305,7 @@ nav .pill{position:absolute;z-index:0;left:0;top:6px;bottom:6px;border-radius:26
    <div><small>Verbruikt</small><b><span id="vAh">–</span><span class="u">Ah</span></b></div>
   </div>
   <p class="warnL hide" id="vStale"></p>
-  <div class="infoTxt hide" id="vInfo"><p class="note" id="vNote"></p></div>
+  <div class="infoTxt hide" id="vInfo"><div class="il" id="vNote"></div></div>
  </div></div></div>
  <div class="card hide" id="lvCard">
   <div class="sub"><small><i class="dash" style="background:var(--blue)"></i>12 V-accu</small><button class="info" data-i="lvInfo" aria-label="Uitleg 12 V-accu" aria-expanded="false">i</button></div>
@@ -312,7 +314,7 @@ nav .pill{position:absolute;z-index:0;left:0;top:6px;bottom:6px;border-radius:26
    <div><small>Toestand</small><b id="lvS">–</b></div>
    <div><small id="lvTL">Resterend</small><b id="lvT">–</b></div>
   </div>
-  <div class="infoTxt hide" id="lvInfo"><p class="note" id="lvNote"></p><p class="note" id="lvNote2"></p></div>
+  <div class="infoTxt hide" id="lvInfo"><div class="il" id="lvNote"></div><div class="il" id="lvNote2"></div></div>
  </div>
  <div class="card hide" id="snCard">
   <div class="sub"><small><i class="dash" style="background:var(--teal)"></i>Accu en verwarming</small><button class="info" data-i="snCInfo" aria-label="Uitleg accu en verwarming" aria-expanded="false">i</button></div>
@@ -321,7 +323,7 @@ nav .pill{position:absolute;z-index:0;left:0;top:6px;bottom:6px;border-radius:26
    <div><small>Lint</small><b id="snL">–</b></div>
    <div><small>Uit het net</small><b><span id="snW">–</span><span class="u">kW</span></b></div>
   </div>
-  <div class="infoTxt hide" id="snCInfo"><p class="note" id="snNote"></p></div>
+  <div class="infoTxt hide" id="snCInfo"><div class="il" id="snNote"></div></div>
  </div>
  <i id="sesHome" class="hide"></i>
  <div class="card" id="sesCard"><div class="sesH"><h3 id="sessT">Sessie</h3><svg class="cfs" aria-hidden="true"></svg><span class="sesP" id="prof">–</span></div>   <!-- v1.49: tijdens laden bovenaan, met grafiekje -->
@@ -339,14 +341,14 @@ nav .pill{position:absolute;z-index:0;left:0;top:6px;bottom:6px;border-radius:26
   <div id="chBox">
    <div class="chw"><canvas id="chc" class="tap" aria-label="Grafiek accuspanning en stroom, laatste 12 uur"></canvas><div class="ctip hide" id="chTip" aria-live="polite"></div><p class="chE" id="chE">Nog geen meetpunten. Elke 15 s komt er een bij, ook als er niet geladen wordt.</p></div>
    <div class="gleg" id="chL"></div>
-   <div class="infoTxt hide" id="chInfo"><p class="note">De laatste 12 uur, ook na het laden, tijdens het rijden en bij stilstaan; elke 15 s een punt. Blauw is de accuspanning (schaal links), roze de stroom (schaal rechts): plus is laden, min is rijden; het lichte vlak is de spreiding. Het gekleurde balkje onderaan laat zien wat de auto deed.</p><p class="note">Schuif met je vinger over de grafiek (of houd hem even vast) voor de waarden van dat moment. Tik erop, of op Meer, voor de grote weergave met SOC, 12 V, een tabel en tot 7 dagen terug.</p></div>
+   <div class="infoTxt hide" id="chInfo"><div class="il"><div><b>Blauw</b><span>Spanning van de accu (links)</span></div><div><b>Roze</b><span>Stroom (rechts): plus is laden, min is rijden</span></div><div><b>Balkje onderaan</b><span>Wat de auto toen deed</span></div><div><b>Vinger erover</b><span>De waarden van dat moment</span></div><div><b>Tik op Meer</b><span>Groter, met SOC en 12 V, tot 7 dagen terug</span></div></div></div>
   </div></div>
  <i id="sesLow" class="hide"></i>   <!-- v1.57: hier staat de laadbeurt zodra je weer gereden hebt -->
  <div class="card"><div class="hd"><h3>Profiel kiezen en starten</h3><button class="info" data-i="profPick" aria-label="Uitleg profiel en knoppen" aria-expanded="false">i</button></div>
   <div class="opts" id="profBtns"></div>
   <div id="socBox" class="hide"><label>Huidige SOC (%), leeg als de Victron meeleest</label><input id="soc" type="number" min="0" max="100" placeholder="bijv. 35"></div>
   <div class="btns b3" id="ctlBtns" style="margin-top:14px"><button class="b grn" id="bStart">Start</button><button class="b" id="bPause">Pauze</button><button class="b red" id="bStop">Stop</button></div>
-  <div class="infoTxt hide" id="profPick"><p class="note" id="profNote">Achter elk profiel staat de eindspanning van het hele pakket (30 cellen). Spanning, afbouw en vasthoudtijd stel je in bij Instellingen, Profielen. Bij Opslag vul je de huidige SOC alleen in als de Victron niet meeleest; leest hij mee, dan stopt het laden zodra de Victron het opslagdoel meet.</p><p class="note" id="stopNote">Pauze: de lader stopt, de paal blijft ingeschakeld (accuverwarming blijft werken). Stop: de sessie eindigt en start niet vanzelf opnieuw.</p></div>
+  <div class="infoTxt hide" id="profPick"><div class="il" id="profNote"><div><b>Getal bij het profiel</b><span>Spanning waarbij het laden stopt</span></div><div><b>Opslag</b><span>Stopt op het opslagdoel. Vul de SOC alleen in als de Victron niet meeleest.</span></div><div><b>Profiel aanpassen</b><span>Instellingen &gt; Profielen</span></div></div><div class="il" id="stopNote"></div></div>
  </div>
  <div class="card"><h3>Laadsnelheid</h3>
   <label style="margin-top:0">Max. laadstroom DC: <b id="spdL"></b></label><input type="range" id="spd" min="2" max="60" step="1">
@@ -361,7 +363,7 @@ nav .pill{position:absolute;z-index:0;left:0;top:6px;bottom:6px;border-radius:26
    <div><small>Weerstand</small><b><span id="sohR">–</span><span class="u">mΩ</span></b></div>
   </div>
   <p class="note" id="sohD"></p>
-  <div class="infoTxt hide" id="sohInfo"><p class="note">SOH is de capaciteit die het pakket nog heeft, vergeleken met nieuw (200 Ah). De capaciteit meet hij als je ver leeg rijdt (onder 94 V, meer dan 120 Ah eruit) en daarna 3 min stilstaat. De inwendige weerstand meet hij bij flink optrekken (de dip in spanning gedeeld door de stroom); kou maakt hem hoger. Stijgt de weerstand of zakt de capaciteit flink, dan slijt het pakket.</p></div>
+  <div class="infoTxt hide" id="sohInfo"><div class="il"><div><b>SOH</b><span>Hoeveel capaciteit de accu nog heeft. Nieuw was 200 Ah.</span></div><div><b>Capaciteit meten</b><span>Rijd ver leeg (onder 94 V, ruim 120 Ah eruit) en sta dan 3 minuten stil.</span></div><div><b>Weerstand meten</b><span>Gaat vanzelf als je flink optrekt. Kou maakt hem hoger.</span></div><div><b>Slijtage</b><span>Dan zakt de capaciteit of stijgt de weerstand flink.</span></div></div></div>
  </div>
 </section>
 
@@ -380,11 +382,11 @@ nav .pill{position:absolute;z-index:0;left:0;top:6px;bottom:6px;border-radius:26
   <div class="svBig"><small id="svSince">Bespaard</small><b id="svEur">–</b><em id="svKm"></em></div>
   <div class="svBars" id="svBars"></div>
   <table id="svT"></table>
-  <div class="infoTxt hide" id="svInfo"><p class="note" id="svNote"></p></div></div>
+  <div class="infoTxt hide" id="svInfo"><div class="il" id="svNote"></div></div></div>
  <div class="card"><div class="hd"><h3>Laden per plek</h3><button class="info" data-i="cInfo" aria-label="Uitleg laden per plek" aria-expanded="false">i</button></div><table id="cT"></table>
   <details id="cLastD" class="hide"><summary>Laatste laadbeurten (plek wijzigen)</summary><table id="cLast"></table></details>
-  <div class="infoTxt hide" id="cInfo"><p class="note">Elke laadbeurt, thuis, in de loods of aan een laadpaal, met de stroom uit het net en wat die kostte. Thuis herkent hij zoals de teller hierboven, de loods aan de wifi of de gps-plek. Prijzen staan bij Instellingen &gt; Teller en prijzen; elders is de prijs van een laadpaal. Vul 0 in als de stroom gratis is; een leeg vak telt niet mee. Verander je een prijs, dan vraagt de app of de eerdere laadbeurten mee veranderen. Deze totalen zet je niet op nul.</p><p class="note">Zonder wifi kijkt hij naar de gps: binnen ca. 150 m van thuis of de loods telt als thuis of loods. Die plekken leert hij vanzelf (rit eindigt en daarna op die wifi), of je zet ze bij Instellingen &gt; 4G en gps met "Hier is thuis" of "Hier is de loods"; oudere laadbeurten "Laadpaal" op die plek gaan dan vanzelf goed. Staat er een toch verkeerd, kies dan de plek bij Laatste laadbeurten.</p></div></div>
- <div class="card"><div class="hd"><h3>Eerder afgerekend</h3><button class="info" data-i="mInfo" aria-label="Uitleg teller" aria-expanded="false">i</button></div><table id="mHist"></table><div class="infoTxt hide" id="mInfo"><p class="note" id="mNote"></p></div></div>
+  <div class="infoTxt hide" id="cInfo"><div class="il"><div><b>Plek</b><span>Uit de wifi, of binnen 150 m volgens de gps</span></div><div><b>Plek klopt niet</b><span>Kies hem zelf bij Laatste laadbeurten.</span></div><div><b>Prijzen</b><span>Instellingen &gt; Teller en prijzen</span></div><div><b>Gratis stroom</b><span>Vul 0 in. Een leeg vak telt niet mee.</span></div><div><b>Prijs veranderd</b><span>De app vraagt of oude laadbeurten mee veranderen.</span></div></div></div></div>
+ <div class="card"><div class="hd"><h3>Eerder afgerekend</h3><button class="info" data-i="mInfo" aria-label="Uitleg teller" aria-expanded="false">i</button></div><table id="mHist"></table><div class="infoTxt hide" id="mInfo"><div class="il" id="mNote"></div></div></div>
 </section>
 
 <section id="map" class="hide">
@@ -395,7 +397,7 @@ nav .pill{position:absolute;z-index:0;left:0;top:6px;bottom:6px;border-radius:26
  <div class="card"><h3>Ritten</h3><table id="rT"></table><table id="rL"></table><button class="b wide hide" id="rMore" style="margin-top:8px" onclick="rAll=!rAll;rides()"></button><p class="note" id="rNote"></p></div>
  <div class="card"><div class="hd"><h3>Ontvangst</h3><button class="info" data-i="rxInfo" aria-label="Uitleg ontvangst" aria-expanded="false">i</button></div><table id="rxT"></table>
   <button class="b wide" id="bRx" style="margin-top:12px">Ontvangst testen (2 min)</button>
-  <div class="infoTxt hide" id="rxInfo"><p class="note">Gps: hoe meer satellieten en hoe lager de HDOP, hoe beter (HDOP onder 2 is goed). Binnen in de loods of onder het dak vindt hij vaak niets; de antenne moet zicht op de lucht hebben. 4G: boven −85 dBm goed, tot −100 dBm matig. Wifi: onder −80 dBm is de app traag. Het modem staat normaal uit om stroom te sparen; "Ontvangst testen" zet modem en gps 2 minuten aan.</p></div></div>
+  <div class="infoTxt hide" id="rxInfo"><div class="il"><div><b>Gps</b><span>Goed: HDOP onder 2. Binnen vindt hij vaak niets.</span></div><div><b>4G</b><span>Goed boven −85 dBm, matig tot −100 dBm</span></div><div><b>Wifi</b><span>Onder −80 dBm is de app traag</span></div><div><b>Ontvangst testen</b><span>Zet modem en gps 2 minuten aan</span></div></div></div></div>
 </section>
 
 <section id="set" class="hide">
@@ -409,24 +411,24 @@ nav .pill{position:absolute;z-index:0;left:0;top:6px;bottom:6px;border-radius:26
   <div class="hide" id="ghI" role="status"><ol class="stp" id="ghSt"></ol><p class="note" id="ghIn"></p></div>
   <div class="hide" id="updBox"><div class="bar upd"><i id="updBar" style="width:0"></i></div><p class="note" id="updMsg" role="status"></p></div>
   <details class="dg ghd noOnl" id="ghKeyD"><summary>Sleutel van GitHub <span class="mut" id="ghHas"></span></summary>
-   <p class="note">Nodig voor "Zoek update". Maak hem zelf aan op github.com: je foto rechtsboven &gt; Settings &gt; Developer settings &gt; Personal access tokens &gt; Fine-grained tokens &gt; Generate new token. Kies bij Repository access alleen <b>Elettra-lader</b> en bij Permissions: Contents, Read-only. Plak hem hier en deel hem met niemand.</p>
+   <p class="note">Maak de sleutel op github.com: je foto &gt; Settings &gt; Developer settings &gt; Personal access tokens &gt; Fine-grained tokens &gt; Generate new token.<br>Repository access: alleen <b>Elettra-lader</b><br>Permissions: Contents, <b>Read-only</b><br>Deel hem met niemand.</p>
    <input type="password" id="ghTok" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="github_pat_…">
    <div class="g2" style="margin-top:10px"><button class="b grn" id="bGhTok">Opslaan</button><button class="b" id="bGhDel">Wissen</button></div></details>
   <details class="dg ghd noOnl"><summary>Zelf een bestand uploaden</summary>
    <input type="file" id="fwFile" accept=".bin,application/octet-stream">
    <button class="b wide" id="bUpd" style="margin-top:10px">Uploaden</button></details>
   <div class="ph"><span></span><button class="info" data-i="fwInfo" aria-label="Uitleg firmware bijwerken" aria-expanded="false">i</button></div>
-  <div class="infoTxt hide" id="fwInfo"><p class="note">Zoek update: de auto haalt de nieuwe versie zelf op. Dat kan alleen als de auto wifi met internet heeft (thuis of bij de loods) en niet tijdens het rijden. Is hij aan het laden, dan vraagt de app eerst of het laden mag stoppen; na de update laadt hij vanzelf verder. Valt de wifi even weg, dan gaat hij vanzelf verder. Mislukt het, dan blijft de oude versie draaien.</p><p class="note">Zelf uploaden: het .bin-bestand staat bij de nieuwste release op GitHub (ElettraLader_v….ino.bin). Houd het scherm aan tot er "Klaar" staat. Valt de verbinding even weg (slecht bereik, scherm kort uit), dan gaat hij vanzelf verder waar hij was, zolang dat binnen 3 minuten is. Het duurt 1 tot 3 minuten; bluetooth luistert dan even niet, zodat de wifi sneller is.</p><p class="note">Tijdens het uploaden pauzeert het laden. Daarna herstart de regelaar en gaat het laden vanzelf verder. Mislukt het, dan blijft de oude versie draaien en gaat het laden meteen weer verder.</p></div>
+  <div class="infoTxt hide" id="fwInfo"><div class="il"><div><b>Zoek update</b><span>De auto haalt de nieuwe versie zelf op. Nodig: wifi met internet, en niet rijden.</span></div><div><b>Zelf uploaden</b><span>Kies het .bin-bestand en houd het scherm aan tot er "Klaar" staat. Duurt 1 tot 3 minuten.</span></div><div><b>Tijdens het laden</b><span>Het laden pauzeert en gaat daarna vanzelf verder.</span></div><div><b>Verbinding even weg</b><span>Hij gaat vanzelf verder. Zelf uploaden: binnen 3 minuten.</span></div><div><b>Mislukt</b><span>Dan blijft de oude versie gewoon werken.</span></div></div></div>
  </details>
  <details class="card sec" id="lbCard" data-k="lb"><summary><h3>Logboek delen</h3><span class="sumR" id="lbSum"></span></summary>
   <p class="reason" id="lbMsg" role="status" style="margin:4px 0 10px"></p>
   <button class="b grn wide hide" id="bLb">Nu versturen</button>
   <details class="dg ghd noOnl" id="lbKeyD"><summary>Sleutel van GitHub <span class="mut" id="lbHas"></span></summary>
-   <p class="note">Dit is een andere sleutel dan die van de update. Maak hem op github.com: je foto rechtsboven &gt; Settings &gt; Developer settings &gt; Personal access tokens &gt; Fine-grained tokens &gt; Generate new token. Kies bij Repository access: Only select repositories, alleen <b>elettra-logboek</b>. Bij Permissions: Contents, <b>Read and write</b>. Plak hem hier en deel hem met niemand.</p>
+   <p class="note">Een andere sleutel dan die van de update. Maak de sleutel op github.com: je foto &gt; Settings &gt; Developer settings &gt; Personal access tokens &gt; Fine-grained tokens &gt; Generate new token.<br>Repository access: alleen <b>elettra-logboek</b><br>Permissions: Contents, <b>Read and write</b><br>Deel hem met niemand.</p>
    <input type="password" id="lbTok" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="github_pat_…">
    <div class="g2" style="margin-top:10px"><button class="b grn" id="bLbTok">Opslaan</button><button class="b" id="bLbDel">Wissen</button></div></details>
   <div class="ph"><span></span><button class="info" data-i="lbInfo" aria-label="Uitleg logboek delen" aria-expanded="false">i</button></div>
-  <div class="infoTxt hide" id="lbInfo"><p class="note">Na een rit of laadbeurt, en elke ochtend na 07:15, zet de auto zijn nieuwe logboekregels in je eigen privé-repo elettra-logboek op GitHub. Zo kan Claude ze lezen. Alleen via wifi met internet, niet tijdens rijden of laden, en pas als de app een minuut dicht is.</p><p class="note">Wel erin: tijden, ritten, laadbeurten, meldingen en foutmeldingen. Niet erin: gps-plekken, namen van wifi-netwerken (daar staat thuis, loods of elders) en CAN-berichten. De auto kijkt elke keer eerst of de repo privé is; zo niet, dan verstuurt hij niets. Sleutel wissen = uit.</p></div>
+  <div class="infoTxt hide" id="lbInfo"><div class="il"><div><b>Waarvoor</b><span>Zo kan Claude het logboek lezen.</span></div><div><b>Wanneer</b><span>Na een rit of laadbeurt en elke ochtend na 07:15, via wifi. De app moet een minuut dicht zijn.</span></div><div><b>Wel erin</b><span>Tijden, ritten, laadbeurten en meldingen</span></div><div><b>Niet erin</b><span>Gps-plekken, wifi-namen en CAN-berichten</span></div><div><b>Waarheen</b><span>Je eigen privé-map elettra-logboek op GitHub. Is die niet privé, dan verstuurt hij niets.</span></div><div><b>Uitzetten</b><span>Wis de sleutel.</span></div></div></div>
  </details>
  <details class="card sec" data-k="alg"><summary><h3>Algemeen</h3></summary>
   <label style="margin-top:4px">Standaardprofiel bij insteken</label><select id="defaultProfile"></select>
@@ -442,15 +444,14 @@ nav .pill{position:absolute;z-index:0;left:0;top:6px;bottom:6px;border-radius:26
   <div><label>Rendement lader (%)</label><input id="effPct" type="number" min="50" max="100" step="1"></div></div>
   <div class="sws"><label class="sw"><span>Netspanning per paal zelf schatten tijdens het laden</span><input type="checkbox" id="vacAuto"></label></div>
   <div class="ph"><span></span><button class="info" data-i="algInfo" aria-label="Uitleg algemeen" aria-expanded="false">i</button></div>
-  <div class="infoTxt hide" id="algInfo"><p class="note">Balanceren eerder stoppen: zegt niet zeker dat de cellen gelijk zijn; Victron nodig, minstens 30 min vasthouden.</p><p class="note" id="effNote"></p></div>
+  <div class="infoTxt hide" id="algInfo"><div class="il"><div><b>Balanceren eerder stoppen</b><span>Werkt met de Victron, na minstens 30 minuten. Of alle cellen gelijk zijn is dan niet zeker.</span></div></div><div class="il" id="effNote"></div></div>
   <button class="b grn wide svAll" style="margin-top:12px">Opslaan</button>
  </details>
  <details class="card sec" data-k="prof"><summary><h3>Profielen</h3></summary>
   <div id="profs"></div>
   <div class="g2"><div><label>Stroom tijdens vasthouden (A, 0 = geen grens)</label><input id="holdA" type="number" step="0.1" min="0" max="5"></div></div>
   <div class="ph"><span></span><button class="info" data-i="profInfo" aria-label="Uitleg profielen" aria-expanded="false">i</button></div>
-  <div class="infoTxt hide" id="profInfo"><p class="note">Eindspanning per cel × 30 cellen = laadspanning. Het CALB-maximum is 3,65 V; de MiniBMS balanceert vanaf ongeveer 3,5 V en stopt het laden bij 3,6 tot 3,65 V. De afbouw verlaagt de stroom geleidelijk tussen "begint bij" en "klaar bij" (gemiddelde celspanning). Een profiel is klaar als de stroom bij de eindspanning 60 s onder "klaar onder" blijft, of na de vasthoudtijd als die is ingevuld.</p>
-   <p class="note">Stroom tijdens vasthouden: geldt voor profielen met een vasthoudtijd. Een BMS-bordje leidt hooguit 0,75 A om zijn cel heen; is de stroom lager, dan kan een volle cel niet verder stijgen tot de BMS afslaat. Standaard 0,6 A. Slaat de BMS tijdens het vasthouden toch af, dan is het laden klaar: de accu is vol.</p></div>
+  <div class="infoTxt hide" id="profInfo"><div class="il"><div><b>Eindspanning per cel</b><span>Hooguit 3,65 V (30 cellen). De BMS balanceert vanaf ca. 3,5 V en stopt het laden bij 3,6 tot 3,65 V.</span></div><div><b>Afbouw</b><span>Tussen "begint bij" en "klaar bij" gaat de stroom langzaam omlaag.</span></div><div><b>Klaar onder</b><span>Blijft de stroom een minuut onder deze waarde, dan is hij klaar.</span></div><div><b>Vasthouden</b><span>Tijd om de cellen gelijk te maken. Slaat de BMS eerder af, dan is de accu vol.</span></div><div><b>Stroom bij vasthouden</b><span>Standaard 0,6 A. Een BMS-bordje kan hooguit 0,75 A aan.</span></div></div></div>
   <button class="b grn wide svAll" style="margin-top:12px">Opslaan</button>
   <button class="b red wide" id="bDef" style="margin-top:10px">Profielen terug naar standaard</button>
  </details>
@@ -464,10 +465,7 @@ nav .pill{position:absolute;z-index:0;left:0;top:6px;bottom:6px;border-radius:26
   <label>Adres van de dongle (MAC)</label><input id="vMac" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="12 tekens, bijv. xxxxxxxxxxxx">
   <label>Sleutel (32 tekens)</label><input id="vKey" type="password" autocomplete="off">
   <div class="ph"><span></span><button class="info" data-i="vSetInfo" aria-label="Uitleg Victron" aria-expanded="false">i</button></div>
-  <div class="infoTxt hide" id="vSetInfo"><p class="note"><b>Doorlopend</b> (rust 0, standaard sinds 1.31): luistert in rondes van 5 s achter elkaar, met steeds een korte stop. Die stop geeft het geheugen van de radio terug; zonder stop (1.28–1.30 "snel") zakte het geheugen en viel bluetooth steeds 40–60 s stil. Met een rust luistert hij tot er één bericht binnen is en wacht dan.</p>
-   <p class="note">Luistervenster: binnen een ronde luistert hij een venster per 320 ms; de rest van de tijd is de radio voor de wifi. Een groter venster vangt meer berichten, de app kan iets trager worden. Zakt het vrije geheugen onder 40 kB, dan pauzeert bluetooth 10 s. Is VictronConnect met de dongle verbonden, dan zendt de dongle niets uit en ziet de regelaar ook niets. Het logboek meldt elke 10 min hoe vaak er een nieuwe waarde binnenkwam.</p>
-   <p class="note">Adres en sleutel staan in VictronConnect bij Productinformatie → Details direct uitlezen → Weergeven. Wijzig je de pincode van de dongle, dan verandert de sleutel.</p>
-   <p class="note" id="vVdNote">Kabel: TX van de BMV via de ADuM1201-isolator naar GPIO2 op het kleine stekkertje; elke seconde een meting. GPIO2 is dan niet meer bruikbaar voor iets anders. Aan/uit werkt na een herstart.</p></div>
+  <div class="infoTxt hide" id="vSetInfo"><div class="il"><div><b>Rust 0</b><span>Luistert steeds door (standaard). Hoger is zuiniger, maar minder vers.</span></div><div><b>Luistervenster</b><span>Groter vangt meer berichten, maar maakt de app iets trager.</span></div><div><b>Geen berichten</b><span>Sluit VictronConnect: dan zendt de dongle niets naar de auto.</span></div><div><b>Adres en sleutel</b><span>VictronConnect &gt; Productinformatie &gt; Details direct uitlezen &gt; Weergeven. Nieuwe pincode = nieuwe sleutel.</span></div></div><div class="il" id="vVdNote"><div><b>Kabel</b><span>TX van de BMV via de isolator naar GPIO2, elke seconde een meting. Aan of uit werkt na een herstart.</span></div></div></div>
   <button class="b grn wide" id="bVSave" style="margin-top:12px">Opslaan</button>
  </details>
  <details class="card sec" data-k="lv"><summary><h3>12 V-accu</h3></summary>
@@ -479,9 +477,7 @@ nav .pill{position:absolute;z-index:0;left:0;top:6px;bottom:6px;border-radius:26
   <div><label>Spanningsdeler (factor)</label><input id="lvRatio" type="number" step="0.001"></div></div>
   <label>Gemeten met een multimeter (V)</label><input id="lvMeas" type="text" inputmode="decimal" autocomplete="off" placeholder="leeg laten = niet kalibreren">
   <div class="ph"><span></span><button class="info" data-i="lvSetInfo" aria-label="Uitleg 12 V-meting" aria-expanded="false">i</button></div>
-  <div class="infoTxt hide" id="lvSetInfo"><p class="note">Aansluiten (zo ingebouwd op 24 nov): 100 kΩ van de plus van de voedingsklem (na de zekering) naar GPIO1, en 20 kΩ van GPIO1 naar GND op het stekkertje. Dat is factor 6,0: 16,2 V (maximum LTO) wordt 2,7 V op de pin. Een condensator van 100 nF naast de 20 kΩ houdt storing weg (mag later).</p>
-   <p class="note">Kalibreren: meet met een multimeter op de voedingsklem van de regelaar, vul die waarde in en tik op Opslaan. Op de gekozen pin vervalt de ingang die er stond (GPIO1: BMS-signaal, GPIO2: temperatuurprint).</p>
-   <p class="note">"Laden" ziet de app ook zonder spanningsstijging: met de laadkabel in de auto, tijdens het rijden en met het contact aan staat de DC-DC aan. Boven "laadt zeker boven" telt het ook als laden. De LTO-accu (6 cellen) mag niet onder 10,8 V.</p></div>
+  <div class="infoTxt hide" id="lvSetInfo"><div class="il"><div><b>Aansluiten</b><span>100 kΩ van de plus (na de zekering) naar GPIO1, en 20 kΩ van GPIO1 naar GND. Dat is factor 6,0.</span></div><div><b>Storing op de meting</b><span>Zet 100 nF naast de 20 kΩ.</span></div><div><b>Kalibreren</b><span>Meet met een multimeter op de voedingsklem, vul die waarde in en tik op Opslaan.</span></div><div><b>Let op</b><span>De gekozen pin kan dan niets anders meer meten.</span></div><div><b>Laden</b><span>Telt ook met de kabel erin en 230 V, tijdens het rijden of met het contact aan.</span></div><div><b>Ondergrens</b><span>De LTO-accu mag nooit onder 10,8 V.</span></div></div></div>
   <button class="b grn wide" id="bLvSave" style="margin-top:12px">Opslaan</button>
  </details>
  <details class="card sec" data-k="sens"><summary><h3>Sensoren</h3></summary>
@@ -493,10 +489,7 @@ nav .pill{position:absolute;z-index:0;left:0;top:6px;bottom:6px;border-radius:26
   <label>Adres van de netmeter</label><select id="snPzAddr"><option value="1">1 (fabriek)</option><option value="248">248 (algemeen adres)</option></select>
   <table id="snT" style="margin-top:12px"></table>
   <div class="ph"><span></span><button class="info" data-i="snInfo" aria-label="Uitleg sensoren" aria-expanded="false">i</button></div>
-  <div class="infoTxt hide" id="snInfo"><p class="note">Alles staat standaard uit. Welke GPIO's op de pinheader in de behuizing zitten, staat nog niet vast: kijk naar de opdruk en kies hier dezelfde nummers. Alleen meten en tonen; het laden stopt (nog) niet op temperatuur.</p>
-   <p class="note">Temperatuur: alle DS18B20's parallel (rood 3V3, zwart GND, geel data) met 4,7 kΩ van data naar 3V3. Na Opslaan zoekt hij de sensoren; "Opnieuw zoeken" na het bijplaatsen van een sensor. Nooit op een accupool of verbindingsstrip.</p>
-   <p class="note">Lint: de 230 V-kant van de optocouplermodule parallel aan het lint ná de clixon; uitgang naar de gekozen pin, VCC 3V3, GND. Pulsen (50/100 Hz) of een vaste lage uitgang tellen als aan.</p>
-   <p class="note">Netmeter: A naar A+, B naar B− (getwist paar). Zonder 230 V staat de meter uit en antwoordt hij niet; dat is normaal. Geen antwoord met de kabel erin: A en B omwisselen. Met netmeter telt de teller thuis wat er echt uit het net komt, ook de accuverwarming.</p></div>
+  <div class="infoTxt hide" id="snInfo"><div class="il"><div><b>Alleen meten</b><span>Het laden stopt niet op deze temperatuur.</span></div><div><b>Pinnen</b><span>Kijk naar de opdruk bij de stekker en kies hier hetzelfde nummer.</span></div><div><b>Temperatuur</b><span>DS18B20: rood 3V3, zwart GND, geel data, met 4,7 kΩ van data naar 3V3. Nooit op een accupool of strip.</span></div><div><b>Lint</b><span>Optocoupler parallel aan het lint, na de clixon. Uitgang naar de gekozen pin.</span></div><div><b>Netmeter</b><span>A naar A+, B naar B−. Geen antwoord met 230 V erop: draai A en B om.</span></div></div></div>
   <div class="btns" style="margin-top:12px"><button class="b grn" id="bSnSave">Opslaan</button><button class="b" id="bSnSearch">Opnieuw zoeken</button></div>
  </details>
  <details class="card sec" data-k="park"><summary><h3>Parkeerstand (stroom sparen)</h3></summary>
@@ -504,11 +497,11 @@ nav .pill{position:absolute;z-index:0;left:0;top:6px;bottom:6px;border-radius:26
   <div class="sws"><label class="sw"><span>Zuinig als de auto stilstaat (geen rit, geen laadkabel, 10 min, niemand in de app)</span><input type="checkbox" id="pkOn"></label>
   <label class="sw"><span>Hotspot dan uit zolang de auto op je eigen wifi zit</span><input type="checkbox" id="pkAp"></label></div>
   <div class="ph"><span></span><button class="info" data-i="pkInfo" aria-label="Uitleg parkeerstand" aria-expanded="false">i</button></div>
-  <div class="infoTxt hide" id="pkInfo"><p class="note">Zuinig: bluetooth één meting per 30 s en elke 10 min zoeken naar wifi. Rijden, laadkabel, stroom of de app openen zet het meteen uit. Met de hotspot uit open je de app thuis via <b>http://elettra.local</b> of het IP-adres; zodra de auto van je wifi af is (wegrijden) gaat de hotspot vanzelf weer aan.</p></div>
+  <div class="infoTxt hide" id="pkInfo"><div class="il"><div><b>Spaart stroom</b><span>Bluetooth meet elke 30 s en wifi zoekt elke 10 min.</span></div><div><b>Stopt vanzelf</b><span>Bij rijden, de laadkabel, stroom of als je de app opent.</span></div><div><b>Hotspot uit</b><span>Open de app thuis via <b>http://elettra.local</b>. Rijd je weg, dan gaat de hotspot weer aan.</span></div></div></div>
   <button class="b grn wide" id="bPkSave" style="margin-top:12px">Opslaan</button>
  </details>
  <details class="card sec" data-k="tel"><summary><h3>Teller en prijzen</h3><span class="sumR" id="mSum"></span></summary>
-  <p class="note" style="margin:4px 0 6px">De teller telt alleen als de auto laadt én thuis is. Thuis betekent: verbonden met je thuisnetwerk, of (met de schakelaar aan) je thuisnetwerk is in de afgelopen 10 minuten gezien.</p>
+  <p class="note" style="margin:4px 0 6px">Telt alleen als de auto thuis laadt. Thuis = op je thuiswifi.</p>
   <p class="note">Welk netwerk thuis is, kies je bij <b>Wifi-netwerken</b>.</p>
   <div class="sws"><label class="sw"><span>Ook tellen als het thuisnetwerk alleen in de buurt is</span><input type="checkbox" id="mSeen"></label></div>
   <div class="g2"><div><label>Stroom thuis (€/kWh)</label><input id="mPrice" type="text" inputmode="decimal" autocomplete="off" placeholder="bijv. 0,28"></div><div><label>Stroom loods (€/kWh)</label><input id="gPL" type="text" inputmode="decimal"></div>
@@ -519,7 +512,7 @@ nav .pill{position:absolute;z-index:0;left:0;top:6px;bottom:6px;border-radius:26
  <details class="card sec" data-k="disp"><summary><h3>Weergave</h3><span class="sumR" id="dkSum"></span></summary>
   <label>Donkere modus</label><select id="dkMode"><option value="auto">Automatisch: tijdens het rijden als het donker is</option><option value="on">Altijd donker</option><option value="off">Nooit</option></select>
   <label>Laadbeurt na het laden laten staan (uur, 0 = niet)</label><input id="lsH" type="number" inputmode="numeric" min="0" max="24">   <!-- v1.52 -->
-  <p class="note">Automatisch: zodra je rijdt en de zon onder is (schemering), wordt de app donker, zodat hij 's avonds niet verblindt. Na de rit wordt hij na 2 minuten weer licht. Deze keuze bewaart de telefoon.</p>
+  <p class="note">Automatisch: donker als je rijdt en de zon onder is. 2 minuten na de rit weer licht.</p>
  </details>
  <details class="card sec" data-k="g4"><summary><h3>4G, gps en meldingen</h3><span class="sumR" id="gSum"></span></summary>
   <p class="reason" id="gMsg" style="margin:4px 0 6px"></p>
@@ -528,7 +521,7 @@ nav .pill{position:absolute;z-index:0;left:0;top:6px;bottom:6px;border-radius:26
   <div class="sws"><label class="sw"><span>4G en gps gebruiken (zonder bekende wifi: laden onderweg, levensteken, einde rit)</span><input type="checkbox" id="gOn"></label>
    <label class="sw"><span>Levensteken uit de slaap</span><input type="checkbox" id="gHb"></label></div>
   <label>Levensteken via wifi elke … minuten (kost geen data; 0 = alleen het 4G-tempo)</label><input id="gHbW" type="number" inputmode="numeric">
-  <p class="note">Via 4G hangt het af van de rustspanning van de 12 V (hieronder). Onder de laagste grens stuurt hij via 4G één laatste bericht en daarna niets meer; via wifi meldt hij zich dan nog wel.</p>
+  <p class="note">Via 4G: hoe lager de 12 V, hoe minder vaak. Onder de laagste grens stopt 4G na één laatste bericht. Wifi blijft werken.</p>
   <div class="g2"><div><label>Boven … V</label><input id="gVHi" type="text" inputmode="decimal"></div><div><label>elke … uur</label><input id="gHi" type="number" inputmode="numeric"></div>
    <div><label>Boven … V</label><input id="gVMid" type="text" inputmode="decimal"></div><div><label>elke … uur</label><input id="gMid" type="number" inputmode="numeric"></div>
    <div><label>Boven … V (laag)</label><input id="gVLo" type="text" inputmode="decimal"></div><div><label>elke … uur</label><input id="gLo" type="number" inputmode="numeric"></div></div>
@@ -536,7 +529,7 @@ nav .pill{position:absolute;z-index:0;left:0;top:6px;bottom:6px;border-radius:26
   <div class="g2"><div><label>Overdag vanaf … uur</label><input id="gDF" type="number" inputmode="numeric"></div><div><label>tot … uur</label><input id="gDT" type="number" inputmode="numeric"></div></div>
   <label>Databudget per maand (MB, daarboven half zo vaak)</label><input id="gBud" type="text" inputmode="decimal">
   <label>Meldingen op de iPhone: ntfy-onderwerp</label><input id="gNtfy" type="text" autocomplete="off" autocapitalize="off" spellcheck="false">
-  <p class="note">Installeer de app <b>ntfy</b> en abonneer je op dit onderwerp. Je krijgt dan een melding als de auto zonder rit verplaatst is, de 12 V laag is of onderhoud nadert.</p>
+  <p class="note">Installeer de app <b>ntfy</b> en abonneer je op dit onderwerp. Je krijgt meldingen over laden, 12 V, onderhoud en als de auto verplaatst is.</p>
   <label>Km-teller gelijkzetten (stand op het dashboard)</label><input id="gOdo" type="text" inputmode="decimal" placeholder="leeg laten = niet wijzigen">
   <p class="note" id="gOdoN"></p>
   <label>Onderhoud</label><div id="gSvc"></div>
@@ -556,10 +549,7 @@ nav .pill{position:absolute;z-index:0;left:0;top:6px;bottom:6px;border-radius:26
   <label>Kijken of de online app hem roept, elke … min (alleen op wifi; 0 = uit)</label><input id="slWk" type="number" inputmode="numeric">
   <div class="sws" style="margin-top:10px"><label class="sw"><span>Schakelaar voor de 12 V van de lader is ingebouwd (CP-printje, deel B)</span><input type="checkbox" id="slCsw"></label></div>
   <div class="ph"><span></span><button class="info" data-i="slInfo" aria-label="Uitleg diepe slaap" aria-expanded="false">i</button></div>
-  <div class="infoTxt hide" id="slInfo"><p class="note">Laatste slaap: na "Nu slapen (test)" minstens 4 minuten wachten, dan contact aan en hier kijken. De auto kan zijn eigen stroom niet meten; de daling van de 12 V is een schatting. Staat er "Goed" en meet je toch veel stroom, dan zit het verbruik in de print zelf of in iets anders op die zekering.</p>
-   <p class="note">Na de parkeerstand (10 min geen rit, laadkabel, stroom of app) en daarna nog het ingestelde aantal minuten gaat alles uit: wifi, hotspot, bluetooth, CAN en het modem. Elke minuut is hij even wakker om de 12 V en (met de Victron-kabel) de stroom te meten. Contact aan, rijden of de laadkabel met 230 V maken hem binnen ongeveer een minuut weer helemaal wakker.</p>
-   <p class="note">In de slaap staat de wifi uit en is de app niet bereikbaar. Wil je kijken: contact even aan, de laadkabel erin, of op "naar auto" tikken in de online app. De auto kijkt dan op wifi elke paar minuten of hij geroepen wordt. Zonder 12 V-meting en zonder Victron-kabel gaat hij niet slapen (dan zou hij nooit meer wakker worden).</p>
-   <p class="note">Schakelaar van de lader: pas aanzetten als het printje op GPIO12 is ingebouwd. De lader gaat dan uit in de diepe slaap (scheelt ca. 32 mA), alleen als er geen laadkabel in zit. Elke 5 minuten kijkt hij even of de kabel erin zit; laden kan dus tot ongeveer 5 minuten later beginnen. Meteen laden: eerst het contact even aan. Staat dit uit, dan blijft de lader altijd aan.</p></div>
+  <div class="infoTxt hide" id="slInfo"><div class="il"><div><b>Wanneer</b><span>10 min niets gebeurd, plus de ingestelde minuten. Dan gaat alles uit.</span></div><div><b>Wakker maken</b><span>Contact aan, rijden of laadkabel met 230 V: binnen ongeveer een minuut</span></div><div><b>Op afstand</b><span>Tik op "naar auto" in de online app. Kan alleen als de auto wifi heeft.</span></div><div><b>Nodig</b><span>De 12 V-meting of de Victron-kabel, anders slaapt hij niet.</span></div></div><div class="il"><div><b>Schakelaar van de lader</b><span>Alleen aanzetten als het printje op GPIO12 is ingebouwd.</span></div><div><b>Lader uit in de slaap</b><span>Zonder kabel, en met kabel als de accu vol is en de BMS het laden stopte. Spaart ca. 32 mA.</span></div><div><b>Kabel erin</b><span>Hij kijkt elke 5 minuten, dus het laden kan iets later beginnen. Meteen laden: contact even aan.</span></div></div><div class="il"><div><b>Test</b><span>Tik op "Nu slapen (test)", wacht 4 minuten en zet het contact aan.</span></div></div></div>
   <div class="btns" style="margin-top:12px"><button class="b grn" id="bSlSave">Opslaan</button><button class="b" id="bSlTest">Nu slapen (test)</button></div>
   <h4 style="margin:16px 0 4px">4G-modem</h4>
   <table id="mdT" style="margin-top:4px"><tr><td>Laden…</td><td></td></tr></table>
@@ -568,7 +558,7 @@ nav .pill{position:absolute;z-index:0;left:0;top:6px;bottom:6px;border-radius:26
   <label>AT-commando</label><div class="g2"><div><input id="mdQ" autocapitalize="characters" autocorrect="off" placeholder="AT+CSQ"></div><div><button class="b wide" id="bMdSend">Versturen</button></div></div>
   <pre id="mdTerm" style="white-space:pre-wrap;font-size:12px;max-height:220px;overflow:auto;background:rgba(0,0,0,.04);padding:8px;border-radius:8px;margin-top:8px"></pre>
   <div class="ph"><span></span><button class="info" data-i="mdInfo" aria-label="Uitleg modem" aria-expanded="false">i</button></div>
-  <div class="infoTxt hide" id="mdInfo"><p class="note">Het modem staat standaard uit (stroom sparen). Met Aan zet de ESP het aan via de PWR-pin; na 30 min gaat het vanzelf weer uit. In deze versie alleen om te testen; 4G voor de online app komt in 1.46. Handige commando's: AT+CSQ (signaal), AT+CEREG? (aangemeld: 0,5 = roaming, goed bij 1NCE), AT+COPS? (netwerk), AT+CGNSSPWR=1 en AT+CGNSSINFO (gps).</p></div>
+  <div class="infoTxt hide" id="mdInfo"><div class="il"><div><b>Normaal uit</b><span>Spaart stroom. De auto zet het modem zelf aan als dat nodig is.</span></div><div><b>Zelf aanzetten</b><span>Gaat na 30 minuten vanzelf weer uit.</span></div><div><b>Signaal</b><span>AT+CSQ</span></div><div><b>Aangemeld</b><span>AT+CEREG? (0,5 is goed)</span></div><div><b>Netwerk</b><span>AT+COPS?</span></div><div><b>Gps</b><span>AT+CGNSSPWR=1, daarna AT+CGNSSINFO</span></div></div></div>
  </details>
  <details class="card sec noOnl" data-k="mq"><summary><h3>Op afstand (online app)</h3><span class="sumR" id="mqSum"></span></summary>
   <p class="reason" id="mqMsg" style="margin:4px 0 6px"></p>
@@ -577,7 +567,7 @@ nav .pill{position:absolute;z-index:0;left:0;top:6px;bottom:6px;border-radius:26
   <div class="g2"><div><label>Poort</label><input id="mqPort" type="number" inputmode="numeric" placeholder="8883"></div><div><label>Gebruiker (van de auto)</label><input id="mqUser" autocapitalize="off" autocorrect="off"></div></div>
   <label>Wachtwoord</label><input id="mqPass" type="password" placeholder="ongewijzigd">
   <div class="ph"><span></span><button class="info" data-i="mqInfo" aria-label="Uitleg op afstand" aria-expanded="false">i</button></div>
-  <div class="infoTxt hide" id="mqInfo"><p class="note">De auto zet elke 5 minuten zijn stand op het prikbord (EMQX Cloud of HiveMQ Cloud, poort 8883), en elke 2 s zolang de online app open is. Opdrachten uit de online app (laadgrens, profiel) blijven daar klaarstaan tot de auto verbinding heeft; starten, stoppen en pauzeren vervallen na 5 minuten. Gebruik voor de auto een eigen gebruiker, niet die van je telefoon. Werkt alleen als de wifi internet heeft (thuis, loods); de hotspot "Elettra-Lader" blijft gewoon werken.</p></div>
+  <div class="infoTxt hide" id="mqInfo"><div class="il"><div><b>Stand</b><span>Elke 5 minuten, of live als de online app open is</span></div><div><b>Laadgrens en profiel</b><span>Blijven klaarstaan tot de auto verbinding heeft</span></div><div><b>Start, pauze en stop</b><span>Vervallen na 5 minuten</span></div><div><b>Inloggen</b><span>Geef de auto een eigen gebruiker, niet die van je telefoon.</span></div><div><b>Server</b><span>EMQX of HiveMQ Cloud, poort 8883</span></div></div></div>
   <button class="b grn wide" id="bMqSave" style="margin-top:12px">Opslaan</button>
  </details>
  <details class="card sec" data-k="net"><summary><h3>Wifi-netwerken</h3></summary>
@@ -589,9 +579,7 @@ nav .pill{position:absolute;z-index:0;left:0;top:6px;bottom:6px;border-radius:26
    <div class="g2" style="margin-top:12px"><button class="b grn" id="bNfS">Bewaren</button><button class="b" id="bNfX">Annuleren</button></div></div>
   <p class="note onlO">Toevoegen, wissen en wachtwoorden wijzigen kan alleen in de app in de auto.</p>
   <div class="ph"><span></span><button class="info" data-i="netInfo" aria-label="Uitleg wifi" aria-expanded="false">i</button></div>
-  <div class="infoTxt hide" id="netInfo"><p class="note">Een netwerk werkt meteen na Bewaren; de auto verbindt met het sterkste dat hij kent. Tik op een naam om het wachtwoord te wijzigen. De naam moet exact kloppen (hoofdletters, spaties). Alleen 2,4 GHz.</p><p class="note">Thuis of Loods bepaalt de stroomprijs van een laadbeurt; alleen bij Thuis telt de teller thuis. Meer dan één netwerk mag Thuis of Loods zijn.</p>
-   <p class="note">Op je eigen wifi open je de app via <b>http://elettra.local</b> (met http, niet https) of via het IP-adres uit Wifi-status. Het adres 192.168.4.1 werkt alleen als je telefoon op de hotspot van de auto zit.</p>
-   <p class="note">Op je beginscherm zetten (iPhone): open deze pagina in Safari, tik op Deel en kies Zet op beginscherm.</p></div>
+  <div class="infoTxt hide" id="netInfo"><div class="il"><div><b>Netwerk toevoegen</b><span>Naam precies overnemen, ook hoofdletters. Alleen 2,4 GHz.</span></div><div><b>Wachtwoord wijzigen</b><span>Tik op de naam.</span></div><div><b>Meer netwerken</b><span>Hij kiest het sterkste.</span></div><div><b>Thuis of Loods</b><span>Bepaalt de stroomprijs. De teller loopt alleen bij Thuis.</span></div><div><b>App openen</b><span>Eigen wifi: <b>http://elettra.local</b><br>Hotspot van de auto: <b>http://192.168.4.1</b></span></div><div><b>Op je beginscherm</b><span>Open in Safari, tik op Deel en kies Zet op beginscherm.</span></div></div></div>
   <div class="noOnl"><h4 style="margin:18px 0 0">Hotspot van de auto</h4>
   <div class="g2"><div><label>Naam</label><input id="apSsid"></div><div><label>Wachtwoord (min. 8)</label><input id="apPass" type="password" placeholder="ongewijzigd"></div></div>
   <p class="note">Een andere naam werkt pas na een herstart.</p>
@@ -601,7 +589,7 @@ nav .pill{position:absolute;z-index:0;left:0;top:6px;bottom:6px;border-radius:26
   <table id="wifiT" style="margin-top:4px"><tr><td>Laden…</td><td></td></tr></table>
   <label>Netwerken die de auto nu ziet (tik om in te vullen)</label><table id="wifiN"></table>
   <button class="b" id="bScan" style="margin-top:12px;width:100%">Nu zoeken</button>
-  <p class="note">Zoeken kan de hotspot enkele seconden storen. Staat je netwerk niet in de lijst, dan is het voor de auto te zwak, verborgen of alleen 5 GHz.</p>
+  <p class="note">Netwerk niet in de lijst? Dan is het te zwak, verborgen of alleen 5 GHz.</p>
  </details>
  <details class="card sec onlO" data-k="ph"><summary><h3>Deze telefoon</h3></summary><p class="note" style="margin-top:4px">Inloggen op het prikbord en de sleutel van de auto. Deze staan alleen op dit toestel.</p><button class="b wide" onclick="ELNET.phone()">Openen</button></details>
  <details class="card sec" data-k="can"><summary><h3>CAN</h3></summary>
@@ -610,11 +598,11 @@ nav .pill{position:absolute;z-index:0;left:0;top:6px;bottom:6px;border-radius:26
    <label class="sw"><span>Hoge byte eerst (Motorola, standaard)</span><input type="checkbox" id="bigEndian"></label>
    <label class="sw"><span>Pas laden als de gemeten accuspanning geloofwaardig is (72 tot 111 V)</span><input type="checkbox" id="voltCheck"></label>
   </div>
-  <p class="note">De regeling stopt altijd als de lader meer dan 1 V boven de gevraagde spanning komt, of boven 110 V.</p>
+  <p class="note">Veiligheid: laden stopt altijd boven 110 V, of als de lader meer dan 1 V te hoog zit.</p>
   <button class="b grn wide svAll" style="margin-top:12px">Opslaan</button>
  </details>
  <details class="card sec" data-k="old"><summary><h3>Niet in gebruik</h3></summary>
-  <p class="note" style="margin-top:4px">Besluit 24 nov: alleen de essentiële aansluitingen; de CP-relais van BMS en temperatuurprint werken zonder de regelaar. Deze opties blijven bestaan voor later.</p>
+  <p class="note" style="margin-top:4px">Voor later. De BMS en temperatuurprint werken ook zonder deze opties.</p>
   <label>GPIO1, BMS-signaal</label><select id="bmsInput"><option value="0">Niet aangesloten</option><option value="1">In orde als de ingang hoog is</option><option value="2">In orde als de ingang laag is</option></select>
   <label>GPIO2, temperatuurprint</label><select id="tempInput"><option value="0">Niet aangesloten</option><option value="1">In orde als de ingang hoog is</option><option value="2">In orde als de ingang laag is</option></select>
   <button class="b grn wide svAll" style="margin-top:12px">Opslaan</button>
@@ -623,8 +611,7 @@ nav .pill{position:absolute;z-index:0;left:0;top:6px;bottom:6px;border-radius:26
   <div class="g2"><div><label>Relais op</label><select id="cpPin"><option value="0">Niet aangesloten</option><option value="1">GPIO1</option><option value="2">GPIO2</option></select></div>
   <div><label>Schakelt bij</label><select id="cpHigh"><option value="1">Hoog</option><option value="0">Laag</option></select></div></div>
   <div class="ph"><span></span><button class="info" data-i="cpInfo" aria-label="Uitleg CP-relais" aria-expanded="false">i</button></div>
-  <div class="infoTxt hide" id="cpInfo"><p class="note">Hoog of laag: zoals het jumpertje op de module staat (high/low trigger). Met dit relais doet Stop in de app hetzelfde als de BMS-relais: de CP-lijn gaat open, de paal ziet geen auto meer, beëindigt de sessie en geeft de kabel vrij. Pauze laat de CP dicht.</p>
-   <p class="note">Aansluiten: een 1-kanaals 12 V-relaismodule met optocoupler, gevoed uit de 12 V. Ingang (IN) op GPIO1 of GPIO2, GND op GND van het stekkertje. Het CP-draadje via COM en NC, in serie met de BMS- en temperatuurrelais. Zo is de CP dicht als het relais rust, ook als de regelaar uit staat of herstart.</p></div>
+  <div class="infoTxt hide" id="cpInfo"><div class="il"><div><b>Stop</b><span>Het relais opent de CP: de paal stopt en geeft de kabel vrij.</span></div><div><b>Pauze</b><span>De CP blijft dicht.</span></div><div><b>Hoog of laag</b><span>Zoals het jumpertje op de module staat</span></div><div><b>Aansluiten</b><span>12 V-relaismodule met optocoupler. IN op GPIO1 of GPIO2, GND op GND, CP-draad via COM en NC.</span></div><div><b>Regelaar uit</b><span>Dan blijft de CP dicht en werken de BMS en temperatuurprint gewoon.</span></div></div></div>
   <button class="b grn wide" id="bCpSave" style="margin-top:12px">Opslaan</button>
  </details>
  <button class="b wide" id="bReboot" style="margin-bottom:14px">Regelaar herstarten</button>
@@ -642,8 +629,7 @@ nav .pill{position:absolute;z-index:0;left:0;top:6px;bottom:6px;border-radius:26
   <div class="btns" style="margin-top:10px"><button class="b" id="bCanView">Toon laatste</button><button class="b" id="bCanRaw">Compact bestand</button><button class="b red" id="bCanClr">Wissen</button></div>
   <p class="reason" id="canMsg"></p>
   <pre id="canPre" class="hide"></pre>
-  <div class="infoTxt hide" id="canInfo"><p class="note">Elk bericht van en naar de lader wordt in de auto bewaard, samen met de gebeurtenissen hierboven; alleen een reeks identieke berichten staat op één regel. <b>Exporteer</b> geeft een leesbaar CSV-bestand, ongeveer 5 MB per uur laden. <b>Compact bestand</b> bevat hetzelfde in de vorm waarin het in de auto staat, ongeveer 0,3 MB per uur: handig om op te sturen. Gebeurt er iets vreemds, tik dan op <b>Markeer nu</b>: dat moment staat dan in het bestand.</p>
-  <p class="note">Het bestand is een CSV (Excel, Numbers) met tijd, richting, CAN-ID, de ruwe bytes en de betekenis in het Engels. Die uitleg maakt je telefoon bij het exporteren; hij kost geen ruimte in de auto. Lukt het bewaren niet vanuit het pictogram op je beginscherm, open de app dan in Safari of op de Mac.</p></div>
+  <div class="infoTxt hide" id="canInfo"><div class="il"><div><b>Wat</b><span>Alle berichten van en naar de lader, met de gebeurtenissen</span></div><div><b>Exporteer</b><span>Leesbaar bestand voor Excel of Numbers, ca. 5 MB per uur laden</span></div><div><b>Compact bestand</b><span>Hetzelfde maar kleiner, ca. 0,3 MB per uur. Handig om op te sturen.</span></div><div><b>Markeer nu</b><span>Zet een merkje in het bestand als er iets vreemds gebeurt.</span></div><div><b>Bewaren lukt niet</b><span>Open de app in Safari of op de Mac.</span></div></div></div>
  </div></section>
 <footer class="foot"><svg class="fiat" role="img" aria-label="Fiat"><use href="#lgF"/></svg><b>Fiat Panda Elettra 1992</b>Boordcontroller · ESP32-S3 Waveshare · firmware <span id="plFw">–</span></footer>
  <div id="gx" class="gx hide" role="dialog" aria-modal="true" aria-label="Grafiek">
@@ -756,9 +742,9 @@ setInterval(()=>{const now=Date.now(),gap=now-beat;beat=now;if(document.visibili
 pullRefresh(async()=>{if(updBusy)return{t:'Even wachten, de update loopt nog',bad:true};const t0=Date.now();resAt=0;resume();   // v1.65
  while(POK<t0&&Date.now()-t0<9000)await sleep(100);
  return POK>=t0?{t:'Stand van '+clock(POK)}:{t:'Geen nieuwe stand, auto niet bereikbaar'+stand(),bad:true}});
-const PAGE_FW='1.73';   // v1.20: door tools_make_ui.py ingevuld met de firmwareversie
+const PAGE_FW='1.74';   // v1.20: door tools_make_ui.py ingevuld met de firmwareversie
 function render(){const s=ST,c=s.chg;if(fwNew(s.fw)){let t=0;try{t=+sessionStorage.getItem('fwReload')||0}catch(e){}if(Date.now()-t>60000){try{sessionStorage.setItem('fwReload',Date.now())}catch(e){}location.reload();return}}{const fw=$('flashWarn'),bad=s.flash&&!s.flash.ok;fw.classList.toggle('hide',!bad);$('fwSum').textContent=s.fw?'versie '+s.fw:'';if(bad&&!fw.dataset.op){fw.dataset.op=1;$('fwCard').open=true}if(bad)fw.textContent=`Het bord is geflasht met ${s.flash.mb} MB flash en ${Math.round(s.flash.app/1024)} MB programmaruimte. Zet bij de volgende upload via USB in Arduino: Tools, Flash Size 16MB en Partition Scheme "16M Flash (3MB APP/9.9MB FATFS)".`}$('state').textContent=s.stateName;$('state').className='state '+((s.pw||s.tw)?'warn':STATE_COL[s.state])+(s.state==1&&!s.pw&&!s.tw?' hide':'');   // v1.52: zonder kabel geen titel
- if(!cutShow(s.reason,s.state,s.sens&&s.sens.tmin!=null?s.sens.tmin:null,s.vic&&s.vic.ok?s.vic.soc:null))$('reason').textContent=/^Lader online$|^Geen berichten van lader$|^Stekker eruit/.test(s.reason||'')?'':(s.reason||'').replace(/\s*\([\d.,]+ Ah, [\d.,]+ kWh\)/,'').replace(/^Geen 230 V: /,'');   // v1.25: Ah/kWh staan onderin bij de sessie   // v1.25: zegt weinig
+ if(!cutShow(s.reason,s.state,s.sens&&s.sens.tmin!=null?s.sens.tmin:null,s.vic&&s.vic.ok?s.vic.soc:null))$('reason').textContent=/^Lader online$|^Geen berichten van lader$|^Stekker eruit/.test(s.reason||'')?'':whyT(s.reason).replace(/\s*\([\d.,]+ Ah, [\d.,]+ kWh\)/,'').replace(/^Geen 230 V: /,'');   // v1.25: Ah/kWh staan onderin bij de sessie   // v1.25: zegt weinig
  const noAc=c.online&&c.cc==2&&c.input==3;   // v1.59: zonder 230 V meldt de lader 0,0 V: dat zegt niets over de accu
  $('v').textContent=f(noAc?(s.vic&&s.vic.ok?s.vic.v:null):c.v,1);$('a').textContent=f(c.a,1);$('kw').textContent=f(c.kw,2);$('ah').textContent=f(s.ah,1);$('kwh').textContent=f(s.kwh,2);
  $('dur').textContent=hms(s.sessionS);$('prof').textContent=s.profileName;
@@ -769,8 +755,8 @@ function render(){const s=ST,c=s.chg;if(fwNew(s.fw)){let t=0;try{t=+sessionStora
  let acA=pz?pz.a:acKw*1000/acV;const lim=paal?c.cpA:(gap?s.cpMem:0);if(!pz&&lim>0&&acA>lim)acA=lim;const ap=pz?'':'≈ ';
  $('nv').textContent=noAc?'0':ap+f(acV,0);$('na').textContent=ap+f(acA,1);$('nkw').textContent=ap+f(acKw,2);
  $('paal').classList.toggle('hide',!(paal||gap));if(paal||gap){$('pA').textContent=ap+f(acA,1);$('pMax').textContent=f(lim,1);$('pBar').style.width=Math.min(100,acA/lim*100)+'%'}
- $('paalGap').classList.toggle('hide',!gap);if(gap)$('paalGap').textContent=`De paal geeft nu geen CP-signaal, maar wel stroom (sommige palen doen dat als de auto weinig vraagt). De regeling houdt de laatst geziene ${f(s.cpMem,1)} A aan.`;
- $('netNote').textContent=pz?`Netwaarden gemeten door de netmeter (PZEM-016): ${f(pz.v,1)} V, ${f(pz.a,2)} A, ${f(pz.w,0)} W, ${f(pz.hz,1)} Hz, arbeidsfactor ${f(pz.pf,2)}. Dat is lader en accuverwarming samen.`+(live&&pz.w>50&&!(s.sens&&s.sens.lint)?` Rendement lader nu ongeveer ${Math.round(Math.min(100,c.kw*1000/pz.w*100))} %${s.sens&&s.sens.lint===false?'':' (als de verwarming uit staat)'}.`:''):`Netwaarden zijn berekend met ${f(acV,0)} V (${s.acVm?'geschat voor deze paal':'aangenomen'}) en ${Math.round(eff*100)} % rendement; aan te passen bij Instellingen. De netstroom komt nooit boven de paalstroom uit. De lader meldt alleen of de netspanning in orde is: ${c.online?INP[c.input]:'nu onbekend'}.`;
+ $('paalGap').classList.toggle('hide',!gap);if(gap)$('paalGap').textContent=`De paal geeft even geen signaal, maar wel stroom. Hij houdt ${f(s.cpMem,1)} A aan.`;
+ $('netNote').innerHTML=pz?iL([['Netmeter',`${f(pz.v,1)} V · ${f(pz.a,2)} A · ${f(pz.w,0)} W`],['Meet','lader en accuverwarming samen'],live&&pz.w>50&&!(s.sens&&s.sens.lint)&&['Rendement lader',`ca. ${Math.round(Math.min(100,c.kw*1000/pz.w*100))} %`]]):iL([['Stroom uit het net','Berekend, niet gemeten'],['Rekent met',`${f(acV,0)} V${s.acVm?' (geschat)':''} en ${Math.round(eff*100)} % rendement`],c.online&&['Netspanning nu',INP[c.input]]]);
  $('kwhAc').textContent=f(s.kwh/eff,2);
  {$('sessT').textContent='Sessie';sesPlace(s.state==2,s);sesPct(s.spct);sesDraw(s.state==2&&s.sc?s.sc:null);const E=eta(s);$('sesEta').textContent=E&&E.s>0&&s.state==2?` · ${E.ca?'± ':''}${clock(Date.now()+E.s*1000)} ${E.lim?'op de laadgrens':'vol'}`:'';sesLast(s,s.state==2,S&&S.profiles?S.profiles.map(p=>p.name):null)}   // v1.49
  const vc=s.vic,vok=!!(vc&&vc.ok),soc=vok&&vc.soc>=0?vc.soc:null,est=soc==null&&s.socE!=null,sd=est?s.socE:soc;   // v1.61: sd = wat we laten zien; est = geschat, want de Victron geeft hem nu niet
@@ -778,8 +764,8 @@ function render(){const s=ST,c=s.chg;if(fwNew(s.fw)){let t=0;try{t=+sessionStora
  sohShow(s);
  if(vc){$('vV').textContent=vok?f(vc.v,1):'–';$('vA').textContent=vok?(Math.round(vc.a)>0?'+':'')+f(Math.abs(vc.a)<0.5?0:vc.a,0):'–';$('vAh').textContent=vok&&vc.ah>=0?f(Math.round(vc.ah)?-Math.abs(vc.ah):0,0):'–';
   $('vAge').textContent=vc&&vc.age>=5?'geen meting sinds '+(vc.age<120?vc.age+' s':Math.round(vc.age/60)+' min'):'';   // v1.36: alleen als er een tijd niets komt (wens 25 nov)
-  const sl=$('vStale');sl.textContent=vok?'':vc.age<0?(vc.src=='kabel'?'Nog geen meting via de kabel. Zie Instellingen, Victron-accumeter.':'Nog geen bericht van de dongle. Zie Instellingen, Victron-accumeter.'):'Laatste bericht '+(vc.age<120?vc.age+' s':Math.round(vc.age/60)+' min')+' geleden; de waarden zijn niet actueel.';sl.classList.toggle('hide',vok);
-  $('vNote').textContent=(vok&&vc.a<-0.5&&vc.ttg<65535?`Bij dit verbruik is de accu over ongeveer ${Math.floor(vc.ttg/60)} u ${String(vc.ttg%60).padStart(2,'0')} leeg. `:'')+'Gemeten door de BMV-700H en meegelezen via '+(vc.src=='kabel'?'de kabel (elke seconde)':'bluetooth')+'. De stroom is hier nauwkeuriger dan bij de lader (0,01 A); plus is laden, min is verbruik. Verbruikt is wat er sinds de laatste keer vol uit de accu is gehaald.';
+  const sl=$('vStale');sl.textContent=vok?'':vc.age<0?(vc.src=='kabel'?'Nog geen meting via de kabel. Zie Instellingen > Victron-accumeter.':'Nog geen bericht van de dongle. Zie Instellingen > Victron-accumeter.'):'Laatste bericht '+(vc.age<120?vc.age+' s':Math.round(vc.age/60)+' min')+' geleden. De waarden zijn oud.';sl.classList.toggle('hide',vok);
+  $('vNote').innerHTML=iL([vok&&vc.a<-0.5&&vc.ttg<65535&&['Leeg over',`ca. ${Math.floor(vc.ttg/60)} u ${String(vc.ttg%60).padStart(2,'0')} bij dit verbruik`],['Stroom','Plus is laden, min is verbruik'],['Verbruikt','Sinds de accu voor het laatst vol was'],['Gemeten door','Victron, via '+(vc.src=='kabel'?'de kabel':'bluetooth')]]);
   const so=$('soc');if(so)so.placeholder=soc!=null?'leeg = Victron: '+Math.round(soc):'bijv. 35'}
  // SOC en verwachte eindtijd bovenaan
  const E=eta(s),waiting=!!(s.pw||s.tw),charging=s.state==2&&!waiting,held=chgHold(charging,c.a,c.online,s.state),meterOn=charging||!!held;   // v1.57
@@ -797,7 +783,7 @@ function render(){const s=ST,c=s.chg;if(fwNew(s.fw)){let t=0;try{t=+sessionStora
  else if(E){$('etaH').classList.add('hide');const t=Date.now()+E.s*1000,r=new Date(Math.round(t/300000)*300000),tom=r.getDate()!=new Date().getDate();
   if(E.full){$('etaLab').textContent=s.balOn?'Balanceert, hooguit':'Balanceert nog';$('etaT').textContent=hms(E.bal);$('etaR').textContent='accu is vol'}
   else{$('etaLab').textContent=E.s<90?'Bijna':tom?'Morgen '+(E.lim?E.lim+' % om':'vol om'):(E.lim?E.lim+' % om':'Vol om');$('etaT').textContent=E.s<90?(E.lim?'op '+E.lim+' %':'vol'):(E.ca?'± ':'')+clock(r);$('etaR').textContent=E.s<90?'':'nog '+hm(E.s)}}
- $('etaNote').textContent=E?E.why:charging?'Een eindtijd volgt zodra er genoeg bekend is (accustand van de Victron).':rng?(s.rng?`Actieradius tot de accu leeg is (0 %), marge ${Math.round(s.rng.lo)}–${Math.round(s.rng.hi)} km. Verbruik ${f(s.rng.wh,0)} Wh/km: ${s.rng.n>=3&&s.rng.rkm>=20?'uit je laatste '+s.rng.n+' ritten met gps':'nog deels het startverbruik van 160 Wh/km, want er zijn pas '+(s.rng.n||0)+' ritten met gps ('+f(s.rng.rkm||0,0)+' km)'}${s.rng.live?'; de laatste '+f(s.rng.rck||0,0)+' km (de rit van nu, aangevuld met je vorige ritten) tellen zwaar mee':''}${s.rng.w10?', en vooral de laatste 10 km van je rit ('+f(s.rng.w10,0)+' Wh/km)':''}. Onder 10 °C rekent hij meer verbruik. Hoeveel kWh er in een procent zit, komt uit je laatste ritten. Leeg = 0 % op de accumeter: 160 Ah bruikbaar van het pakket van 200 Ah; onder 0 % zit nog een buffer.`:'Actieradius: grove schatting uit de SOC. Koud weer, snelweg en heuvels kosten meer.'):'';
+ $('etaNote').innerHTML=E?iL(E.why):charging?iL([['Eindtijd','Volgt zodra de accustand bekend is.']]):rng?rngL(s.rng):'';
  // v1.16: niet aan het laden -> accumeter bovenaan, lader eronder
  const vb=$('vicBlk'),cb=$('chgBlk'),top=!meterOn&&vc?vb:cb,bot=top==vb?cb:vb;vb.classList.toggle('hide',!vc);
  if(top.parentNode!=$('slotA')){$('slotA').appendChild(top);$('slotB').appendChild(bot)}
@@ -807,11 +793,11 @@ function render(){const s=ST,c=s.chg;if(fwNew(s.fw)){let t=0;try{t=+sessionStora
  $('phase').textContent=held?held:charging&&!s.vwait?(s.useSoc?`Opslag: laden tot ${s.socTarget} %${s.socLive?'':' (geteld in Ah)'}`:['Laden op vaste stroom','Afbouw','',''][s.phase]||(s.holdMin>0?(s.balOn&&s.balStableS>0?`Vol, balanceren: stroom ${Math.floor(s.balStableS/60)} van 20 min stabiel`:`Vol, balanceren nog ${hm(s.holdLeftS)}${s.holdCap?`, hooguit ${f(s.holdA,1)} A`:''}`):'Eindspanning, stroom zakt'))+(s.useSoc?'':', profiel '+s.profileName):s.profileName&&s.state>=2&&s.state<=4?'Profiel '+s.profileName:'';
  {const ph=$('phase'),row=ph.parentNode,emp=!ph.textContent.trim();row.classList.toggle('hide',emp);$('etaI').classList.toggle('hide',!emp)}   // v1.50: één i: zonder laden zit de uitleg bij de actieradius
  const ht=$('homeT');ht.innerHTML=s.counting?'+'+f(s.homeSessKwh,2)+' <small>kWh</small>':s.home?'thuis':'niet thuis';ht.className=s.counting?'ok':s.home?'':'mut';
- const warn=noAc?acOffTxt(s.state):s.vwait&&!c.online?'Even geen bericht van de lader; het laden gaat vanzelf verder.':s.vwait?`Laadt niet: de gemeten accuspanning (${f(c.v,1)} V) valt buiten 72–111 V. Controleer of de accu aan de lader hangt en de bytevolgorde bij Instellingen, CAN.`:s.can.listen?'Alleen uitlezen staat aan: er gaan geen commando\'s naar de lader.':'';
+ const warn=noAc?acOffTxt(s.state):s.vwait&&!c.online?'Even geen bericht van de lader; het laden gaat vanzelf verder.':s.vwait?`Laadt niet: ${f(c.v,1)} V is geen normale accuspanning (72–111 V). Controleer de accukabels en Instellingen > CAN.`:s.can.listen?'Alleen uitlezen staat aan: er gaan geen commando\'s naar de lader.':'';
  $('warnL').textContent=warn;$('warnL').classList.toggle('hide',!warn);
- $('tgt').textContent=(s.useSoc&&charging?(s.socLive?`Opslag stopt zodra de Victron ${s.socTarget} % meet. `:s.targetAh>0?`Opslag: geen Victron-waarde, dus hij telt: stopt na ${f(s.targetAh,1)} Ah bijladen (nu ${f(s.ah,1)} Ah). `:''):'')+(charging&&!s.vwait?['Laden op vaste stroom. ','Afbouw: de stroom neemt geleidelijk af naarmate de spanning stijgt. ',(s.holdMin>0&&s.phase==2?`Eindspanning bereikt: vasthouden om te balanceren, nog ${hm(s.holdLeftS)}${s.holdCap?`, met hooguit ${f(s.holdA,1)} A zodat de BMS-bordjes het bijhouden`:''}. De stroom mag naar 0 zakken. `:'Eindspanning bereikt (CV): de stroom zakt vanzelf. ')][s.phase]||'':'');
+ $('tgt').innerHTML=!charging?'':iL([s.useSoc&&(s.socLive||s.targetAh>0)&&['Opslag stopt',s.socLive?`bij ${s.socTarget} %`:`na ${f(s.targetAh,1)} Ah, nu ${f(s.ah,1)} Ah`],!s.vwait&&['Fase',['Laden met vaste stroom','Afbouw: de stroom zakt langzaam',s.holdMin>0?`Balanceren${s.holdCap?`, hooguit ${f(s.holdA,1)} A`:''}`:'Bijna klaar: de stroom zakt vanzelf'][s.phase]]]);
  const i=s.in;$('plFw').textContent=s.fw||'–';$('fwNow').textContent=`Nu: versie ${s.fw||'?'}${s.fwT?', sinds '+sinds(s.fwT*1000):''}.${s.uptime!=null?' Wakker sinds '+sinds(Date.now()-s.uptime*1000)+'.':''}`;$('bPause').textContent=s.state==3?'Hervat':'Pauze';$('bStop').disabled=s.state==7||s.state==0;
- $('stopNote').textContent=s.state==7?(s.cpr&&s.cpr.open?'Gestopt: de CP is open, de paal ziet geen auto meer en geeft de kabel vrij. Tik op Start om opnieuw te laden; stekker eruit maakt het ook af.':'Gestopt. Er start niets vanzelf tot je op Start tikt of de stekker eruit is geweest.'+(s.cpr&&s.cpr.pin?'':' Wil je dat de paal de kabel vrijgeeft: zie Instellingen, Stopknop.')):'Pauze: de lader stopt, de paal blijft ingeschakeld (accuverwarming blijft werken). Stop: de sessie eindigt en start niet vanzelf opnieuw'+(s.cpr&&s.cpr.pin?'; de CP gaat open zodat de paal vrijgeeft.':'.');$('tgt').classList.toggle('hide',!$('tgt').textContent);$('etaNote').classList.toggle('hide',!$('etaNote').textContent);
+ $('stopNote').innerHTML=s.state==7?iL([['Gestopt','Tik op Start om opnieuw te laden, of haal de stekker eruit.'],['Kabel','De paal '+(s.cpr&&s.cpr.open?'geeft hem vrij.':'kan hem nog vasthouden.')]]):iL([['Pauze','Laden stopt, de paal blijft aan (accuverwarming werkt door).'],['Stop','Laden stopt en begint niet vanzelf opnieuw.'+(s.cpr&&s.cpr.pin?' De paal geeft de kabel vrij.':'')]]);$('tgt').classList.toggle('hide',!$('tgt').textContent);$('etaNote').classList.toggle('hide',!$('etaNote').textContent);
  {const L=s.lv,sn=s.sens;
   ctlPlace(c.online&&(c.cc==2||s.state==2||s.state==3));
   // v1.52: statusregel: verbinding, gps, 12 V en accutemperatuur; lader/accumeter alleen als melding als ze wegvallen
@@ -865,19 +851,23 @@ function eta(s){if(!S||s.state!=2||s.vwait||s.pw||s.tw)return null;const est=!(s
  let I=vc&&vc.ok&&vc.a>0.5?vc.a:c.a;   // v1.36: de Victron meet wat er echt in de accu gaat (lader 7 A, Victron 5,4 A in de afbouw)
  if(s.phase==0&&GC&&GC.P&&GC.P.length>=4){const l=GC.P.slice(-10).map(x=>x.a).filter(x=>x!=null&&x>1);   // v1.33: was H (bestaat niet meer sinds 1.30) → fout, geen eindtijd
  if(l.length){const av=l.reduce((x,y)=>x+y)/l.length;if(Math.abs(av-I)<=0.1*I)I=av}}   // v1.19: gemiddelde alleen als het bij de stroom van nu past (laadpaal lager gezet)
- const holdS=p.holdMin>0?p.holdMin*60:0,lim=x=>x>0&&x<20*3600,bal=holdS?` Daarna nog ${hm(holdS)} balanceren op de eindspanning; die tijd telt niet mee.`:'';
+ const holdS=p.holdMin>0?p.holdMin*60:0,lim=x=>x>0&&x<20*3600,bal=holdS?['Daarna',`${hm(holdS)} balanceren`]:null;
  if(L&&!(p.soc&&s.socTarget<L)){if(I<1)return null;const rem=Math.max(0,(L-soc)/100*cap),t=Math.max(60,rem/I*3600);
-  return lim(t)?{s:t,ca:true,lim:L,why:`Verwacht: nog ${f(rem,1)} Ah tot de laadgrens van ${L} %, bij ${f(I,1)} A. Daar stopt het laden${holdS?'; balanceren gebeurt alleen als je tot 100 % laadt':''}.`}:null}
+  return lim(t)?{s:t,ca:true,lim:L,why:[['Stopt bij',L+' %'],['Nog te laden',f(rem,1)+' Ah'],['Stroom nu',f(I,1)+' A'],holdS&&['Balanceren','Alleen als je tot 100 % laadt']]}:null}
  if(p.soc){const src=soc!=null&&s.socLive;const rem=src?(s.socTarget-soc)/100*cap:s.targetAh>0?s.targetAh-s.ah:null;if(rem==null||I<1)return null;
-  const t=Math.max(30,rem/I*3600);return lim(t)?{s:t,ca:true,why:`Verwacht: nog ${f(Math.max(0,rem),1)} Ah tot ${src?s.socTarget+' % SOC':'het Ah-doel'}, bij ${f(I,1)} A.`}:null}
- if(s.phase==2){if(p.holdMin>0)return{s:0,full:true,bal:s.holdLeftS,ca:false,why:`Vol: de eindspanning is bereikt. Nog hooguit ${hm(s.holdLeftS)} balanceren (vasthouden, profiel ${p.name}).`+(s.balOn?` Proef aan: het stopt eerder als de stroom volgens de Victron 20 minuten gelijk blijft (na minstens 30 min vasthouden). Dat zegt niet zeker dat alle cellen gelijk zijn${s.balStableS>0?`; nu ${Math.floor(s.balStableS/60)} min stabiel`:''}.`:'')+' Slaat de BMS eerder af, dan stopt het ook eerder.'};
-  const t=c.a<=p.tailA?60:Math.min(1800,600*Math.log(c.a/p.tailA))+60;return{s:t,ca:true,why:`Verwacht: de stroom zakt nog van ${f(c.a,1)} A naar ${f(p.tailA,1)} A.`}}
+  const t=Math.max(30,rem/I*3600);return lim(t)?{s:t,ca:true,why:[['Nog te laden',f(Math.max(0,rem),1)+' Ah'],['Stroom nu',f(I,1)+' A']]}:null}
+ if(s.phase==2){if(p.holdMin>0)return{s:0,full:true,bal:s.holdLeftS,ca:false,why:[['Accu','Vol'],['Balanceren',`nog hooguit ${hm(s.holdLeftS)}`],s.balOn&&['Stopt eerder',`als de stroom 20 min gelijk blijft${s.balStableS>0?`, nu ${Math.floor(s.balStableS/60)} min`:''}`],['BMS slaat af','Dan is hij klaar.']]};
+  const t=c.a<=p.tailA?60:Math.min(1800,600*Math.log(c.a/p.tailA))+60;return{s:t,ca:true,why:[['Stroom nu',f(c.a,1)+' A'],['Klaar bij',f(p.tailA,1)+' A']]}}
  // v1.35: afbouw rekent net als vaste stroom met wat er nog in moet (25 nov: bleef op 45 min staan; de stroom was nog bijna vol)
- if(s.phase==1&&(I<1||soc==null&&!(est&&s.socE<98)))return{s:1200,ca:true,why:'Verwacht: de afbouw duurt meestal 20 tot 45 minuten, dan is hij vol.'+bal};
+ if(s.phase==1&&(I<1||soc==null&&!(est&&s.socE<98)))return{s:1200,ca:true,why:[['Laatste stuk','Duurt meestal 20 tot 45 minuten'],bal]};
  const so=est?s.socE:soc;if(so==null||I<1||est&&so>=98&&s.phase==0)return null;   // v1.67: ook met de geschatte accustand; staat die al bijna op 100 terwijl hij nog vol laadt, dan klopt hij niet
- const remAh=(100-so)/100*cap,t=Math.max(300,Math.max(0,remAh-END_AH)/I*3600+END_S*Math.min(1,remAh/END_AH));   // laatste stuk (END_AH) duurt END_S, naar rato
- return lim(t)?{s:t,ca:true,why:`Verwacht: nog ${f(remAh,0)} Ah tot vol (${f(cap,0)} Ah × ${f(100-so,0)} %), bij gemiddeld ${f(I,1)} A, plus ongeveer een half uur afbouw.${est?' De accustand is zelf geschat, omdat de Victron hem nu niet geeft; de tijd kan er dus meer naast zitten.':''} Een schatting: hij wordt nauwkeuriger naarmate het laden vordert.`+bal}:null}
+ const remAh=(100-so)/100*cap,t=Math.max(300,remAh/I*3600,Math.max(0,remAh-END_AH)/I*3600+END_S*Math.min(1,remAh/END_AH));   // laatste stuk (END_AH) duurt END_S, naar rato; v1.74: nooit korter dan wat er met deze stroom nog in moet (28 dec: 19 min bij 2,9 A, moest ca. 75 zijn)
+ return lim(t)?{s:t,ca:true,why:[['Nog te laden',f(remAh,remAh<10?1:0)+' Ah'],['Stroom nu',f(I,1)+' A'],['Laatste stuk','Gaat langzamer, dat telt mee.'],est&&['Let op','De accustand is geschat, dus de tijd ook.'],bal]}:null}
 // v1.37: laadgrens. Stopt zodra de Victron het percentage meet; 100 % = uit (laden volgens het profiel).
+// v1.74: uitleg als lijstje van [label, waarde]; lege waarden vallen weg
+function iL(r){return r.filter(x=>x&&x[1]).map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}
+function rngL(g){return g?iL([['Actieradius tot leeg',`${Math.round(g.lo)}–${Math.round(g.hi)} km`],['Verbruik',`${f(g.wh,0)} Wh/km`],['Laatste 10 km',g.w10?f(g.w10,0)+' Wh/km':''],
+ ['Berekend uit',g.n>=3&&g.rkm>=20?`je laatste ${g.n} ritten${g.live?`, vooral de laatste ${f(g.rck||0,0)} km`:''}`:`${g.n||0} ritten, dus nog deels geschat`],['Kou','Onder 10 °C rekent hij met meer verbruik.'],['Bij 0 %','Dan zit er nog een kleine reserve in de accu.']]):iL([['Actieradius','Grove schatting. Kou, snelweg en heuvels kosten meer.']])}
 function limText(v){return v>=100?'Vol (100 %)':v+' %'}
 function limRender(s){const plug=s.chg&&s.chg.online&&s.chg.cc==2;$('limBox').classList.toggle('hide',!(plug||s.state==2||s.state==3||s.state==4));   // v1.39: alleen met de laadkabel erin
  if(!limDrag){LIM=s.lim||100;$('lim').value=LIM;$('limL').textContent=limText(LIM)}
@@ -913,7 +903,7 @@ function fillSettings(){if(!S)return;$('defaultProfile').innerHTML=S.profiles.ma
   `<div><label>Laadspanning</label><input disabled id="p${k}_pv" value="${(p.cellV*30).toFixed(1)} V"></div></div></div>`).join('');
  S.profiles.forEach((p,k)=>$(`p${k}_cellV`).oninput=e=>$(`p${k}_pv`).value=(e.target.value*30).toFixed(1)+' V')}
 function effUi(){const a=$('vacAuto').checked,h=S&&S.vacHave;   // v1.21: rendement vast, netspanning geschat
- $('effNote').textContent=(a?(h?`Deze paal: ca. ${f(S.vacMeas,0)} V. `:'Deze paal: nog niet geschat. Dat gebeurt vanzelf zodra de paal de stroom begrenst (de lader levert dan minder dan gevraagd). ')+'Zolang de paal begrenst, trekt de lader precies de paalstroom; netspanning = vermogen naar de accu / (rendement × paalstroom). Daardoor komt de netstroom in de app nooit boven de paal uit. ':'Uit: de app rekent met de netspanning hierboven. ')+'De netspanning verschilt per paal (thuis 214 V op 13 nov, ca. 232 V op 14 nov). Het rendement (90 %, gemeten op 13 nov met de Voldt) bepaalt de kWh uit het net en de teller thuis.'}
+ $('effNote').innerHTML=iL([['Netspanning',a?(h?`ca. ${f(S.vacMeas,0)} V bij deze paal (geschat)`:'Nog niet geschat. Dat gaat vanzelf tijdens het laden.'):'Zoals hierboven ingevuld'],['Rendement','Bepaalt de kWh uit het net en de teller thuis. Gemeten: 90 %.']])}
 $('vacAuto').onchange=effUi;
 async function saveAll(){const d={};
  ['defaultProfile','capacityAh','socTarget','storageDefaultAh','acVoltage','bmsInput','tempInput','apSsid'].forEach(k=>d[k]=$(k).value);
@@ -1090,8 +1080,8 @@ const hrsM=m=>m?f(m/60,m%60?1:0):'–',num=v=>String(v).replace(',','.');
 const kmNum=v=>num(String(v).trim().replace(/[\s.](?=\d{3}(?!\d))/g,''));   // v1.71: 116.288 en 116 288 zijn 116288
 // v1.71: oc = [laatste uitkomst, verschil, factor, km waar de factor uit komt, km sinds het beginpunt]
 function odoNote(o){if(!o)return'';const[r,d,k,m,s]=o,ad=Math.abs(d),v=ad<1?'klopte de app precies':`liep de app ${f(ad,0)} km ${d>0?'achter':'voor'}`;
- if(!r)return'Vul af en toe de stand van je dashboard in, het liefst als je stilstaat. De eerste keer is het beginpunt, vanaf de tweede keer leert de app ervan. Eens per paar honderd kilometer is genoeg.';
- return(r==4?`Laatste keer ${v}. Dat is te veel om van te leren: klopte de stand, of is er een rit gemist?`:`Laatste keer ${v}.`)+' '+(m>=300?`Factor nu ${f(k,3)}, geleerd uit ${f(m,0)} km.`:`Nog geen factor: daar is samen 300 km voor nodig, nu ${f(m,0)} km.`)+` Sinds het vorige punt: ${f(s,0)} km.`+' Ritten zonder gps tellen geschat mee, uit het stroomverbruik.'}
+ if(!r)return'Vul af en toe de stand van je dashboard in. Eens per paar honderd kilometer is genoeg.';
+ return(r==4?`Laatste keer ${v}. Dat is te veel om van te leren: klopte de stand, of is er een rit gemist?`:`Laatste keer ${v}.`)+' '+(m>=300?`Correctie ${f(k,3)}, geleerd uit ${f(m,0)} km.`:`Leert na 300 km, nu ${f(m,0)} km.`)+` Sinds het vorige punt: ${f(s,0)} km.`}
 async function gSet(fill){if($('set').classList.contains('hide'))return;try{G=await(await fetchT('/api/gps',{},12000)).json();const h=G.hb;
  if(fill){$('gOn').checked=G.g4;$('gHb').checked=h.on;$('gVHi').value=f(h.vHi,2);$('gVMid').value=f(h.vMid,2);$('gVLo').value=f(h.vLo,2);$('gHi').value=h.hi/60;$('gHbW').value=h.w;$('gMid').value=h.mid/60;$('gLo').value=h.lo/60;$('gHbD').value=h.day||0;$('gDF').value=h.dF;$('gDT').value=h.dT;
   $('gBud').value=f(G.budget,1);$('gNtfy').value=G.ntfy;$('gPL').value=G.pL>=0?f(G.pL,2):'';$('gPE').value=G.pE>=0?f(G.pE,2):'';$('gBz').value=f(G.bz,2);$('gKmL').value=f(G.kmL,1);$('gCo2').value=f(G.co2k,2);$('gOdo').value='';
@@ -1157,17 +1147,17 @@ async function mapShow(pt,pts,title,when){$('mapT').textContent=title;$('mapW').
   if(pt)lmark=L.circleMarker(pt,{radius:9,color:'#fff',weight:3,fillColor:'#9474d6',fillOpacity:1}).addTo(lmap);
   setTimeout(()=>lmap.invalidateSize(),60);mapNote()}
  catch(e){$('rMap').style.display='none';$('rRt').innerHTML=plainSvg(pt,pts);mapNote(true)}}
-function mapNote(noLf){$('mapN').textContent=noLf?'Zonder kaartondergrond: de telefoon heeft geen internet. Je ziet de plek ten opzichte van thuis en de loods; "Open in Kaarten" toont hem op een echte kaart.':!tileOk&&tileErr?'Geen internet voor de kaartondergrond: je ziet alleen de plek, de route, thuis en de loods. "Open in Kaarten" toont hem op een echte kaart.':'De kaart komt van OpenStreetMap.'}
+function mapNote(noLf){$('mapN').textContent=noLf?'Je telefoon heeft geen internet, dus geen kaart. Tik op Open in Kaarten.':!tileOk&&tileErr?'Geen internet voor de kaart. Tik op Open in Kaarten.':'De kaart komt van OpenStreetMap.'}
 // v1.57: ook met alleen /api/gps (GPSX) als de rittenlijst nog niet binnen is; nooit een leeg grijs vak
 function showPark(){const gp=GPSX&&GPSX.park,gf=GPSX&&GPSX.fix,p=R0?R0.park:gp&&gp.la?[gp.la,gp.lo,gp.t]:null,x=R0&&R0.fix?R0.fix:gf&&gf.ok&&gf.age>=0&&gf.age<600?[gf.la,gf.lo,gf.age]:null,old=R0?R0.old:gp&&gp.old;
  if(x&&x[0])mapShow([x[0],x[1]],null,'Nu hier',x[2]<90?x[2]+' s geleden':Math.round(x[2]/60)+' min geleden');
  else if(p&&p[0])mapShow([p[0],p[1]],null,old?'Laatst bekende plek':'Geparkeerd',p[2]?dstr(p[2]):'');
- else{$('mapT').textContent='Kaart';$('rMap').style.display='none';$('mapN').textContent=R0||GPSX?'Nog geen plek bekend. Na een rit met gps, of met "Ontvangst testen" hieronder (buiten), staat hier waar de auto staat.':rTry?'De plek ophalen lukt nog niet, hij probeert het opnieuw…':'Plek wordt opgehaald…'}}
+ else{$('mapT').textContent='Kaart';$('rMap').style.display='none';$('mapN').textContent=R0||GPSX?'Nog geen plek bekend. Rijd een stukje, of tik buiten op Ontvangst testen.':rTry?'De plek ophalen lukt nog niet, hij probeert het opnieuw…':'Plek wordt opgehaald…'}}
 const q3=(v,a,b,w)=>v>=a?'goed':v>=b?'matig':w;
 async function gRx(){if($('map').classList.contains('hide'))return;try{const G=await(await fetchT('/api/gps',{},12000)).json();const hadGX=!!GPSX;GPSX=G;if((!hadGX||!R0)&&$('mapT').textContent!='Rit'&&(!mapPt||!hadGX))showPark();const x=G.fix,m=G.md;
  const gps=!G.gpsOn&&!(x.ok&&x.age>=0&&x.age<600)?'uit (gaat aan bij rijden)':x.ok&&x.age>=0&&x.age<30?`${x.sats} satellieten, HDOP ${f(x.hdop,1)} – ${x.hdop<2?'goed':x.hdop<5?'matig':'slecht'}`:G.gpsOn?'zoekt…':`laatste plek ${Math.round(x.age/60)} min geleden`;
  {const mw=$('mapGs');if(mw)mw.innerHTML=G.gpsOn||x.ok&&x.age>=0&&x.age<30?'gps'+sigBars(x.ok&&x.age>=0&&x.age<30?sigGps(x.sats):0):''}   // v1.51
- const g4=m.on?(m.dbm?`${m.dbm} dBm – ${q3(m.dbm,-85,-100,'slecht')}${m.net?' ('+m.net+')':''}`:'zoekt netwerk…'):S&&S.mdx?'modem reageert niet':'modem uit';
+ const g4=m.on?(m.dbm?`${m.dbm} dBm – ${q3(m.dbm,-85,-100,'slecht')}${m.net?' ('+m.net+')':''}`:'zoekt netwerk…'):ST&&ST.mdx?'modem reageert niet':'modem uit';
  const wf=G.wr?`${G.wr} dBm – ${q3(G.wr,-70,-80,'zwak: de app is dan traag')}`:'niet verbonden';
  $('rxT').innerHTML=[['Gps'+sigBars(x.ok&&x.age>=0&&x.age<30?sigGps(x.sats):0),gps],['4G'+sigBars(m.on?sig4g(m.dbm):0),g4],['Wifi',wf]].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
  $('bRx').disabled=G.rx>0;$('bRx').textContent=G.rx>0?`Test loopt nog ${G.rx} s`:'Ontvangst testen (2 min)';
@@ -1189,7 +1179,7 @@ async function rides(){clearTimeout(rTm);let R;if(!R0)showPark();
  const RS=rAll?R.rides:R.rides.slice(0,5);   // v1.51: eerst de laatste 5, met "meer" de rest
  $('rL').innerHTML=R.rides.length?'<tr><td>Rit</td><td>km</td><td>%</td><td>kWh</td><td>Wh/km</td></tr>'+RS.map(r=>`<tr${r.rt?` style="cursor:pointer" onclick="showRoute(${r.end})"`:''}><td>${dstr(r.end)}${r.rt?' ›':''}${rideSpd(r.km,r.s,r.mx)}</td><td>${f(r.km,1)}</td><td>${r.s0>r.s1?f(r.s0-r.s1,0):'–'}</td><td>${f(r.kwh,2)}</td><td>${r.wh?f(r.wh,0):'–'}</td></tr>`).join(''):'';
  $('rMore').classList.toggle('hide',R.rides.length<=5);$('rMore').textContent=rAll?'Minder ritten':`Alle ${R.rides.length} ritten`;
- $('rNote').textContent=R.rides.length?'Tik op een rit met › om de route op de kaart te zien. Kilometers komen van de gps; ritten blijven een jaar bewaard. Snelheid: gemiddeld over de rijtijd (stoplichten tellen mee) en, vanaf versie 1.66, de hoogste.':'Nog geen ritten met gps. Na de eerste rit verschijnen ze hier.';
+ $('rNote').textContent=R.rides.length?'Tik op een rit met › voor de route.':'Nog geen ritten met gps.';
  }catch(e){}}
 // v1.50: SOH van het pakket (200 Ah): capaciteit uit een diepe ontlading, en de inwendige weerstand uit de dip bij optrekken
 function sohShow(s){const o=s.soh,c=$('sohCard');if(!c)return;c.classList.toggle('hide',!o);if(!o)return;const dd=t=>t?new Date(t*1000).toLocaleDateString('nl-NL',{day:'numeric',month:'short',year:'numeric'}):'';
@@ -1207,7 +1197,7 @@ function savings(C){const A=C.all,L=C.kmL||17,bz=C.bz||0,co=C.co2k,cl=C.co2l||2.
  const row=(lab,km,r)=>{const x=calc(km,r);return `<tr><td>${lab}</td><td>${f(km,0)} km<br><small class="mut">${f(r,1)} kWh</small></td><td><b>€ ${f(x.sav,2)}</b><br><small class="mut">${f(x.co2,0)} kg CO2</small></td></tr>`};
  const ms=C.months.filter(m=>m.km>0).slice(0,4);
  $('svT').innerHTML=ms.length?'<tr><td></td><td>Gereden</td><td>Bespaard</td></tr>'+ms.map(m=>row(new Date(Math.floor(m.ym/100),m.ym%100-1).toLocaleDateString('nl-NL',{month:'long'}),m.km,m.rk!=null?m.rk:m.kwh[0]+m.kwh[1]+m.kwh[2])).join(''):'';
- $('svNote').textContent=`Per rit met gps-kilometers: wat een benzine-Panda (${f(L,0)} km op een liter, € ${f(bz,2)} per liter) voor dezelfde km kost, min wat de stroom voor die rit kostte. Stroom = kWh uit de accu gedeeld door ${f(ef*100,0)} % laadrendement, maal de gemiddelde prijs van al je laadbeurten (€ ${f(pk,2)} per kWh). Elke laadbeurt telt met de prijs van zijn plek, ook als die gratis is.${C.nop>0.05?` ${f(C.nop,1)} kWh telt niet mee in dat gemiddelde: daarvoor is geen prijs ingevuld.`:''} CO2: ${f(cl,1)} kg per liter benzine tegen ${f(co,2)} kg per kWh. Prijzen en verbruik pas je aan bij Instellingen > Teller en prijzen.`}
+ $('svNote').innerHTML=iL([['Vergeleken met',`een benzine-Panda: ${f(L,0)} km per liter, € ${f(bz,2)}`],['Jouw stroom',`€ ${f(pk,2)} per kWh, gemiddeld over alle laadbeurten`],['Laadverlies',`${f(100-ef*100,0)} %, telt mee`],C.nop>0.05&&['Telt niet mee',`${f(C.nop,1)} kWh zonder prijs`],['CO2',`${f(cl,1)} kg per liter, ${f(co,2)} kg per kWh`],['Aanpassen','Instellingen &gt; Teller en prijzen']])}
 async function charges(){try{const C=await(await fetchT('/api/charges',{},12000)).json(),N=['Thuis','Loods','Laadpaal'];savings(C);   // v1.64: de auto stuurt elders, thuis, loods (0, 1, 2)
  if(!C.months.some(m=>m.n[0]+m.n[1]+m.n[2])){$('cT').innerHTML='<tr><td>Nog geen laadbeurten geteld</td></tr>';return}
  $('cT').innerHTML='<tr><td>Maand</td>'+N.map(n=>`<td>${n}</td>`).join('')+'</tr>'+C.months.filter(m=>m.n[0]+m.n[1]+m.n[2]).map(m=>`<tr><td>${new Date(Math.floor(m.ym/100),m.ym%100-1).toLocaleDateString('nl-NL',{month:'short',year:'2-digit'})}</td>`+[1,2,0].map(i=>`<td>${m.n[i]?f(m.kwh[i],1)+' <span class="u">kWh</span><br><small>'+(m.nop&&m.nop[i]>=m.kwh[i]-.05?'geen prijs':m.nop&&m.eur[i]==0?'gratis':'€ '+f(m.eur[i],2))+'</small>':'–'}</td>`).join('')+'</tr>').join('');
@@ -1241,9 +1231,8 @@ function tripRender(s,charging,soc){const tp=s.trip,tb=$('tripBlk'),show=!chargi
  if(act){const d=dur(act.s);$('tKm').textContent=how+(tp.on?' · '+d[0]+' '+d[1]:'');$('tKwh').textContent=f(act.kwh,2);$('tWh').textContent=km>0.5?f(act.kwh*1000/km,0)+' Wh/km':''}else{$('tKm').textContent='';$('tWh').textContent=''}
  $('tUse').textContent=used!=null?f(used,0):'–';$('tUseS').textContent=s0>=0&&s1>=0?`${f(s0,0)} → ${f(s1,0)} %`:'';
  nowTile(tp.on,nowWh(s,tp.on,act?act.kwh:null),!tp.on&&act?act.s:0);   // v1.53
- const pa=tp.on?tp.pa:L.pa,pk=pa>0?`, piek ${f(pa,0)} A`:'';
- const sx=tp.on?(tp.s0>=0&&soc!=null?`SOC ${f(tp.s0,0)} naar ${f(soc,0)} % (± ${f(Math.max(0,tp.s0-soc),0)} km)${pk}. `:pk?`Piek ${f(pa,0)} A. `:''):L.ok&&L.s0>=0?`SOC ${f(L.s0,0)} naar ${f(L.s1,0)} % (± ${f(Math.max(0,L.s0-L.s1),0)} km)${pk}. `:'';
- $('tripNote').textContent=(act?sx:'Nog geen rit herkend. ')+(tp.on&&s.tpre?`Daarvan ca. ${f(s.tpre,1)} km geschat: het stuk voor de eerste gps-plek. `:'')+`Sinds laden ${f(tp.since,1)} kWh uit de accu. ${tp.on?'Nu is het verbruik over de laatste kilometer; de eerste 300 meter staat er een streepje. ':''}Kilometers komen van de gps; zonder gps-plek een schatting uit de kWh en het verbruik (${f(wh,0)} Wh/km).`}
+ const pa=tp.on?tp.pa:L.pa;
+ $('tripNote').innerHTML=iL([!act&&['Rit','Nog geen rit herkend'],act&&s0>=0&&s1>=0&&['Accu',`${f(s0,0)} → ${f(s1,0)} %`],act&&pa>0&&['Hoogste stroom',f(pa,0)+' A'],['Sinds het laden',f(tp.since,1)+' kWh gebruikt'],tp.on&&s.tpre&&['Geschat',`eerste ${f(s.tpre,1)} km, nog zonder gps`],tp.on&&['Nu','Verbruik over de laatste kilometer'],['Kilometers','Van de gps. Zonder gps geschat uit het verbruik.']])}
 // ---------- v1.17: 12 V-accu ----------
 // v1.66: snelheid onder een rit: gemiddeld (over de rijtijd) en de hoogste van de gps (vanaf 1.66)
 function rideSpd(km,s,mx){const a=km>=0.3&&s>=60?km*3600/s:0;return a||mx?`<br><small class="mut" style="white-space:normal">${a?'gem. '+f(a,0):''}${a&&mx?' · ':''}${mx?'max '+f(mx,0):''} km/u</small>`:''}
@@ -1255,24 +1244,23 @@ function lvRange(lo,hi,long){const d=x=>Math.max(1,Math.round(x/24)),h=x=>Math.m
 function lvRender(s){const L=s.lv,c=$('lvCard'),bn=$('lvBan');c.classList.toggle('hide',!L);
  const c2=$('card2'),ch=s.state==2;if(ch?c.previousElementSibling!==c2:c.nextElementSibling!==c2)c2.parentNode.insertBefore(c,ch?c2.nextSibling:c2);   // niet aan het laden: 12 V boven de (lege) laderwaarden
  const ban=L&&L.have&&L.lvl>0&&!(L.chg&&L.src==1);bn.classList.toggle('hide',!ban);bn.classList.toggle('bad',!!(ban&&L.lvl==2));
- if(ban)bn.textContent=L.chg?`12 V-accu ${L.lvl==2?'te laag':'laag'}: ${f(L.v,2)} V, terwijl de DC-DC aan hoort te staan (${LV_SRC[L.src]}). Laadt de DC-DC wel?`:L.lvl==2?`12 V-accu te laag: ${f(L.v,2)} V. Zet het contact aan of steek de laadkabel erin, dan laadt de DC-DC hem bij. Blijft de auto lang staan, koppel dan de min los.`:`12 V-accu laag: ${f(L.v,2)} V. Binnenkort bijladen: contact aan of laadkabel erin.`;
+ if(ban)bn.textContent=L.chg?`12 V-accu ${L.lvl==2?'te laag':'laag'}: ${f(L.v,2)} V. Hij hoort nu te laden (${LV_SRC[L.src]}). Controleer de DC-DC.`:L.lvl==2?`12 V-accu te laag: ${f(L.v,2)} V. Laad bij: contact aan of laden aan een paal. Staat hij lang stil, koppel dan de min los.`:`12 V-accu laag: ${f(L.v,2)} V. Laad binnenkort bij: contact aan of laden aan een paal.`;
  if(!L)return;
  if(!L.have){$('lvV').textContent='–';$('lvS').innerHTML='<span class="mut">geen</span>';$('lvTL').textContent='Resterend';$('lvT').textContent='–';
-  $('lvNote').textContent='Er komt geen geloofwaardige spanning binnen (onder 7 V). Zit de spanningsdeler goed op de gekozen pin? Zie Instellingen, 12 V-accu.';$('lvNote2').textContent='';return}
+  $('lvNote').innerHTML=iL([['Geen goede meting','Controleer de draden en Instellingen &gt; 12 V-accu.']]);$('lvNote2').innerHTML='';return}
  $('lvV').textContent=f(L.v,2);
  const t=L.chg?['Laden','on']:L.lvl==2?['Te laag','bad']:L.lvl==1?['Laag','warn']:['Rust',''];$('lvS').innerHTML=`<i class="lvd ${t[1]}"></i>${t[0]}`;
  $('lvS').className=L.lvl==2?'bad':L.lvl==1?'warn':'';
  let tl='Resterend',tv='–',n;
  if(L.chg){tl='DC-DC aan';tv=lvDur(L.chgS);
-  n=`De DC-DC laadt de 12 V-accu (${LV_SRC[L.src]||'spanning'}). Dat gebeurt met het contact aan, en met de laadkabel erin zolang de paal 230 V geeft (het relais van de DC-DC hangt aan de 230 V; verbreekt de BMS of de temperatuurprint de CP, dan staat hij uit).`+(L.rv>0?` In rust was het ${f(L.rv,2)} V, nu ${f(L.v,2)} V (${L.dv>=0?'+':'−'}${f(Math.abs(L.dv),2)} V).`:'');
-  if(L.src>=2&&L.chgS>=180&&L.dv<0.08)n+=' De spanning stijgt nauwelijks: de DC-DC houdt ongeveer dezelfde spanning aan als de accu in rust. Met de laadkabel erin haalt hij ca. 14,0 V, tijdens het rijden ca. 13,8 V.'}
- else if(L.lvl==2){tv='nu te laag';n=`Onder ${f(L.critV,2)} V. Bijladen met het contact aan of de laadkabel erin.`}
- else if(L.h>=0){const lo=L.lo>0?L.lo:L.h*.75,hi=L.hi>0?L.hi:L.h*1.25;tv=lvRange(lo,hi,false);
-  n=`Zonder bijladen zakt hij over ${lvRange(lo,hi,true)} onder ${f(L.critV,2)} V (te laag). `+(L.cab?`Met de laadkabel erin blijft de lader ook in de slaap aan, dus zakt hij sneller. ${L.lh>=1?'Gerekend met '+hm(L.lh*3600)+' stilstaan met de kabel erin':'Nog niet gemeten met de kabel erin, dus een schatting'}: ${f(L.rs,0)} mV per uur in de slaap, ${f(L.rw,0)} wakker. Kabel eruit, dan houdt hij het langer vol.`:L.rs?(L.ln>=12?`Gerekend met wat hij de afgelopen tijd echt zakte (${hm(L.ln*3600)} stilstaan sinds de ombouw van 26 december): `:`Voorlopig: ${L.ln>=1?hm(L.ln*3600)+' stilstaan gemeten sinds de ombouw van 26 december, aangevuld':'gerekend'} met de gemeten stroom (62 mA in de slaap, 0,11 A wakker)${L.lh-L.ln>=1?' en de dagen daarvoor, omgerekend':''}. Dat geeft `)+`${f(L.rs,0)} mV per uur in de slaap, ${f(L.rw,0)} wakker${L.slp?'':' (de slaap staat uit)'}. Elke keer dat de auto langer dan een uur stilstaat, leert hij bij; een lange nacht telt het zwaarst. Onder 13,2 V zakt de accu sneller, dat telt mee.`:'')}
- else if(L.h==-3){tv='> 30 d';n='De spanning zakt nauwelijks: zonder bijladen blijft hij nog ruim een maand boven de grens.'}
- else n='Nog geen schatting.';
- $('lvTL').textContent=tl;$('lvT').textContent=tv;$('lvNote').textContent=n;
- $('lvNote2').textContent=`Waarschuwing onder ${f(L.warnV,2)} V, te laag onder ${f(L.critV,2)} V; aan te passen bij Instellingen.`}
+  n=[['Laadt nu door',LV_SRC[L.src]||'hogere spanning'],L.rv>0&&['In rust',`${f(L.rv,2)} V, nu ${f(L.v,2)} V`],L.src>=2&&L.chgS>=180&&L.dv<0.08&&['Stijgt nauwelijks','Normaal als de accu al bijna zo vol is als de DC-DC hem laadt.'],['Laadt bij','Rijden, contact aan of aan de paal met 230 V']]}
+ else if(L.lvl==2){tv='nu te laag';n=[['Bijladen','Contact aan of laden aan een paal met 230 V']]}
+ else if(L.h>=0){const lo=L.lo>0?L.lo:L.h*.75,hi=L.hi>0?L.hi:L.h*1.25,hN=L.cab?L.lh:L.ln;tv=lvRange(lo,hi,false);
+  n=[['Zonder bijladen',`${lvRange(lo,hi,true)} tot hij te laag is`],L.cab&&['Laadkabel erin','De lader blijft aan, dus hij zakt sneller.'],L.rs&&['Zakt per uur',`${f(L.rs,0)} mV in de slaap, ${f(L.rw,0)} wakker`],L.rs&&['Geleerd uit',hN>=1?hm(hN*3600)+' stilstaan':'Nog niets gemeten, dus geschat'],!L.slp&&['Diepe slaap','Staat uit, dus hij gebruikt meer.']]}
+ else if(L.h==-3){tv='> 30 d';n=[['Zonder bijladen','Nog ruim een maand goed']]}
+ else n=[['Resterend','Nog geen schatting']];
+ $('lvTL').textContent=tl;$('lvT').textContent=tv;$('lvNote').innerHTML=iL(n);
+ $('lvNote2').innerHTML=iL([['Waarschuwing',`onder ${f(L.warnV,2)} V`],['Te laag',`onder ${f(L.critV,2)} V`]])}
 // v1.72: zwevend venstertje boven Google Maps (wens eigenaar 28 dec): tik op de accubalk. Een tekening als filmpje, in beeld-in-beeld.
 // Alleen in de app in de auto; haalt elke 2 s de kleine stand /api/mini op, ook als Maps open is. Kosten: geen 4G-data.
 (()=>{const btn=$('pipB'),row=$('mRow'),v=$('pipV');if(ONL||!btn)return;
@@ -1343,7 +1331,7 @@ function snRender(s){const n=s.sens,c=$('snCard');c.classList.toggle('hide',!n);
  $('snT0').textContent=n.ds&&n.tmin!=null?f(n.tmin,1):'–';$('snL').innerHTML=n.lint==null?'<span class="mut">–</span>':n.lint?'<span class="ok">aan</span>':'uit';
  const pz=n.pz&&n.pz.ok?n.pz:null;$('snW').textContent=pz?f(pz.w/1000,2):'–';
  const ts=(n.t||[]).map((x,k)=>`sensor ${k+1}: ${x==null?'–':f(x,1)+' °C'}`).join(', ');
- $('snNote').textContent=(n.ds?(n.dsN?`Temperatuur: ${ts}. `:'Temperatuur: nog geen sensor gevonden (zie Instellingen, Sensoren). '):'')+(n.lint!=null?`Lint: ${n.lint?'krijgt 230 V (na de clixon)':'geen 230 V'}. `:'')+(n.pz?(pz?`Netmeter: ${f(pz.v,1)} V, ${f(pz.a,2)} A, teller ${f(pz.kwh,2)} kWh.`:'Netmeter: geen antwoord. Zonder 230 V staat hij uit; met de kabel erin: A en B omwisselen.'):'')}
+ $('snNote').innerHTML=iL([n.ds&&['Temperatuur',n.dsN?ts:'Nog geen sensor gevonden'],n.lint!=null&&['Verwarmingslint',n.lint?'krijgt 230 V':'geen 230 V'],n.pz&&['Netmeter',pz?`${f(pz.v,1)} V · ${f(pz.a,2)} A · ${f(pz.kwh,2)} kWh`:'Geen antwoord. Zonder 230 V is dat normaal.']])}
 $('lamps').addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g)return;const el=$(g.dataset.go=='lv'?'lvCard':'snCard');if(el&&!el.classList.contains('hide'))el.scrollIntoView({behavior:RM.matches?'auto':'smooth',block:'center'})});
 $('lvBan').onclick=()=>{showTab('st');setTimeout(()=>$('lvCard').scrollIntoView({behavior:RM.matches?'auto':'smooth',block:'center'}),60)};
 async function lvSet(fill){if($('set').classList.contains('hide'))return;try{const v=await(await fetchT('/api/lv',{},12000)).json();
@@ -1690,7 +1678,7 @@ function renderMeter(){const m=M,ss=esc(m.ssid),how=m.homeConn?`Verbonden met ${
  $('mSince').textContent=m.since?'sinds '+day(m.since):'sinds het begin';
  $('mSess').textContent=f(m.sessKwh,2);$('mDc').textContent=f(m.dcKwh,2);
  $('mHist').innerHTML=m.hist.map(h=>`<tr><td>${h.t?new Date(h.t*1000).toLocaleDateString('nl-NL',{day:'numeric',month:'short',year:'numeric'})+', '+clock(h.t*1000):'onbekende datum'}</td><td>${f(h.kwh,2)} kWh${h.p>0?'<br><span class="mut">€ '+eur(h.kwh*h.p)+'</span>':''}</td></tr>`).join('')||'<tr><td class="mut">Nog niet afgerekend</td><td></td></tr>';
- $('mNote').textContent=`Berekend: wat de lader aan de accu levert, gedeeld door het rendement (${Math.round(m.eff*100)} %, aan te passen bij Instellingen). De lader meet zelf geen netstroom en zijn stand-byverbruik telt niet mee. De stand wordt elke 20 Wh in de auto opgeslagen, dus een herstart kost hooguit 0,02 kWh.`;
+ $('mNote').innerHTML=iL([['Berekend',`stroom naar de accu, gedeeld door ${Math.round(m.eff*100)} % rendement`],['Telt niet mee','stand-by van de lader'],['Rendement aanpassen','Instellingen &gt; Algemeen']]);
  if(!mDirty){const nets=m.nets.slice();if(m.ssid&&!nets.includes(m.ssid))nets.unshift(m.ssid);
   $('mPrice').value=m.price>=0?eur(m.price):'';$('mSeen').checked=m.countSeen}}
 ['mPrice','mSeen','gPL','gPE','gBz','gKmL','gCo2'].forEach(k=>$(k).addEventListener('input',()=>mDirty=true));
@@ -1723,11 +1711,12 @@ function statusRow(o){let h='';
 // v1.52: waarom stopte het laden? De ESP ziet BMS en temperatuurprint niet apart; met de accutemperatuur en hoe vol hij is
 // een korte gok: warm en vol = BMS (cel vol), koud = temperatuurprint. Tik = de volledige tekst.
 // v1.59: na Klaar (of beveiliging) geen 230 V meer: dan staat de DC-DC uit
-function acOffTxt(st){return st==4||st==5?'Geen 230 V: de 12 V-accu laadt nu niet, ook al zit de kabel erin.':''}
+function acOffTxt(st){return st==4||st==5?'Geen 230 V: de 12 V-accu laadt nu niet bij.':''}
+const whyT=w=>(w||'').replace(/^Klaar: /,'').replace(/(\d)\.(?=\d)/g,'$1,');   // v1.74: "Klaar" staat al in de titel; komma in plaats van punt
 function cutShow(why,st,tp,soc){const r=$('reason');if(!r||!(st==4||st==5)||!/CP-lijn geopend|BMS of temperatuurprint|temperatuurprint of contact|BMS stopte|BMS opende|door de BMS/.test(why||''))return false;
  const bms=/BMS stopte|BMS opende|door de BMS/.test(why),full=/vasthouden/.test(why)||(soc!=null&&soc>=95),lik=/waarschijnlijk BMS/.test(why)||(soc!=null&&soc>=90&&tp!=null&&tp>=10);let k='warn',t,ic='cut';
  if(bms||(full&&(tp==null||tp>=10))){k='ok';t='BMS · cel vol';ic='bat'}else if(lik){k='ok';t='Waarschijnlijk BMS';ic='bat'}else if(tp!=null&&tp<=5){t=`Te koud · ${f(tp,0)} °C`;ic='snow'}else t='BMS of temp'+(tp!=null?` · ${f(tp,0)} °C`:'');
- r.innerHTML=`<button class="cut ${k}" onclick="this.nextElementSibling.classList.toggle('hide')">${sIc(ic,'x')}${t}</button><span class="cutD hide" style="display:block">${esc(why.replace(/\s*\([\d.,]+ Ah, [\d.,]+ kWh\)/,''))}${lik&&!bms?' Het kan ook de paal zijn. Was het de BMS, dan laadt hij pas weer na contact even aan en uit.':''}</span>`;return true}
+ r.innerHTML=`<button class="cut ${k}" onclick="this.nextElementSibling.classList.toggle('hide')">${sIc(ic,'x')}${t}</button><span class="cutD hide" style="display:block">${esc(whyT(why).replace(/\s*\([\d.,]+ Ah, [\d.,]+ kWh\)/,''))}${lik&&!bms?' Laadt hij niet meer? Zet het contact even aan en uit.':''}</span>`;return true}
 // v1.52: verbruik van nu tijdens de rit: Wh/km over de laatste ca. 1 km (hooguit 5 min), uit de km-teller en de kWh van de rit
 let LW=[];function liveWh(on,km,kwh){const t=Date.now();if(!on||km==null||kwh==null){LW=[];return null}
  if(LW.length&&km<LW[LW.length-1][1]-0.05)LW=[];LW.push([t,km,kwh]);while(LW.length>2&&(t-LW[0][0]>300000||km-LW[1][1]>=1))LW.shift();
