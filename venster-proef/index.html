@@ -140,7 +140,7 @@ const panda=(x,y,b,dk,s)=>{
 };
 // De Panda rijdt op de meter mee met de accustand, met de streepjes achter zich aan.
 const rit=(x,y,w,h,b,d,kleur,uitk,dk,knip)=>{
-  const m=meter(x,y,w,h,d.soc,kleur,uitk,knip),px=Math.max(x+b/2,Math.min(x+w-b/2,m)),yo=y-6,a=px-b/2-b*.13;
+  const m=meter(x,y,w,h,d.soc,kleur,uitk,knip),px=Math.max(x+b/2,Math.min(x+w-b/2,m)),yo=y-15,a=px-b/2-b*.13;
   for(let k=0;k<3;k++){const sx=a-k*b*.19;if(sx<x+8)break;g.globalAlpha=.9-k*.25;streep(sx,yo-b*.16-(k%2)*b*.14,b*.038,k+d.s);}
   g.globalAlpha=1;panda(px,yo,b,dk,d.s);
 };
@@ -158,6 +158,10 @@ const thuis=(t,x,y,px,kleur,rechts)=>{
   g.moveTo(hx+b*.08,hy+b*.42);g.lineTo(hx+b*.5,hy+b*.06);g.lineTo(hx+b*.92,hy+b*.42);g.lineTo(hx+b*.92,hy+b*.95);g.lineTo(hx+b*.08,hy+b*.95);g.closePath();g.stroke();
   tekst(t,hx+b+gat,y,px,kleur,{w:600});return w;
 };
+// Het elettra-logo, b breed, met de linkerbovenhoek op x,y.
+const elettra=(x,y,b)=>{g.save();g.translate(x,y);g.scale(b/2200,b/2200);g.translate(-26,-26);g.fillStyle='#9474d6';g.fill(logo,'evenodd');g.restore();};
+// Een kort rijtje van n gekleurde streepjes, gecentreerd op x.
+const rijtje=(x,y,n,stap,dik)=>{for(let k=0;k<n;k++)streep(x+(k-(n-1)/2)*stap,y,dik,k);};
 const teken=d=>{
   const [W,H]=VORM[keus.vorm],dk=donker();
   const fg=dk?'#e9ebf0':'#16171b',mut=dk?'#9aa0ab':'#666a74',uitk=dk?'#3a3f4a':'#e2e4ea';
@@ -169,8 +173,9 @@ const teken=d=>{
   if(keus.vorm==='balk'){
     const hx=1200-thuis(String(d.huis),1200,100,54,hk,true),[l,r]=naast(80,36,hx-40,109);
     rit(l+30,87,r-l-60,26,104,d,kl,uitk,dk,knip);stroom(d.a,(l+r)/2,150,38,fg,mut);
+    elettra(l+32,125,126);rijtje(r-92,136,5,26,4);
   }else if(keus.vorm==='kaart'){
-    g.save();g.translate(48,40);g.scale(264/2200,264/2200);g.translate(-26,-26);g.fillStyle='#9474d6';g.fill(logo,'evenodd');g.restore();
+    elettra(48,40,264);
     tekst('”ik rij op een stekker”',48,122,33,dk?'#6fa3ee':'#2a6bc4',{w:'italic 600'});
     sticker(470,1100,82,42,6.5,2);
     const [l,r]=naast(92,46,1184,234);
@@ -178,7 +183,7 @@ const teken=d=>{
     thuis(d.huis+' km',44,321,46,hk);
     waarde(String(d.wh),'Wh/km',1184,321,54,fg,mut,true);stroom(d.a,W/2,321,54,fg,mut);
   }else{
-    naast(86,36,696,90);
+    naast(86,36,696,90);elettra(272,42,172);
     rit(36,174,658,30,116,d,kl,uitk,dk,knip);
     thuis(String(d.huis),34,289,48,hk);
     waarde(String(d.wh),'Wh/km',696,289,50,fg,mut,true);stroom(d.a,W/2-14,289,50,fg,mut);
