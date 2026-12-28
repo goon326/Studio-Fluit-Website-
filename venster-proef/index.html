@@ -4,88 +4,166 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Testje zwevend venstertje</title>
+<title>Elettra venstertje</title>
 <style>
+:root{--bg:#fff;--card:#f4f5f8;--in:#e9ebf0;--fg:#16171b;--mut:#666a74;--lila:#9474d6;--slog:#2a6bc4;--ok:#1b8a52;--warn:#a5650c;--bad:#c9372e}
+@media(prefers-color-scheme:dark){:root{--bg:#0e0f12;--card:#1a1c21;--in:#252830;--fg:#e9ebf0;--mut:#9aa0ab;--ok:#3fbf7f;--warn:#e0a33a;--bad:#f06a60}}
 *{box-sizing:border-box}
-body{margin:0;background:#f4f1f8;color:#221a33;font:17px/1.45 -apple-system,system-ui,sans-serif;padding:20px 16px 40px}
-main{max-width:480px;margin:auto}
-h1{font-size:26px;line-height:1.15;margin:0 0 6px}
-p{margin:0 0 14px}
-video{display:block;width:100%;aspect-ratio:12/5;background:#140d22;border-radius:14px}
-canvas{display:none}
-button{display:block;width:100%;min-height:56px;border:0;border-radius:14px;font-family:inherit;font-weight:600;font-size:18px;line-height:1.2;margin:12px 0;background:#5b2d91;color:#fff}
-button.b{background:#fff;color:#5b2d91;border:2px solid #5b2d91}
-button:focus-visible{outline:3px solid #221a33;outline-offset:2px}
-#uit{border-radius:14px;padding:14px 16px;margin:16px 0;background:#fff;white-space:pre-line}
-#uit.goed{background:#d8f3dd}#uit.half{background:#ffe9c2}#uit.fout{background:#ffd9d6}
-small{color:#5d5470;font-size:14px}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+main{max-width:480px;margin:auto;padding:22px 16px 48px}
+.lg{display:block;width:136px;height:23px;color:var(--lila)}
+h1{font-size:27px;line-height:1.15;letter-spacing:-.015em;margin:14px 0 4px}
+p{margin:0 0 14px;color:var(--mut)}
+#toon{display:grid;place-items:center;min-height:182px;padding:14px;border-radius:20px;margin-bottom:16px;background:#cfd8cf}
+video{display:block;width:100%;border-radius:12px;box-shadow:0 3px 14px rgba(0,0,0,.25)}
+fieldset{border:0;margin:0 0 14px;padding:0}legend{padding:0;margin-bottom:6px;font-size:14px;color:var(--mut)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;background:var(--card);border-radius:14px}
+.seg label{position:relative;display:grid;place-items:center;min-height:44px;border-radius:11px;font-weight:600;font-size:15px;cursor:pointer}
+.seg input{position:absolute;opacity:0;inset:0}
+.seg label:has(:checked){background:var(--slog);color:#fff}
+.seg label:has(:focus-visible){outline:2px solid var(--fg);outline-offset:2px}
+button{display:block;width:100%;min-height:56px;border:0;border-radius:14px;background:var(--slog);color:#fff;font:600 18px/1.2 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;margin:18px 0}
+button:active{opacity:.65}button:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+#uit{border-radius:16px;padding:14px 16px;margin:0 0 18px;background:var(--card);white-space:pre-line}
+#uit.goed{box-shadow:inset 0 0 0 2px var(--ok)}#uit.half{box-shadow:inset 0 0 0 2px var(--warn)}#uit.fout{box-shadow:inset 0 0 0 2px var(--bad)}
+ul{list-style:none;margin:0 0 16px;padding:0}li{padding:5px 0}li b{font-weight:600}.g{color:var(--ok)}.o{color:var(--warn)}.r{color:var(--bad)}
+small{font-size:14px;color:var(--mut)}
 </style>
 </head>
 <body><main>
-<h1>Testje zwevend venstertje</h1>
-<p>Nepcijfers. Tik op manier 1, ga daarna naar Google Maps en kijk of het klokje blijft lopen.</p>
-<video id="v1" muted playsinline autoplay></video>
-<button id="k1">Manier 1: getekend beeld</button>
-<div id="uit" role="status">Kom na ongeveer een minuut terug naar deze pagina. Hier staat dan de uitslag.</div>
-<p>Blijft het klokje bij manier 1 stilstaan? Sluit dat venstertje en probeer manier 2.</p>
-<video id="v2" playsinline loop preload="auto" src="opname.mp4"></video>
-<button id="k2" class="b">Manier 2: opgenomen filmpje</button>
+<svg class="lg" viewBox="26 26 2200 368" role="img" aria-label="elettra"><path id="logo" fill="currentColor" fill-rule="evenodd" d="M261 139 81 208 78 210 75 211 72 213 69 215 66 216 63 218 61 221 59 224 58 227 56 230 56 231 32 313 31 316 30 319 30 322 30 325 30 328 30 331 30 334 31 337 32 339 33 342 34 345 37 348 39 351 42 354 45 357 48 359 51 361 54 362 57 364 125 382 197 390 314 387 418 344 421 343 423 340 424 338 424 336 422 334 419 333 416 333 413 333 172 335 169 334 166 334 163 333 160 332 157 330 154 328 151 326 148 323 146 320 145 318 144 315 145 312 146 310 148 307 150 305 153 303 154 303 157 302 160 301 163 301 166 301 169 300 280 300 283 300 286 299 289 299 292 298 295 297 297 296 467 228 470 226 473 224 476 222 478 219 480 216 482 213 483 210 484 209 485 206 485 203 485 200 485 197 485 194 485 191 484 188 484 185 483 184 482 181 480 178 478 175 475 172 474 171 471 168 468 166 465 164 462 162 461 162 395 142 319 135ZM356 196 359 196 362 197 365 198 368 199 371 201 374 203 376 206 378 209 378 212 379 215 379 218 379 221 379 224 379 227 378 230 376 233 374 235 371 236 368 237 367 237 234 240 171 268 168 269 165 269 162 268 160 267 159 264 158 263 158 260 158 257 158 254 159 251 160 248 174 207 176 204 178 201 180 199 183 198 186 197 187 197ZM862 136 654 217 652 219 650 222 648 225 647 228 647 229 621 308 620 311 620 314 619 317 619 320 619 323 619 326 619 329 619 332 620 335 620 337 622 340 624 343 626 346 629 349 631 352 634 354 637 356 640 358 643 360 644 360 730 381 831 386 907 380 1011 340 1013 338 1015 336 1015 333 1015 332 1013 330 1010 329 1007 329 1005 329 765 329 762 328 759 328 756 328 753 327 750 326 747 325 744 324 741 322 740 322 737 320 735 317 734 314 733 313 732 310 733 307 733 305 735 302 737 300 740 299 743 298 746 297 749 296 750 296 880 293 1059 226 1062 224 1065 222 1067 219 1070 216 1072 213 1074 210 1075 207 1076 205 1076 202 1077 199 1078 196 1078 194 1078 191 1077 188 1076 185 1075 182 1075 180 1073 177 1072 174 1070 171 1068 168 1065 165 1062 163 1059 161 1056 160 1055 159 1001 143 924 134ZM955 193 958 194 961 195 964 196 967 198 969 200 972 202 973 205 974 208 975 209 975 212 976 215 976 218 975 221 974 224 974 225 972 228 970 231 967 233 964 234 963 235 825 238 761 264 758 265 755 264 752 264 750 262 749 259 748 258 767 205 768 202 770 199 773 197 776 195 779 194 781 194ZM1995 131 1885 176 1882 177 1880 179 1878 181 1878 183 1911 186 2083 183 2086 183 2089 184 2092 184 2095 184 2098 185 2101 186 2104 187 2105 187 2108 189 2109 192 2110 193 2110 196 2109 199 2107 202 2104 204 2102 205 2099 206 2096 206 2093 206 2090 207 2089 207 1967 208 1964 208 1961 208 1958 209 1955 209 1952 210 1949 211 1947 212 1770 285 1767 287 1764 289 1761 292 1758 295 1756 298 1753 301 1752 304 1751 307 1750 310 1750 313 1750 316 1750 319 1750 322 1751 325 1752 328 1752 331 1753 334 1755 337 1757 340 1760 343 1762 345 1763 346 1795 361 1837 370 1888 376 1963 376 2040 346 2043 347 2045 349 2045 352 2045 355 2045 358 2044 361 2043 364 2042 367 2042 370 2042 373 2043 375 2044 377 2047 378 2150 341 2153 340 2156 338 2159 337 2162 335 2164 333 2165 332 2218 209 2219 206 2220 203 2221 200 2222 197 2222 194 2222 191 2222 188 2222 185 2222 182 2222 179 2221 176 2221 174 2201 152 2137 135 2049 126ZM2086 236 2089 235 2092 236 2095 236 2097 238 2097 239 2073 303 2071 306 2069 309 2066 312 2063 313 2061 314 1886 319 1883 319 1880 318 1877 317 1875 316 1872 314 1870 311 1868 308 1868 307 1867 304 1867 301 1867 298 1868 295 1869 292 1870 289 1871 286 1872 283 1873 280 1874 277 1876 274 1877 271 1880 268 1882 266 1885 264 1887 264 2035 258ZM1788 128 1720 154 1717 154 1714 153 1712 151 1711 150 1710 147 1710 144 1710 141 1711 138 1711 135 1711 132 1710 130 1708 128 1706 127 1703 126 1702 126 1588 176 1585 178 1583 180 1581 183 1580 186 1508 368 1507 371 1506 374 1507 377 1507 379 1509 380 1512 381 1515 381 1518 380 1629 335 1682 209 1683 206 1685 203 1687 201 1689 199 1692 198 1695 196 1698 196 1700 195 1764 191 1897 136 1900 135 1902 132 1904 130 1904 127 1904 127 1872 124ZM573 81 570 82 567 84 564 86 562 88 560 90 465 369 464 372 464 375 463 378 462 381 463 384 465 386 467 386 470 386 473 386 475 385 562 349 565 348 568 347 571 345 574 343 576 340 674 56 675 53 675 50 676 47 675 44 673 42 673 42ZM1388 76 1385 79 1383 81 1382 83 1366 127 1364 130 1361 133 1358 135 1355 136 1352 136 1350 137 1262 138 1259 138 1256 137 1253 136 1251 134 1250 133 1249 130 1248 127 1249 124 1249 121 1278 43 1279 40 1279 37 1278 35 1276 33 1275 33 1166 76 1163 78 1160 80 1157 82 1154 85 1152 88 1151 91 1043 383 1045 385 1047 386 1050 386 1053 386 1164 340 1215 217 1246 201 1331 168 1334 168 1337 169 1339 170 1341 171 1341 174 1341 177 1341 180 1340 183 1340 184 1265 382 1267 384 1269 385 1377 345 1380 343 1383 342 1385 339 1387 337 1389 334 1390 331 1442 204 1598 139 1601 138 1603 136 1604 133 1604 131 1602 129 1599 128 1596 127 1593 126 1590 126 1587 125 1482 132 1479 131 1476 130 1473 129 1473 128 1471 126 1470 123 1471 120 1471 117 1472 114 1501 39 1501 36 1501 33 1499 32 1496 31Z"/></svg>
+<h1>Venstertje boven Maps</h1>
+<p>Kies een vorm, open het venstertje en ga naar Google Maps. Dit zijn nog nepcijfers.</p>
+<div id="toon"><video id="v" muted playsinline autoplay></video></div>
+<fieldset><legend>Vorm</legend><div class="seg">
+<label><input type="radio" name="vorm" value="balk" checked>Balk</label>
+<label><input type="radio" name="vorm" value="kaart">Kaart</label>
+<label><input type="radio" name="vorm" value="blok">Blokje</label></div></fieldset>
+<fieldset><legend>Kleur</legend><div class="seg">
+<label><input type="radio" name="kleur" value="auto" checked>Vanzelf</label>
+<label><input type="radio" name="kleur" value="licht">Licht</label>
+<label><input type="radio" name="kleur" value="donker">Donker</label></div></fieldset>
+<button id="open">Open venstertje</button>
+<div id="uit" role="status">Kom na een paar minuten terug. Hier staat dan of de cijfers bleven doorlopen.</div>
+<p>Het huisje laat zien of je thuis haalt. In de proef wisselt het elke 20 seconden.</p>
+<ul><li><b class="g">Groen</b>: dat haal je</li><li><b class="o">Oranje</b>: het wordt krap</li><li><b class="r">Rood</b>: dat haal je niet</li></ul>
 <small>Deze pagina praat niet met de auto en stuurt niets weg.</small>
-<canvas id="c" width="960" height="400"></canvas>
 </main>
 <script>
 {
-const $=i=>document.getElementById(i), c=$('c'), g=c.getContext('2d'), v1=$('v1'), v2=$('v2'), uit=$('uit');
-const mmss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
-// Tekent het venstertje; t is het aantal seconden dat de proef loopt.
-window.teken=(t,naam)=>{
-  const km=Math.max(0,72-Math.floor(t/20)), pct=Math.max(0,Math.round(64*km/72));
-  g.fillStyle='#140d22';g.fillRect(0,0,960,400);
-  g.textBaseline='alphabetic';g.fillStyle='#fff';
-  g.font='700 190px -apple-system,system-ui,Arial,sans-serif';
-  g.textAlign='left';g.fillText(pct+'%',36,190);
-  g.textAlign='right';g.fillText(km,770,190);
-  g.font='600 84px -apple-system,system-ui,Arial,sans-serif';g.fillText('km',924,190);
-  g.fillStyle='#3a2d55';g.fillRect(36,226,888,34);
-  g.fillStyle=pct>30?'#4cd07d':pct>15?'#ffb02e':'#ff5a4f';g.fillRect(36,226,888*pct/100,34);
-  g.fillStyle='#d9cdf0';g.font='600 76px -apple-system,system-ui,Arial,sans-serif';
-  g.textAlign='left';g.fillText('13,2 kWh',36,358);
-  g.fillStyle=t%2?'#ffd84d':'#fff';g.textAlign='right';g.fillText((naam||'')+mmss(t),924,358);
+const $=i=>document.getElementById(i), v=$('v'), uit=$('uit'), logo=new Path2D($('logo').getAttribute('d'));
+const FONT='-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif';
+const VORM={balk:[1110,190],kaart:[1110,440],blok:[660,400]};
+// Kleur van de accustand: dezelfde als in de app van de auto.
+function oklch(L,C,h){h*=Math.PI/180;const a=C*Math.cos(h),b=C*Math.sin(h),l=(L+.3963377774*a+.2158037573*b)**3,m=(L-.1055613458*a-.0638541728*b)**3,q=(L-.0894841775*a-1.291485548*b)**3,
+ t=x=>Math.round(255*Math.max(0,Math.min(1,x<=.0031308?12.92*x:1.055*x**(1/2.4)-.055)));return `rgb(${t(4.0767416621*l-3.3077115913*m+.2309699292*q)},${t(-1.2684380046*l+2.6097574011*m-.3413193965*q)},${t(-.0041960863*l-.7034186147*m+1.707614701*q)})`}
+// [SOC %, kleurtoon, lichtheid, verzadiging] in OKLCH: groen blijft lang groen, dan snel via oranje naar rood
+const SOCC=[[12,27,.56,.19],[22,50,.64,.17],[35,62,.68,.16],[50,135,.6,.16],[100,150,.55,.15]];
+function socColor(p){p=Math.max(12,Math.min(100,p));let k=0;while(k<SOCC.length-2&&p>SOCC[k+1][0])k++;const a=SOCC[k],b=SOCC[k+1],u=(p-a[0])/(b[0]-a[0]);
+ return oklch(a[2]+(b[2]-a[2])*u,a[3]+(b[3]-a[3])*u,a[1]+(b[1]-a[1])*u)}
+const socTint=(p,dl)=>{p=Math.max(12,Math.min(100,p));let k=0;while(k<SOCC.length-2&&p>SOCC[k+1][0])k++;const a=SOCC[k],b=SOCC[k+1],u=(p-a[0])/(b[0]-a[0]);
+ return oklch(a[2]+(b[2]-a[2])*u+dl,a[3]+(b[3]-a[3])*u,a[1]+(b[1]-a[1])*u)};
+let keus={vorm:'balk',kleur:'auto'};
+try{keus={...keus,...JSON.parse(localStorage.getItem('venster')||'{}')}}catch(e){}
+if(!VORM[keus.vorm])keus.vorm='balk';
+const nacht=matchMedia('(prefers-color-scheme:dark)');
+const donker=()=>keus.kleur==='donker'||keus.kleur==='auto'&&nacht.matches;
+
+// Nepcijfers: een rit waarin elke 4 seconden een kilometer voorbijgaat.
+const nep=s=>{
+  const km=72-Math.floor(s/4)%60, soc=km*64/72, fase=Math.floor(s/20)%3;
+  return {s,soc,km,lo:km*.85,huis:Math.round(km*[.5,.92,1.25][fase]),wh:148+Math.round(9*Math.sin(s/7))};
 };
-const start=Date.now();let actief=null,weg=null;
-const nu=()=>Math.floor((Date.now()-start)/1000);
-let laatste=-1;
-const tik=()=>{
-  const s=nu();if(s===laatste)return;laatste=s;
-  teken(s);
-  if(weg){weg.tikken++;if(actief&&actief.paused)actief.play().catch(()=>{});}
+
+let c,g;
+const tekst=(t,x,y,px,kleur,o={})=>{g.font=`${o.w||700} ${px}px ${FONT}`;g.textAlign=o.a||'left';g.fillStyle=kleur;g.fillText(t,x,y);return g.measureText(t).width;};
+// Getal met een kleinere eenheid erachter, rechts of links uitgelijnd.
+const waarde=(n,e,x,y,px,kleur,mut,rechts)=>{
+  g.font=`600 ${px*.46}px ${FONT}`;const we=g.measureText(e).width,gat=px*.07;
+  g.font=`700 ${px}px ${FONT}`;const wn=g.measureText(n).width;
+  const x0=rechts?x-we-gat-wn:x;
+  tekst(n,x0,y,px,kleur);tekst(e,x0+wn+gat,y,px*.46,mut,{w:600});return wn+gat+we;
 };
-teken(0);
-if(c.captureStream){v1.srcObject=c.captureStream();v1.play().catch(()=>{});}
-setInterval(tik,250);
+// De schuine streepjes van de sticker als accumeter; het laatste streepje knippert, zo zie je dat hij leeft.
+const meter=(x,y,w,h,n,p,kleur,uitk,knip)=>{
+  const aan=Math.max(1,Math.round(p/100*n)),sch=h*.62,stap=(w-sch)/(n-1);
+  g.lineWidth=stap*.42;g.lineCap='butt';
+  for(let k=0;k<n;k++){const a=x+k*stap;g.globalAlpha=k===aan-1&&knip?.35:1;g.strokeStyle=k<aan?kleur:uitk;g.beginPath();g.moveTo(a,y+h);g.lineTo(a+sch,y);g.stroke();}
+  g.globalAlpha=1;
+};
+const huisje=(x,y,b,kleur)=>{
+  g.strokeStyle=kleur;g.lineWidth=b*.11;g.lineJoin=g.lineCap='round';g.beginPath();
+  g.moveTo(x,y+b*.48);g.lineTo(x+b*.5,y+b*.06);g.lineTo(x+b,y+b*.48);
+  g.moveTo(x+b*.16,y+b*.4);g.lineTo(x+b*.16,y+b*.94);g.lineTo(x+b*.84,y+b*.94);g.lineTo(x+b*.84,y+b*.4);g.stroke();
+};
+const teken=d=>{
+  const [W,H]=VORM[keus.vorm],dk=donker();
+  const bg=dk?'#1a1c21':'#fff',fg=dk?'#e9ebf0':'#16171b',mut=dk?'#9aa0ab':'#666a74',uitk=dk?'#353944':'#e2e4ea';
+  const kl=socColor(d.soc),kt=socTint(d.soc,dk?.1:-.13);
+  const st=d.huis>d.km?2:d.huis>d.lo?1:0,hk=(dk?['#3fbf7f','#e0a33a','#f06a60']:['#1b8a52','#a5650c','#c9372e'])[st];
+  const pct=String(Math.round(d.soc)),km=String(Math.round(d.km)),knip=d.s%2===1;
+  g.fillStyle=bg;g.fillRect(0,0,W,H);g.textBaseline='alphabetic';
+  if(keus.vorm==='balk'){
+    // Van buiten naar binnen; de streepjes vullen wat er in het midden overblijft.
+    const l=40+waarde(pct,'%',40,136,118,kt,kt)+26;
+    const hb=tekst(String(d.huis),1072,130,80,hk,{a:'right'}),hx=1072-hb-86;huisje(hx,60,70,hk);
+    const kx=Math.min(822,hx-44),r=kx-waarde(km,'km',kx,136,118,fg,mut,true)-30,n=Math.floor((r-l-46)/19);
+    if(n>=4)meter(l,58,r-l,74,n,d.soc,kl,uitk,knip);
+  }else if(keus.vorm==='kaart'){
+    const l=44+waarde(pct,'%',44,184,180,kt,kt),r=1066-waarde(km,'km',1066,184,180,fg,mut,true);
+    if(r-l>210){g.save();g.translate((l+r-174)/2,62);g.scale(174/2200,174/2200);g.translate(-26,-26);g.fillStyle='#9474d6';g.fill(logo,'evenodd');g.restore();}
+    meter(44,232,1022,62,34,d.soc,kl,uitk,knip);
+    huisje(46,340,56,hk);tekst(`${d.huis} km${['',', krap',', haal je niet'][st]}`,124,394,60,hk,{w:650});
+    waarde(String(d.wh),'Wh/km',1066,394,60,fg,mut,true);
+  }else{
+    const px=pct.length+km.length>5?106:132;
+    waarde(pct,'%',36,142,px,kt,kt);
+    waarde(km,'km',624,142,px,fg,mut,true);
+    meter(36,186,588,56,20,d.soc,kl,uitk,knip);
+    huisje(38,300,58,hk);waarde(String(d.huis),'km',116,356,72,hk,hk);
+    waarde(String(d.wh),'Wh/km',624,356,72,fg,mut,true);
+  }
+};
+window.proef=(vorm,kleur,d)=>{keus={vorm,kleur};nieuw();teken(d);return c.toDataURL();};
+
+const start=Date.now();let laatste=-1,open=false,weg=null;
+const tik=(toch)=>{
+  const s=Math.floor((Date.now()-start)/1000);if(s===laatste&&toch!==true)return;
+  if(s!==laatste&&weg)weg.n++;laatste=s;teken(nep(s));
+  if(document.hidden&&v.paused)v.play().catch(()=>{});
+};
+// Elke vorm krijgt een eigen tekenvlak: de maat van een lopend beeld wijzigen gaat in Safari niet altijd goed.
+const nieuw=()=>{
+  c=document.createElement('canvas');[c.width,c.height]=VORM[keus.vorm];g=c.getContext('2d');
+  v.style.aspectRatio=c.width+'/'+c.height;v.style.maxWidth=keus.vorm==='blok'?'220px':'none';
+  tik(true);
+  if(c.captureStream){v.srcObject=c.captureStream();v.play().catch(()=>{});}
+};
+document.querySelectorAll('input').forEach(i=>{
+  i.checked=keus[i.name]===i.value;
+  i.onchange=()=>{keus[i.name]=i.value;try{localStorage.setItem('venster',JSON.stringify(keus))}catch(e){}if(i.name==='vorm')nieuw();else tik(true);};
+});
+nieuw();setInterval(tik,250);nacht.addEventListener('change',()=>tik(true));
 // Een worker loopt vaak door waar een gewone timer wordt afgeremd.
-try{const w=new Worker(URL.createObjectURL(new Blob(['setInterval(()=>postMessage(0),250)'])));w.onmessage=tik;}catch(e){}
+try{const w=new Worker(URL.createObjectURL(new Blob(['setInterval(()=>postMessage(0),250)'])));w.onmessage=()=>tik();}catch(e){}
+
 const toon=(k,t)=>{uit.className=k;uit.textContent=t;};
-const zweef=async(v,ander)=>{
-  if(v===v1&&!c.captureStream)return toon('fout','Manier 1 kan niet in deze browser. Probeer manier 2.');
+$('open').onclick=async()=>{
   try{
-    ander.pause();
+    if(!c.captureStream)throw Error('deze browser kan dit niet');
     const p=v.play();
     if(v.webkitSupportsPresentationMode&&v.webkitSupportsPresentationMode('picture-in-picture'))v.webkitSetPresentationMode('picture-in-picture');
     else if(v.requestPictureInPicture){if(v.readyState<1)await p;await v.requestPictureInPicture();}
     else throw Error('beeld-in-beeld wordt niet ondersteund');
-    actief=v;await p;
-    toon('','Het venstertje staat aan. Ga nu naar Google Maps en kom na een minuut terug.');
-  }catch(e){toon('fout','Het venstertje ging niet open: '+e.message+'\nStaat deze pagina wel in Safari? Tik anders nog een keer.');}
+    open=true;await p;toon('','Het venstertje staat aan. Ga nu naar Google Maps en laat het een paar minuten staan.');
+  }catch(e){toon('fout','Het venstertje ging niet open: '+e.message+'.\nOpen deze pagina in Safari en tik nog een keer.');}
 };
-$('k1').onclick=()=>zweef(v1,v2);
-$('k2').onclick=()=>zweef(v2,v1);
 document.addEventListener('visibilitychange',()=>{
-  if(document.hidden){if(actief)weg={t:Date.now(),tikken:0,naam:actief===v1?'Manier 1':'Manier 2'};return;}
+  if(document.hidden){if(open)weg={t:Date.now(),n:0};return;}
   if(!weg)return;
-  const w=weg;weg=null;const s=Math.round((Date.now()-w.t)/1000);if(s<5)return;
-  const p=Math.min(100,Math.round(100*w.tikken/s));
-  toon(p>80?'goed':p>20?'half':'fout',`${w.naam}: je was ${s} seconden weg.\nDe pagina werkte daarvan ${Math.min(s,w.tikken)} seconden door (${p}%).`);
+  const s=Math.round((Date.now()-weg.t)/1000),n=Math.min(s,weg.n);weg=null;if(s<5)return;
+  const p=Math.round(100*n/s);
+  toon(p>80?'goed':p>20?'half':'fout',`Je was ${s} seconden weg.\nDe cijfers liepen ${n} seconden door (${p}%).`);
 });
 }
 </script>
