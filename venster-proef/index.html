@@ -53,7 +53,7 @@ small{font-size:14px;color:var(--mut)}
 {
 const $=i=>document.getElementById(i), v=$('v'), uit=$('uit'), logo=new Path2D($('logo').getAttribute('d'));
 const FONT='-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif';
-const VORM={balk:[1110,164],kaart:[1110,380],blok:[660,350]};
+const VORM={balk:[1230,160],kaart:[1230,364],blok:[730,334]};
 // Kleur van de accustand: dezelfde als in de app van de auto.
 function oklch(L,C,h){h*=Math.PI/180;const a=C*Math.cos(h),b=C*Math.sin(h),l=(L+.3963377774*a+.2158037573*b)**3,m=(L-.1055613458*a-.0638541728*b)**3,q=(L-.0894841775*a-1.291485548*b)**3,
  t=x=>Math.round(255*Math.max(0,Math.min(1,x<=.0031308?12.92*x:1.055*x**(1/2.4)-.055)));return `rgb(${t(4.0767416621*l-3.3077115913*m+.2309699292*q)},${t(-1.2684380046*l+2.6097574011*m-.3413193965*q)},${t(-.0041960863*l-.7034186147*m+1.707614701*q)})`}
@@ -72,7 +72,7 @@ const donker=()=>keus.kleur==='donker'||keus.kleur==='auto'&&nacht.matches;
 // Nepcijfers: een rit waarin elke 4 seconden een kilometer voorbijgaat.
 const nep=s=>{
   const km=72-Math.floor(s/4)%60, soc=km*64/72, fase=Math.floor(s/20)%3;
-  return {s,soc,km,lo:km*.85,huis:Math.round(km*[.5,.92,1.25][fase]),wh:148+Math.round(9*Math.sin(s/7))};
+  return {s,soc,km,lo:km*.85,huis:Math.round(km*[.5,.92,1.25][fase]),wh:148+Math.round(9*Math.sin(s/7)),a:Math.round(68+34*Math.sin(s/3)+12*Math.sin(s*1.7))};
 };
 
 let c,g;
@@ -86,8 +86,8 @@ const waarde=(n,e,x,y,px,kleur,mut,rechts)=>{
 };
 // De accumeter uit de app: schuine streepjes. Het laatste knippert, zo zie je dat hij leeft. Geeft de plek van dat streepje.
 const meter=(x,y,w,h,p,kleur,uitk,knip)=>{
-  const sch=h*.64,n=Math.max(5,Math.round((w-sch)/25)),aan=Math.max(1,Math.round(p/100*n)),stap=(w-sch-10)/(n-1);
-  g.lineWidth=10.5;g.lineCap='butt';
+  const sch=h*.64,n=Math.max(5,Math.round((w-sch)/22)),aan=Math.max(1,Math.round(p/100*n)),stap=(w-sch-10)/(n-1);
+  g.lineWidth=8;g.lineCap='butt';
   for(let k=0;k<n;k++){
     const a=x+5+k*stap;g.globalAlpha=k===aan-1&&knip?.4:1;g.strokeStyle=k<aan?kleur:uitk;
     g.beginPath();g.moveTo(a,y+h);g.lineTo(a+sch,y);g.stroke();
@@ -102,29 +102,52 @@ const sticker=(xl,xr,yo,dx,m,rijen)=>{
     for(;x>=lim;x-=dx,k++){streep(x,yo-j*dx*1.08,m,k+2*j);l=x;}
     if(!j)for(let gat=dx*1.25;(l-=gat)>=xl;gat*=1.13,k++)streep(l,yo,m,k);}
 };
-// De witte Panda met de streepjes op zijn flank. x = midden, y = onderkant van de wielen, b = breedte.
-const vorm=(p)=>{g.beginPath();p.forEach(([a,c],i)=>i?g.lineTo(a,c):g.moveTo(a,c));g.closePath();};
+// De witte Panda van opzij, met de verhoudingen van de echte (3,41 x 1,42 m) en de sticker op zijn flank.
+// x = midden, y = onderkant van de wielen, b = breedte. Tekenmaat: 200 breed, grond op 95.
 const panda=(x,y,b,dk,s)=>{
-  g.save();g.translate(x-b/2,y-b*.5);g.scale(b/100,b/100);g.lineJoin='round';
-  vorm([[4,39],[3.5,23],[12,5],[56,4],[72,19],[94,23],[96.5,39]]);
-  g.fillStyle='#fff';g.strokeStyle=dk?'#fff':'#8d929d';g.lineWidth=dk?1:2.2;g.stroke();g.fill();
-  g.fillStyle=dk?'#4a5363':'#5b6473';
-  vorm([[14.5,8],[33,7.4],[33,19],[9.6,19]]);g.fill();vorm([[36.5,7.3],[54.5,7],[66.5,19],[36.5,19]]);g.fill();
-  g.fillStyle='#2b2e35';g.beginPath();g.roundRect(1,31,9,9,2);g.roundRect(89,31,10,9,2);g.rect(8,37,84,3.5);g.fill();
-  g.fillStyle='#ffd35c';g.fillRect(92,24.5,3.6,5);
-  [[8.5,24],[15.5,24],[22.5,24],[29.5,24],[36.5,24],[36.5,31],[45,31],[54,31]].forEach(([a,c],i)=>streep(a,c+1,2.1,i));
-  for(const w of [21,78]){
-    g.fillStyle='#22252b';g.beginPath();g.arc(w,41,9,0,7);g.fill();
-    g.fillStyle='#c9cdd5';g.beginPath();g.arc(w,41,5,0,7);g.fill();
-    g.strokeStyle='#6f7582';g.lineWidth=1.5;const h=s*.8;g.beginPath();g.moveTo(w-4*Math.cos(h),41-4*Math.sin(h));g.lineTo(w+4*Math.cos(h),41+4*Math.sin(h));g.stroke();
+  const pad=(d,vul,lijn,dikte)=>{const p=new Path2D(d);if(vul){g.fillStyle=vul;g.fill(p);}if(lijn){g.strokeStyle=lijn;g.lineWidth=dikte;g.stroke(p);}};
+  g.save();g.translate(x-b/2,y-b*.475);g.scale(b/200,b/200);g.lineJoin=g.lineCap='round';
+  if(!dk)pad('M14 94Q100 88 188 94Q100 100 14 94Z','rgba(22,23,27,.13)');
+  const lak=g.createLinearGradient(0,10,0,80);lak.addColorStop(0,'#fff');lak.addColorStop(.6,dk?'#f3f4f7':'#fbfbfd');lak.addColorStop(1,dk?'#cfd3db':'#dde0e7');
+  pad('M8 78L6.5 49Q6.5 45 9 41L25 15.5Q27.5 11.5 32 11.2Q72 8.6 108 10.4Q113 10.8 116.5 14L143 39.5Q168 41.5 185 46.5Q191.5 48.5 192 54L193 78Z',lak,dk?'#aeb4c0':'#a3a9b5',1.8);
+  // ruiten, met een lichte schuine glans
+  const glas=g.createLinearGradient(20,14,120,40);glas.addColorStop(0,'#56606f');glas.addColorStop(.5,'#7d8898');glas.addColorStop(1,'#4c5564');
+  pad('M33.5 17.5Q50 16 65.5 15.6V38.5H23Q20.5 38.5 21.8 36.2L31 19Q31.8 17.6 33.5 17.5Z',glas);
+  pad('M72 15.4Q91 14.8 106.5 15.5Q109.5 15.7 111.5 17.6L131 36.4Q133 38.5 130 38.5H72Z',glas);
+  // naden van de deur, sierlijst en greep
+  const naad=dk?'#b3b9c4':'#c3c8d1';
+  pad('M68.8 15V76M138 41Q140.5 58 137 76',null,naad,1.1);pad('M9 45H137',null,naad,.9);
+  pad('M74 47.5H81',null,'#3b3f48',2.4);
+  // sticker: achter een vol blok, naar voren een enkele rij, dan het logo
+  g.lineCap='butt';
+  const st=(a,c,k)=>{g.strokeStyle=STREEP[(k%4+4)%4];g.lineWidth=2;g.beginPath();g.moveTo(a-2.2,c+2.2);g.lineTo(a+2.2,c-2.2);g.stroke();};
+  for(let k=0;k<9;k++){const a=14+k*6.6;if(k<8)st(a,51.5,k);st(a+1,58,k+2);}
+  for(let k=0;k<4;k++)st(74+k*8,58,k+3);
+  g.save();g.translate(104,54.5);g.scale(29/2200,29/2200);g.translate(-26,-26);g.fillStyle='#8a69cc';g.fill(logo,'evenodd');g.restore();
+  // wielkasten, dorpel, bumpers, lampen, spiegel
+  pad('M19 80A19 19 0 0 1 57 80ZM146 80A19 19 0 0 1 184 80Z','#1f2126');
+  pad('M55 76H148V81H55Z','#2b2e35');
+  pad('M4 67Q4 65 6 65H20Q18 72 18 80H7Q4 80 4 77ZM184 65H194Q196.500 65 196.500 67.500V77Q196.500 80 193 80H185Q185 71 182 65Z','#2b2e35');
+  pad('M6.8 48.500H11V61H7.200Z','#e0483f');pad('M184 49.500L190 51.500Q191 52 191.200 53.500L191.700 62H184Z','#ffe9a8','#a3a9b5',.8);pad('M180 50H183V62H180Z','#f0a040');
+  pad('M124 33Q124 30.500 126.500 30.500H131Q133 30.500 133 33V38.500H126Q124 38.500 124 36.500Z','#2b2e35');
+  // wielen met de vier gaten van de wieldop
+  for(const w of [38,165]){
+    const rond=(a,c,q,k)=>{g.fillStyle=k;g.beginPath();g.arc(a,c,q,0,7);g.fill();};
+    rond(w,80,15,'#24262c');rond(w,80,9.8,'#d4d8df');rond(w,80,8,'#c0c5ce');
+    for(let k=0;k<4;k++){const h=s*.5+k*Math.PI/2;rond(w+4.6*Math.cos(h),80+4.6*Math.sin(h),1.5,'#5d6370');}
   }
   g.restore();
 };
 // De Panda rijdt op de meter mee met de accustand, met de streepjes achter zich aan.
 const rit=(x,y,w,h,b,d,kleur,uitk,dk,knip)=>{
-  const m=meter(x,y,w,h,d.soc,kleur,uitk,knip),px=Math.max(x+b/2,Math.min(x+w-b/2,m)),yo=y-7,a=px-b/2-b*.14;
-  for(let k=0;k<5;k++){const sx=a-k*b*.17;if(sx<x+8)break;g.globalAlpha=1-k*.17;streep(sx,yo-b*.17-(k%2)*b*.15,b*.045,k+d.s);}
+  const m=meter(x,y,w,h,d.soc,kleur,uitk,knip),px=Math.max(x+b/2,Math.min(x+w-b/2,m)),yo=y-6,a=px-b/2-b*.13;
+  for(let k=0;k<3;k++){const sx=a-k*b*.19;if(sx<x+8)break;g.globalAlpha=.9-k*.25;streep(sx,yo-b*.16-(k%2)*b*.14,b*.038,k+d.s);}
   g.globalAlpha=1;panda(px,yo,b,dk,d.s);
+};
+// Stroom die de accu nu levert, gecentreerd op x.
+const stroom=(a,x,y,px,kleur,mut)=>{
+  g.font=`700 ${px}px ${FONT}`;const wn=g.measureText(String(a)).width;g.font=`500 ${px*.5}px ${FONT}`;const w=wn+px*.08+g.measureText('A').width;
+  waarde(String(a),'A',x-w/2,y,px,kleur,mut);
 };
 // Huisje met de afstand naar huis in een zacht gekleurd vlak. Met rechts=true is x de rechterkant.
 const thuis=(t,x,y,px,kleur,rechts)=>{
@@ -144,21 +167,21 @@ const teken=d=>{
   g.fillStyle=dk?'#1a1c21':'#fff';g.fillRect(0,0,W,H);g.textBaseline='alphabetic';
   const naast=(px,xl,xr,y)=>[xl+waarde(pct,'%',xl,y,px,kt,mut),xr-waarde(km,'km',xr,y,px,fg,mut,true)];
   if(keus.vorm==='balk'){
-    const hx=1080-thuis(String(d.huis),1080,102,54,hk,true),[l,r]=naast(80,36,hx-36,111);
-    rit(l+30,106,r-l-60,30,138,d,kl,uitk,dk,knip);
+    const hx=1200-thuis(String(d.huis),1200,100,54,hk,true),[l,r]=naast(80,36,hx-40,109);
+    rit(l+30,87,r-l-60,26,104,d,kl,uitk,dk,knip);stroom(d.a,(l+r)/2,150,38,fg,mut);
   }else if(keus.vorm==='kaart'){
-    g.save();g.translate(48,44);g.scale(264/2200,264/2200);g.translate(-26,-26);g.fillStyle='#9474d6';g.fill(logo,'evenodd');g.restore();
-    tekst('”ik rij op een stekker”',48,128,34,dk?'#6fa3ee':'#2a6bc4',{w:'italic 600'});
-    sticker(352,1052,82,30,7.5,3);
-    const [l,r]=naast(92,46,1064,244);
-    rit(l+34,226,r-l-68,34,168,d,kl,uitk,dk,knip);
-    thuis(d.huis+' km',44,334,46,hk);
-    waarde(String(d.wh),'Wh/km',1064,334,54,fg,mut,true);
+    g.save();g.translate(48,40);g.scale(264/2200,264/2200);g.translate(-26,-26);g.fillStyle='#9474d6';g.fill(logo,'evenodd');g.restore();
+    tekst('”ik rij op een stekker”',48,122,33,dk?'#6fa3ee':'#2a6bc4',{w:'italic 600'});
+    sticker(470,1100,82,42,6.5,2);
+    const [l,r]=naast(92,46,1184,234);
+    rit(l+36,216,r-l-68,30,132,d,kl,uitk,dk,knip);
+    thuis(d.huis+' km',44,321,46,hk);
+    waarde(String(d.wh),'Wh/km',1184,321,54,fg,mut,true);stroom(d.a,W/2,321,54,fg,mut);
   }else{
-    naast(86,36,626,94);
-    rit(36,186,588,34,146,d,kl,uitk,dk,knip);
-    thuis(String(d.huis),34,302,48,hk);
-    waarde(String(d.wh),'Wh/km',626,302,54,fg,mut,true);
+    naast(86,36,696,90);
+    rit(36,174,658,30,116,d,kl,uitk,dk,knip);
+    thuis(String(d.huis),34,289,48,hk);
+    waarde(String(d.wh),'Wh/km',696,289,50,fg,mut,true);stroom(d.a,W/2-14,289,50,fg,mut);
   }
 };
 window.proef=(vorm,kleur,d)=>{keus={vorm,kleur};nieuw();teken(d);return c.toDataURL();};
@@ -172,7 +195,7 @@ const tik=(toch)=>{
 // Elke vorm krijgt een eigen tekenvlak: de maat van een lopend beeld wijzigen gaat in Safari niet altijd goed.
 const nieuw=()=>{
   c=document.createElement('canvas');[c.width,c.height]=VORM[keus.vorm];g=c.getContext('2d');
-  v.style.aspectRatio=c.width+'/'+c.height;v.style.maxWidth=keus.vorm==='blok'?'220px':'none';
+  v.style.aspectRatio=c.width+'/'+c.height;v.style.maxWidth=keus.vorm==='blok'?'210px':'none';
   tik(true);
   if(c.captureStream){v.srcObject=c.captureStream();v.play().catch(()=>{});}
 };
