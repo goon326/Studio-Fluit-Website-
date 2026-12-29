@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#ffffff"><meta name="robots" content="noindex,nofollow">
 <link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-180.png">
 <title>&#8203;</title>
-<!-- Gebouwd uit de app in de auto, firmware 1.76. Online app van de Elettra (bron: repo elettra-lader, map online/; gebouwd met online/build.py).
+<!-- Gebouwd uit de app in de auto, firmware 1.77. Online app van de Elettra (bron: repo elettra-lader, map online/; gebouwd met online/build.py).
      Stijl, logo's, streepjes en meter komen rechtstreeks uit de app in de auto (ElettraLader/web/index.html).
      Zonder vrijgave (geheime link) blijft de pagina wit. -->
 <script>
@@ -193,7 +193,8 @@ details.sec>summary::-webkit-details-marker{display:none}details.sec>summary h3{
 details.sec>summary:after{content:"";flex:none;width:9px;height:9px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(-45deg);transition:transform .2s;margin-right:4px}
 details.sec[open]>summary:after{transform:rotate(45deg)}
 .sumR{margin-left:auto;font-size:14px;color:var(--mut);font-variant-numeric:tabular-nums}
-.stp{list-style:none;margin:14px 0 0;padding:0}.stp li{display:flex;align-items:center;gap:10px;padding:7px 0;color:var(--mut)}.stp li b{font-weight:600}.stp li span{margin-left:auto;font-variant-numeric:tabular-nums;font-size:14px}.stp i{width:18px;height:18px;border-radius:50%;border:2px solid currentColor;box-sizing:border-box;flex:none;opacity:.45;font:700 12px/14px system-ui;text-align:center}.stp .ok{color:var(--ok)}.stp .ok i{opacity:1}.stp .on{color:var(--fg)}.stp .on i{opacity:1;border-top-color:transparent;animation:stpR 1s linear infinite}@keyframes stpR{to{transform:rotate(360deg)}}
+.ubar{display:block;width:100%;height:26px;margin:14px 0 6px}.ubar line{stroke-width:4.6;stroke:#dcdfe8;transition:stroke .4s}html.dark .ubar line{stroke:#3a3f4a}.ubar line.a,html.dark .ubar line.a{stroke:var(--purp)}.ubar.done line.a{stroke:var(--ok)}.ubar line.nx{animation:nx 1.5s ease-in-out infinite}@media (prefers-reduced-motion:reduce){.ubar line.nx{animation:none}}
+.ubL{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-variant-numeric:tabular-nums}.ubL b{font-weight:600}.ubL span{color:var(--mut);font-size:14px;white-space:nowrap}
 .bar.upd{margin-top:14px;background:#dfe3ea}.bar.upd i{background:var(--slog)}.bar.upd.done i{background:var(--ok)}.bar.upd.fail i{background:var(--bad)}
 .hdR{display:flex;align-items:center;gap:8px}
 pre{margin:12px 0 0;padding:12px;background:#fff;border-radius:12px;font:12px/1.5 var(--mono);color:var(--fg);overflow:auto;max-height:340px;white-space:pre}
@@ -225,7 +226,7 @@ pre{margin:12px 0 0;padding:12px;background:#fff;border-radius:12px;font:12px/1.
 .card.main .read{grid-template-columns:1.3fr 1fr 1fr}#card2 .read{grid-template-columns:1.3fr 1fr 1fr}
 .slot>div{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
 .sub{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:30px;margin-bottom:6px}.sub small{font-size:14px;color:var(--mut);font-weight:600}.sub>span{font-size:13px;color:var(--mut)}
-.tnote{margin:8px 0 0;font-size:13.5px;line-height:1.45;color:var(--mut)}.subR{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mut)}.vkm{display:block;font-style:normal;font-size:13px;color:var(--mut);margin-top:1px;white-space:nowrap}
+.tnote{margin:8px 0 0;font-size:13.5px;line-height:1.45;color:var(--mut)}.subR{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mut)}.spd{white-space:nowrap;font-size:14px}.spd b{font-size:23px;font-weight:700;letter-spacing:-.02em;color:var(--fg);font-variant-numeric:tabular-nums}.vkm{display:block;font-style:normal;font-size:13px;color:var(--mut);margin-top:1px;white-space:nowrap}
 #card2 .read>div>b{font-size:27px}#card2 .read>.lead>b{font-size:34px}
 .card.main .read>div>b,#card2 .read>div>b{font-size:27px}.card.main .read>.lead>b{font-size:42px;line-height:1;letter-spacing:-.03em}
 .ph{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;min-height:30px;font-size:14px;color:var(--mut)}
@@ -354,7 +355,7 @@ var splT0=Date.now();function splashOff(){splP(14);var e=document.getElementById
   <div class="infoTxt hide" id="profPick"><div class="il"><div><b>Profiel</b><span>Geldt bij het insteken. Tijdens het laden wisselt hij meteen.</span></div><div><b>Pauze</b><span>Laden stopt, de paal blijft aan (accuverwarming werkt door).</span></div><div><b>Stop</b><span>Laden stopt en begint niet vanzelf opnieuw.</span></div><div><b>Auto niet verbonden</b><span>Een profiel blijft klaarstaan. Start, pauze en stop vervallen na 5 minuten.</span></div></div></div>
  </div>
  <i id="sesLow" class="hide"></i>
- <footer class="foot"><svg class="fiat" role="img" aria-label="Fiat"><use href="#lgF"/></svg><b>Fiat Panda Elettra 1992</b>Online app · 1.76<span id="foot"></span></footer>
+ <footer class="foot"><svg class="fiat" role="img" aria-label="Fiat"><use href="#lgF"/></svg><b>Fiat Panda Elettra 1992</b>Online app · 1.77<span id="foot"></span></footer>
 </section>
 <section id="kaart" class="hide">
  <header><div class="hero"><svg class="cf" aria-hidden="true"></svg><b class="wm" role="img" aria-label="elettra"><svg class="lgE" aria-hidden="true"><use href="#lgE"/></svg></b></div>
@@ -389,7 +390,7 @@ var splT0=Date.now();function splashOff(){splP(14);var e=document.getElementById
   <div class="tiles"><div><small>Prikbord</small><b id="sBrk">–</b></div><div><small>Auto</small><b id="sCar">–</b></div><div><small>Laatste stand</small><b id="sAt">–</b></div></div>
   <p class="note" style="margin-top:12px">Zonder verbinding zie je de laatste stand. Laadgrens en profiel blijven klaarstaan.</p>
  </div>
- <footer class="foot"><svg class="fiat" role="img" aria-label="Fiat"><use href="#lgF"/></svg><b>Fiat Panda Elettra 1992</b>Online app · 1.76</footer>
+ <footer class="foot"><svg class="fiat" role="img" aria-label="Fiat"><use href="#lgF"/></svg><b>Fiat Panda Elettra 1992</b>Online app · 1.77</footer>
 </section>
 </main>
 <nav><button class="on" data-t="st"><svg viewBox="0 0 24 24"><path d="M13.2 3 5.5 13.6h5.8L10.4 21l8.1-10.8h-6z"/></svg>Laden</button><button data-t="kaart"><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>Kaart</button><button data-t="set"><svg viewBox="0 0 24 24"><path d="M4 7h9m5 0h2M4 17h2m5 0h9"/><circle cx="15.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/></svg>Instellingen</button></nav>
@@ -659,7 +660,7 @@ const ELNET=window.ELNET={fetch:rpcFetch,tab:'st',hold(ms){holdTo=Date.now()+ms}
 $('bFull').onclick=()=>{fullOff=false;fullRetry=0;$('bFull').classList.add('hide');render()};
 function saSet(){const d=frame&&frame.contentDocument;if(!d||!d.documentElement)return;const c=getComputedStyle($('sa'));for(const k of ['top','right','bottom','left'])d.documentElement.style.setProperty('--sa-'+k,c['padding-'+k])}
 addEventListener('resize',()=>setTimeout(saSet,60));
-function fullOpen(){if(frame)return;rpcOk=Date.now();rpcBad=0;ELNET.tab={st:'st',kaart:'map',set:'st'}[curTab]||'st';frame=document.createElement('iframe');frame.id='full';frame.title='Elettra';frame.src='vol.html?v=1.76';frame.onload=saSet;document.body.appendChild(frame);
+function fullOpen(){if(frame)return;rpcOk=Date.now();rpcBad=0;ELNET.tab={st:'st',kaart:'map',set:'st'}[curTab]||'st';frame=document.createElement('iframe');frame.id='full';frame.title='Elettra';frame.src='vol.html?v=1.77';frame.onload=saSet;document.body.appendChild(frame);
  frameTm=setTimeout(()=>{if(!FULL){fullDrop();fullRetry=Date.now()+60000;splDone()}},20000)}
 function fullDrop(){clearTimeout(frameTm);if(frame)frame.remove();frame=null;for(const w of rpcW.values())clearTimeout(w.tm);rpcW.clear()}
 function fullLeave(){const was=FULL;fullDrop();FULL=false;document.documentElement.classList.remove('full');if(was){const t={st:'st',map:'kaart',set:'st',tel:'st',log:'st'}[ELNET.tab]||'st';if(!fullOff&&t!=curTab)showTab(t);drawConfetti();drawMeter(true);live();render()}}

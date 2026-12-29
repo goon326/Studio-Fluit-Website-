@@ -193,7 +193,8 @@ details.sec>summary::-webkit-details-marker{display:none}details.sec>summary h3{
 details.sec>summary:after{content:"";flex:none;width:9px;height:9px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(-45deg);transition:transform .2s;margin-right:4px}
 details.sec[open]>summary:after{transform:rotate(45deg)}
 .sumR{margin-left:auto;font-size:14px;color:var(--mut);font-variant-numeric:tabular-nums}
-.stp{list-style:none;margin:14px 0 0;padding:0}.stp li{display:flex;align-items:center;gap:10px;padding:7px 0;color:var(--mut)}.stp li b{font-weight:600}.stp li span{margin-left:auto;font-variant-numeric:tabular-nums;font-size:14px}.stp i{width:18px;height:18px;border-radius:50%;border:2px solid currentColor;box-sizing:border-box;flex:none;opacity:.45;font:700 12px/14px system-ui;text-align:center}.stp .ok{color:var(--ok)}.stp .ok i{opacity:1}.stp .on{color:var(--fg)}.stp .on i{opacity:1;border-top-color:transparent;animation:stpR 1s linear infinite}@keyframes stpR{to{transform:rotate(360deg)}}
+.ubar{display:block;width:100%;height:26px;margin:14px 0 6px}.ubar line{stroke-width:4.6;stroke:#dcdfe8;transition:stroke .4s}html.dark .ubar line{stroke:#3a3f4a}.ubar line.a,html.dark .ubar line.a{stroke:var(--purp)}.ubar.done line.a{stroke:var(--ok)}.ubar line.nx{animation:nx 1.5s ease-in-out infinite}@media (prefers-reduced-motion:reduce){.ubar line.nx{animation:none}}
+.ubL{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-variant-numeric:tabular-nums}.ubL b{font-weight:600}.ubL span{color:var(--mut);font-size:14px;white-space:nowrap}
 .bar.upd{margin-top:14px;background:#dfe3ea}.bar.upd i{background:var(--slog)}.bar.upd.done i{background:var(--ok)}.bar.upd.fail i{background:var(--bad)}
 .hdR{display:flex;align-items:center;gap:8px}
 pre{margin:12px 0 0;padding:12px;background:#fff;border-radius:12px;font:12px/1.5 var(--mono);color:var(--fg);overflow:auto;max-height:340px;white-space:pre}
@@ -225,7 +226,7 @@ pre{margin:12px 0 0;padding:12px;background:#fff;border-radius:12px;font:12px/1.
 .card.main .read{grid-template-columns:1.3fr 1fr 1fr}#card2 .read{grid-template-columns:1.3fr 1fr 1fr}
 .slot>div{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
 .sub{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:30px;margin-bottom:6px}.sub small{font-size:14px;color:var(--mut);font-weight:600}.sub>span{font-size:13px;color:var(--mut)}
-.tnote{margin:8px 0 0;font-size:13.5px;line-height:1.45;color:var(--mut)}.subR{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mut)}.vkm{display:block;font-style:normal;font-size:13px;color:var(--mut);margin-top:1px;white-space:nowrap}
+.tnote{margin:8px 0 0;font-size:13.5px;line-height:1.45;color:var(--mut)}.subR{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mut)}.spd{white-space:nowrap;font-size:14px}.spd b{font-size:23px;font-weight:700;letter-spacing:-.02em;color:var(--fg);font-variant-numeric:tabular-nums}.vkm{display:block;font-style:normal;font-size:13px;color:var(--mut);margin-top:1px;white-space:nowrap}
 #card2 .read>div>b{font-size:27px}#card2 .read>.lead>b{font-size:34px}
 .card.main .read>div>b,#card2 .read>div>b{font-size:27px}.card.main .read>.lead>b{font-size:42px;line-height:1;letter-spacing:-.03em}
 .ph{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;min-height:30px;font-size:14px;color:var(--mut)}
@@ -408,7 +409,7 @@ nav .pill{position:absolute;z-index:0;left:0;top:6px;bottom:6px;border-radius:26
   <button class="b grn wide" id="bGh">Zoek update</button>
   <p class="note hide" id="ghMsg" role="status" style="margin-top:10px"></p>
   <div class="hide" id="ghNew"><p class="ghV" id="ghV"></p><p class="note ghN" id="ghN"></p><button class="b grn wide" id="bGhGo">Installeren</button></div>
-  <div class="hide" id="ghI" role="status"><ol class="stp" id="ghSt"></ol><p class="note" id="ghIn"></p></div>
+  <div class="hide" id="ghI"><svg class="ubar" id="ghBar" role="progressbar" aria-label="Voortgang van de update" aria-valuemin="0" aria-valuemax="100"></svg><div class="ubL"><b id="ghSt"></b><span id="ghLeft"></span></div><p class="note" id="ghIn"></p></div>
   <div class="hide" id="updBox"><div class="bar upd"><i id="updBar" style="width:0"></i></div><p class="note" id="updMsg" role="status"></p></div>
   <details class="dg ghd noOnl" id="ghKeyD"><summary>Sleutel van GitHub <span class="mut" id="ghHas"></span></summary>
    <p class="note">Maak de sleutel op github.com: je foto &gt; Settings &gt; Developer settings &gt; Personal access tokens &gt; Fine-grained tokens &gt; Generate new token.<br>Repository access: alleen <b>Elettra-lader</b><br>Permissions: Contents, <b>Read-only</b><br>Deel hem met niemand.</p>
@@ -726,7 +727,7 @@ setInterval(()=>{const now=Date.now(),gap=now-beat;beat=now;if(document.visibili
 pullRefresh(async()=>{if(updBusy)return{t:'Even wachten, de update loopt nog',bad:true};const t0=Date.now();resAt=0;resume();   // v1.65
  while(POK<t0&&Date.now()-t0<9000)await sleep(100);
  return POK>=t0?{t:'Stand van '+clock(POK)}:{t:'Geen nieuwe stand, auto niet bereikbaar'+stand(),bad:true}});
-const PAGE_FW='1.76';   // v1.20: door tools_make_ui.py ingevuld met de firmwareversie
+const PAGE_FW='1.77';   // v1.20: door tools_make_ui.py ingevuld met de firmwareversie
 function render(){const s=ST,c=s.chg;if(fwNew(s.fw)){let t=0;try{t=+sessionStorage.getItem('fwReload')||0}catch(e){}if(Date.now()-t>60000){try{sessionStorage.setItem('fwReload',Date.now())}catch(e){}location.reload();return}}{const fw=$('flashWarn'),bad=s.flash&&!s.flash.ok;fw.classList.toggle('hide',!bad);$('fwSum').textContent=s.fw?'versie '+s.fw:'';if(bad&&!fw.dataset.op){fw.dataset.op=1;$('fwCard').open=true}if(bad)fw.textContent=`Het bord is geflasht met ${s.flash.mb} MB flash en ${Math.round(s.flash.app/1024)} MB programmaruimte. Zet bij de volgende upload via USB in Arduino: Tools, Flash Size 16MB en Partition Scheme "16M Flash (3MB APP/9.9MB FATFS)".`}$('state').textContent=s.stateName;$('state').className='state '+((s.pw||s.tw)?'warn':STATE_COL[s.state])+(s.state==1&&!s.pw&&!s.tw?' hide':'');   // v1.52: zonder kabel geen titel
  if(!cutShow(s.reason,s.state,s.sens&&s.sens.tmin!=null?s.sens.tmin:null,s.vic&&s.vic.ok?s.vic.soc:null,true))$('reason').textContent=/^Lader online$|^Geen berichten van lader$|^Stekker eruit/.test(s.reason||'')?'':whyT(s.reason).replace(/\s*\([\d.,]+ Ah, [\d.,]+ kWh\)/,'').replace(/^Geen 230 V: /,'');   // v1.25: Ah/kWh staan onderin bij de sessie   // v1.25: zegt weinig
  const noAc=c.online&&c.cc==2&&c.input==3;   // v1.59: zonder 230 V meldt de lader 0,0 V: dat zegt niets over de accu
@@ -949,7 +950,7 @@ const charging=()=>!!ST&&ST.state==2&&!ST.pw,askStop=()=>ask('Laden stoppen voor
 let ghTm=0,ghI=null,ghWait=0,ghN=0,ghSay='';   // ghI = er loopt een installatie; ghWait = zo lang wachten op het antwoord op "Zoek update"
 function ghText(t,bad){const e=$('ghMsg');e.textContent=t;e.classList.toggle('hide',!t);e.style.color=bad?'var(--bad)':''}
 function ghBtns(off){$('bGh').disabled=$('bGhGo').disabled=off}
-async function ghGet(){clearTimeout(ghTm);if(ghI)return;let v;try{const r=await fetchT('/api/gh',{},6000);v=await r.json()}
+async function ghGet(){clearTimeout(ghTm);if(ghI)return;let v;try{const r=await fetchT('/api/gh',{},6000);v=await r.json();ghDur(v)}
  catch(e){if(!ghWait)return;if(Date.now()<ghWait)ghTm=setTimeout(ghGet,3000);else{ghWait=0;ghBtns(false);ghText('Geen antwoord van de auto, probeer het opnieuw.',true)}return}
  if(ghI)return;
  // v1.61: kwam "Zoek update" niet aan (auto staat nog op niets), dan zelf nog eens sturen
@@ -964,39 +965,57 @@ async function ghGet(){clearTimeout(ghTm);if(ghI)return;let v;try{const r=await 
 async function ghPost(d){try{const j=await(await fetchT('/api/gh',FORM(d),8000)).json();if(!j.ok){if(d.act=='install'&&/loopt al een update/.test(j.msg))return true;ghSay=j.msg+'.';ghText(ghSay,true);return false}return true}catch(e){if(d.act)return 'late';ghText('Geen verbinding met de auto.',true);return false}}
 $('bGh').onclick=async()=>{if(updBusy)return;ghText('Kijken op GitHub…');ghBtns(true);$('ghNew').classList.add('hide');if(ONL)ELNET.hold(75000);ghN=0;ghWait=Date.now()+60000;
  if(await ghPost({act:'check'})===false){ghWait=0;ghBtns(false);return}ghTm=setTimeout(ghGet,ONL?4000:800)};
-// v1.61: installeren in stappen met de tijd erbij. Online is de auto tijdens ophalen en herstarten van het prikbord af: geen antwoord = bezig,
-// en antwoordt hij weer, dan is het klaar. Staat er na 10 s nog "staat klaar", dan is de opdracht niet aangekomen: opnieuw sturen (dubbel kan geen kwaad).
-const GH_ST=ONL?['Opdracht ontvangen','Ophalen en herstarten','Klaar']:['Opdracht ontvangen','Ophalen','Herstarten','Klaar'],mss=ms=>{const t=Math.max(0,Math.round(ms/1000));return Math.floor(t/60)+':'+p2(t%60)};
-function ghDraw(){const g=ghI;if(!g)return;const now=Date.now(),end=GH_ST.length-1;
- $('ghSt').innerHTML=GH_ST.map((t,k)=>{const ok=k<g.st||g.st==end,on=k==g.st&&!ok,a=g.at[k],b=g.at[k+1];return `<li class="${ok?'ok':on?'on':''}"><i>${ok?'✓':''}</i><b>${on&&!k?'Opdracht verstuurd':t}</b><span>${k<end&&a&&(on||b)?mss((b||now)-a):''}</span></li>`}).join('');
- $('ghIn').textContent=g.txt}
+// v1.61: installeren in stappen. Online is de auto tijdens ophalen en herstarten van het prikbord af: geen antwoord = bezig, en antwoordt
+// hij weer, dan is het klaar. Staat er na 10 s nog "staat klaar", dan is de opdracht niet aangekomen: opnieuw sturen (dubbel kan geen kwaad).
+// v1.77: laadbalk met wat hij doet en hoe lang nog (wens eigenaar 29 dec). In de auto telt hij de bytes; online is hij een schatting uit hoe
+// lang het ophalen de vorige keer duurde. GH_T: seconden voor kijken op GitHub en voor herstarten (uit het logboek: 10 updates, 31-85 s ophalen).
+const GH_ST=['Opdracht versturen','Kijken op GitHub','Versie ophalen','Herstarten','Klaar'],GH_T=[8,ONL?18:14];let GHD=50;
+function ghDur(v){if(v&&v.dur>0)GHD=Math.max(20,Math.min(300,v.dur))}
+// g = {st, at[] (begintijd per stap), off, size, o0, t0 (eerste meting), onl}; geeft stap, percentage en resterende seconden
+function ghEst(g,now,dur){const [P,Q]=GH_T,T=P+dur+Q,el=k=>g.at[k]?(now-g.at[k])/1000:0;let k=g.st,done=0,left=T;
+ if(k==4)return{k,pct:100,left:0};
+ if(g.onl&&k){const e=el(1);k=e<P?1:e<P+dur?2:3;done=e;left=T-e}
+ else if(k==1){const e=Math.min(P,el(1));done=e;left=T-e}
+ else if(k==2){const fr=g.size?g.off/g.size:0,dt=(g.tl-g.t0)/1000,rate=dt>=4&&g.off>g.o0?(g.off-g.o0)/dt:0;done=P+dur*fr;left=(rate?(g.size-g.off)/rate:dur*(1-fr))+Q}
+ else if(k==3){const e=el(3);done=P+dur+e;left=Q-e}
+ return{k,pct:Math.max(2,Math.min(97,done/T*100)),left}}
+function ghLeftT(k,l){return k==4?'':l<-10?'duurt langer dan normaal':l<=5?'bijna klaar':l<=60?'nog ca. '+Math.ceil(l/10)*10+' s':'nog ca. '+Math.max(1,Math.round(l/60))+' min'}
+function ghDraw(){const g=ghI;if(!g)return;const e=ghEst(g,Date.now(),GHD),b=$('ghBar');g.pct=Math.max(g.pct||0,e.pct);
+ if(g.ls!=null&&e.left>g.ls&&e.left<g.ls+12)e.left=g.ls;g.ls=e.left;   // niet heen en weer springen
+ const W=b.clientWidth||300,N=Math.max(12,Math.floor((W-10)/11)),on=Math.min(N,Math.max(1,Math.round(g.pct/100*N))),dx=(W-12)/(N-1);let o='';
+ for(let i=0;i<N;i++){const x=6+i*dx;o+=`<line class="${i<on?'a':''}${i==on-1&&e.k<4?' nx':''}" x1="${(x-4.2).toFixed(1)}" y1="19.5" x2="${(x+4.2).toFixed(1)}" y2="6.5"/>`}
+ if(g.svg!=o){g.svg=o;b.setAttribute('viewBox',`0 0 ${W} 26`);b.innerHTML=o}b.classList.toggle('done',e.k==4);b.setAttribute('aria-valuenow',Math.round(g.pct));
+ const t=e.k==1&&g.stopping?'Laden stoppen':e.k==2&&g.ver?`Versie ${g.ver} ophalen`:GH_ST[e.k];$('ghSt').textContent=t+(e.k==2&&!g.onl&&g.size?` · ${Math.round(g.off/g.size*100)} %`:'');
+ $('ghLeft').textContent=ghLeftT(e.k,e.left);$('ghIn').textContent=g.txt}
 function ghStep(k,txt){const g=ghI;for(let i=g.st+1;i<=k;i++)g.at[i]=Date.now();g.st=k;g.txt=txt;ghDraw()}
 function ghEnd(msg,bad){ghI=null;updBusy=false;$('ghI').classList.add('hide');$('updBox').classList.add('hide');ghBtns(false);ghText(msg,bad);if(bad)$('ghNew').classList.toggle('hide',!$('ghV').textContent);if(ONL)ELNET.hold(0)}
-async function ghInst(busy,stop){if(ghI)return;const g=ghI={st:0,stop,fw:ST&&ST.fw||'',at:[Date.now()],txt:'Wachten op antwoord van de auto…'};updBusy=true;ghWait=0;clearTimeout(ghTm);ghText('');ghBtns(true);
+async function ghInst(busy,stop){if(ghI)return;const g=ghI={st:0,stop,onl:ONL,ver:ONL?($('ghV').textContent.match(/[\d.]+/)||[''])[0]:'',off:0,size:0,o0:0,t0:0,tl:0,fw:ST&&ST.fw||'',at:[Date.now()],txt:'Wachten op antwoord van de auto…'};updBusy=true;ghWait=0;clearTimeout(ghTm);ghText('');ghBtns(true);
  $('ghNew').classList.add('hide');$('updBox').classList.add('hide');$('ghI').classList.remove('hide');$('fwCard').open=true;
  try{sessionStorage.setItem('updFrom',ST&&ST.fw||'')}catch(e){}
- const last=GH_ST.length-1,t0=Date.now(),tick=setInterval(()=>ghI===g?ghDraw():clearInterval(tick),1000);let n=0,sent=0,lost=0;const charging0=charging();ghDraw();
+ const last=GH_ST.length-1,ONT='Geschat, want de auto is zolang niet bereikbaar. Je mag de app sluiten.',t0=Date.now(),tick=setInterval(()=>ghI===g?ghDraw():clearInterval(tick),1000);let n=0,sent=0,lost=0;const charging0=charging();ghDraw();
  const send=async()=>{n++;sent=Date.now();const k=await ghPost(stop?{act:'install',stop:1}:{act:'install'});sent=Date.now();
-  if(k===false){const L=!stop&&/tijdens het laden/.test(ghSay);ghEnd(L?'':ghSay,!L);if(L){$('ghNew').classList.remove('hide');if(await(ST&&ST.state==3?ask('Bijwerken?','Het laden staat op pauze en blijft na de update op pauze.','Bijwerken'):askStop()))ghInst(false,true)}return false}if(k===true)ghStep(1,ONL?'De auto haalt de update op en is zolang niet bereikbaar. Je mag de app sluiten.':'De auto begint.');return true};
+  if(k===false){const L=!stop&&/tijdens het laden/.test(ghSay);ghEnd(L?'':ghSay,!L);if(L){$('ghNew').classList.remove('hide');if(await(ST&&ST.state==3?ask('Bijwerken?','Het laden staat op pauze en blijft na de update op pauze.','Bijwerken'):askStop()))ghInst(false,true)}return false}if(k===true)ghStep(1,ONL?ONT:'Je mag de app sluiten.');return true};
  if(busy)ghStep(1,'');else if(!await send())return;
  for(;;){await sleep(ONL?3000:1000);if(ghI!==g)return;if(ONL)ELNET.hold(60000);let v=null,own=false;
-  try{v=await(await fetchT('/api/gh',{},6000)).json()}catch(e){own=/achtergrond|geen prikbord/.test(e&&e.message||'')}   // own = de telefoon zelf heeft geen verbinding
+  try{v=await(await fetchT('/api/gh',{},6000)).json();ghDur(v)}catch(e){own=/achtergrond|geen prikbord/.test(e&&e.message||'')}   // own = de telefoon zelf heeft geen verbinding
   const now=Date.now();if(ghI!==g)return;
   if(!v){if(own||navigator.onLine===false){lost=0;g.txt='Je telefoon heeft even geen verbinding. De auto gaat gewoon door.';continue}
    if(!lost)lost=now;const w=now-lost;
    if(w>300000){g.txt=`De auto is al ${Math.floor(w/60000)} minuten niet bereikbaar. Waarschijnlijk is de wifi daar zwak. Lukt het ophalen niet, dan blijft de oude versie draaien. Kijk later nog eens, of ga naar de auto.`;if(w>1200000){ghEnd(g.txt,true);return}}
-   else if(ONL){if(w>4000||g.st)ghStep(1,'De auto haalt de update op en herstart daarna. Dat duurt meestal 2 tot 4 minuten; zolang is hij niet bereikbaar. Je mag de app sluiten.')}
-   else if(g.st>=1&&w>3000)ghStep(2,'De auto herstart. De app laadt vanzelf opnieuw.');
+   else if(ONL){if(w>4000||g.st)ghStep(1,ONT)}
+   else if(g.st>=1&&w>3000){if(g.st==3||w>15000||g.size&&g.off>g.size*.85)ghStep(3,'De app laadt vanzelf opnieuw.');else g.txt='Even geen antwoord van de auto. Hij gaat gewoon door.'}
    continue}
   lost=0;
   if(v.st==6){ghEnd('Niet gelukt: '+v.err+'. De oude versie draait gewoon door'+(stop&&charging0?' en het laden gaat verder':'')+'.',true);return}
   if(v.st==2){ghEnd('Je hebt de nieuwste versie ('+v.ver+').');return}
   if(v.st==0&&g.fw&&v.fw===g.fw){ghEnd('De auto is opnieuw opgestart, maar draait nog versie '+v.fw+'. Zoek de update nog eens.',true);return}   // v1.63
-  if(v.st==0){ghStep(last,'De nieuwe versie draait.');$('updBox').classList.add('hide');setTimeout(()=>location.reload(),1500);return}   // opnieuw opgestart
+  if(v.st==0){ghStep(last,'De nieuwe versie draait.');setTimeout(()=>location.reload(),1500);return}   // opnieuw opgestart
   if(v.st==3){if(now-sent<10000)continue;if(n>=5){ghEnd('De auto pakt de opdracht niet op. Probeer het over een paar minuten opnieuw.',true);return}
-   g.st=0;g.txt=`Nog niet aangekomen, opnieuw verstuurd (poging ${n+1}).`;ghDraw();if(!await send())return;continue}
-  if(v.st==5&&!ONL){$('updBox').classList.add('hide');ghStep(2,'De auto herstart. De app laadt vanzelf opnieuw.');continue}
-  const p=v.st==4&&v.size?Math.min(99,Math.round(v.off/v.size*100)):0;ghStep(1,v.st==4?`Versie ${v.ver}: ${p} % binnen. Je mag de app sluiten.`:v.stop?'De auto stopt het laden.':'De auto kijkt op GitHub.');if(v.st==4&&p)updShow(p,'')}}
+   g.st=0;g.pct=0;g.ls=null;g.txt=`Nog niet aangekomen, opnieuw verstuurd (poging ${n+1}).`;ghDraw();if(!await send())return;continue}
+  if(v.st==5&&!ONL){ghStep(3,'De app laadt vanzelf opnieuw.');continue}
+  g.stopping=!!v.stop;if(v.ver)g.ver=v.ver;
+  if(v.st==4&&v.size){g.off=v.off;g.size=v.size;g.tl=now;if(!g.t0||v.off<g.o0){g.t0=now;g.o0=v.off}}
+  ghStep(v.st==4&&!ONL?2:1,ONL?ONT:'Je mag de app sluiten.')}}
 $('bGhGo').onclick=async()=>{if(updBusy)return;if(charging()){if(await askStop()&&!updBusy)ghInst(false,true)}else if(confirm('Nu installeren? De regelaar herstart daarna; dat duurt een paar minuten.'))ghInst()};
 $('bGhTok').onclick=async()=>{const t=$('ghTok').value.trim();if(!t)return;if(await ghPost({tok:t})){$('ghTok').value='';toast('Sleutel opgeslagen');ghGet()}};
 $('bGhDel').onclick=async()=>{if(confirm('Sleutel van GitHub wissen uit de auto?')&&await ghPost({tok:''})){toast('Gewist');ghGet()}};
@@ -1201,10 +1220,13 @@ setInterval(()=>mqSet(false),4000);
 $('bReboot').onclick=async()=>{if(confirm('ESP32 herstarten? De lader stopt dan kort.'))await doe('/api/cmd',{c:'reboot'},'De auto herstart, even geduld')};
 $('bDef').onclick=async()=>{if(confirm('Alle profielen terug naar standaardwaarden? De andere instellingen blijven zoals ze zijn.')&&await doe('/api/cmd',{c:'defaults'},'Profielen op standaard')){await loadSettings();fillSettings()}};
 const p2=n=>String(n).padStart(2,'0');
+// v1.77: snelheid van de gps, alleen in de app in de auto. Geen verse meting = streepje, nooit een oude snelheid
+function spdShow(v){$('tripWhen').innerHTML=`<span class="spd"><b>${v==null?'–':v}</b> km/u</span>`}
+setInterval(()=>{if(!ONL&&Date.now()-POK>5000&&$('tripWhen').querySelector('.spd'))spdShow(null)},1000);
 function tripRender(s,charging,soc){const tp=s.trip,tb=$('tripBlk'),show=!charging&&!!tp;tb.classList.toggle('hide',!show);if(!show)return;
  const L=tp.last,act=tp.on?{s:tp.s,kwh:tp.kwh}:L.ok?L:null,dur=x=>x<3600?[Math.max(1,Math.round(x/60)),'min']:[Math.floor(x/3600)+':'+p2(Math.round(x%3600/60)),'u'];
  $('tripLab').textContent=tp.on?'Rit bezig':L.ok?'Laatste rit':'Verbruik';
- $('tripWhen').textContent=!tp.on&&L.ok&&L.end?dayClock(L.end*1000):'';
+ if(tp.on&&!ONL)spdShow(s.v);else $('tripWhen').textContent=!tp.on&&L.ok&&L.end?dayClock(L.end*1000):'';
  tb.querySelector('.vt').classList.toggle('hide',!act);
  const s0=tp.on?tp.s0:L.ok?L.s0:-1,s1=tp.on?(soc!=null?soc:-1):L.ok?L.s1:-1,used=s0>=0&&s1>=0?Math.max(0,s0-s1):null;   // v1.20: SOC gebruikt, 1 % ≈ 1 km
  // v1.48: gereden km van de gps (rit bezig: live); zonder gps een schatting uit kWh en het verbruik, met "geschat" eronder
@@ -1247,14 +1269,13 @@ function lvRender(s){const L=s.lv,c=$('lvCard'),bn=$('lvBan');c.classList.toggle
  $('lvTL').textContent=tl;$('lvT').textContent=tv;$('lvNote').innerHTML=iL(n);
  $('lvNote2').innerHTML=iL([['Waarschuwing',`onder ${f(L.warnV,2)} V`],['Te laag',`onder ${f(L.critV,2)} V`]])}
 // v1.72: zwevend venstertje boven Google Maps (wens eigenaar 28 dec): tik op de accubalk. Een tekening als filmpje, in beeld-in-beeld.
-// Alleen in de app in de auto; haalt elke 2 s de kleine stand /api/mini op, ook als Maps open is. Kosten: geen 4G-data.
+// Alleen in de app in de auto; haalt elke 2 s (tijdens een rit elke seconde) de kleine stand /api/mini op, ook als Maps open is. Kosten: geen 4G-data.
+// v1.77: ontwerp B (keuze eigenaar 29 dec): een tegel met accu, actieradius en de Panda, daaronder vier gelijke tegels met symbool, eenheid en cijfer.
 (()=>{const btn=$('pipB'),row=$('mRow'),v=$('pipV');if(ONL||!btn)return;
-const W=730,H=334,FONT='-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif',STREEP=['#8a69cc','#16957f','#ec79a2','#3d8fdb'];
+const W=730,H=380,FONT='-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif',STREEP=['#8a69cc','#16957f','#ec79a2','#3d8fdb'];
 const c=document.createElement('canvas');c.width=W;c.height=H;const can=!!(c.captureStream&&(v.webkitSupportsPresentationMode||v.requestPictureInPicture));if(!can)return;
 const g=c.getContext('2d'),logo=new Path2D(document.querySelector('#lgE path').getAttribute('d'));let D=null,at=0,open=false,wk=null,busy=0,asked=0,live=false;
 const txt=(t,x,y,px,k,w)=>{g.font=`${w||700} ${px}px ${FONT}`;g.fillStyle=k;g.fillText(t,x,y);return g.measureText(t).width};
-// getal met een kleinere eenheid; al = 0 links, 1 rechts, .5 midden
-const num=(n,e,x,y,px,k,mut,al)=>{g.font=`500 ${px*.5}px ${FONT}`;const we=e?g.measureText(e).width+px*.08:0;g.font=`700 ${px}px ${FONT}`;const wn=g.measureText(n).width,x0=x-(wn+we)*al;txt(n,x0,y,px,k);if(e)txt(e,x0+wn+px*.08,y,px*.5,mut,500)};
 const streep=(x,y,m,k)=>{g.lineCap='butt';g.lineWidth=m*.74;g.strokeStyle=STREEP[(k%4+4)%4];g.beginPath();g.moveTo(x-m,y+m);g.lineTo(x+m,y-m);g.stroke()};
 const lg=(x,y,b,k)=>{g.save();g.translate(x,y);g.scale(b/2200,b/2200);g.translate(-26,-26);g.fillStyle=k;g.fill(logo,'evenodd');g.restore()};
 // de witte Panda van opzij; x = midden, y = onderkant wielen, b = breedte (tekenmaat 200 breed, grond op 95)
@@ -1274,24 +1295,33 @@ const panda=(x,y,b,dk,s)=>{const pad=(d,vul,lijn,dikte)=>{const p=new Path2D(d);
  for(const w of [38,165]){const o=(a,q,r,k)=>{g.fillStyle=k;g.beginPath();g.arc(a,q,r,0,7);g.fill()};o(w,80,15,'#24262c');o(w,80,9.8,'#d4d8df');o(w,80,8,'#c0c5ce');
   for(let k=0;k<4;k++){const h=s*.5+k*Math.PI/2;o(w+4.6*Math.cos(h),80+4.6*Math.sin(h),1.5,'#5d6370')}}
  g.restore()};
+const lin=(x0,y0,x1,y1,...k)=>{const q=g.createLinearGradient(x0,y0,x1,y1);k.forEach((c,i)=>q.addColorStop(i/(k.length-1),c));return q};
+const rond=(x,y,w,h,r)=>{g.beginPath();if(g.roundRect)g.roundRect(x,y,w,h,r);else g.rect(x,y,w,h)};
+const tegel=(x,y,w,h,r,dk)=>{g.save();g.shadowColor=dk?'rgba(0,0,0,.73)':'rgba(47,44,96,.19)';g.shadowBlur=16;g.shadowOffsetY=6;g.fillStyle=dk?lin(0,y,0,y+h,'#30333f','#242732'):lin(0,y,0,y+h,'#ffffff','#f6f7fb');rond(x,y,w,h,r);g.fill();g.restore();
+ g.strokeStyle=dk?'rgba(255,255,255,.09)':'#fff';g.lineWidth=1.5;rond(x+.75,y+.75,w-1.5,h-1.5,r);g.stroke()};
+const PIC={v:'M4 17.5a9 9 0 1 1 16 0M12 15l4-5.5',huis:'M4 11.5 12 5l8 6.5M6.5 10v9h11v-9',a:'M13 3 5 14h6l-1 7 8-11h-6z',w:'M4 4v16h16M8 15l4-5 3 3 5-7'};
+const pic=(p,x,y,b,k)=>{g.save();g.translate(x,y);g.scale(b/24,b/24);g.strokeStyle=k;g.lineWidth=2.1;g.lineCap=g.lineJoin='round';g.stroke(new Path2D(p));g.restore()};
+// getal met een kleinere eenheid; al = 0 links, 1 rechts
+const num=(n,e,x,y,px,k,mut,al)=>{g.font=`500 ${px*.46}px ${FONT}`;const we=g.measureText(e).width+px*.07;g.font=`700 ${px}px ${FONT}`;const wn=g.measureText(n).width,x0=x-(wn+we)*al;txt(n,x0,y,px,k);txt(e,x0+wn+px*.07,y,px*.46,mut,500)};
 // de accubalk met de Panda erop, op de plek van de accustand
-const balk=(x,y,w,h,p,k,uit,dk,s,rijdt)=>{const sch=h*.64,n=Math.round((w-sch)/22),aan=p==null?0:Math.max(1,Math.round(p/100*n)),stap=(w-sch-10)/(n-1),b=116;g.lineWidth=8;g.lineCap='butt';
- for(let i=0;i<n;i++){const a=x+5+i*stap;g.globalAlpha=i==aan-1&&s%2?.4:1;g.strokeStyle=i<aan?k:uit;g.beginPath();g.moveTo(a,y+h);g.lineTo(a+sch,y);g.stroke()}g.globalAlpha=1;if(p==null)return;
- const px=Math.max(x+b/2,Math.min(x+w-b/2,x+5+(aan-1)*stap+sch/2)),yo=y-15,a=px-b/2-b*.13;
- if(rijdt)for(let i=0;i<3;i++){const sx=a-i*b*.19;if(sx<x+8)break;g.globalAlpha=.9-i*.25;streep(sx,yo-b*.16-(i%2)*b*.14,b*.038,i+s)}g.globalAlpha=1;panda(px,yo,b,dk,rijdt?s:0)};
-const huis=(t,x,y,px,k)=>{g.font=`600 ${px}px ${FONT}`;const wt=g.measureText(t).width,b=px*.78,p=px*.42,gat=px*.28,w=p*2+b+gat+wt,h=px*1.5,y0=y-px*.36-h/2;g.globalAlpha=.14;g.fillStyle=k;g.beginPath();if(g.roundRect)g.roundRect(x,y0,w,h,h/2);else g.rect(x,y0,w,h);g.fill();g.globalAlpha=1;
- const hx=x+p,hy=y0+(h-b)/2-b*.02;g.strokeStyle=k;g.lineWidth=b*.13;g.lineJoin=g.lineCap='round';g.beginPath();g.moveTo(hx+b*.08,hy+b*.42);g.lineTo(hx+b*.5,hy+b*.06);g.lineTo(hx+b*.92,hy+b*.42);g.lineTo(hx+b*.92,hy+b*.95);g.lineTo(hx+b*.08,hy+b*.95);g.closePath();g.stroke();txt(t,hx+b+gat,y,px,k,600)};
-function teken(){const d=D||{},s=Math.floor(Date.now()/1000),age=at?Math.round((Date.now()-at)/1000):-1,oud=age<0||age>8,dk=document.documentElement.classList.contains('dark');
- const mut=dk?'#9aa0ab':'#666a74',gr=dk?'#767c88':'#9a9ea8',fg=oud?gr:dk?'#e9ebf0':'#16171b',uit=dk?'#3a3f4a':'#e2e4ea',p=d.soc;
- g.fillStyle=dk?'#1a1c21':'#fff';g.fillRect(0,0,W,H);g.textBaseline='alphabetic';g.textAlign='left';
- num(p==null?'–':String(Math.round(p)),'%',36,90,86,oud||p==null?gr:socTxt(p),mut,0);num(d.km==null?'–':String(Math.round(d.km)),'km',696,90,86,fg,mut,1);lg(272,42,172,'#9474d6');
- balk(36,174,658,30,p==null?null:Math.max(0,Math.min(100,p)),oud?gr:socColor(p||0),uit,dk,s,!oud&&!!d.on);
- if(d.home!=null&&d.km!=null)huis(String(Math.round(d.home)),34,289,48,oud?gr:d.home>d.km?(dk?'#f06a60':'#c9372e'):d.lo<d.home*1.1?(dk?'#e0a33a':'#a5650c'):dk?'#3fbf7f':'#1b8a52');
- if(oud)num(age<0?'geen stand':age<100?age+' s oud':age<5940?Math.round(age/60)+' min oud':'geen verbinding','',W/2+20,287,34,dk?'#e0a33a':'#a5650c',mut,.5);   // nooit oude cijfers als vers
- else num(d.a==null?'–':String(Math.abs(d.a)<.5?0:-Math.round(d.a)),'A',W/2-14,289,50,fg,mut,.5);   // uit de accu = plus
- if(!oud)num(d.w1==null?'–':String(Math.max(0,Math.round(d.w1))),'Wh/km',696,289,50,fg,mut,1)}
-async function haal(){const n=Date.now();if(busy&&n-busy<6000||n-asked<1900)return;busy=asked=n;const a=new AbortController(),t=setTimeout(()=>a.abort(),4000);
- try{const r=await fetch('/api/mini',{signal:a.signal,cache:'no-store'});if(r.ok){D=await r.json();at=Date.now()}}catch(e){}clearTimeout(t);if(busy==n)busy=0}
+const balk=(x,y,w,h,p,vol,uit,dk,s,rijdt)=>{const sch=h*.64,n=30,aan=p==null?0:Math.max(1,Math.round(p/100*n)),stap=(w-sch-10)/(n-1),b=108;g.lineCap='butt';g.lineWidth=9;
+ for(let i=0;i<n;i++){const a=x+5+i*stap;g.globalAlpha=i==aan-1&&s%2?.4:1;g.strokeStyle=i<aan?vol:uit;g.beginPath();g.moveTo(a,y+h);g.lineTo(a+sch,y);g.stroke()}g.globalAlpha=1;if(p==null)return;
+ const px=Math.max(x+b/2,Math.min(x+w-b/2,x+5+(aan-1)*stap+sch/2)),yo=y-9,a=px-b/2-14;
+ if(rijdt)for(let i=0;i<3;i++){const sx=a-i*22;if(sx<x+8)break;g.globalAlpha=.85-i*.25;streep(sx,yo-20-(i%2)*15,4.4,i+s)}g.globalAlpha=1;
+ g.save();g.translate(px,yo);g.scale(1,.1);const vl=g.createRadialGradient(0,0,2,0,0,b/2);vl.addColorStop(0,dk?'rgba(0,0,0,.53)':'rgba(26,30,58,.22)');vl.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=vl;g.fillRect(-b/2,-b/2,b,b);g.restore();panda(px,yo,b,dk,rijdt?s:0)};
+function teken(){const d=D||{},s=Math.floor(Date.now()/1000),age=at?Math.round((Date.now()-at)/1000):-1,oud=age<0||age>8,dk=document.documentElement.classList.contains('dark'),p=d.soc;
+ const mut=dk?'#a4a9b8':'#666a74',gr=dk?'#767c88':'#9a9ea8',fg=oud?gr:dk?'#f1f2f7':'#16171b',or=dk?'#e0a33a':'#a5650c',R=x=>String(Math.round(x));
+ g.fillStyle=dk?lin(0,0,W,H,'#1e1b2b','#101218'):lin(0,0,W,H,'#e9e5f7','#dfe7f3');g.fillRect(0,0,W,H);g.textBaseline='alphabetic';g.textAlign='left';
+ tegel(16,14,W-32,218,30,dk);num(p==null?'–':R(p),'%',42,96,76,oud||p==null?gr:socTxt(p),mut,0);num(d.km==null?'–':R(d.km),'km',688,96,76,fg,mut,1);
+ if(oud){const t=age<0?'geen stand':age<100?age+' s oud':age<5940?Math.round(age/60)+' min oud':'geen verbinding';g.font=`600 28px ${FONT}`;txt(t,W/2-g.measureText(t).width/2,78,28,or,600)}   // nooit oude cijfers als vers
+ else lg(W/2-75,54,150,'#9474d6');
+ const pp=p==null?null:Math.max(0,Math.min(100,p));balk(42,186,646,28,pp,oud?gr:pp==null?gr:lin(0,186,0,214,...(dk?[socTxt(pp),socColor(pp)]:[socColor(pp),socTxt(pp)])),dk?'rgba(255,255,255,.12)':'#dcdfe8',dk,s,!oud&&!!d.on);
+ const hk=d.home==null||d.km==null?fg:d.home>d.km?(dk?'#f06a60':'#c9372e'):d.lo<d.home*1.1?or:dk?'#4fcf8f':'#1b8a52',ap=d.a==null?null:Math.abs(d.a)<.5?0:Math.round(d.a);
+ const vier=[[PIC.v,'km/u',oud||d.v==null?'–':R(d.v),fg],[PIC.huis,'km',d.home==null?'–':R(d.home),oud?gr:hk],[PIC.a,'A',oud||ap==null?'–':(ap<0?'−':'')+Math.abs(ap),fg],[PIC.w,'Wh/km',oud||d.w1==null?'–':R(Math.max(0,d.w1)),fg]];   // min = uit de accu, net als bij de Accumeter
+ vier.forEach(([i,e,n,k],j)=>{const w=165.5,x=16+j*(w+12);tegel(x,248,w,112,26,dk);g.font=`500 23px ${FONT}`;const x0=x+(w-g.measureText(e).width-34)/2;pic(i,x0,260,27,k==fg?(oud?gr:'#8f7ad6'):k);txt(e,x0+34,282,23,mut,500);
+  let px=50;g.font=`700 50px ${FONT}`;let wn=g.measureText(n).width;if(wn>w-22){px=50*(w-22)/wn;wn=w-22}txt(n,x+(w-wn)/2,342,px,k)})}
+async function haal(){const n=Date.now();if(busy&&n-busy<6000||n-asked<(D&&D.on?950:1900))return;busy=asked=n;const a=new AbortController(),t=setTimeout(()=>a.abort(),4000);
+ try{const r=await fetch('/api/mini',{signal:a.signal,cache:'no-store'});if(r.ok){D=await r.json();at=Date.now();if(open)teken()}}catch(e){}clearTimeout(t);if(busy==n)busy=0}
 let sec=-1;function tik(){if(!open)return;haal();const s=Math.floor(Date.now()/1000);if(s!=sec){sec=s;teken()}if(document.hidden&&v.paused)v.play().catch(()=>{})}
 let tm=0;function aan(){if(open)return;open=true;btn.classList.add('on');tm=setInterval(tik,250);
  try{const u=URL.createObjectURL(new Blob(['setInterval(()=>postMessage(0),250)']));wk=new Worker(u);wk.onmessage=tik;URL.revokeObjectURL(u)}catch(e){}tik()}   // een worker loopt door waar een gewone klok wordt afgeremd
@@ -1299,11 +1329,18 @@ function uitz(){open=false;btn.classList.remove('on');clearInterval(tm);if(wk)wk
 const inPip=()=>v.webkitPresentationMode?v.webkitPresentationMode=='picture-in-picture':document.pictureInPictureElement==v;
 // het beeld moet al lopen voor de tik, anders weigert Safari
 window.pipFeed=s=>{const vc=s.vic&&s.vic.ok?s.vic:null,r=s.rng,soc=vc&&vc.soc>=0?vc.soc:s.socE,tr=s.trip&&s.trip.on,show=soc!=null&&s.state!=2;
- if(!open){D={on:!!tr,soc,a:vc?vc.a:null,km:r?r.km:null,lo:r?r.lo:null,home:r&&r.home>0.3&&!s.home?r.home:null,w1:tr&&s.w1>=0?s.w1:null};at=Date.now();if(show)teken()}
+ if(!open){D={on:!!tr,soc,a:vc?vc.a:null,km:r?r.km:null,lo:r?r.lo:null,home:r&&r.home>0.3&&!s.home?r.home:null,w1:tr&&s.w1>=0?s.w1:null,v:s.v};at=Date.now();if(show)teken()}
  if(show&&!live){live=true;v.srcObject=c.captureStream();v.play().catch(()=>{});teken()}
- if(btn.classList.contains('hide')==show&&!open){btn.classList.toggle('hide',!show);row.classList.toggle('tap',show);drawMeter(true)}};
-const fout=()=>{uitz();toast(navigator.standalone?'Het venstertje werkt niet vanaf het beginscherm. Open '+location.host+' in Safari.':'Het venstertje ging niet open. Probeer het in Safari.',6000)};
-async function tap(){if(btn.classList.contains('hide'))return;
+ if(btn.classList.contains('hide')==show&&!open){btn.classList.toggle('hide',!show);row.classList.toggle('tap',show);drawMeter(true)}
+ if(vraag&&show)vraagOpen()};
+const fout=()=>{uitz();toast(navigator.standalone?'Safari ging niet open. Open zelf '+location.host+' in Safari en tik daar op de accubalk.':'Het venstertje ging niet open. Probeer het in Safari.',6000)};
+// v1.77: vanaf het beginscherm kan de iPhone geen zwevend venstertje tonen (WebKit-melding 303885). Dan opent de tik Safari op dezelfde pagina,
+// en daar staat een grote knop: Safari staat het venstertje alleen toe na een tik. Het adres x-safari-http is niet door Apple beschreven.
+let vraag=!navigator.standalone&&/[?&]venster\b/.test(location.search);if(vraag)history.replaceState(null,'',location.pathname);
+function vraagOpen(){vraag=false;const d=document.createElement('div');d.className='askB';d.innerHTML='<div class="ask" role="dialog" aria-modal="true" aria-labelledby="vrT"><h3 id="vrT">Venstertje boven Maps</h3><p class="note">Tik op de knop en ga daarna naar Google Maps.</p><button class="b grn wide">Open venstertje</button><button class="b wide">Annuleren</button></div>';
+ const b=d.querySelectorAll('button');b[0].onclick=()=>{d.remove();if(!open&&!inPip())tap()};b[1].onclick=()=>d.remove();document.body.appendChild(d);b[0].focus({preventScroll:true})}
+function safari(){location.href='x-safari-'+location.protocol+'//'+location.host+'/?venster';let weg=false;const z=()=>{if(document.hidden)weg=true};document.addEventListener('visibilitychange',z);setTimeout(()=>{document.removeEventListener('visibilitychange',z);if(!weg)fout()},3000)}
+async function tap(){if(btn.classList.contains('hide'))return;if(navigator.standalone){safari();return}
  try{if(open||inPip()){if(v.webkitSetPresentationMode)v.webkitSetPresentationMode('inline');else await document.exitPictureInPicture();uitz();return}
   aan();const p=v.play();if(v.webkitSupportsPresentationMode&&v.webkitSupportsPresentationMode('picture-in-picture'))v.webkitSetPresentationMode('picture-in-picture');
   else if(v.requestPictureInPicture){if(v.readyState<1)await p;await v.requestPictureInPicture()}else throw 0;
