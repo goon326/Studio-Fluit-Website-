@@ -726,9 +726,9 @@ setInterval(()=>{const now=Date.now(),gap=now-beat;beat=now;if(document.visibili
 pullRefresh(async()=>{if(updBusy)return{t:'Even wachten, de update loopt nog',bad:true};const t0=Date.now();resAt=0;resume();   // v1.65
  while(POK<t0&&Date.now()-t0<9000)await sleep(100);
  return POK>=t0?{t:'Stand van '+clock(POK)}:{t:'Geen nieuwe stand, auto niet bereikbaar'+stand(),bad:true}});
-const PAGE_FW='1.75';   // v1.20: door tools_make_ui.py ingevuld met de firmwareversie
+const PAGE_FW='1.76';   // v1.20: door tools_make_ui.py ingevuld met de firmwareversie
 function render(){const s=ST,c=s.chg;if(fwNew(s.fw)){let t=0;try{t=+sessionStorage.getItem('fwReload')||0}catch(e){}if(Date.now()-t>60000){try{sessionStorage.setItem('fwReload',Date.now())}catch(e){}location.reload();return}}{const fw=$('flashWarn'),bad=s.flash&&!s.flash.ok;fw.classList.toggle('hide',!bad);$('fwSum').textContent=s.fw?'versie '+s.fw:'';if(bad&&!fw.dataset.op){fw.dataset.op=1;$('fwCard').open=true}if(bad)fw.textContent=`Het bord is geflasht met ${s.flash.mb} MB flash en ${Math.round(s.flash.app/1024)} MB programmaruimte. Zet bij de volgende upload via USB in Arduino: Tools, Flash Size 16MB en Partition Scheme "16M Flash (3MB APP/9.9MB FATFS)".`}$('state').textContent=s.stateName;$('state').className='state '+((s.pw||s.tw)?'warn':STATE_COL[s.state])+(s.state==1&&!s.pw&&!s.tw?' hide':'');   // v1.52: zonder kabel geen titel
- if(!cutShow(s.reason,s.state,s.sens&&s.sens.tmin!=null?s.sens.tmin:null,s.vic&&s.vic.ok?s.vic.soc:null))$('reason').textContent=/^Lader online$|^Geen berichten van lader$|^Stekker eruit/.test(s.reason||'')?'':whyT(s.reason).replace(/\s*\([\d.,]+ Ah, [\d.,]+ kWh\)/,'').replace(/^Geen 230 V: /,'');   // v1.25: Ah/kWh staan onderin bij de sessie   // v1.25: zegt weinig
+ if(!cutShow(s.reason,s.state,s.sens&&s.sens.tmin!=null?s.sens.tmin:null,s.vic&&s.vic.ok?s.vic.soc:null,true))$('reason').textContent=/^Lader online$|^Geen berichten van lader$|^Stekker eruit/.test(s.reason||'')?'':whyT(s.reason).replace(/\s*\([\d.,]+ Ah, [\d.,]+ kWh\)/,'').replace(/^Geen 230 V: /,'');   // v1.25: Ah/kWh staan onderin bij de sessie   // v1.25: zegt weinig
  const noAc=c.online&&c.cc==2&&c.input==3;   // v1.59: zonder 230 V meldt de lader 0,0 V: dat zegt niets over de accu
  $('v').textContent=f(noAc?(s.vic&&s.vic.ok?s.vic.v:null):c.v,1);$('a').textContent=f(c.a,1);$('kw').textContent=f(c.kw,2);$('ah').textContent=f(s.ah,1);$('kwh').textContent=f(s.kwh,2);
  $('dur').textContent=hms(s.sessionS);$('prof').textContent=s.profileName;
@@ -1687,10 +1687,11 @@ function statusRow(o){let h='';
 // v1.59: na Klaar (of beveiliging) geen 230 V meer: dan staat de DC-DC uit
 function acOffTxt(st){return st==4||st==5?'Geen 230 V: de 12 V-accu laadt nu niet bij.':''}
 const whyT=w=>(w||'').replace(/^Klaar: /,'').replace(/(\d)\.(?=\d)/g,'$1,');   // v1.74: "Klaar" staat al in de titel; komma in plaats van punt
-function cutShow(why,st,tp,soc){const r=$('reason');if(!r||!(st==4||st==5)||!/CP-lijn geopend|BMS of temperatuurprint|temperatuurprint of contact|BMS stopte|BMS opende|door de BMS/.test(why||''))return false;
- const bms=/BMS stopte|BMS opende|door de BMS/.test(why),full=/vasthouden/.test(why)||(soc!=null&&soc>=95),lik=/waarschijnlijk BMS/.test(why)||(soc!=null&&soc>=90&&tp!=null&&tp>=10);let k='warn',t,ic='cut';
- if(bms||(full&&(tp==null||tp>=10))){k='ok';t='BMS · cel vol';ic='bat'}else if(lik){k='ok';t='Waarschijnlijk BMS';ic='bat'}else if(tp!=null&&tp<=5){t=`Te koud · ${f(tp,0)} °C`;ic='snow'}else t='BMS of temp'+(tp!=null?` · ${f(tp,0)} °C`:'');
- r.innerHTML=`<button class="cut ${k}" onclick="this.nextElementSibling.classList.toggle('hide')">${sIc(ic,'x')}${t}</button><span class="cutD hide" style="display:block">${esc(whyT(why).replace(/\s*\([\d.,]+ Ah, [\d.,]+ kWh\)/,''))}${lik&&!bms?' Laadt hij niet meer? Zet het contact even aan en uit.':''}</span>`;return true}
+// v1.76: de auto legt bij de afslag vast wat hij wist (fix); de temperatuur van nu maakt dat niet meer anders. Oudere firmware: gokken.
+function cutShow(why,st,tp,soc,fix){const r=$('reason');if(!r||!(st==4||st==5)||!/CP-lijn geopend|BMS of temperatuurprint|temperatuurprint of contact|BMS stopte|BMS opende|door de BMS/.test(why||''))return false;
+ const bms=/BMS stopte|BMS opende|door de BMS/.test(why),full=!fix&&(/vasthouden/.test(why)||(soc!=null&&soc>=95)),lik=/waarschijnlijk BMS/.test(why)||(!fix&&soc!=null&&soc>=90&&tp!=null&&tp>=5);let k='warn',t,ic='cut';
+ if(bms||(full&&(tp==null||tp>=5))){k='ok';t='BMS · cel vol';ic='bat'}else if(lik){k='ok';t='Waarschijnlijk BMS';ic='bat'}else if(tp!=null&&tp<5){t=`Te koud · ${f(tp,0)} °C`;ic='snow'}else t='BMS of temp'+(tp!=null?` · ${f(tp,0)} °C`:'');
+ r.innerHTML=`<button class="cut ${k}" onclick="this.nextElementSibling.classList.toggle('hide')">${sIc(ic,'x')}${t}</button><span class="cutD hide" style="display:block">${esc(whyT(why).replace(/\s*\([\d.,]+ Ah, [\d.,]+ kWh\)/,''))}${lik||bms?' Laadt hij niet meer? Zet het contact even aan en uit.':''}</span>`;return true}
 // v1.52: verbruik van nu tijdens de rit: Wh/km over de laatste ca. 1 km (hooguit 5 min), uit de km-teller en de kWh van de rit
 let LW=[];function liveWh(on,km,kwh){const t=Date.now();if(!on||km==null||kwh==null){LW=[];return null}
  if(LW.length&&km<LW[LW.length-1][1]-0.05)LW=[];LW.push([t,km,kwh]);while(LW.length>2&&(t-LW[0][0]>300000||km-LW[1][1]>=1))LW.shift();
