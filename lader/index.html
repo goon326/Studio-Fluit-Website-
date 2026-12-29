@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#ffffff"><meta name="robots" content="noindex,nofollow">
 <link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-180.png">
 <title>&#8203;</title>
-<!-- Gebouwd uit de app in de auto, firmware 1.78. Online app van de Elettra (bron: repo elettra-lader, map online/; gebouwd met online/build.py).
+<!-- Gebouwd uit de app in de auto, firmware 1.79. Online app van de Elettra (bron: repo elettra-lader, map online/; gebouwd met online/build.py).
      Stijl, logo's, streepjes en meter komen rechtstreeks uit de app in de auto (ElettraLader/web/index.html).
      Zonder vrijgave (geheime link) blijft de pagina wit. -->
 <script>
@@ -176,7 +176,8 @@ canvas.tap{cursor:zoom-in}.gxo{display:flex;align-items:center;gap:6px;border:0;
 .gxPan .cht{display:flex;flex-wrap:wrap;gap:4px 14px;margin:6px 0 2px;font-size:13px;color:var(--mut)}.gxPan .cht i.ln{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
 .gxPan canvas{flex:1;min-height:0;height:auto;width:100%}
 #gxTip{z-index:25}
-.gxn{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:8px}.gxn .b{padding:10px 6px}
+.gxn{display:grid;grid-template-columns:1fr 1fr 1fr 44px 44px;gap:6px;margin-top:8px}.gxn .b{padding:10px 2px;font-size:15px;white-space:nowrap;touch-action:manipulation}.gxn .z{padding:0;font-size:24px;line-height:1;font-weight:500}.gxn .b:disabled{opacity:.4}
+body.gxOn>nav{visibility:hidden}.gxp.one{touch-action:none}/* v1.79: tabbalk weg zolang de grote grafiek open is */
 .gxi{color:var(--mut);font-size:13px;margin:6px 0 0;text-align:center}
 .gxT{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch}.gxT table{font-size:14px;table-layout:auto}.gxT td{padding:8px 4px;text-align:right;white-space:nowrap;width:auto!important}.gxT td:first-child{text-align:left;color:var(--fg)}.gxT tr:first-child td{position:sticky;top:0;background:var(--bg);color:var(--mut);font-size:13px}
 
@@ -185,7 +186,7 @@ canvas.tap{cursor:zoom-in}.gxo{display:flex;align-items:center;gap:6px;border:0;
 /* v1.36: liggend alles op één regel; de grafieken krijgen de rest van de hoogte */
 @media (max-height:540px){.gx{padding-top:calc(4px + env(safe-area-inset-top))}.gxTop{display:flex;align-items:center;gap:8px;margin-bottom:2px}.gxTop .gxh{display:contents}
  .gxTop h3{order:1;font-size:16px;margin:0}.gxTop .gxr{order:2;flex:1.3;margin:0}.gxTop .gxs{order:3;flex:1;margin:0}.gxTop .gxw{order:4;flex:none}.gxTop #gxTb{order:5}.gxTop .gxc{order:6;width:32px;height:32px}
- .gxr button{padding:4px 0;font-size:13px}.gxs button{padding:4px 7px;font-size:13px}.gxs button i{display:none}.gxTop .gxw{display:none}.gxi,.gxn{display:none}.gxPan.all{height:100%}.gxPan .cht{margin:2px 0 0}#gxL{margin-top:2px}}
+ .gxr button{padding:4px 0;font-size:13px}.gxs button{padding:4px 7px;font-size:13px}.gxs button i{display:none}.gxTop .gxw{display:none}.gxi,.gxn .b:not(.z){display:none}.gxn{position:absolute;right:calc(14px + env(safe-area-inset-right));bottom:calc(4px + env(safe-area-inset-bottom));display:flex;margin:0}.gxn .z{width:44px;height:32px}#gxL{min-height:32px;padding-right:104px}.gxPan.all{height:100%}.gxPan .cht{margin:2px 0 0}#gxL{margin-top:2px}}
 details{margin-top:10px}summary{color:var(--mut);font-size:15px;padding:6px 0}
 /* v1.31: Instellingen in inklapbare delen */
 details.card.sec{margin-top:0;padding-top:4px;padding-bottom:4px}details.card.sec[open]{padding-bottom:18px}
@@ -374,7 +375,7 @@ var splT0=Date.now();function splashOff(){splP(14);var e=document.getElementById
   <div class="infoTxt hide" id="profPick"><div class="il"><div><b>Profiel</b><span>Geldt bij het insteken. Tijdens het laden wisselt hij meteen.</span></div><div><b>Pauze</b><span>Laden stopt, de paal blijft aan (accuverwarming werkt door).</span></div><div><b>Stop</b><span>Laden stopt en begint niet vanzelf opnieuw.</span></div><div><b>Auto niet verbonden</b><span>Een profiel blijft klaarstaan. Start, pauze en stop vervallen na 5 minuten.</span></div></div></div>
  </div>
  <i id="sesLow" class="hide"></i>
- <footer class="foot"><svg class="fiat" role="img" aria-label="Fiat"><use href="#lgF"/></svg><b>Fiat Panda Elettra 1992</b>Online app · 1.78<span id="foot"></span></footer>
+ <footer class="foot"><svg class="fiat" role="img" aria-label="Fiat"><use href="#lgF"/></svg><b>Fiat Panda Elettra 1992</b>Online app · 1.79<span id="foot"></span></footer>
 </section>
 <section id="kaart" class="hide">
  <header><div class="hero"><svg class="cf" aria-hidden="true"></svg><b class="wm" role="img" aria-label="elettra"><svg class="lgE" aria-hidden="true"><use href="#lgE"/></svg></b><p class="slog">”ik rij op een stekker”</p></div>
@@ -407,7 +408,7 @@ var splT0=Date.now();function splashOff(){splP(14);var e=document.getElementById
   <div class="tiles"><div><small>Prikbord</small><b id="sBrk">–</b></div><div><small>Auto</small><b id="sCar">–</b></div><div><small>Laatste stand</small><b id="sAt">–</b></div></div>
   <p class="note" style="margin-top:12px">Zonder verbinding zie je de laatste stand. Laadgrens en profiel blijven klaarstaan.</p>
  </div>
- <footer class="foot"><svg class="fiat" role="img" aria-label="Fiat"><use href="#lgF"/></svg><b>Fiat Panda Elettra 1992</b>Online app · 1.78</footer>
+ <footer class="foot"><svg class="fiat" role="img" aria-label="Fiat"><use href="#lgF"/></svg><b>Fiat Panda Elettra 1992</b>Online app · 1.79</footer>
 </section>
 </main>
 <nav><button class="on" data-t="st"><svg viewBox="0 0 24 24"><path d="M13.2 3 5.5 13.6h5.8L10.4 21l8.1-10.8h-6z"/></svg>Laden</button><button data-t="kaart"><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>Kaart</button><button data-t="set"><svg viewBox="0 0 24 24"><path d="M4 7h9m5 0h2M4 17h2m5 0h9"/><circle cx="15.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/></svg>Instellingen</button></nav>
@@ -435,6 +436,9 @@ function drawMeter(force){const g=$('sMeter');g.classList.toggle('hide',!meterVa
  for(let k=0;k<N;k++){const x=6+k*dx,c=k<on?meterVal.col:k>=lk?'#f0f1f4':'#e2e4ea',w=k-(on-WAVE),nx=meterVal.run&&(w>=0&&k<on||on==0&&k==0),el=meterVal.low&&k>=on;   // v1.51: ook bij 0 % beweegt het eerste streepje
   out.push(`<line${nx?` class="nx" style="animation-delay:${(w*.18).toFixed(2)}s"`:el?' class="lw"':''} x1="${(x-4.2).toFixed(1)}" y1="${(cy+6.5).toFixed(1)}" x2="${(x+4.2).toFixed(1)}" y2="${(cy-6.5).toFixed(1)}" stroke="${nx?meterVal.col:el?'#f3b3b0':c}"/>`)}
  g.innerHTML=out.join('')}
+function lowAmp(on,a,kw,vic){if(!on||a>=1)return{a,kw,ta:f(a,1),tk:f(kw,2)};
+ if(vic&&vic.a!=null&&vic.v>0){const x=Math.max(0,vic.a),k=x*vic.v/1000;return{a:x,kw:k,ta:f(x,1),tk:f(k,2),vic:true}}
+ return a>=.05?{a,kw,ta:f(a,1),tk:f(kw,2)}:{a,kw,ta:'< 1',tk:'< 0,1'}}
 function iL(r){return r.filter(x=>x&&x[1]).map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}
 function rngL(g){return g?iL([['Actieradius tot leeg',`${Math.round(g.lo)}–${Math.round(g.hi)} km`],['Verbruik',`${f(g.wh,0)} Wh/km`],['Laatste 10 km',g.w10?f(g.w10,0)+' Wh/km':''],
  ['Berekend uit',g.n>=3&&g.rkm>=20?`je laatste ${g.n} ritten${g.live?`, vooral de laatste ${f(g.rck||0,0)} km`:''}`:`${g.n||0} ritten, dus nog deels geschat`],['Kou','Onder 10 °C rekent hij met meer verbruik.'],['Bij 0 %','Dan zit er nog een kleine reserve in de accu.']]):iL([['Actieradius','Grove schatting. Kou, snelweg en heuvels kosten meer.']])}
@@ -684,7 +688,7 @@ const ELNET=window.ELNET={fetch:rpcFetch,tab:'st',hold(ms){holdTo=Date.now()+ms}
 $('bFull').onclick=()=>{fullOff=false;fullRetry=0;$('bFull').classList.add('hide');render()};
 function saSet(){const d=frame&&frame.contentDocument;if(!d||!d.documentElement)return;const c=getComputedStyle($('sa'));for(const k of ['top','right','bottom','left'])d.documentElement.style.setProperty('--sa-'+k,c['padding-'+k])}
 addEventListener('resize',()=>setTimeout(saSet,60));
-function fullOpen(){if(frame)return;rpcOk=Date.now();rpcBad=0;ELNET.tab={st:'st',kaart:'map',set:'st'}[curTab]||'st';frame=document.createElement('iframe');frame.id='full';frame.title='Elettra';frame.src='vol.html?v=1.78';frame.onload=saSet;document.body.appendChild(frame);
+function fullOpen(){if(frame)return;rpcOk=Date.now();rpcBad=0;ELNET.tab={st:'st',kaart:'map',set:'st'}[curTab]||'st';frame=document.createElement('iframe');frame.id='full';frame.title='Elettra';frame.src='vol.html?v=1.79';frame.onload=saSet;document.body.appendChild(frame);
  frameTm=setTimeout(()=>{if(!FULL){fullDrop();fullRetry=Date.now()+60000;splDone()}},20000)}
 function fullDrop(){clearTimeout(frameTm);if(frame)frame.remove();frame=null;for(const w of rpcW.values())clearTimeout(w.tm);rpcW.clear()}
 function fullLeave(){const was=FULL;fullDrop();FULL=false;document.documentElement.classList.remove('full');if(was){const t={st:'st',map:'kaart',set:'st',tel:'st',log:'st'}[ELNET.tab]||'st';if(!fullOff&&t!=curTab)showTab(t);drawConfetti();drawMeter(true);live();render()}}
@@ -750,8 +754,8 @@ function render(){
    else{const r=new Date(Math.round((carT+E.s*1000)/300000)*300000),tom=r.getDate()!=new Date().getDate();$('etaLab').textContent=E.s<90?'Bijna':tom?'Morgen '+(E.lim?E.lim+' % om':'vol om'):(E.lim?E.lim+' % om':'Vol om');$('etaT').textContent=E.s<90?(E.lim?'op '+E.lim+' %':'vol'):'± '+clock(r);$('etaR').textContent=E.s<90?'':'nog '+hm(E.s)}}
   $('etaNote').innerHTML=E?iL(E.why):charging?iL([['Eindtijd','Volgt zodra de accustand bekend is.']]):rng?rngL(s.rng):'';
   // lader
-  const kw=c.v*c.a/1000,live=c.on&&c.a>0.2,acKw=live?kw/EFF:0;let acA=acKw*1000/ACV;if(c.cpA>0&&acA>c.cpA)acA=c.cpA;
-  $('a').textContent=f(c.a,1);$('kw').textContent=f(kw,2);$('v').textContent=f(c.ac===0?(v?v.v:null):c.v,1);$('na').textContent='≈ '+f(acA,1);$('nkw').textContent='≈ '+f(acKw,2);$('nv').textContent=c.ac===0?'0':'≈ '+ACV;
+  const la=lowAmp(charging&&c.on,c.a,c.v*c.a/1000,v),live=c.on&&la.a>0.2,acKw=live?la.kw/EFF:0;let acA=acKw*1000/ACV;if(c.cpA>0&&acA>c.cpA)acA=c.cpA;
+  $('a').textContent=la.ta;$('kw').textContent=la.tk;$('v').textContent=f(c.ac===0?(v?v.v:null):c.v,1);$('na').textContent='≈ '+f(acA,1);$('nkw').textContent='≈ '+f(acKw,2);$('nv').textContent=c.ac===0?'0':'≈ '+ACV;
   const paal=c.on&&c.cpA>=1;$('paal').classList.toggle('hide',!paal);if(paal){$('pA').textContent='≈ '+f(acA,1);$('pMax').textContent=f(c.cpA,1);$('pBar').style.width=Math.min(100,acA/c.cpA*100)+'%'}
   // accumeter: niet aan het laden bovenaan, lader eronder (zoals in de auto)
   const vb=$('vicBlk'),cb=$('chgBlk');vb.classList.toggle('hide',!s.vic||!(meterOn||s.trip&&s.trip.on));   // v1.75
