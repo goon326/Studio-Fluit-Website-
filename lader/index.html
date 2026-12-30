@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#ffffff"><meta name="robots" content="noindex,nofollow">
 <link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-180.png">
 <title>&#8203;</title>
-<!-- Gebouwd uit de app in de auto, firmware 1.79. Online app van de Elettra (bron: repo elettra-lader, map online/; gebouwd met online/build.py).
+<!-- Gebouwd uit de app in de auto, firmware 1.80. Online app van de Elettra (bron: repo elettra-lader, map online/; gebouwd met online/build.py).
      Stijl, logo's, streepjes en meter komen rechtstreeks uit de app in de auto (ElettraLader/web/index.html).
      Zonder vrijgave (geheime link) blijft de pagina wit. -->
 <script>
@@ -260,7 +260,9 @@ nav .pill{position:absolute;z-index:0;left:0;top:6px;bottom:6px;border-radius:26
 .rA>p{position:absolute;left:0;right:0;bottom:4px;margin:0;text-align:center;font-size:16px;color:var(--mut)}.rA>p b{font-weight:600;letter-spacing:0;color:var(--fg)}.rA>p i{font-style:normal;font-size:14px;font-weight:500;margin-left:2px}
 .rt #accuT{background:var(--bg);border-radius:16px;padding:14px 16px 16px;margin:0 -4px;box-shadow:0 1px 2px rgba(22,23,40,.05),0 6px 16px rgba(22,23,40,.06)}html.dark .rt #accuT{background:#23262e;box-shadow:0 6px 16px rgba(0,0,0,.25)}
 .rt .socBig b{font-size:46px;line-height:1}.rt .socBig span{font-size:20px}.rt .eta b{font-size:27px}.rt .mRow{margin:10px 0 0}.rt #etaR,.rt #vicBlk,.rt .spd,.card:not(.rt) .rtO{display:none!important}.rt #tripBlk>div{border-top:0;padding-top:0}
-.rv2 #socRow{cursor:pointer}.rv2 #socBlk{padding-top:20px}
+.rv2 #socRow,.tapS{cursor:pointer}.rv2 #socBlk{padding-top:20px}
+/* v1.80: vegen tussen de rijschermen; omhoog en omlaag blijft gewoon scrollen */
+#mainCard.rv{touch-action:pan-y pinch-zoom;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#mainCard.rv input,#mainCard.rv canvas{touch-action:auto}.rvD{overflow-x:clip}
 html.dark .smeter line[stroke="#e2e4ea"]{stroke:var(--trk)}html.dark .smeter line[stroke="#f0f1f4"]{stroke:#2a2e37}html.dark .rt #accuT .info,html.dark .rt .pipB:not(.on){background:#343843}
 /* v1.78: klaar om */
 .rdy{align-items:center;margin-top:6px}.rdyB{border:0;border-radius:999px;background:var(--in);color:var(--fg);font-size:15px;font-weight:600;padding:8px 14px;font-variant-numeric:tabular-nums}#askP+input{margin-top:14px}
@@ -375,7 +377,7 @@ var splT0=Date.now();function splashOff(){splP(14);var e=document.getElementById
   <div class="infoTxt hide" id="profPick"><div class="il"><div><b>Profiel</b><span>Geldt bij het insteken. Tijdens het laden wisselt hij meteen.</span></div><div><b>Pauze</b><span>Laden stopt, de paal blijft aan (accuverwarming werkt door).</span></div><div><b>Stop</b><span>Laden stopt en begint niet vanzelf opnieuw.</span></div><div><b>Auto niet verbonden</b><span>Een profiel blijft klaarstaan. Start, pauze en stop vervallen na 5 minuten.</span></div></div></div>
  </div>
  <i id="sesLow" class="hide"></i>
- <footer class="foot"><svg class="fiat" role="img" aria-label="Fiat"><use href="#lgF"/></svg><b>Fiat Panda Elettra 1992</b>Online app · 1.79<span id="foot"></span></footer>
+ <footer class="foot"><svg class="fiat" role="img" aria-label="Fiat"><use href="#lgF"/></svg><b>Fiat Panda Elettra 1992</b>Online app · 1.80<span id="foot"></span></footer>
 </section>
 <section id="kaart" class="hide">
  <header><div class="hero"><svg class="cf" aria-hidden="true"></svg><b class="wm" role="img" aria-label="elettra"><svg class="lgE" aria-hidden="true"><use href="#lgE"/></svg></b><p class="slog">”ik rij op een stekker”</p></div>
@@ -408,7 +410,7 @@ var splT0=Date.now();function splashOff(){splP(14);var e=document.getElementById
   <div class="tiles"><div><small>Prikbord</small><b id="sBrk">–</b></div><div><small>Auto</small><b id="sCar">–</b></div><div><small>Laatste stand</small><b id="sAt">–</b></div></div>
   <p class="note" style="margin-top:12px">Zonder verbinding zie je de laatste stand. Laadgrens en profiel blijven klaarstaan.</p>
  </div>
- <footer class="foot"><svg class="fiat" role="img" aria-label="Fiat"><use href="#lgF"/></svg><b>Fiat Panda Elettra 1992</b>Online app · 1.79</footer>
+ <footer class="foot"><svg class="fiat" role="img" aria-label="Fiat"><use href="#lgF"/></svg><b>Fiat Panda Elettra 1992</b>Online app · 1.80</footer>
 </section>
 </main>
 <nav><button class="on" data-t="st"><svg viewBox="0 0 24 24"><path d="M13.2 3 5.5 13.6h5.8L10.4 21l8.1-10.8h-6z"/></svg>Laden</button><button data-t="kaart"><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>Kaart</button><button data-t="set"><svg viewBox="0 0 24 24"><path d="M4 7h9m5 0h2M4 17h2m5 0h9"/><circle cx="15.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/></svg>Instellingen</button></nav>
@@ -688,7 +690,7 @@ const ELNET=window.ELNET={fetch:rpcFetch,tab:'st',hold(ms){holdTo=Date.now()+ms}
 $('bFull').onclick=()=>{fullOff=false;fullRetry=0;$('bFull').classList.add('hide');render()};
 function saSet(){const d=frame&&frame.contentDocument;if(!d||!d.documentElement)return;const c=getComputedStyle($('sa'));for(const k of ['top','right','bottom','left'])d.documentElement.style.setProperty('--sa-'+k,c['padding-'+k])}
 addEventListener('resize',()=>setTimeout(saSet,60));
-function fullOpen(){if(frame)return;rpcOk=Date.now();rpcBad=0;ELNET.tab={st:'st',kaart:'map',set:'st'}[curTab]||'st';frame=document.createElement('iframe');frame.id='full';frame.title='Elettra';frame.src='vol.html?v=1.79';frame.onload=saSet;document.body.appendChild(frame);
+function fullOpen(){if(frame)return;rpcOk=Date.now();rpcBad=0;ELNET.tab={st:'st',kaart:'map',set:'st'}[curTab]||'st';frame=document.createElement('iframe');frame.id='full';frame.title='Elettra';frame.src='vol.html?v=1.80';frame.onload=saSet;document.body.appendChild(frame);
  frameTm=setTimeout(()=>{if(!FULL){fullDrop();fullRetry=Date.now()+60000;splDone()}},20000)}
 function fullDrop(){clearTimeout(frameTm);if(frame)frame.remove();frame=null;for(const w of rpcW.values())clearTimeout(w.tm);rpcW.clear()}
 function fullLeave(){const was=FULL;fullDrop();FULL=false;document.documentElement.classList.remove('full');if(was){const t={st:'st',map:'kaart',set:'st',tel:'st',log:'st'}[ELNET.tab]||'st';if(!fullOff&&t!=curTab)showTab(t);drawConfetti();drawMeter(true);live();render()}}
