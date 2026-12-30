@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Safari-proef">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.png">
+<title>Safari-proef</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f4f7;color:#1c1d22;font:17px/1.45 -apple-system,system-ui,sans-serif;padding:calc(env(safe-area-inset-top) + 20px) 18px 40px}
+main{max-width:480px;margin:auto}
+h1{font-size:26px;margin:0 0 6px;color:#5b3f9e}
+p{margin:0 0 14px}
+.k{background:#fff;border-radius:20px;padding:18px;margin:14px 0}
+.k h2{font-size:18px;margin:0 0 4px}
+.k p{color:#55575f;font-size:16px}
+a.b{display:block;text-align:center;background:#5b3f9e;color:#fff;text-decoration:none;font-weight:600;border-radius:14px;padding:15px}
+a.r{background:#fff;color:#5b3f9e;border:2px solid #5b3f9e}
+ol{margin:0;padding-left:22px}li{margin:8px 0}
+#m{background:#fdeccf;border-radius:14px;padding:14px}
+[hidden]{display:none!important}
+</style></head><body><main>
+<h1>Safari-proef</h1>
+<section id="los" hidden>
+<p>Zet deze pagina eerst op je beginscherm. Alleen dan is de proef echt.</p>
+<div class="k"><ol><li>Tik op het deel-knopje van Safari.</li><li>Kies <b>Zet op beginscherm</b>.</li><li>Laat <b>Open als webapp</b> aan staan.</li><li>Open de proef daarna via het nieuwe icoon.</li></ol></div>
+</section>
+<section id="app" hidden>
+<p id="m" role="status" hidden></p>
+<div class="k"><h2>1. Thuis</h2><p>Gaat Safari open?</p><a class="b" id="t1">Open Safari</a></div>
+<div class="k"><h2>2. Bij de auto</h2><p>Verbind met de hotspot van de auto. Safari hoort dan de auto-app te openen. Kies daar strook of blokje.</p><a class="b" id="t2">Open de auto in Safari</a></div>
+<div class="k"><h2>3. Reserve</h2><p>Alleen als 2 niet lukt. Ook met de hotspot. Kies weer strook of blokje.</p><a class="b r" id="t3" href="http://192.168.4.1/?venster" target="_blank" rel="noopener">Open de auto op de andere manier</a></div>
+</section>
+</main><script>
+const $=i=>document.getElementById(i);
+const app=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+$(app?'app':'los').hidden=false;
+const brug='x-safari-https://'+location.host+'/safari-proef/door.html';
+$('t1').href=brug+'?thuis';$('t2').href=brug;
+let klok;
+for(const i of ['t1','t2'])$(i).addEventListener('click',()=>{
+  $('m').hidden=true;clearTimeout(klok);let weg=false;
+  const z=()=>{if(document.hidden)weg=true};
+  document.addEventListener('visibilitychange',z);
+  klok=setTimeout(()=>{document.removeEventListener('visibilitychange',z);
+    if(!weg){$('m').textContent='Safari ging niet open bij knop '+i[1]+'. Maak hier een schermafdruk van.';$('m').hidden=false;scrollTo(0,0)}},3000);
+});
+</script></body></html>
