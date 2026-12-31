@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#ffffff"><meta name="robots" content="noindex,nofollow">
 <link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-180.png">
 <title>&#8203;</title>
-<!-- Gebouwd uit de app in de auto, firmware 1.83. Online app van de Elettra (bron: repo elettra-lader, map online/; gebouwd met online/build.py).
+<!-- Gebouwd uit de app in de auto, firmware 1.84. Online app van de Elettra (bron: repo elettra-lader, map online/; gebouwd met online/build.py).
      Stijl, logo's, streepjes en meter komen rechtstreeks uit de app in de auto (ElettraLader/web/index.html).
      Zonder vrijgave (geheime link) blijft de pagina wit. -->
 <script>
@@ -392,7 +392,7 @@ var splT0=Date.now();function splashOff(){splP(14);var e=document.getElementById
   <div class="infoTxt hide" id="profPick"><div class="il"><div><b>Profiel</b><span>Geldt bij het insteken. Tijdens het laden wisselt hij meteen.</span></div><div><b>Pauze</b><span>Laden stopt, de paal blijft aan (accuverwarming werkt door).</span></div><div><b>Stop</b><span>Laden stopt en begint niet vanzelf opnieuw.</span></div><div><b>Auto niet verbonden</b><span>Een profiel blijft klaarstaan. Start, pauze en stop vervallen na 5 minuten.</span></div></div></div>
  </div>
  <i id="sesLow" class="hide"></i>
- <footer class="foot"><svg class="fiat" role="img" aria-label="Fiat"><use href="#lgF"/></svg><b>Fiat Panda Elettra 1992</b>Online app · 1.83<span id="foot"></span></footer>
+ <footer class="foot"><svg class="fiat" role="img" aria-label="Fiat"><use href="#lgF"/></svg><b>Fiat Panda Elettra 1992</b>Online app · 1.84<span id="foot"></span></footer>
 </section>
 <section id="kaart" class="hide">
  <header><div class="hero"><svg class="cf" aria-hidden="true"></svg><b class="wm" role="img" aria-label="elettra"><svg class="lgE" aria-hidden="true"><use href="#lgE"/></svg></b><p class="slog">”ik rij op een stekker”</p></div>
@@ -425,7 +425,7 @@ var splT0=Date.now();function splashOff(){splP(14);var e=document.getElementById
   <div class="tiles"><div><small>Prikbord</small><b id="sBrk">–</b></div><div><small>Auto</small><b id="sCar">–</b></div><div><small>Laatste stand</small><b id="sAt">–</b></div></div>
   <p class="note" style="margin-top:12px">Zonder verbinding zie je de laatste stand. Laadgrens en profiel blijven klaarstaan.</p>
  </div>
- <footer class="foot"><svg class="fiat" role="img" aria-label="Fiat"><use href="#lgF"/></svg><b>Fiat Panda Elettra 1992</b>Online app · 1.83</footer>
+ <footer class="foot"><svg class="fiat" role="img" aria-label="Fiat"><use href="#lgF"/></svg><b>Fiat Panda Elettra 1992</b>Online app · 1.84</footer>
 </section>
 </main>
 <nav><button class="on" data-t="st"><svg viewBox="0 0 24 24"><path d="M13.2 3 5.5 13.6h5.8L10.4 21l8.1-10.8h-6z"/></svg>Laden</button><button data-t="kaart"><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>Kaart</button><button data-t="set"><svg viewBox="0 0 24 24"><path d="M4 7h9m5 0h2M4 17h2m5 0h9"/><circle cx="15.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/></svg>Instellingen</button></nav>
@@ -653,12 +653,12 @@ pullRefresh(async()=>{const t0=Date.now(),zeg=(t,bad)=>{const c=st&&st.t?st.t*10
  return liveAt>=t0||FULL?zeg(''):zeg('Geen nieuwe stand, auto niet bereikbaar',true)});
 
 // ---------- verwachte eindtijd (zoals in de auto, met wat het prikbord meegeeft) ----------
-const END_S=1800,END_AH=6;
+const END_S=1800,END_SOFT_S=3600,END_AH=6;   // v1.84: Vol en Balanceren maken het zacht af, dat duurt langer
 function eta(s){if(s.st!==2||s.pw||s.tw||!s.chg||!s.chg.on)return null;const v=s.vic&&s.vic.ok?s.vic:null,real=v&&v.soc>=0?v.soc:null,est=real==null&&s.socE!=null,soc=est?s.socE:real;if(soc==null&&s.ph!==2)return null;   // v1.67: ook met de geschatte accustand
  const I=v&&v.a>0.5?v.a:s.chg.a,cap=s.cap||160,L=s.lim>0&&s.lim<100&&!est&&real!=null?s.lim:0;if(!(I>1)&&s.ph!==2)return null;if(est&&soc>=98&&s.ph!==2)return s.ph===1?{s:1200,why:[['Laatste stuk','Duurt meestal 20 tot 45 minuten']]}:null;
  if(L){const rem=Math.max(0,(L-soc)/100*cap),t=Math.max(60,rem/I*3600);return t<20*3600?{s:t,lim:L,why:[['Stopt bij',L+' %'],['Nog te laden',f(rem,1)+' Ah'],['Stroom nu',f(I,1)+' A']]}:null}
  if(s.ph===2)return{s:0,full:true,why:[['Accu','Vol']]};
- const remAh=(100-soc)/100*cap,t=Math.max(300,remAh/I*3600,Math.max(0,remAh-END_AH)/I*3600+END_S*Math.min(1,remAh/END_AH));
+ const remAh=(100-soc)/100*cap,t=Math.max(300,remAh/I*3600,Math.max(0,remAh-END_AH)/I*3600+(/^(Vol|Bal)/.test((s.prof||[])[s.pr]||"")?END_SOFT_S:END_S)*Math.min(1,remAh/END_AH));
  return t<20*3600?{s:t,why:[['Nog te laden',f(remAh,remAh<10?1:0)+' Ah'],['Stroom nu',f(I,1)+' A'],['Laatste stuk','Gaat langzamer, dat telt mee.'],est&&['Let op','De accustand is geschat, dus de tijd ook.']]}:null}
 
 // ---------- tekenen ----------
@@ -707,7 +707,7 @@ const ELNET=window.ELNET={fetch:rpcFetch,tab:'st',hold(ms){holdTo=Date.now()+ms}
 $('bFull').onclick=()=>{fullOff=false;fullRetry=0;$('bFull').classList.add('hide');render()};
 function saSet(){const d=frame&&frame.contentDocument;if(!d||!d.documentElement)return;const c=getComputedStyle($('sa'));for(const k of ['top','right','bottom','left'])d.documentElement.style.setProperty('--sa-'+k,c['padding-'+k])}
 addEventListener('resize',()=>setTimeout(saSet,60));
-function fullOpen(){if(frame)return;rpcOk=Date.now();rpcBad=0;ELNET.tab={st:'st',kaart:'map',set:'st'}[curTab]||'st';frame=document.createElement('iframe');frame.id='full';frame.title='Elettra';frame.src='vol.html?v=1.83';frame.onload=saSet;document.body.appendChild(frame);
+function fullOpen(){if(frame)return;rpcOk=Date.now();rpcBad=0;ELNET.tab={st:'st',kaart:'map',set:'st'}[curTab]||'st';frame=document.createElement('iframe');frame.id='full';frame.title='Elettra';frame.src='vol.html?v=1.84';frame.onload=saSet;document.body.appendChild(frame);
  frameTm=setTimeout(()=>{if(!FULL){fullDrop();fullRetry=Date.now()+60000;splDone()}},20000)}
 function fullDrop(){clearTimeout(frameTm);if(frame)frame.remove();frame=null;for(const w of rpcW.values())clearTimeout(w.tm);rpcW.clear()}
 function fullLeave(){const was=FULL;fullDrop();FULL=false;document.documentElement.classList.remove('full');if(was){const t={st:'st',map:'kaart',set:'st',tel:'st',log:'st'}[ELNET.tab]||'st';if(!fullOff&&t!=curTab)showTab(t);drawConfetti();drawMeter(true);live();render()}}

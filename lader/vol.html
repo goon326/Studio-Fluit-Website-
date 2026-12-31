@@ -760,7 +760,7 @@ setInterval(()=>{const now=Date.now(),gap=now-beat;beat=now;if(document.visibili
 pullRefresh(async()=>{if(updBusy)return{t:'Even wachten, de update loopt nog',bad:true};const t0=Date.now();resAt=0;resume();   // v1.65
  while(POK<t0&&Date.now()-t0<9000)await sleep(100);
  return POK>=t0?{t:'Stand van '+clock(POK)}:{t:'Geen nieuwe stand, auto niet bereikbaar'+stand(),bad:true}});
-const PAGE_FW='1.83';   // v1.20: door tools_make_ui.py ingevuld met de firmwareversie
+const PAGE_FW='1.84';   // v1.20: door tools_make_ui.py ingevuld met de firmwareversie
 function render(){const s=ST,c=s.chg;if(fwNew(s.fw)){let t=0;try{t=+sessionStorage.getItem('fwReload')||0}catch(e){}if(Date.now()-t>60000){try{sessionStorage.setItem('fwReload',Date.now())}catch(e){}location.reload();return}}{const fw=$('flashWarn'),bad=s.flash&&!s.flash.ok;fw.classList.toggle('hide',!bad);$('fwSum').textContent=s.fw?'versie '+s.fw:'';if(bad&&!fw.dataset.op){fw.dataset.op=1;$('fwCard').open=true}if(bad)fw.textContent=`Het bord is geflasht met ${s.flash.mb} MB flash en ${Math.round(s.flash.app/1024)} MB programmaruimte. Zet bij de volgende upload via USB in Arduino: Tools, Flash Size 16MB en Partition Scheme "16M Flash (3MB APP/9.9MB FATFS)".`}$('state').textContent=s.stateName;$('state').className='state '+((s.pw||s.tw)?'warn':STATE_COL[s.state])+(s.state==1&&!s.pw&&!s.tw?' hide':'');   // v1.52: zonder kabel geen titel
  if(!cutShow(s.reason,s.state,s.sens&&s.sens.tmin!=null?s.sens.tmin:null,s.vic&&s.vic.ok?s.vic.soc:null,true))$('reason').textContent=/^Lader online$|^Geen berichten van lader$|^Stekker eruit/.test(s.reason||'')?'':whyT(s.reason).replace(/\s*\([\d.,]+ Ah, [\d.,]+ kWh\)/,'').replace(/^Geen 230 V: /,'');   // v1.25: Ah/kWh staan onderin bij de sessie   // v1.25: zegt weinig
  const noAc=c.online&&c.cc==2&&c.input==3;   // v1.59: zonder 230 V meldt de lader 0,0 V: dat zegt niets over de accu
@@ -863,14 +863,15 @@ function drawMeter(force){const g=$('sMeter');g.classList.toggle('hide',!meterVa
 // Schatting in seconden tot de accu vol is (rond 99-100 %), of null als er te weinig bekend is.
 // v1.18: de vasthoudtijd voor het balanceren telt niet mee; die staat apart in de toelichting.
 // Uit de logboeken: na de vaste stroom duurt het stuk tot de eindspanning ongeveer een half uur (en ongeveer 6 Ah).
-const END_S=1800,END_AH=6;
+// v1.84: loopt de cel boven 3,52 V, dan maakt de auto het zacht af (3 A): gemeten 18 tot 59 min (28-30 dec), dus reken met een uur.
+const END_S=1800,END_SOFT_S=3600,END_AH=6;
 // v1.59: geen accustand = geen eindtijd en geen voortgang (22 dec: "nog 20 min" terwijl het nog anderhalf uur duurde)
 function socCap(est,v){return(est?'SOC geschat':'SOC accu')+(v&&v.ok&&v.v>50?`<span style="color:var(--mut);font-weight:500"> · ${f(v.v,1)} V</span>`:'')}   // v1.81: spanning van de accu bij stilstand
 function socNone(){$('socLab').textContent='Accustand onbekend';$('socLab').style.color=$('sBig').style.color='';$('sBig').innerHTML='<span class="noSoc">Eerst vol laden</span>';$('sUnit').textContent=''}
 function eta(s){if(!S||s.state!=2||s.vwait||s.pw||s.tw)return null;const est=!(s.vic&&s.vic.ok&&s.vic.soc>=0)&&s.socE!=null;if(s.phase!=2&&!est&&!(s.vic&&s.vic.ok&&s.vic.soc>=0))return null;const c=s.chg,p=S.profiles[s.profile];if(!p||!c.online)return null;
  const vc=s.vic,soc=vc&&vc.ok&&vc.soc>=0?vc.soc:null,cap=s.capAh||S.capacityAh||160,L=s.lim>0&&s.lim<100&&soc!=null?s.lim:0;   // v1.37: laadgrens
  let I=vc&&vc.ok&&vc.a>0.5?vc.a:c.a;   // v1.36: de Victron meet wat er echt in de accu gaat (lader 7 A, Victron 5,4 A in de afbouw)
- if(s.phase==0&&GC&&GC.P&&GC.P.length>=4){const l=GC.P.slice(-10).map(x=>x.a).filter(x=>x!=null&&x>1);   // v1.33: was H (bestaat niet meer sinds 1.30) → fout, geen eindtijd
+ if(s.phase==0&&!(s.rdy&&s.rdy.a>0)&&GC&&GC.P&&GC.P.length>=4){const l=GC.P.slice(-10).map(x=>x.a).filter(x=>x!=null&&x>1);   // v1.33: was H (bestaat niet meer sinds 1.30) → fout, geen eindtijd
  if(l.length){const av=l.reduce((x,y)=>x+y)/l.length;if(Math.abs(av-I)<=0.1*I)I=av}}   // v1.19: gemiddelde alleen als het bij de stroom van nu past (laadpaal lager gezet)
  const holdS=p.holdMin>0?p.holdMin*60:0,lim=x=>x>0&&x<20*3600,bal=holdS?['Daarna',`${hm(holdS)} balanceren`]:null;
  if(L&&!(p.soc&&s.socTarget<L)){if(I<1)return null;const rem=Math.max(0,(L-soc)/100*cap),t=Math.max(60,rem/I*3600);
@@ -882,7 +883,7 @@ function eta(s){if(!S||s.state!=2||s.vwait||s.pw||s.tw)return null;const est=!(s
  // v1.35: afbouw rekent net als vaste stroom met wat er nog in moet (25 nov: bleef op 45 min staan; de stroom was nog bijna vol)
  if(s.phase==1&&(I<1||soc==null&&!(est&&s.socE<98)))return{s:1200,ca:true,why:[['Laatste stuk','Duurt meestal 20 tot 45 minuten'],bal]};
  const so=est?s.socE:soc;if(so==null||I<1||est&&so>=98&&s.phase==0)return null;   // v1.67: ook met de geschatte accustand; staat die al bijna op 100 terwijl hij nog vol laadt, dan klopt hij niet
- const remAh=(100-so)/100*cap,t=Math.max(300,remAh/I*3600,Math.max(0,remAh-END_AH)/I*3600+END_S*Math.min(1,remAh/END_AH));   // laatste stuk (END_AH) duurt END_S, naar rato; v1.74: nooit korter dan wat er met deze stroom nog in moet (28 dec: 19 min bij 2,9 A, moest ca. 75 zijn)
+ const remAh=(100-so)/100*cap,t=Math.max(300,remAh/I*3600,Math.max(0,remAh-END_AH)/I*3600+(p.cellV>3.52?END_SOFT_S:END_S)*Math.min(1,remAh/END_AH));   // laatste stuk (END_AH) duurt END_S, naar rato; v1.74: nooit korter dan wat er met deze stroom nog in moet (28 dec: 19 min bij 2,9 A, moest ca. 75 zijn)
  return lim(t)?{s:t,ca:true,why:[['Nog te laden',f(remAh,remAh<10?1:0)+' Ah'],['Stroom nu',f(I,1)+' A'],['Laatste stuk','Gaat langzamer, dat telt mee.'],est&&['Let op','De accustand is geschat, dus de tijd ook.'],bal]}:null}
 // v1.37: laadgrens. Stopt zodra de Victron het percentage meet; 100 % = uit (laden volgens het profiel).
 // v1.74: uitleg als lijstje van [label, waarde]; lege waarden vallen weg
