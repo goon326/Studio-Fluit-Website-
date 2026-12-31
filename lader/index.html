@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#ffffff"><meta name="robots" content="noindex,nofollow">
 <link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-180.png">
 <title>&#8203;</title>
-<!-- Gebouwd uit de app in de auto, firmware 1.82. Online app van de Elettra (bron: repo elettra-lader, map online/; gebouwd met online/build.py).
+<!-- Gebouwd uit de app in de auto, firmware 1.83. Online app van de Elettra (bron: repo elettra-lader, map online/; gebouwd met online/build.py).
      Stijl, logo's, streepjes en meter komen rechtstreeks uit de app in de auto (ElettraLader/web/index.html).
      Zonder vrijgave (geheime link) blijft de pagina wit. -->
 <script>
@@ -330,7 +330,7 @@ var splT0=Date.now();function splashOff(){splP(14);var e=document.getElementById
    <input type="range" id="lim" min="20" max="100" step="5" value="100" aria-label="Laden tot percentage">
    <p class="pend" id="pLim"></p>
    <div class="limH rdy hide" id="rdyR"><small>Klaar om</small><button class="rdyB" id="rdyB" type="button">–</button></div><p class="note hide" id="rdyN"></p><p class="pend" id="pRdy"></p>
-   <div class="infoTxt hide" id="limInfo"><div class="il"><div><b>Tot het gekozen percentage</b><span>Dan stopt het laden, bij elk profiel.</span></div><div><b>Op 100 %</b><span>Laadt tot vol. Alleen dan wordt er gebalanceerd.</span></div><div><b>Klaar om</b><span>Laadt zo rustig dat hij op tijd klaar is. Is er veel tijd, dan is hij eerder klaar.</span></div><div><b>Stekker eruit</b><span>Dan vervalt de gekozen tijd.</span></div><div><b>Auto niet verbonden</b><span>Je keuze blijft klaarstaan.</span></div></div></div></div>
+   <div class="infoTxt hide" id="limInfo"><div class="il"><div><b>Tot het gekozen percentage</b><span>Dan stopt het laden, bij elk profiel.</span></div><div><b>Op 100 %</b><span>Laadt tot vol. Alleen dan wordt er gebalanceerd.</span></div><div><b>Klaar om</b><span>Laadt zo rustig dat hij op tijd klaar is. Is er veel tijd, dan is hij eerder klaar.</span></div><div><b>Balanceren</b><span>Telt niet mee in die tijd. Dat doet hij daarna, zolang de stekker erin zit.</span></div><div><b>Stekker eruit</b><span>Dan vervalt de gekozen tijd.</span></div><div><b>Auto niet verbonden</b><span>Je keuze blijft klaarstaan.</span></div></div></div></div>
   <div id="slotA" class="slot"><div id="chgBlk">
   <div class="read">
    <div class="lead"><small><i class="dash" style="background:var(--ca)"></i>Laadstroom</small><b id="a">–</b><span>A</span><em>net <b id="na">–</b> A</em></div>
@@ -392,7 +392,7 @@ var splT0=Date.now();function splashOff(){splP(14);var e=document.getElementById
   <div class="infoTxt hide" id="profPick"><div class="il"><div><b>Profiel</b><span>Geldt bij het insteken. Tijdens het laden wisselt hij meteen.</span></div><div><b>Pauze</b><span>Laden stopt, de paal blijft aan (accuverwarming werkt door).</span></div><div><b>Stop</b><span>Laden stopt en begint niet vanzelf opnieuw.</span></div><div><b>Auto niet verbonden</b><span>Een profiel blijft klaarstaan. Start, pauze en stop vervallen na 5 minuten.</span></div></div></div>
  </div>
  <i id="sesLow" class="hide"></i>
- <footer class="foot"><svg class="fiat" role="img" aria-label="Fiat"><use href="#lgF"/></svg><b>Fiat Panda Elettra 1992</b>Online app · 1.82<span id="foot"></span></footer>
+ <footer class="foot"><svg class="fiat" role="img" aria-label="Fiat"><use href="#lgF"/></svg><b>Fiat Panda Elettra 1992</b>Online app · 1.83<span id="foot"></span></footer>
 </section>
 <section id="kaart" class="hide">
  <header><div class="hero"><svg class="cf" aria-hidden="true"></svg><b class="wm" role="img" aria-label="elettra"><svg class="lgE" aria-hidden="true"><use href="#lgE"/></svg></b><p class="slog">”ik rij op een stekker”</p></div>
@@ -425,7 +425,7 @@ var splT0=Date.now();function splashOff(){splP(14);var e=document.getElementById
   <div class="tiles"><div><small>Prikbord</small><b id="sBrk">–</b></div><div><small>Auto</small><b id="sCar">–</b></div><div><small>Laatste stand</small><b id="sAt">–</b></div></div>
   <p class="note" style="margin-top:12px">Zonder verbinding zie je de laatste stand. Laadgrens en profiel blijven klaarstaan.</p>
  </div>
- <footer class="foot"><svg class="fiat" role="img" aria-label="Fiat"><use href="#lgF"/></svg><b>Fiat Panda Elettra 1992</b>Online app · 1.82</footer>
+ <footer class="foot"><svg class="fiat" role="img" aria-label="Fiat"><use href="#lgF"/></svg><b>Fiat Panda Elettra 1992</b>Online app · 1.83</footer>
 </section>
 </main>
 <nav><button class="on" data-t="st"><svg viewBox="0 0 24 24"><path d="M13.2 3 5.5 13.6h5.8L10.4 21l8.1-10.8h-6z"/></svg>Laden</button><button data-t="kaart"><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>Kaart</button><button data-t="set"><svg viewBox="0 0 24 24"><path d="M4 7h9m5 0h2M4 17h2m5 0h9"/><circle cx="15.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/></svg>Instellingen</button></nav>
@@ -583,7 +583,7 @@ function pullRefresh(fn){const el=$('ptr'),pb=el.querySelector('.pb'),tx=el.quer
  window.addEventListener('touchend',()=>{if(md!=2)return;md=0;if(h>=GO)go();else shut()});window.addEventListener('touchcancel',()=>{if(md==2)shut();md=0})}
 function rideSpd(km,s,mx){const a=km>=0.3&&s>=60?km*3600/s:0;return a||mx?`<br><small class="mut" style="white-space:normal">${a?'gem. '+f(a,0):''}${a&&mx?' · ':''}${mx?'max '+f(mx,0):''} km/u</small>`:''}
 function rdyText(r){return r&&r.t?dayS(r.t*1000):'zo snel mogelijk'}
-function rdyNote(r,ch){return !r||!r.t||!ch?'':r.ns?'De accustand is niet bekend, dus hij laadt gewoon door.':r.late?`<span class="warn">Lukt niet, op zijn vroegst ${dayS(r.eta*1000)}.</span>`:r.a>0?'Laadt rustig, op tijd klaar.':'Laadt zo snel als kan, dan is hij op tijd.'}
+function rdyNote(r,ch){return !r||!r.t||!ch?'':r.v?'Vol. Balanceert door zolang de stekker erin zit.':r.ns?'De accustand is niet bekend, dus hij laadt gewoon door.':r.late?`<span class="warn">Lukt niet, op zijn vroegst ${dayS(r.eta*1000)}.</span>`:r.a>0?'Laadt rustig, op tijd klaar.':'Laadt zo snel als kan, dan is hij op tijd.'}
 function rdyAsk(t){return new Promise(ok=>{const loc=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,16),n=new Date();let d=t*1000>Date.now()?new Date(t*1000):new Date(n.getFullYear(),n.getMonth(),n.getDate()+(n.getHours()<5?0:1),7);
  const e=document.createElement('div');e.className='askB';e.innerHTML=`<div class="ask" role="dialog" aria-modal="true" aria-labelledby="askT"><h3 id="askT">Klaar om</h3><p class="note" id="askP">Wanneer moet hij klaar zijn met laden?</p><input type="datetime-local" aria-label="Dag en tijd" min="${loc(n)}" max="${loc(new Date(+n+6048e5))}" value="${loc(d)}"><button class="b grn wide">Instellen</button><button class="b wide">Zo snel mogelijk</button><button class="b wide">Annuleren</button></div>`;
  const i=e.querySelector('input'),b=e.querySelectorAll('button'),end=v=>{document.removeEventListener('keydown',key);e.remove();ok(v)},key=x=>{if(x.key=='Escape')end(null)};
@@ -707,7 +707,7 @@ const ELNET=window.ELNET={fetch:rpcFetch,tab:'st',hold(ms){holdTo=Date.now()+ms}
 $('bFull').onclick=()=>{fullOff=false;fullRetry=0;$('bFull').classList.add('hide');render()};
 function saSet(){const d=frame&&frame.contentDocument;if(!d||!d.documentElement)return;const c=getComputedStyle($('sa'));for(const k of ['top','right','bottom','left'])d.documentElement.style.setProperty('--sa-'+k,c['padding-'+k])}
 addEventListener('resize',()=>setTimeout(saSet,60));
-function fullOpen(){if(frame)return;rpcOk=Date.now();rpcBad=0;ELNET.tab={st:'st',kaart:'map',set:'st'}[curTab]||'st';frame=document.createElement('iframe');frame.id='full';frame.title='Elettra';frame.src='vol.html?v=1.82';frame.onload=saSet;document.body.appendChild(frame);
+function fullOpen(){if(frame)return;rpcOk=Date.now();rpcBad=0;ELNET.tab={st:'st',kaart:'map',set:'st'}[curTab]||'st';frame=document.createElement('iframe');frame.id='full';frame.title='Elettra';frame.src='vol.html?v=1.83';frame.onload=saSet;document.body.appendChild(frame);
  frameTm=setTimeout(()=>{if(!FULL){fullDrop();fullRetry=Date.now()+60000;splDone()}},20000)}
 function fullDrop(){clearTimeout(frameTm);if(frame)frame.remove();frame=null;for(const w of rpcW.values())clearTimeout(w.tm);rpcW.clear()}
 function fullLeave(){const was=FULL;fullDrop();FULL=false;document.documentElement.classList.remove('full');if(was){const t={st:'st',map:'kaart',set:'st',tel:'st',log:'st'}[ELNET.tab]||'st';if(!fullOff&&t!=curTab)showTab(t);drawConfetti();drawMeter(true);live();render()}}

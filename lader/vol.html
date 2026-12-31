@@ -311,7 +311,7 @@ html.dark .smeter line[stroke="#e2e4ea"]{stroke:var(--trk)}html.dark .smeter lin
    <input type="range" id="lim" min="20" max="100" step="5" value="100" aria-label="Laden tot percentage">
    <p class="note hide" id="limNote"></p>
    <div class="limH rdy"><small>Klaar om</small><button class="rdyB" id="rdyB" type="button">–</button></div><p class="note hide" id="rdyN"></p>
-   <div class="infoTxt hide" id="limInfo"><div class="il"><div><b>Tot het gekozen percentage</b><span>Dan stopt het laden, bij elk profiel.</span></div><div><b>Op 100 %</b><span>Laadt tot vol. Alleen dan wordt er gebalanceerd.</span></div><div><b>Klaar om</b><span>Laadt zo rustig dat hij op tijd klaar is. Is er veel tijd, dan is hij eerder klaar.</span></div><div><b>Stekker eruit</b><span>Dan vervalt de gekozen tijd.</span></div><div><b>Schuif je hoger</b><span>Dan laadt hij vanzelf verder.</span></div><div><b>Tip</b><span>Laad af en toe tot 100 %, anders klopt het percentage steeds minder.</span></div><div><b>Nodig</b><span>De Victron-accumeter moet meelezen.</span></div></div></div></div>
+   <div class="infoTxt hide" id="limInfo"><div class="il"><div><b>Tot het gekozen percentage</b><span>Dan stopt het laden, bij elk profiel.</span></div><div><b>Op 100 %</b><span>Laadt tot vol. Alleen dan wordt er gebalanceerd.</span></div><div><b>Klaar om</b><span>Laadt zo rustig dat hij op tijd klaar is. Is er veel tijd, dan is hij eerder klaar.</span></div><div><b>Balanceren</b><span>Telt niet mee in die tijd. Dat doet hij daarna, zolang de stekker erin zit.</span></div><div><b>Stekker eruit</b><span>Dan vervalt de gekozen tijd.</span></div><div><b>Schuif je hoger</b><span>Dan laadt hij vanzelf verder.</span></div><div><b>Tip</b><span>Laad af en toe tot 100 %, anders klopt het percentage steeds minder.</span></div><div><b>Nodig</b><span>De Victron-accumeter moet meelezen.</span></div></div></div></div>
   <div id="slotA" class="slot"><div id="chgBlk">
   <div class="read">
    <div class="lead"><small><i class="dash" style="background:var(--ca)"></i>Laadstroom</small><b id="a">–</b><span>A</span><em>net <b id="na">–</b> A</em></div>
@@ -760,7 +760,7 @@ setInterval(()=>{const now=Date.now(),gap=now-beat;beat=now;if(document.visibili
 pullRefresh(async()=>{if(updBusy)return{t:'Even wachten, de update loopt nog',bad:true};const t0=Date.now();resAt=0;resume();   // v1.65
  while(POK<t0&&Date.now()-t0<9000)await sleep(100);
  return POK>=t0?{t:'Stand van '+clock(POK)}:{t:'Geen nieuwe stand, auto niet bereikbaar'+stand(),bad:true}});
-const PAGE_FW='1.82';   // v1.20: door tools_make_ui.py ingevuld met de firmwareversie
+const PAGE_FW='1.83';   // v1.20: door tools_make_ui.py ingevuld met de firmwareversie
 function render(){const s=ST,c=s.chg;if(fwNew(s.fw)){let t=0;try{t=+sessionStorage.getItem('fwReload')||0}catch(e){}if(Date.now()-t>60000){try{sessionStorage.setItem('fwReload',Date.now())}catch(e){}location.reload();return}}{const fw=$('flashWarn'),bad=s.flash&&!s.flash.ok;fw.classList.toggle('hide',!bad);$('fwSum').textContent=s.fw?'versie '+s.fw:'';if(bad&&!fw.dataset.op){fw.dataset.op=1;$('fwCard').open=true}if(bad)fw.textContent=`Het bord is geflasht met ${s.flash.mb} MB flash en ${Math.round(s.flash.app/1024)} MB programmaruimte. Zet bij de volgende upload via USB in Arduino: Tools, Flash Size 16MB en Partition Scheme "16M Flash (3MB APP/9.9MB FATFS)".`}$('state').textContent=s.stateName;$('state').className='state '+((s.pw||s.tw)?'warn':STATE_COL[s.state])+(s.state==1&&!s.pw&&!s.tw?' hide':'');   // v1.52: zonder kabel geen titel
  if(!cutShow(s.reason,s.state,s.sens&&s.sens.tmin!=null?s.sens.tmin:null,s.vic&&s.vic.ok?s.vic.soc:null,true))$('reason').textContent=/^Lader online$|^Geen berichten van lader$|^Stekker eruit/.test(s.reason||'')?'':whyT(s.reason).replace(/\s*\([\d.,]+ Ah, [\d.,]+ kWh\)/,'').replace(/^Geen 230 V: /,'');   // v1.25: Ah/kWh staan onderin bij de sessie   // v1.25: zegt weinig
  const noAc=c.online&&c.cc==2&&c.input==3;   // v1.59: zonder 230 V meldt de lader 0,0 V: dat zegt niets over de accu
@@ -894,9 +894,9 @@ function iL(r){return r.filter(x=>x&&x[1]).map(x=>`<div><b>${x[0]}</b><span>${x[
 function rngL(g){return g?iL([['Actieradius tot leeg',`${Math.round(g.lo)}–${Math.round(g.hi)} km`],['Verbruik',`${f(g.wh,0)} Wh/km`],['Laatste 10 km',g.w10?f(g.w10,0)+' Wh/km':''],
  ['Berekend uit',g.n>=3&&g.rkm>=20?`je laatste ${g.n} ritten${g.live?`, vooral de laatste ${f(g.rck||0,0)} km`:''}`:`${g.n||0} ritten, dus nog deels geschat`],['Kou','Onder 10 °C rekent hij met meer verbruik.'],['Bij 0 %','Dan zit er nog een kleine reserve in de accu.']]):iL([['Actieradius','Grove schatting. Kou, snelweg en heuvels kosten meer.']])}
 function limText(v){return v>=100?'Vol (100 %)':v+' %'}
-// v1.78: klaar om (beide apps). r = wat de auto meldt: t tijd, a grens in A, late lukt niet, eta op zijn vroegst, ns geen accustand
+// v1.78: klaar om (beide apps). r = wat de auto meldt: t tijd, a grens in A, late lukt niet, eta op zijn vroegst, ns geen accustand, v vol en aan het balanceren (v1.83)
 function rdyText(r){return r&&r.t?dayS(r.t*1000):'zo snel mogelijk'}
-function rdyNote(r,ch){return !r||!r.t||!ch?'':r.ns?'De accustand is niet bekend, dus hij laadt gewoon door.':r.late?`<span class="warn">Lukt niet, op zijn vroegst ${dayS(r.eta*1000)}.</span>`:r.a>0?'Laadt rustig, op tijd klaar.':'Laadt zo snel als kan, dan is hij op tijd.'}
+function rdyNote(r,ch){return !r||!r.t||!ch?'':r.v?'Vol. Balanceert door zolang de stekker erin zit.':r.ns?'De accustand is niet bekend, dus hij laadt gewoon door.':r.late?`<span class="warn">Lukt niet, op zijn vroegst ${dayS(r.eta*1000)}.</span>`:r.a>0?'Laadt rustig, op tijd klaar.':'Laadt zo snel als kan, dan is hij op tijd.'}
 // vraagt dag en tijd; geeft unix-tijd, 0 = zo snel mogelijk, null = niets veranderen
 function rdyAsk(t){return new Promise(ok=>{const loc=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,16),n=new Date();let d=t*1000>Date.now()?new Date(t*1000):new Date(n.getFullYear(),n.getMonth(),n.getDate()+(n.getHours()<5?0:1),7);
  const e=document.createElement('div');e.className='askB';e.innerHTML=`<div class="ask" role="dialog" aria-modal="true" aria-labelledby="askT"><h3 id="askT">Klaar om</h3><p class="note" id="askP">Wanneer moet hij klaar zijn met laden?</p><input type="datetime-local" aria-label="Dag en tijd" min="${loc(n)}" max="${loc(new Date(+n+6048e5))}" value="${loc(d)}"><button class="b grn wide">Instellen</button><button class="b wide">Zo snel mogelijk</button><button class="b wide">Annuleren</button></div>`;
@@ -1418,12 +1418,12 @@ function vorm(i){const d=D||{},s=Math.floor(Date.now()/1000),age=at?Math.round((
   for(let q=0;q<n;q++){const a=x+5+q*stap;g.globalAlpha=q==an-1&&!oud&&s%2?.4:1;g.strokeStyle=q<an?vol:dk?'rgba(255,255,255,.12)':'#dcdfe8';g.beginPath();g.moveTo(a,y+h);g.lineTo(a+sch,y);g.stroke()}g.globalAlpha=1};
  // bereik in de kleur van "haal ik het naar huis": groen ja, oranje krap, rood nee (het getal van naar huis staat al in Maps)
  const sk=oud||p==null?gr:socTxt(p),bk=oud?gr:hk,sn=p==null?'–':R(p),kn=d.km==null?'–':R(d.km),mid=(x,y,m,px)=>{g.font=`600 ${px}px ${FONT}`;const w=g.measureText(t).width,k=Math.min(1,m/w);txt(t,x-w*k/2,y,px*k,or,600)};
- if(!i){tegel(14,14,800,300,38,dk);const w1=pas(sn,'%',44,160,152,360,sk,0),w2=pas(kn,'km',784,160,152,360,bk,1),r=740-w1-w2;
-  if(!oud&&r>150){const b=Math.min(180,r-30),x=44+w1+r/2;panda(x,160,b,dk,d.on?s:0)}
-  strepen(44,204,740,74,26,17);
-  tegel(830,14,336,300,38,dk);if(oud){mid(998,180,290,64);return}
-  g.font=`500 52px ${FONT}`;const x0=998-(g.measureText('A').width+64)/2;pic(PIC.a,x0,48,54,'#8f7ad6');txt('A',x0+64,94,52,mut,500);
-  pas(ap==null?'–':(ap<0?'−':'')+Math.abs(ap),'',998,244,132,296,fg,.5);return}
+ if(!i){const [vu,vh,va,vw]=vier,kop=(x,y,w,h,px,sh)=>{tegel(x,y,w,h,36,dk);const by=y+20+px*.76,w1=pas(sn,'%',x+28,by,px,w*.45,sk,0),w2=pas(kn,'km',x+w-28,by,px,w*.47,bk,1),r=w-56-w1-w2;
+   if(oud){if(r>120)mid(x+28+w1+r/2,by-px*.25,r-24,40)}else if(r>125){const b=Math.min(170,r-24);panda(x+28+w1+r/2,by,b,dk,d.on?s:0)}strepen(x+28,y+h-24-sh,w-56,sh,Math.round(w/31),16)};
+  const rij=(x,y,w,h,[q,e,n,k],px,ic)=>{tegel(x,y,w,h,28,dk);const u=px*.42,iw=ic?px*.74:0,m=w-36;g.font=`500 ${u}px ${FONT}`;const we=g.measureText(e).width+px*.09;g.font=`700 ${px}px ${FONT}`;const wn=Math.min(g.measureText(n).width,m-we-iw),x0=x+(w-wn-we-iw)/2,by=y+h/2+px*.36;if(ic)pic(q,x0-4,y+h/2-px*.33,px*.6,k==fg?(oud?gr:'#8f7ad6'):k);pas(n,'',x0+iw,by,px,wn,k,0);txt(e,x0+iw+wn+px*.09,by,u,mut,500)};
+  const amp=()=>{tegel(830,14,336,300,38,dk);g.font=`500 52px ${FONT}`;const x0=998-(g.measureText('A').width+64)/2;pic(PIC.a,x0,48,54,oud?gr:'#8f7ad6');txt('A',x0+64,94,52,mut,500);pas(va[2],'',998,244,132,296,fg,.5)};
+  kop(14,14,800,176,112,34);rij(14,202,258,112,vu,72,0);rij(284,202,258,112,vh,72,1);rij(554,202,260,112,vw,72,0);amp();
+  return}
  if(i==2){tegel(16,16,368,368,40,dk);const w1=pas(sn,'%',42,146,140,316,sk,0);
   if(!oud&&w1<245)for(let q=0;q<3;q++){g.globalAlpha=.9-q*.2;streep(350-q*30,68+(q%2)*20,8,q+(d.on?s:0))}g.globalAlpha=1;
   if(oud)mid(200,222,316,46);else strepen(42,178,316,56,12,14);
