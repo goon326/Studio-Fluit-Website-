@@ -232,7 +232,7 @@ pre{margin:12px 0 0;padding:12px;background:#fff;border-radius:12px;font:12px/1.
 .eta em{display:block;font-style:normal;font-size:14px;color:var(--mut);margin-top:2px;white-space:nowrap}
 .smeter{display:block;width:100%;height:26px;margin:12px 0 2px}
 /* v1.72: tik op de accubalk = venstertje boven Maps. Het filmpje ligt onzichtbaar over de balk, want Safari zet beeld buiten het scherm stil */
-.mRow{position:relative;display:flex;align-items:center;gap:12px;margin:12px 0 2px}.mRow .smeter{flex:1;width:auto;min-width:0;margin:0}.mRow.tap{cursor:pointer}.mRow video{position:absolute;left:0;top:0;width:58px;height:26px;opacity:.01;pointer-events:none}.mRow #pipW{left:62px;width:120px}
+.mRow{position:relative;display:flex;align-items:center;gap:12px;margin:12px 0 2px}.mRow .smeter{flex:1;width:auto;min-width:0;margin:0}.mRow.tap{cursor:pointer}.mRow video{position:absolute;left:0;top:0;width:58px;height:26px;opacity:.01;pointer-events:none}.mRow #pipW{left:62px;width:94px}.mRow #pipK{left:160px;width:26px}
 .pipB{flex:none;width:30px;height:30px;margin:-2px 0;padding:0;border:0;border-radius:50%;background:var(--in);color:var(--purp);display:grid;place-items:center;cursor:pointer}.pipB.hide{display:none}.pipB.on{background:var(--purp);color:#fff}.pipB svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}.pipB rect{fill:currentColor;stroke:none}
 .lim{margin:8px 0 4px}.limH{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.limH small{color:var(--mut,#6b7080)}.limH b{font-size:17px;font-variant-numeric:tabular-nums}
 .lim .note{margin:2px 0 0}.limR{display:flex;align-items:center;gap:10px}
@@ -279,9 +279,10 @@ nav .pill{position:absolute;z-index:0;left:0;top:6px;bottom:6px;border-radius:26
 html.dark .smeter line[stroke="#e2e4ea"]{stroke:var(--trk)}html.dark .smeter line[stroke="#f0f1f4"]{stroke:#2a2e37}html.dark .rt #accuT .info,html.dark .rt .pipB:not(.on){background:#343843}
 /* v1.78: klaar om */
 .rdy{align-items:center;margin-top:6px}.rdyB{border:0;border-radius:999px;background:var(--in);color:var(--fg);font-size:15px;font-weight:600;padding:8px 14px;font-variant-numeric:tabular-nums}#askP+input{margin-top:14px}
-/* v1.78: venstertje kiezen: strook of blokje */
+/* v1.78: venstertje kiezen; v1.82: balk, vierkantje of blokje */
+.askB:has(.vk) .ask{max-height:calc(100dvh - 40px);overflow-y:auto}
 .vk{display:block;width:100%;border:0;border-radius:18px;background:var(--in);padding:11px 13px 13px;margin-top:12px;text-align:left;color:var(--fg)}.vk.a{box-shadow:inset 0 0 0 2.5px var(--purp)}.vk b{display:flex;justify-content:space-between;align-items:baseline;font-size:17px;font-weight:600;margin-bottom:8px}.vk i{font-style:normal;font-weight:500;font-size:14px;color:var(--mut)}
-.vk canvas{width:100%;height:auto;border-radius:9px;touch-action:auto}.vk canvas.bl{width:66%;margin:0 auto}
+.vk canvas{width:100%;height:auto;border-radius:9px;touch-action:auto}.vk canvas.bl{width:56%;margin:0 auto}.vk canvas.vi{width:34%;margin:0 auto}
 /* v1.17: 12 V-accu */
 .lvd{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:middle;position:relative;top:-2px;background:#c3c6ce}
 .lvd.on{background:var(--ok);animation:lvp 1.6s ease-in-out infinite}.lvd.warn{background:#d98a1c}.lvd.bad{background:var(--bad)}
@@ -305,7 +306,7 @@ html.dark .smeter line[stroke="#e2e4ea"]{stroke:var(--trk)}html.dark .smeter lin
    <div id="socBlk"><small class="socLab" id="socLab">SOC accu</small><div class="socBig"><b id="sBig">–</b><span id="sUnit">%</span></div></div>
    <div class="eta hide" id="etaBlk"><small><span id="etaLab">Vol om</span><button class="info sm hide" id="etaI" data-i="mainInfo" aria-label="Uitleg actieradius" aria-expanded="false">i</button></small><b id="etaT">–</b><em id="etaR"></em><em id="etaH" class="etaH hide"></em></div>
   </div>
-  <div class="mRow" id="mRow"><svg class="smeter hide" id="sMeter" aria-hidden="true"></svg><button class="pipB hide" id="pipB" aria-label="Venstertje boven Google Maps openen of sluiten"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 19H5.5A2.5 2.5 0 0 1 3 16.5v-9A2.5 2.5 0 0 1 5.5 5h13A2.5 2.5 0 0 1 21 7.5V11"/><rect x="13" y="13" width="9" height="7" rx="1.6"/></svg></button><video id="pipV" muted playsinline aria-hidden="true"></video><video id="pipW" muted playsinline aria-hidden="true"></video></div></div>
+  <div class="mRow" id="mRow"><svg class="smeter hide" id="sMeter" aria-hidden="true"></svg><button class="pipB hide" id="pipB" aria-label="Venstertje boven Google Maps openen of sluiten"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 19H5.5A2.5 2.5 0 0 1 3 16.5v-9A2.5 2.5 0 0 1 5.5 5h13A2.5 2.5 0 0 1 21 7.5V11"/><rect x="13" y="13" width="9" height="7" rx="1.6"/></svg></button><video id="pipV" muted playsinline aria-hidden="true"></video><video id="pipW" muted playsinline aria-hidden="true"></video><video id="pipK" muted playsinline aria-hidden="true"></video></div></div>
   <div class="lim" id="limBox"><div class="limH"><small>Laden tot</small><span class="limR"><b id="limL">–</b><button class="info" data-i="limInfo" aria-label="Uitleg laadgrens" aria-expanded="false">i</button></span></div>
    <input type="range" id="lim" min="20" max="100" step="5" value="100" aria-label="Laden tot percentage">
    <p class="note hide" id="limNote"></p>
@@ -317,6 +318,7 @@ html.dark .smeter line[stroke="#e2e4ea"]{stroke:var(--trk)}html.dark .smeter lin
    <div><small><i class="dash" style="background:var(--teal)"></i>Vermogen</small><b id="kw">–</b><span>kW</span><em>net <b id="nkw">–</b> kW</em></div>
    <div><small><i class="dash" style="background:var(--cv)"></i>Accu</small><b id="v">–</b><span>V</span><em>net <b id="nv">–</b> V</em></div>
   </div>
+  <p class="note hide" id="netSrc"></p>   <!-- v1.82 -->
   <div class="paal" id="paal"><div><span><i class="dash" style="background:var(--purp)"></i>Laadpaal</span><span><b id="pA">–</b> van <b id="pMax">–</b> A</span></div><div class="bar"><i id="pBar" style="width:0"></i></div><p class="note hide" id="paalGap"></p></div>
   </div></div>
   <div id="tripBlk" class="slot hide"><div>
@@ -549,7 +551,7 @@ html.dark .smeter line[stroke="#e2e4ea"]{stroke:var(--trk)}html.dark .smeter lin
   <div><label>Opslagdoel SOC (%)</label><input id="socTarget" type="number"></div>
   <div><label>Opslag zonder Victron en SOC: Ah bijladen</label><input id="storageDefaultAh" type="number" step="0.5"></div>
   <div><label>Netspanning als er niets geschat is (V)</label><input id="acVoltage" type="number"></div>
-  <div><label>Rendement lader (%)</label><input id="effPct" type="number" min="50" max="100" step="1"></div></div>
+  <div><label>Rendement lader als er niets geleerd is (%)</label><input id="effPct" type="number" min="50" max="100" step="1"></div></div>
   <div class="sws"><label class="sw"><span>Netspanning per paal zelf schatten tijdens het laden</span><input type="checkbox" id="vacAuto"></label></div>
   <div class="ph"><span></span><button class="info" data-i="algInfo" aria-label="Uitleg algemeen" aria-expanded="false">i</button></div>
   <div class="infoTxt hide" id="algInfo"><div class="il"><div><b>Balanceren eerder stoppen</b><span>Werkt met de Victron, na minstens 30 minuten. Of alle cellen gelijk zijn is dan niet zeker.</span></div></div><div class="il" id="effNote"></div></div>
@@ -758,7 +760,7 @@ setInterval(()=>{const now=Date.now(),gap=now-beat;beat=now;if(document.visibili
 pullRefresh(async()=>{if(updBusy)return{t:'Even wachten, de update loopt nog',bad:true};const t0=Date.now();resAt=0;resume();   // v1.65
  while(POK<t0&&Date.now()-t0<9000)await sleep(100);
  return POK>=t0?{t:'Stand van '+clock(POK)}:{t:'Geen nieuwe stand, auto niet bereikbaar'+stand(),bad:true}});
-const PAGE_FW='1.81';   // v1.20: door tools_make_ui.py ingevuld met de firmwareversie
+const PAGE_FW='1.82';   // v1.20: door tools_make_ui.py ingevuld met de firmwareversie
 function render(){const s=ST,c=s.chg;if(fwNew(s.fw)){let t=0;try{t=+sessionStorage.getItem('fwReload')||0}catch(e){}if(Date.now()-t>60000){try{sessionStorage.setItem('fwReload',Date.now())}catch(e){}location.reload();return}}{const fw=$('flashWarn'),bad=s.flash&&!s.flash.ok;fw.classList.toggle('hide',!bad);$('fwSum').textContent=s.fw?'versie '+s.fw:'';if(bad&&!fw.dataset.op){fw.dataset.op=1;$('fwCard').open=true}if(bad)fw.textContent=`Het bord is geflasht met ${s.flash.mb} MB flash en ${Math.round(s.flash.app/1024)} MB programmaruimte. Zet bij de volgende upload via USB in Arduino: Tools, Flash Size 16MB en Partition Scheme "16M Flash (3MB APP/9.9MB FATFS)".`}$('state').textContent=s.stateName;$('state').className='state '+((s.pw||s.tw)?'warn':STATE_COL[s.state])+(s.state==1&&!s.pw&&!s.tw?' hide':'');   // v1.52: zonder kabel geen titel
  if(!cutShow(s.reason,s.state,s.sens&&s.sens.tmin!=null?s.sens.tmin:null,s.vic&&s.vic.ok?s.vic.soc:null,true))$('reason').textContent=/^Lader online$|^Geen berichten van lader$|^Stekker eruit/.test(s.reason||'')?'':whyT(s.reason).replace(/\s*\([\d.,]+ Ah, [\d.,]+ kWh\)/,'').replace(/^Geen 230 V: /,'');   // v1.25: Ah/kWh staan onderin bij de sessie   // v1.25: zegt weinig
  const noAc=c.online&&c.cc==2&&c.input==3;   // v1.59: zonder 230 V meldt de lader 0,0 V: dat zegt niets over de accu
@@ -769,7 +771,7 @@ function render(){const s=ST,c=s.chg;if(fwNew(s.fw)){let t=0;try{t=+sessionStora
  const eff=s.eff||0.90,acV=pz?pz.v:(s.acV||220),live=c.online&&la.a>0.2,acKw=pz?pz.w/1000:live?la.kw/eff:0,paal=c.online&&c.cpOk&&c.cpA>=1,gap=!paal&&s.cpGap&&s.cpMem>0;
  // v1.21: de lader trekt nooit meer dan de paal toestaat; een berekende waarde erboven is een rekenfout (netspanning/rendement)
  let acA=pz?pz.a:acKw*1000/acV;const lim=paal?c.cpA:(gap?s.cpMem:0);if(!pz&&lim>0&&acA>lim)acA=lim;const ap=pz?'':'≈ ';
- $('nv').textContent=noAc?'0':ap+f(acV,0);$('na').textContent=ap+f(acA,1);$('nkw').textContent=ap+f(acKw,2);
+ $('nv').textContent=noAc?'0':ap+f(acV,0);$('na').textContent=ap+f(acA,1);$('nkw').textContent=ap+f(acKw,2);netSrc(live&&!noAc,!!pz);
  $('paal').classList.toggle('hide',!(paal||gap));if(paal||gap){$('pA').textContent=ap+f(acA,1);$('pMax').textContent=f(lim,1);$('pBar').style.width=Math.min(100,acA/lim*100)+'%'}
  $('paalGap').classList.toggle('hide',!gap);if(gap)$('paalGap').textContent=`De paal geeft even geen signaal, maar wel stroom. Hij houdt ${f(s.cpMem,1)} A aan.`;
  $('netNote').innerHTML=pz?iL([['Netmeter',`${f(pz.v,1)} V · ${f(pz.a,2)} A · ${f(pz.w,0)} W`],['Meet','lader en accuverwarming samen'],live&&!la.vic&&pz.w>50&&!(s.sens&&s.sens.lint)&&['Rendement lader',`ca. ${Math.round(Math.min(100,c.kw*1000/pz.w*100))} %`]]):iL([['Stroom uit het net','Berekend, niet gemeten'],['Rekent met',`${f(acV,0)} V${s.acVm?' (geschat)':''} en ${Math.round(eff*100)} % rendement`],c.online&&['Netspanning nu',INP[c.input]],['Onder 1 A','Laadstroom en vermogen van de accumeter: de lader meet zo weinig niet']]);
@@ -941,8 +943,9 @@ function fillSettings(){if(!S)return;$('defaultProfile').innerHTML=S.profiles.ma
   fl.map(x=>`<div><label>${x[1]}</label><input type="number" step="${x[2]}" id="p${k}_${x[0]}" value="${p[x[0]]}"></div>`).join('')+
   `<div><label>Laadspanning</label><input disabled id="p${k}_pv" value="${(p.cellV*30).toFixed(1)} V"></div></div></div>`).join('');
  S.profiles.forEach((p,k)=>$(`p${k}_cellV`).oninput=e=>$(`p${k}_pv`).value=(e.target.value*30).toFixed(1)+' V')}
+function netSrc(on,m){const e=$('netSrc');e.classList.toggle('hide',!on);e.textContent=m?'Net: gemeten door de stroommeter':'Net: geschat, niet gemeten'}   // v1.82
 function effUi(){const a=$('vacAuto').checked,h=S&&S.vacHave;   // v1.21: rendement vast, netspanning geschat
- $('effNote').innerHTML=iL([['Netspanning',a?(h?`ca. ${f(S.vacMeas,0)} V bij deze paal (geschat)`:'Nog niet geschat. Dat gaat vanzelf tijdens het laden.'):'Zoals hierboven ingevuld'],['Rendement','Bepaalt de kWh uit het net en de teller thuis. Gemeten: 90 %.']])}
+ $('effNote').innerHTML=iL([['Netspanning',a?(h?`ca. ${f(S.vacMeas,0)} V bij deze paal (geschat)`:'Nog niet geschat. Dat gaat vanzelf tijdens het laden.'):'Zoals hierboven ingevuld'],['Rendement','Bepaalt de kWh uit het net, de kosten en de teller thuis.'],...[['Rustig laden',0],['Snelladen',1]].map(([n,k])=>{const x=S&&S.effL&&S.effL[k];return[n,x&&x[1]?`${f(x[0]*100,1)} % geleerd uit ${x[1]} ${x[1]==1?'beurt, telt mee vanaf 2':'beurten'}`:'Nog niets geleerd']}),['Leert van','Monta en de stroommeter, bij minstens 3 kWh. Vul je zelf iets anders in, dan begint hij opnieuw.']])}
 $('vacAuto').onchange=effUi;
 async function saveAll(){const d={};
  ['defaultProfile','capacityAh','socTarget','storageDefaultAh','acVoltage','bmsInput','tempInput','apSsid'].forEach(k=>d[k]=$(k).value);
@@ -1359,12 +1362,14 @@ function lvRender(s){const L=s.lv,c=$('lvCard'),bn=$('lvBan');c.classList.toggle
 // v1.72: zwevend venstertje boven Google Maps (wens eigenaar 28 dec): tik op de accubalk. Een tekening als filmpje, in beeld-in-beeld.
 // Alleen in de app in de auto; haalt elke 2 s (tijdens een rit elke seconde) de kleine stand /api/mini op, ook als Maps open is. Kosten: geen 4G-data.
 // v1.77: ontwerp B (keuze eigenaar 29 dec): een tegel met accu, actieradius en de Panda, daaronder vier gelijke tegels met symbool, eenheid en cijfer.
-// v1.78: twee vormen (wens eigenaar 29 dec): een smalle strook of het blokje. De tik op de accubalk laat ze allebei live zien.
+// v1.78: vormen om uit te kiezen (wens eigenaar 29 dec). De tik op de accubalk laat ze allemaal live zien.
+// v1.82 (wens eigenaar 31 dec): de strook is een hoge balk met minder info en grote tekst. De iPhone zet een venstertje altijd 46 pt van de onderkant;
+// 1180x328 wordt op zijn iPhone 15 (370 pt breed) 103 pt hoog en dekt dan het hele Spotify-vlak van Google Maps (99 pt nodig). Nieuw: een vierkantje voor bovenin.
 (()=>{const btn=$('pipB'),row=$('mRow');if(ONL||!btn)return;
 const W=730,H=380,FONT='-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif',STREEP=['#8a69cc','#16957f','#ec79a2','#3d8fdb'];
-const V=[[$('pipW'),1180,190,'Strook'],[$('pipV'),W,H,'Blokje']].map(([v,w,h,n])=>{const c=document.createElement('canvas');c.width=w;c.height=h;return{v,c,g:c.getContext('2d'),w,h,n}});   // elk een eigen beeld en video
+const V=[[$('pipW'),1180,328,'Balk'],[$('pipV'),W,H,'Blokje'],[$('pipK'),400,400,'Vierkantje']].map(([v,w,h,n])=>{const c=document.createElement('canvas');c.width=w;c.height=h;return{v,c,g:c.getContext('2d'),w,h,n}});   // elk een eigen beeld en video
 if(!(V[0].c.captureStream&&(V[0].v.webkitSupportsPresentationMode||V[0].v.requestPictureInPicture)))return;
-let g=V[1].g,nu=1,kc=null;try{if(localStorage.getItem('el.pip')=='0')nu=0}catch(e){}
+let g=V[1].g,nu=1,kc=null;try{const k=localStorage.getItem('el.pip');if(k=='0'||k=='2')nu=+k}catch(e){}
 const logo=new Path2D(document.querySelector('#lgE path').getAttribute('d'));let D=null,at=0,open=false,wk=null,busy=0,asked=0,live=false;
 const txt=(t,x,y,px,k,w)=>{g.font=`${w||700} ${px}px ${FONT}`;g.fillStyle=k;g.fillText(t,x,y);return g.measureText(t).width};
 const streep=(x,y,m,k)=>{g.lineCap='butt';g.lineWidth=m*.74;g.strokeStyle=STREEP[(k%4+4)%4];g.beginPath();g.moveTo(x-m,y+m);g.lineTo(x+m,y-m);g.stroke()};
@@ -1407,13 +1412,22 @@ function vorm(i){const d=D||{},s=Math.floor(Date.now()/1000),age=at?Math.round((
  const vier=[[PIC.v,'km/u',oud||d.v==null?'–':R(d.v),fg],[PIC.huis,'km',d.home==null?'–':R(d.home),oud?gr:hk],[PIC.a,'A',oud||ap==null?'–':(ap<0?'−':'')+Math.abs(ap),fg],[PIC.w,'Wh/km',oud||d.w1==null?'–':R(Math.max(0,d.w1)),fg]];   // min = uit de accu, net als bij de Accumeter
  const pp=p==null?null:Math.max(0,Math.min(100,p)),kl=(a,b)=>oud||pp==null?gr:lin(0,a,0,b,...(dk?[socTxt(pp),socColor(pp)]:[socColor(pp),socTxt(pp)])),t=age<0?'geen stand':age<100?age+' s oud':age<5940?Math.round(age/60)+' min oud':'geen verbinding';
  {const {w,h}=V[i];g.fillStyle=dk?lin(0,0,w,h,'#1e1b2b','#101218'):lin(0,0,w,h,'#e9e5f7','#dfe7f3');g.fillRect(0,0,w,h);g.textBaseline='alphabetic';g.textAlign='left'}
- if(!i){tegel(14,14,500,160,28,dk);num(p==null?'–':R(p),'%',36,92,70,oud||p==null?gr:socTxt(p),mut,0);num(d.km==null?'–':R(d.km),'km',494,92,70,fg,mut,1);
-  if(oud){g.font=`600 24px ${FONT}`;const wt=g.measureText(t).width,k=Math.min(1,150/wt);txt(t,265-wt*k/2,78,24*k,or,600)}
-  else{if(d.on)for(let q=0;q<2;q++){g.globalAlpha=.85-q*.3;streep(200-q*18,82-(q%2)*14,4,q+s)}g.globalAlpha=1;panda(265,100,104,dk,d.on?s:0)}
-  const n=24,sch=19.2,stap=(456-sch-10)/(n-1),an=pp==null?0:Math.max(1,Math.round(pp/100*n)),vol=kl(120,150);g.lineCap='butt';g.lineWidth=9;
-  for(let q=0;q<n;q++){const x=41+q*stap;g.globalAlpha=q==an-1&&!oud&&s%2?.4:1;g.strokeStyle=q<an?vol:dk?'rgba(255,255,255,.12)':'#dcdfe8';g.beginPath();g.moveTo(x,150);g.lineTo(x+sch,120);g.stroke()}g.globalAlpha=1;
-  vier.forEach(([q,e,n,k],j)=>{const w=154,x=526+j*162;tegel(x,14,w,160,28,dk);g.font=`500 28px ${FONT}`;const x0=x+(w-g.measureText(e).width-36)/2;pic(q,x0,32,30,k==fg?(oud?gr:'#8f7ad6'):k);txt(e,x0+36,57,28,mut,500);
-   let px=60;g.font=`700 60px ${FONT}`;let wn=g.measureText(n).width;if(wn>w-18){px=60*(w-18)/wn;wn=w-18}txt(n,x+(w-wn)/2,140,px,k)});return}
+ // passend: zo groot als kan, hooguit px hoog en m breed; al 0 links, .5 midden, 1 rechts
+ const pas=(n,e,x,y,px,m,k,al)=>{const wq=q=>{g.font=`500 ${q*.4}px ${FONT}`;const a=e?g.measureText(e).width+q*.07:0;g.font=`700 ${q}px ${FONT}`;return a+g.measureText(n).width};px*=Math.min(1,m/wq(px));const x0=x-wq(px)*al,wn=txt(n,x0,y,px,k);if(e)txt(e,x0+wn+px*.07,y,px*.4,mut,500);return wq(px)};
+ const strepen=(x,y,w,h,n,lw)=>{const sch=h*.64,stap=(w-sch-10)/(n-1),an=pp==null?0:Math.max(1,Math.round(pp/100*n)),vol=kl(y,y+h);g.lineCap='butt';g.lineWidth=lw;
+  for(let q=0;q<n;q++){const a=x+5+q*stap;g.globalAlpha=q==an-1&&!oud&&s%2?.4:1;g.strokeStyle=q<an?vol:dk?'rgba(255,255,255,.12)':'#dcdfe8';g.beginPath();g.moveTo(a,y+h);g.lineTo(a+sch,y);g.stroke()}g.globalAlpha=1};
+ // bereik in de kleur van "haal ik het naar huis": groen ja, oranje krap, rood nee (het getal van naar huis staat al in Maps)
+ const sk=oud||p==null?gr:socTxt(p),bk=oud?gr:hk,sn=p==null?'–':R(p),kn=d.km==null?'–':R(d.km),mid=(x,y,m,px)=>{g.font=`600 ${px}px ${FONT}`;const w=g.measureText(t).width,k=Math.min(1,m/w);txt(t,x-w*k/2,y,px*k,or,600)};
+ if(!i){tegel(14,14,800,300,38,dk);const w1=pas(sn,'%',44,160,152,360,sk,0),w2=pas(kn,'km',784,160,152,360,bk,1),r=740-w1-w2;
+  if(!oud&&r>150){const b=Math.min(180,r-30),x=44+w1+r/2;panda(x,160,b,dk,d.on?s:0)}
+  strepen(44,204,740,74,26,17);
+  tegel(830,14,336,300,38,dk);if(oud){mid(998,180,290,64);return}
+  g.font=`500 52px ${FONT}`;const x0=998-(g.measureText('A').width+64)/2;pic(PIC.a,x0,48,54,'#8f7ad6');txt('A',x0+64,94,52,mut,500);
+  pas(ap==null?'–':(ap<0?'−':'')+Math.abs(ap),'',998,244,132,296,fg,.5);return}
+ if(i==2){tegel(16,16,368,368,40,dk);const w1=pas(sn,'%',42,146,140,316,sk,0);
+  if(!oud&&w1<245)for(let q=0;q<3;q++){g.globalAlpha=.9-q*.2;streep(350-q*30,68+(q%2)*20,8,q+(d.on?s:0))}g.globalAlpha=1;
+  if(oud)mid(200,222,316,46);else strepen(42,178,316,56,12,14);
+  pas(kn,'km',42,352,132,316,bk,0);return}
  tegel(16,14,W-32,218,30,dk);num(p==null?'–':R(p),'%',42,96,76,oud||p==null?gr:socTxt(p),mut,0);num(d.km==null?'–':R(d.km),'km',688,96,76,fg,mut,1);
  if(oud){g.font=`600 28px ${FONT}`;txt(t,W/2-g.measureText(t).width/2,78,28,or,600)}   // nooit oude cijfers als vers
  else lg(W/2-75,54,150,'#9474d6');
@@ -1435,12 +1449,12 @@ window.pipFeed=s=>{const vc=s.vic&&s.vic.ok?s.vic:null,r=s.rng,soc=vc&&vc.soc>=0
  if(vraag&&show){vraag=false;kies()}};
 const fout=()=>{uitz();toast(navigator.standalone?'Safari ging niet open. Open zelf '+location.host+' in Safari en tik daar op de accubalk.':'Het venstertje ging niet open. Probeer het in Safari.',6000)};
 // v1.77: vanaf het beginscherm kan de iPhone geen zwevend venstertje tonen (WebKit-melding 303885). Dan opent de tik Safari op dezelfde pagina,
-// en daar staan de twee vormen: Safari staat het venstertje alleen toe na een tik.
+// en daar staan de vormen: Safari staat het venstertje alleen toe na een tik.
 // v1.80: x-safari-http bestaat niet ("adres ongeldig"), alleen x-safari-https, en dat heeft de auto niet. Dus via een tussenpagina op
 // studiofluit.nl (online/auto.html), die Safari meteen doorstuurt naar de auto. Zo getest door de eigenaar op 30 dec.
 let vraag=!navigator.standalone&&/[?&]venster\b/.test(location.search);if(vraag)history.replaceState(null,'',location.pathname);
-function kies(){if(kc||document.querySelector('.askB'))return;const d=document.createElement('div');d.className='askB';d.innerHTML='<div class="ask" role="dialog" aria-modal="true" aria-labelledby="vrT"><h3 id="vrT">Venstertje boven Maps</h3><p class="note">Tik op een vorm en ga naar Google Maps.</p>'+V.map((q,i)=>`<button class="vk${i==nu?' a':''}"><b>${q.n}${i==nu?'<i>vorige keer</i>':''}</b><canvas class="${i?'bl':''}" width="${i?W:q.w}" height="${q.h}"></canvas></button>`).join('')+'<button class="b wide">Annuleren</button></div>';
- const b=d.querySelectorAll('button'),weg=()=>{kc=null;d.remove()};[0,1].forEach(i=>b[i].onclick=()=>{weg();nu=i;try{localStorage.setItem('el.pip',i)}catch(e){}start()});b[2].onclick=weg;d.onclick=e=>{if(e.target==d)weg()};document.body.appendChild(d);kc=d.querySelectorAll('canvas');teken()}
+function kies(){if(kc||document.querySelector('.askB'))return;const d=document.createElement('div');d.className='askB';d.innerHTML='<div class="ask" role="dialog" aria-modal="true" aria-labelledby="vrT"><h3 id="vrT">Venstertje boven Maps</h3><p class="note">Tik op een vorm en ga naar Google Maps.</p>'+V.map((q,i)=>`<button class="vk${i==nu?' a':''}"><b>${q.n}${i==nu?'<i>vorige keer</i>':''}</b><canvas class="${['','bl','vi'][i]}" width="${q.w}" height="${q.h}"></canvas></button>`).join('')+'<button class="b wide">Annuleren</button></div>';
+ const b=d.querySelectorAll('button'),weg=()=>{kc=null;d.remove()};V.forEach((q,i)=>b[i].onclick=()=>{weg();nu=i;try{localStorage.setItem('el.pip',i)}catch(e){}start()});b[V.length].onclick=weg;d.onclick=e=>{if(e.target==d)weg()};document.body.appendChild(d);kc=d.querySelectorAll('canvas');teken()}
 function safari(){location.href='x-safari-https://www.studiofluit.nl/lader/auto.html?h='+encodeURIComponent(location.hostname);let weg=false;const z=()=>{if(document.hidden)weg=true};document.addEventListener('visibilitychange',z);setTimeout(()=>{document.removeEventListener('visibilitychange',z);if(!weg)fout()},3000)}
 async function tap(){if(btn.classList.contains('hide'))return;if(navigator.standalone){safari();return}
  if(!open&&!inPip()){kies();return}
