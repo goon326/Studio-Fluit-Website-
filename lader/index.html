@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#ffffff"><meta name="robots" content="noindex,nofollow">
 <link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-180.png">
 <title>&#8203;</title>
-<!-- Gebouwd uit de app in de auto, firmware 1.80. Online app van de Elettra (bron: repo elettra-lader, map online/; gebouwd met online/build.py).
+<!-- Gebouwd uit de app in de auto, firmware 1.81. Online app van de Elettra (bron: repo elettra-lader, map online/; gebouwd met online/build.py).
      Stijl, logo's, streepjes en meter komen rechtstreeks uit de app in de auto (ElettraLader/web/index.html).
      Zonder vrijgave (geheime link) blijft de pagina wit. -->
 <script>
@@ -169,7 +169,7 @@ canvas.tap{cursor:zoom-in}.gxo{display:flex;align-items:center;gap:6px;border:0;
 .gxr button{border:0;background:none;padding:7px 0;border-radius:9px;font-size:14px;font-weight:600;color:var(--mut)}.gxr button.on{background:var(--bg);color:var(--fg);box-shadow:0 1px 2px rgba(0,0,0,.1)}
 .gxs{display:flex;gap:6px;margin-bottom:4px;overflow-x:auto;scrollbar-width:none}.gxs::-webkit-scrollbar{display:none}
 .gxs button{flex:1 1 auto;min-width:0;display:flex;align-items:center;justify-content:center;gap:5px;border:0;background:var(--card);border-radius:999px;padding:7px 6px;font-size:13px;font-weight:600;color:var(--mut);white-space:nowrap}
-.ghd{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}.ghd summary{font-size:15px;color:var(--fg)}.ghV{margin:14px 0 4px;font-weight:600}.ghN{white-space:pre-line;max-height:230px;overflow:auto;margin:0 0 12px}.netL td{padding:10px 0;vertical-align:middle;width:auto;text-align:left}.netL td b{display:block;font-weight:600;color:var(--fg);overflow-wrap:anywhere}.netL td small{font-size:13px;color:var(--mut)}.netL td:nth-child(2){width:118px;padding-left:8px}.netL td:nth-child(3){width:44px;text-align:right}.netL select{margin:0;width:100%}.netL .nx{border:0;background:none;color:var(--mut);font-size:17px;width:40px;height:40px}.gxs button i{flex:none;width:8px;height:8px;border-radius:50%}@media(max-width:440px){.gxs button i{display:none}}.gxs button.on{background:var(--fg);color:#fff}
+.ghd{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}.ghd summary{font-size:15px;color:var(--fg)}.ghV{margin:14px 0 4px;font-weight:600}.ghN{white-space:pre-line;max-height:230px;overflow:auto;margin:0 0 12px}.gxs button i{flex:none;width:8px;height:8px;border-radius:50%}@media(max-width:440px){.gxs button i{display:none}}.gxs button.on{background:var(--fg);color:#fff}
 .gxm{margin:0;font-size:13px;color:var(--mut);text-align:center}.gxm:empty{display:none}
 .gxp{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scroll-snap-type:y mandatory;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .gxPan{height:100%;display:flex;flex-direction:column;scroll-snap-align:start}.gxPan.all{height:86%}
@@ -187,6 +187,19 @@ body.gxOn>nav{visibility:hidden}.gxp.one{touch-action:none}/* v1.79: tabbalk weg
 @media (max-height:540px){.gx{padding-top:calc(4px + env(safe-area-inset-top))}.gxTop{display:flex;align-items:center;gap:8px;margin-bottom:2px}.gxTop .gxh{display:contents}
  .gxTop h3{order:1;font-size:16px;margin:0}.gxTop .gxr{order:2;flex:1.3;margin:0}.gxTop .gxs{order:3;flex:1;margin:0}.gxTop .gxw{order:4;flex:none}.gxTop #gxTb{order:5}.gxTop .gxc{order:6;width:32px;height:32px}
  .gxr button{padding:4px 0;font-size:13px}.gxs button{padding:4px 7px;font-size:13px}.gxs button i{display:none}.gxTop .gxw{display:none}.gxi,.gxn .b:not(.z){display:none}.gxn{position:absolute;right:calc(14px + env(safe-area-inset-right));bottom:calc(4px + env(safe-area-inset-bottom));display:flex;margin:0}.gxn .z{width:44px;height:32px}#gxL{min-height:32px;padding-right:104px}.gxPan.all{height:100%}.gxPan .cht{margin:2px 0 0}#gxL{margin-top:2px}}
+/* v1.81: wifi-menu en panelen van onderen */
+.wfH{display:flex;align-items:center;gap:8px;margin:16px 0 6px 12px;padding:0;border:0;background:none;color:var(--mut);font-size:15px;font-weight:400;line-height:1.3}button.wfH{min-height:28px}.wfH svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.wfH .sp{display:inline-block;width:13px;height:13px;border:2px solid var(--line);border-top-color:var(--mut);border-radius:50%;animation:wfs 1s linear infinite}@keyframes wfs{to{transform:rotate(360deg)}}
+.wfG{background:var(--bg);border-radius:16px;padding:0 12px;overflow:hidden}.wfR{display:flex;align-items:center;gap:8px}.wfR+.wfR,.wfD+.wfD{border-top:1px solid var(--line)}
+.wfB{flex:1;min-width:0;display:flex;align-items:center;gap:9px;min-height:52px;padding:7px 0;border:0;background:none;color:var(--fg);text-align:left;font-size:17px}.wfB:disabled{opacity:1;color:var(--fg)}.wfB span{flex:1;min-width:0}.wfB b{display:block;font-weight:500;overflow-wrap:anywhere}.wfB small{display:block;font-size:13px;color:var(--mut)}.wfB em{font-style:normal;color:var(--mut)}.wfB .sig{flex:none;width:18px;height:15px;margin:0}
+.wfV{flex:none;width:19px;height:19px}.wfV svg{width:19px;height:19px;fill:none;stroke:var(--blue);stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}.lk{flex:none;width:11px;height:15px;color:var(--mut)}
+.wfI{flex:none;width:44px;height:44px;margin-right:-8px;border:0;background:none;position:relative;color:var(--blue);font:italic 700 15px Georgia,serif}.wfI:before{content:"";position:absolute;inset:9px;border:1.6px solid currentColor;border-radius:50%}
+.wfC{flex:none;width:8px;height:8px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(-45deg);margin:0 4px 0 2px}.wfC.o{transform:rotate(45deg)}.lnk{color:var(--blue)}.wfE{margin:0;padding:14px 0 14px 28px;color:var(--mut);font-size:15px}
+.wfD{margin:0}.wfD>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;min-height:50px;padding:0 0 0 28px;font-size:17px;font-weight:500;color:var(--fg)}.wfD>summary::-webkit-details-marker{display:none}.wfD>summary:after{content:"";width:8px;height:8px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(-45deg);margin-right:4px}.wfD[open]>summary:after{transform:rotate(45deg)}
+.wfM{margin:4px 0 0;padding:11px 14px;border-radius:12px;background:var(--bg);font-size:15px}
+.shB{align-items:flex-end;padding:0}.sh{width:100%;max-width:560px;box-sizing:border-box;background:var(--bg);color:var(--fg);border-radius:22px 22px 0 0;padding:8px 18px calc(22px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto;animation:shu .22s ease-out}@keyframes shu{from{transform:translateY(40%)}}@media (prefers-reduced-motion:reduce){.sh,.wfH .sp{animation:none}}
+.shT{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;min-height:48px}.shT button{justify-self:start;border:0;background:none;padding:12px 8px 12px 0;font-size:17px}.shT b{font-size:18px;text-align:center;overflow-wrap:anywhere}.shS{margin:0 0 4px;text-align:center;color:var(--mut)}.sh .wfK{margin-top:18px}.sh .wfK:disabled{opacity:.45}
+.seg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px;background:var(--in);border-radius:12px;padding:3px}.seg button{border:0;background:none;border-radius:9px;min-height:44px;font-size:16px;color:var(--fg)}.seg [aria-checked=true]{background:var(--bg);font-weight:650;box-shadow:0 1px 3px rgba(0,0,0,.16)}html.dark .seg [aria-checked=true]{background:#454a56}
+.wfX{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:52px;margin-top:12px;padding:0 14px;border:0;border-radius:14px;background:var(--card);color:var(--fg);font-size:17px;text-align:left}.wfX.lnk{color:var(--blue)}.wfX.bad{color:var(--bad)}
 details{margin-top:10px}summary{color:var(--mut);font-size:15px;padding:6px 0}
 /* v1.31: Instellingen in inklapbare delen */
 details.card.sec{margin-top:0;padding-top:4px;padding-bottom:4px}details.card.sec[open]{padding-bottom:18px}
@@ -377,7 +390,7 @@ var splT0=Date.now();function splashOff(){splP(14);var e=document.getElementById
   <div class="infoTxt hide" id="profPick"><div class="il"><div><b>Profiel</b><span>Geldt bij het insteken. Tijdens het laden wisselt hij meteen.</span></div><div><b>Pauze</b><span>Laden stopt, de paal blijft aan (accuverwarming werkt door).</span></div><div><b>Stop</b><span>Laden stopt en begint niet vanzelf opnieuw.</span></div><div><b>Auto niet verbonden</b><span>Een profiel blijft klaarstaan. Start, pauze en stop vervallen na 5 minuten.</span></div></div></div>
  </div>
  <i id="sesLow" class="hide"></i>
- <footer class="foot"><svg class="fiat" role="img" aria-label="Fiat"><use href="#lgF"/></svg><b>Fiat Panda Elettra 1992</b>Online app · 1.80<span id="foot"></span></footer>
+ <footer class="foot"><svg class="fiat" role="img" aria-label="Fiat"><use href="#lgF"/></svg><b>Fiat Panda Elettra 1992</b>Online app · 1.81<span id="foot"></span></footer>
 </section>
 <section id="kaart" class="hide">
  <header><div class="hero"><svg class="cf" aria-hidden="true"></svg><b class="wm" role="img" aria-label="elettra"><svg class="lgE" aria-hidden="true"><use href="#lgE"/></svg></b><p class="slog">”ik rij op een stekker”</p></div>
@@ -410,7 +423,7 @@ var splT0=Date.now();function splashOff(){splP(14);var e=document.getElementById
   <div class="tiles"><div><small>Prikbord</small><b id="sBrk">–</b></div><div><small>Auto</small><b id="sCar">–</b></div><div><small>Laatste stand</small><b id="sAt">–</b></div></div>
   <p class="note" style="margin-top:12px">Zonder verbinding zie je de laatste stand. Laadgrens en profiel blijven klaarstaan.</p>
  </div>
- <footer class="foot"><svg class="fiat" role="img" aria-label="Fiat"><use href="#lgF"/></svg><b>Fiat Panda Elettra 1992</b>Online app · 1.80</footer>
+ <footer class="foot"><svg class="fiat" role="img" aria-label="Fiat"><use href="#lgF"/></svg><b>Fiat Panda Elettra 1992</b>Online app · 1.81</footer>
 </section>
 </main>
 <nav><button class="on" data-t="st"><svg viewBox="0 0 24 24"><path d="M13.2 3 5.5 13.6h5.8L10.4 21l8.1-10.8h-6z"/></svg>Laden</button><button data-t="kaart"><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>Kaart</button><button data-t="set"><svg viewBox="0 0 24 24"><path d="M4 7h9m5 0h2M4 17h2m5 0h9"/><circle cx="15.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/></svg>Instellingen</button></nav>
@@ -481,6 +494,7 @@ function cutShow(why,st,tp,soc,fix){const r=$('reason');if(!r||!(st==4||st==5)||
  r.innerHTML=`<button class="cut ${k}" onclick="this.nextElementSibling.classList.toggle('hide')">${sIc(ic,'x')}${t}</button><span class="cutD hide" style="display:block">${esc(whyT(why).replace(/\s*\([\d.,]+ Ah, [\d.,]+ kWh\)/,''))}${lik||bms?' Laadt hij niet meer? Zet het contact even aan en uit.':''}</span>`;return true}
 function acOffTxt(st){return st==4||st==5?'Geen 230 V: de 12 V-accu laadt nu niet bij.':''}
 function socNone(){$('socLab').textContent='Accustand onbekend';$('socLab').style.color=$('sBig').style.color='';$('sBig').innerHTML='<span class="noSoc">Eerst vol laden</span>';$('sUnit').textContent=''}
+function socCap(est,v){return(est?'SOC geschat':'SOC accu')+(v&&v.ok&&v.v>50?`<span style="color:var(--mut);font-weight:500"> · ${f(v.v,1)} V</span>`:'')}   // v1.81: spanning van de accu bij stilstand
 let LW=[];function liveWh(on,km,kwh){const t=Date.now();if(!on||km==null||kwh==null){LW=[];return null}
  if(LW.length&&km<LW[LW.length-1][1]-0.05)LW=[];LW.push([t,km,kwh]);while(LW.length>2&&(t-LW[0][0]>300000||km-LW[1][1]>=1))LW.shift();
  const a=LW[0],dk=km-a[1];return dk>=0.3?(kwh-a[2])*1000/dk:null}
@@ -654,7 +668,7 @@ function pendLine(id,k,lbl){const el=$(id),p=pend[k];if(!p){el.textContent='';el
 // v1.65: goMode = wat "naar auto" doet: go = openen, wake = eerst wekken (alleen als hij echt slaapt), no = kan niet (grijs, uitleg bij een tik)
 let goMode='go',g4At=0;
 function wakeLine(s,up,nx){const e=$('pWake'),p=pend.wake;
- if(!p){const h=g4At&&Date.now()-g4At<60000&&goMode=='no';e.className='pend';e.innerHTML=h?'<span>'+(up?'De auto zit op 4G':parkS(s)?'De auto staat geparkeerd, zonder verbinding':'De auto is nu niet bereikbaar')+'. Openen kan op dezelfde wifi of via zijn hotspot. <a href="http://elettra.local/" style="color:inherit">Toch openen</a></span>':'';return}
+ if(!p){const h=g4At&&Date.now()-g4At<60000&&goMode=='no';e.className='pend';e.innerHTML=h?'<span>'+(up?'De auto zit op 4G':parkS(s)?'De auto staat geparkeerd en stuurt nu niets naar de online app':'De auto is nu niet bereikbaar')+(s.wn?'. Online werkt niet via de wifi daar':'')+'. Openen kan op dezelfde wifi of via zijn hotspot. <a href="http://elettra.local/" style="color:inherit">Toch openen</a></span>':'';return}
  const now=Date.now(),drop=()=>{delete pend.wake;sv('pend',pend)};
  if(goMode=='no'&&!up){drop();e.textContent='';return}   // v1.65: hij laadt of rijdt, dus is wakker
  up=up&&liveAt>p.t;   // v1.56: alleen "wakker" na een verse (niet blijvende) stand van na de tik, of het antwoord op het wekverzoek
@@ -690,7 +704,7 @@ const ELNET=window.ELNET={fetch:rpcFetch,tab:'st',hold(ms){holdTo=Date.now()+ms}
 $('bFull').onclick=()=>{fullOff=false;fullRetry=0;$('bFull').classList.add('hide');render()};
 function saSet(){const d=frame&&frame.contentDocument;if(!d||!d.documentElement)return;const c=getComputedStyle($('sa'));for(const k of ['top','right','bottom','left'])d.documentElement.style.setProperty('--sa-'+k,c['padding-'+k])}
 addEventListener('resize',()=>setTimeout(saSet,60));
-function fullOpen(){if(frame)return;rpcOk=Date.now();rpcBad=0;ELNET.tab={st:'st',kaart:'map',set:'st'}[curTab]||'st';frame=document.createElement('iframe');frame.id='full';frame.title='Elettra';frame.src='vol.html?v=1.80';frame.onload=saSet;document.body.appendChild(frame);
+function fullOpen(){if(frame)return;rpcOk=Date.now();rpcBad=0;ELNET.tab={st:'st',kaart:'map',set:'st'}[curTab]||'st';frame=document.createElement('iframe');frame.id='full';frame.title='Elettra';frame.src='vol.html?v=1.81';frame.onload=saSet;document.body.appendChild(frame);
  frameTm=setTimeout(()=>{if(!FULL){fullDrop();fullRetry=Date.now()+60000;splDone()}},20000)}
 function fullDrop(){clearTimeout(frameTm);if(frame)frame.remove();frame=null;for(const w of rpcW.values())clearTimeout(w.tm);rpcW.clear()}
 function fullLeave(){const was=FULL;fullDrop();FULL=false;document.documentElement.classList.remove('full');if(was){const t={st:'st',map:'kaart',set:'st',tel:'st',log:'st'}[ELNET.tab]||'st';if(!fullOff&&t!=curTab)showTab(t);drawConfetti();drawMeter(true);live();render()}}
@@ -736,7 +750,7 @@ function render(){
   const c=s.chg||{},noAc=!!c.on&&c.ac===0,waiting=!!(s.pw||s.tw)||(s.st===2&&noAc),charging=s.st===2&&!waiting,v=s.vic&&s.vic.ok?s.vic:null,soc=v&&v.soc>=0?v.soc:null,est=soc==null&&s.socE!=null,sd=est?s.socE:soc,held=chgHold(charging&&!old,c.a||0,c.on&&!old,s.st),meterOn=charging||!!held;   // v1.57
   $('state').textContent=s.st===2&&noAc&&!s.pw&&!s.tw?'Wacht op 230 V':s.sn||'–';$('state').className='state '+(waiting?'warn':STATE_COL[s.st]||'mut')+(s.st==1&&!waiting?' hide':'');   // v1.52: zonder kabel geen titel
   if(!cutShow(s.why,s.st,s.tp!=null?s.tp:null,v?v.soc:null,parseFloat(s.fw)>=1.76))$('reason').textContent=(s.st===2&&noAc&&/gaat verder na/.test(s.why||'')?'Laden begint vanzelf zodra er 230 V is':whyT(s.why))   // v1.62: zonder 230 V nooit "Laden"
-   .replace(/^Stekker eruit.*$/,'').replace(/^.*gaat verder \(wachtte 0 min\)$/,'').replace(/\s*\([\d.,]+ Ah, [\d.,]+ kWh\)/,'').replace(/^Geen 230 V: /,'');
+   .replace(/^Stekker eruit.*$/,'').replace(c.cc==2?/^$/:/^Lader online$/,'').replace(/^.*gaat verder \(wachtte 0 min\)$/,'').replace(/\s*\([\d.,]+ Ah, [\d.,]+ kWh\)/,'').replace(/^Geen 230 V: /,'');
   // lampjes
   const L=s.lv,al=[];if(!c.on)al.push('Lader reageert niet');if(s.vic&&!v)al.push('Accumeter geeft geen meting');if(s.mdx)al.push('Modem reageert niet');   // v1.52: statusregel zoals in de auto
   ctlPlace(c.on&&(c.cc==2||s.st==2||s.st==3));   // v1.50: s.st (online heet het zo)
@@ -745,7 +759,7 @@ function render(){
    gps:s.gs!=null&&s.gs>=0?sigGps(s.gs):null,lv:L?{v:L.v,cls:(L.lvl==2?'bad':L.lvl==1?'warn':'')+(L.chg?' pulse':''),t:'12 V-accu '+f(L.v,2)+' V'}:null,tp:s.tp!=null?s.tp:null,al});
   // SOC, meter en eindtijd
   const E=eta(s);const noSoc=!!v&&sd==null;$('socBlk').classList.toggle('hide',sd==null&&!noSoc);   // v1.59
-  if(sd!=null){const col=charging&&sd<99.95?CHG_COL:socColor(sd);$('socLab').textContent=est?'SOC geschat':'SOC accu';$('sBig').textContent=f(sd,est||sd>=99.95?0:1);$('sUnit').textContent='%';$('socLab').style.color=$('sBig').style.color=charging&&sd<99.95?col:socTxt(sd);meterVal={p:sd,col,run:charging&&!old}}else{meterVal=null;if(noSoc)socNone()}
+  if(sd!=null){const col=charging&&sd<99.95?CHG_COL:socColor(sd);$('socLab').innerHTML=socCap(est,charging||!!held||!!(s.trip&&s.trip.on)?null:v);$('sBig').textContent=f(sd,est||sd>=99.95?0:1);$('sUnit').textContent='%';$('socLab').style.color=$('sBig').style.color=charging&&sd<99.95?col:socTxt(sd);meterVal={p:sd,col,run:charging&&!old}}else{meterVal=null;if(noSoc)socNone()}
   {const w=c.on&&c.cc==2&&c.ac===0&&!old?acOffTxt(s.st):'';$('warnL').textContent=w;$('warnL').classList.toggle('hide',!w)}   // v1.59
   if(!limDrag){LIM=s.lim||100;$('lim').value=pend.limit&&!pend.limit.done?pend.limit.m.p:LIM;$('limL').textContent=limText(+$('lim').value)}
   {const pr=pend.ready,wt=pr&&!pr.done,R=wt?{t:pr.m.p}:s.rdy,n=wt?'':rdyNote(s.rdy,charging&&!old);$('rdyR').classList.toggle('hide',!(parseFloat(s.fw)>=1.78));$('rdyB').textContent=rdyText(R);$('rdyN').innerHTML=n;$('rdyN').classList.toggle('hide',!n)}   // v1.78
@@ -826,17 +840,19 @@ async function showMap(p,pts){if($('locX'))$('locX').innerHTML=`<div class="btns
  setTimeout(()=>map.invalidateSize(),50)}catch(e){$('map').textContent='Kaart laden lukt niet.'}}
 let histDirty=true,hist=null,hRoute=null,routeOn=false;
 let hAll=false,hRows=null;
+// v1.81: route bij een rit: de nieuwste (p, punten) of een van de tien ervoor (m: tijd, eerste punt, daarna verschillen in 1e-5 graad)
+function routeOf(t){const R=hRoute;if(!R)return null;if(R.t==t)return R.p;const m=(R.m||[]).find(x=>x[0]==t);if(!m)return null;let a=0,b=0;const o=[];for(let i=1;i+1<m.length;i+=2){a+=m[i];b+=m[i+1];o.push([a/1e5,b/1e5])}return o}
 async function renderHist(){if(!histDirty)return;histDirty=false;const a=ld('rides'),b=ld('route');
  try{hist=a&&ld('p')?await locDecrypt(a):null}catch(e){hist=null}try{hRoute=b&&ld('p')?await locDecrypt(b):null}catch(e){hRoute=null}
  // v1.51: ritten die de auto via 4G meestuurt (s.rl, laatste 5) aanvullen als de versleutelde lijst (alleen via wifi) ze nog niet heeft
  const H=hist?hist.r.slice():[];for(const x of (st&&st.rl)||[]){const h=H.find(r=>Math.abs(r[0]-x[0])<120);if(!h)H.push([x[0],x[4]||0,x[1],x[2],x[1]>0.3?x[2]*1000/x[1]:0,0,0,0,x[3],x[5]||0]);else if(h[8]==null&&x[3]!=null)h[8]=x[3]}
  H.sort((a,b)=>b[0]-a[0]);hRows=H;
  $('histCard').classList.toggle('hide',!H.length);if(!H.length)return;
- $('hT').innerHTML='<tr><td>Rit</td><td>km</td><td>%</td><td>kWh</td><td>Wh/km</td></tr>'+(hAll?H:H.slice(0,5)).map((r,i)=>`<tr data-i="${i}" style="cursor:pointer"><td>${day(r[0]*1000)}${hRoute&&hRoute.t==r[0]?' ›':''}${rideSpd(r[2],r[1],r[9])}</td><td>${f(r[2],1)}</td><td>${r[8]>0?f(r[8],0):'–'}</td><td>${f(r[3],2)}</td><td>${r[4]?f(r[4],0):'–'}</td></tr>`).join('');
+ $('hT').innerHTML='<tr><td>Rit</td><td>km</td><td>%</td><td>kWh</td><td>Wh/km</td></tr>'+(hAll?H:H.slice(0,5)).map((r,i)=>`<tr data-i="${i}" style="cursor:pointer"><td>${day(r[0]*1000)}${routeOf(r[0])?' ›':''}${rideSpd(r[2],r[1],r[9])}</td><td>${f(r[2],1)}</td><td>${r[8]>0?f(r[8],0):'–'}</td><td>${f(r[3],2)}</td><td>${r[4]?f(r[4],0):'–'}</td></tr>`).join('');
  $('hMore').classList.toggle('hide',H.length<=5);$('hMore').textContent=hAll?'Minder ritten':`Alle ${H.length} ritten`;
  $('hN').textContent=(hist?`Km-teller ${f(hist.odo,0)} km. `:'')+'Tik op een rit voor de plek, of bij › voor de route.'}
 $('hT').addEventListener('click',e=>{const tr=e.target.closest('tr[data-i]');if(!tr||!hRows)return;const r=hRows[+tr.dataset.i];if(!r[5])return toast('Geen plek bij deze rit');
- routeOn=true;$('locCard').classList.remove('hide');const pts=hRoute&&hRoute.t==r[0]?hRoute.p:null;showMap({la:r[5],lo:r[6]},pts);$('locT').textContent='Rit';$('locW').textContent=day(r[0]*1000);$('locN').textContent=`${f(r[2],1)} km, ${f(r[3],2)} kWh${r[9]?`, max ${r[9]} km/u`:''}. Tik op Plek om terug te gaan.`;
+ routeOn=true;$('locCard').classList.remove('hide');const pts=routeOf(r[0]);showMap({la:r[5],lo:r[6]},pts);$('locT').textContent='Rit';$('locW').textContent=day(r[0]*1000);$('locN').textContent=`${f(r[2],1)} km, ${f(r[3],2)} kWh${r[9]?`, max ${r[9]} km/u`:''}. Tik op Plek om terug te gaan.`;
  $('locCard').scrollIntoView({behavior:'smooth',block:'center'})});
 $('locT').addEventListener('click',()=>{routeOn=false;locLast='';renderLoc()});
 async function renderLoc(){const s=st;renderHist();if(routeOn)return;

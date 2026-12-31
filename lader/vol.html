@@ -169,7 +169,7 @@ canvas.tap{cursor:zoom-in}.gxo{display:flex;align-items:center;gap:6px;border:0;
 .gxr button{border:0;background:none;padding:7px 0;border-radius:9px;font-size:14px;font-weight:600;color:var(--mut)}.gxr button.on{background:var(--bg);color:var(--fg);box-shadow:0 1px 2px rgba(0,0,0,.1)}
 .gxs{display:flex;gap:6px;margin-bottom:4px;overflow-x:auto;scrollbar-width:none}.gxs::-webkit-scrollbar{display:none}
 .gxs button{flex:1 1 auto;min-width:0;display:flex;align-items:center;justify-content:center;gap:5px;border:0;background:var(--card);border-radius:999px;padding:7px 6px;font-size:13px;font-weight:600;color:var(--mut);white-space:nowrap}
-.ghd{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}.ghd summary{font-size:15px;color:var(--fg)}.ghV{margin:14px 0 4px;font-weight:600}.ghN{white-space:pre-line;max-height:230px;overflow:auto;margin:0 0 12px}.netL td{padding:10px 0;vertical-align:middle;width:auto;text-align:left}.netL td b{display:block;font-weight:600;color:var(--fg);overflow-wrap:anywhere}.netL td small{font-size:13px;color:var(--mut)}.netL td:nth-child(2){width:118px;padding-left:8px}.netL td:nth-child(3){width:44px;text-align:right}.netL select{margin:0;width:100%}.netL .nx{border:0;background:none;color:var(--mut);font-size:17px;width:40px;height:40px}.gxs button i{flex:none;width:8px;height:8px;border-radius:50%}@media(max-width:440px){.gxs button i{display:none}}.gxs button.on{background:var(--fg);color:#fff}
+.ghd{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}.ghd summary{font-size:15px;color:var(--fg)}.ghV{margin:14px 0 4px;font-weight:600}.ghN{white-space:pre-line;max-height:230px;overflow:auto;margin:0 0 12px}.gxs button i{flex:none;width:8px;height:8px;border-radius:50%}@media(max-width:440px){.gxs button i{display:none}}.gxs button.on{background:var(--fg);color:#fff}
 .gxm{margin:0;font-size:13px;color:var(--mut);text-align:center}.gxm:empty{display:none}
 .gxp{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scroll-snap-type:y mandatory;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .gxPan{height:100%;display:flex;flex-direction:column;scroll-snap-align:start}.gxPan.all{height:86%}
@@ -187,6 +187,19 @@ body.gxOn>nav{visibility:hidden}.gxp.one{touch-action:none}/* v1.79: tabbalk weg
 @media (max-height:540px){.gx{padding-top:calc(4px + var(--sa-top,0px))}.gxTop{display:flex;align-items:center;gap:8px;margin-bottom:2px}.gxTop .gxh{display:contents}
  .gxTop h3{order:1;font-size:16px;margin:0}.gxTop .gxr{order:2;flex:1.3;margin:0}.gxTop .gxs{order:3;flex:1;margin:0}.gxTop .gxw{order:4;flex:none}.gxTop #gxTb{order:5}.gxTop .gxc{order:6;width:32px;height:32px}
  .gxr button{padding:4px 0;font-size:13px}.gxs button{padding:4px 7px;font-size:13px}.gxs button i{display:none}.gxTop .gxw{display:none}.gxi,.gxn .b:not(.z){display:none}.gxn{position:absolute;right:calc(14px + var(--sa-right,0px));bottom:calc(4px + var(--sa-bottom,0px));display:flex;margin:0}.gxn .z{width:44px;height:32px}#gxL{min-height:32px;padding-right:104px}.gxPan.all{height:100%}.gxPan .cht{margin:2px 0 0}#gxL{margin-top:2px}}
+/* v1.81: wifi-menu en panelen van onderen */
+.wfH{display:flex;align-items:center;gap:8px;margin:16px 0 6px 12px;padding:0;border:0;background:none;color:var(--mut);font-size:15px;font-weight:400;line-height:1.3}button.wfH{min-height:28px}.wfH svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.wfH .sp{display:inline-block;width:13px;height:13px;border:2px solid var(--line);border-top-color:var(--mut);border-radius:50%;animation:wfs 1s linear infinite}@keyframes wfs{to{transform:rotate(360deg)}}
+.wfG{background:var(--bg);border-radius:16px;padding:0 12px;overflow:hidden}.wfR{display:flex;align-items:center;gap:8px}.wfR+.wfR,.wfD+.wfD{border-top:1px solid var(--line)}
+.wfB{flex:1;min-width:0;display:flex;align-items:center;gap:9px;min-height:52px;padding:7px 0;border:0;background:none;color:var(--fg);text-align:left;font-size:17px}.wfB:disabled{opacity:1;color:var(--fg)}.wfB span{flex:1;min-width:0}.wfB b{display:block;font-weight:500;overflow-wrap:anywhere}.wfB small{display:block;font-size:13px;color:var(--mut)}.wfB em{font-style:normal;color:var(--mut)}.wfB .sig{flex:none;width:18px;height:15px;margin:0}
+.wfV{flex:none;width:19px;height:19px}.wfV svg{width:19px;height:19px;fill:none;stroke:var(--blue);stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}.lk{flex:none;width:11px;height:15px;color:var(--mut)}
+.wfI{flex:none;width:44px;height:44px;margin-right:-8px;border:0;background:none;position:relative;color:var(--blue);font:italic 700 15px Georgia,serif}.wfI:before{content:"";position:absolute;inset:9px;border:1.6px solid currentColor;border-radius:50%}
+.wfC{flex:none;width:8px;height:8px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(-45deg);margin:0 4px 0 2px}.wfC.o{transform:rotate(45deg)}.lnk{color:var(--blue)}.wfE{margin:0;padding:14px 0 14px 28px;color:var(--mut);font-size:15px}
+.wfD{margin:0}.wfD>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;min-height:50px;padding:0 0 0 28px;font-size:17px;font-weight:500;color:var(--fg)}.wfD>summary::-webkit-details-marker{display:none}.wfD>summary:after{content:"";width:8px;height:8px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(-45deg);margin-right:4px}.wfD[open]>summary:after{transform:rotate(45deg)}
+.wfM{margin:4px 0 0;padding:11px 14px;border-radius:12px;background:var(--bg);font-size:15px}
+.shB{align-items:flex-end;padding:0}.sh{width:100%;max-width:560px;box-sizing:border-box;background:var(--bg);color:var(--fg);border-radius:22px 22px 0 0;padding:8px 18px calc(22px + var(--sa-bottom,0px));max-height:92vh;overflow:auto;animation:shu .22s ease-out}@keyframes shu{from{transform:translateY(40%)}}@media (prefers-reduced-motion:reduce){.sh,.wfH .sp{animation:none}}
+.shT{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;min-height:48px}.shT button{justify-self:start;border:0;background:none;padding:12px 8px 12px 0;font-size:17px}.shT b{font-size:18px;text-align:center;overflow-wrap:anywhere}.shS{margin:0 0 4px;text-align:center;color:var(--mut)}.sh .wfK{margin-top:18px}.sh .wfK:disabled{opacity:.45}
+.seg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px;background:var(--in);border-radius:12px;padding:3px}.seg button{border:0;background:none;border-radius:9px;min-height:44px;font-size:16px;color:var(--fg)}.seg [aria-checked=true]{background:var(--bg);font-weight:650;box-shadow:0 1px 3px rgba(0,0,0,.16)}html.dark .seg [aria-checked=true]{background:#454a56}
+.wfX{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:52px;margin-top:12px;padding:0 14px;border:0;border-radius:14px;background:var(--card);color:var(--fg);font-size:17px;text-align:left}.wfX.lnk{color:var(--blue)}.wfX.bad{color:var(--bad)}
 details{margin-top:10px}summary{color:var(--mut);font-size:15px;padding:6px 0}
 /* v1.31: Instellingen in inklapbare delen */
 details.card.sec{margin-top:0;padding-top:4px;padding-bottom:4px}details.card.sec[open]{padding-bottom:18px}
@@ -320,6 +333,8 @@ html.dark .smeter line[stroke="#e2e4ea"]{stroke:var(--trk)}html.dark .smeter lin
   <div class="ph"><span id="phase"></span><button class="info" data-i="mainInfo" aria-label="Uitleg" aria-expanded="false">i</button></div>
   <div class="infoTxt hide" id="mainInfo"><div class="il" id="tgt"></div><div class="il" id="etaNote"></div><div class="il" id="netNote"></div></div>
  </div>
+ <div class="card hide" id="maxQ"><h3 style="margin:0">Geen maximum ingesteld, klopt dat?</h3><p class="note">Hij neemt nu alles wat de laadpaal geeft.</p><button class="b grn wide" data-mx="">Ja, vol vermogen</button><div class="btns" style="margin-top:10px"><button class="b" data-mx="10">10 A</button><button class="b" data-mx="16">16 A</button></div></div>   <!-- v1.81 -->
+ <div class="card hide" id="asQ"><h3 style="margin:0">Was dit thuis?</h3><p class="note" id="asQt"></p><div class="btns" style="margin-top:12px"><button class="b" data-as="1">Ja, thuis</button><button class="b" data-as="0">Nee, laadpaal</button></div></div>
  <div class="card hide" id="ctlTop"><h3 style="margin:0 0 2px">Laden bedienen</h3></div>   <!-- v1.48: Start/Pauze/Stop bovenaan zolang de kabel erin zit -->
  <div class="card hide" id="card2"><div id="slotB"><div id="vicBlk" class="hide">
   <div class="sub"><small><i class="dash" style="background:var(--ca)"></i>Accumeter <span class="vage" id="vAge"></span></small><button class="info" data-i="vInfo" aria-label="Uitleg accumeter" aria-expanded="false">i</button></div>
@@ -409,7 +424,7 @@ html.dark .smeter line[stroke="#e2e4ea"]{stroke:var(--trk)}html.dark .smeter lin
   <div class="infoTxt hide" id="svInfo"><div class="il" id="svNote"></div></div></div>
  <div class="card"><div class="hd"><h3>Laden per plek</h3><button class="info" data-i="cInfo" aria-label="Uitleg laden per plek" aria-expanded="false">i</button></div><table id="cT"></table>
   <details id="cLastD" class="hide"><summary>Laatste laadbeurten (plek wijzigen)</summary><table id="cLast"></table></details>
-  <div class="infoTxt hide" id="cInfo"><div class="il"><div><b>Plek</b><span>Uit de wifi, of binnen 150 m volgens de gps</span></div><div><b>Plek klopt niet</b><span>Kies hem zelf bij Laatste laadbeurten.</span></div><div><b>Prijzen</b><span>Instellingen &gt; Teller en prijzen</span></div><div><b>Gratis stroom</b><span>Vul 0 in. Een leeg vak telt niet mee.</span></div><div><b>Prijs veranderd</b><span>De app vraagt of oude laadbeurten mee veranderen.</span></div></div></div></div>
+  <div class="infoTxt hide" id="cInfo"><div class="il"><div><b>Plek</b><span>Uit de wifi, of dicht bij huis of de loods volgens de gps</span></div><div><b>Plek klopt niet</b><span>Kies hem zelf bij Laatste laadbeurten. De teller thuis gaat mee.</span></div><div><b>Monta</b><span>Laad je via Monta, dan komen de echte kWh en prijs er later bij.</span></div><div><b>Prijzen</b><span>Instellingen &gt; Teller en prijzen</span></div><div><b>Gratis stroom</b><span>Vul 0 in. Een leeg vak telt niet mee.</span></div><div><b>Prijs veranderd</b><span>De app vraagt of oude laadbeurten mee veranderen.</span></div></div></div></div>
  <div class="card"><div class="hd"><h3>Eerder afgerekend</h3><button class="info" data-i="mInfo" aria-label="Uitleg teller" aria-expanded="false">i</button></div><table id="mHist"></table><div class="infoTxt hide" id="mInfo"><div class="il" id="mNote"></div></div></div>
 </section>
 
@@ -432,7 +447,7 @@ html.dark .smeter line[stroke="#e2e4ea"]{stroke:var(--trk)}html.dark .smeter lin
   <button class="b grn wide" id="bGh">Zoek update</button>
   <p class="note hide" id="ghMsg" role="status" style="margin-top:10px"></p>
   <div class="hide" id="ghNew"><p class="ghV" id="ghV"></p><p class="note ghN" id="ghN"></p><button class="b grn wide" id="bGhGo">Installeren</button></div>
-  <div class="hide" id="ghI"><svg class="ubar" id="ghBar" role="progressbar" aria-label="Voortgang van de update" aria-valuemin="0" aria-valuemax="100"></svg><div class="ubL"><b id="ghSt"></b></div><p class="note" id="ghIn"></p></div>
+  <div class="hide" id="ghI"><svg class="ubar" id="ghBar" role="progressbar" aria-label="Voortgang van de update" aria-valuemin="0" aria-valuemax="100"></svg><div class="ubL"><b id="ghSt"></b><span id="ghLf"></span></div><p class="note" id="ghIn"></p></div>
   <div class="hide" id="updBox"><div class="bar upd"><i id="updBar" style="width:0"></i></div><p class="note" id="updMsg" role="status"></p></div>
   <details class="dg ghd noOnl" id="ghKeyD"><summary>Sleutel van GitHub <span class="mut" id="ghHas"></span></summary>
    <p class="note">Maak de sleutel op github.com: je foto &gt; Settings &gt; Developer settings &gt; Personal access tokens &gt; Fine-grained tokens &gt; Generate new token.<br>Repository access: alleen <b>Elettra-lader</b><br>Permissions: Contents, <b>Read-only</b><br>Deel hem met niemand.</p>
@@ -444,32 +459,16 @@ html.dark .smeter line[stroke="#e2e4ea"]{stroke:var(--trk)}html.dark .smeter lin
   <div class="ph"><span></span><button class="info" data-i="fwInfo" aria-label="Uitleg firmware bijwerken" aria-expanded="false">i</button></div>
   <div class="infoTxt hide" id="fwInfo"><div class="il"><div><b>Zoek update</b><span>De auto haalt de nieuwe versie zelf op. Nodig: wifi met internet, en niet rijden.</span></div><div><b>Zelf uploaden</b><span>Kies het .bin-bestand en houd het scherm aan tot er "Klaar" staat. Duurt 1 tot 3 minuten.</span></div><div><b>Tijdens het laden</b><span>Het laden pauzeert en gaat daarna vanzelf verder.</span></div><div><b>Verbinding even weg</b><span>Hij gaat vanzelf verder. Zelf uploaden: binnen 3 minuten.</span></div><div><b>Mislukt</b><span>Dan blijft de oude versie gewoon werken.</span></div></div></div>
  </details>
- <details class="card sec" id="lbCard" data-k="lb"><summary><h3>Logboek delen</h3><span class="sumR" id="lbSum"></span></summary>
-  <p class="reason" id="lbMsg" role="status" style="margin:4px 0 10px"></p>
-  <button class="b grn wide hide" id="bLb">Nu versturen</button>
-  <details class="dg ghd noOnl" id="lbKeyD"><summary>Sleutel van GitHub <span class="mut" id="lbHas"></span></summary>
-   <p class="note">Een andere sleutel dan die van de update. Maak de sleutel op github.com: je foto &gt; Settings &gt; Developer settings &gt; Personal access tokens &gt; Fine-grained tokens &gt; Generate new token.<br>Repository access: alleen <b>elettra-logboek</b><br>Permissions: Contents, <b>Read and write</b><br>Deel hem met niemand.</p>
-   <input type="password" id="lbTok" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="github_pat_…">
-   <div class="g2" style="margin-top:10px"><button class="b grn" id="bLbTok">Opslaan</button><button class="b" id="bLbDel">Wissen</button></div></details>
-  <div class="ph"><span></span><button class="info" data-i="lbInfo" aria-label="Uitleg logboek delen" aria-expanded="false">i</button></div>
-  <div class="infoTxt hide" id="lbInfo"><div class="il"><div><b>Waarvoor</b><span>Zo kan Claude het logboek lezen.</span></div><div><b>Wanneer</b><span>Na een rit of laadbeurt en elke ochtend na 07:15, via wifi. De app moet een minuut dicht zijn.</span></div><div><b>Wel erin</b><span>Tijden, ritten, laadbeurten en meldingen</span></div><div><b>Niet erin</b><span>Gps-plekken, wifi-namen en CAN-berichten</span></div><div><b>Waarheen</b><span>Je eigen privé-map elettra-logboek op GitHub. Is die niet privé, dan verstuurt hij niets.</span></div><div><b>Uitzetten</b><span>Wis de sleutel.</span></div></div></div>
- </details>
- <details class="card sec" data-k="alg"><summary><h3>Algemeen</h3></summary>
-  <label style="margin-top:4px">Standaardprofiel bij insteken</label><select id="defaultProfile"></select>
-  <div class="sws">
-   <label class="sw"><span>Automatisch laden zodra de stekker erin gaat</span><input type="checkbox" id="autoStart"></label>
-   <label class="sw"><span>Na CP-onderbreking (BMS of temperatuur, de paal schakelt af) niet vanzelf herstarten</span><input type="checkbox" id="latchOnCpLoss"></label>
-   <label class="sw"><span>Balanceren eerder stoppen als de stroom 20 min gelijk blijft (proef)</span><input type="checkbox" id="balStable"></label>
-  </div>
-  <div class="g2"><div><label>Bruikbare capaciteit (Ah)</label><input id="capacityAh" type="number"></div>
-  <div><label>Opslagdoel SOC (%)</label><input id="socTarget" type="number"></div>
-  <div><label>Opslag zonder Victron en SOC: Ah bijladen</label><input id="storageDefaultAh" type="number" step="0.5"></div>
-  <div><label>Netspanning als er niets geschat is (V)</label><input id="acVoltage" type="number"></div>
-  <div><label>Rendement lader (%)</label><input id="effPct" type="number" min="50" max="100" step="1"></div></div>
-  <div class="sws"><label class="sw"><span>Netspanning per paal zelf schatten tijdens het laden</span><input type="checkbox" id="vacAuto"></label></div>
-  <div class="ph"><span></span><button class="info" data-i="algInfo" aria-label="Uitleg algemeen" aria-expanded="false">i</button></div>
-  <div class="infoTxt hide" id="algInfo"><div class="il"><div><b>Balanceren eerder stoppen</b><span>Werkt met de Victron, na minstens 30 minuten. Of alle cellen gelijk zijn is dan niet zeker.</span></div></div><div class="il" id="effNote"></div></div>
-  <button class="b grn wide svAll" style="margin-top:12px">Opslaan</button>
+ <details class="card sec" data-k="net" id="netC"><summary><h3>Wifi-netwerken</h3><span class="sumR" id="netSum"></span></summary>
+  <p class="wfM hide" id="wfMsg" role="status"></p>
+  <div id="wfL"><p class="note">Laden…</p></div>
+  <div class="wfG"><details class="wfD noOnl"><summary>Hotspot van de auto</summary>
+    <div class="g2"><div><label>Naam</label><input id="apSsid"></div><div><label>Wachtwoord (min. 8)</label><input id="apPass" type="password" placeholder="ongewijzigd"></div></div>
+    <p class="note">Een andere naam werkt pas na een herstart.</p>
+    <button class="b grn wide svAll" style="margin:12px 0">Opslaan</button></details>
+   <details class="wfD"><summary>Technische gegevens</summary><table id="wifiT"><tr><td>Laden…</td><td></td></tr></table></details></div>
+  <div class="ph"><span></span><button class="info" data-i="netInfo" aria-label="Uitleg wifi" aria-expanded="false">i</button></div>
+  <div class="infoTxt hide" id="netInfo"><div class="il"><div><b>Meer netwerken in de buurt</b><span>Hij kiest het sterkste dat hij kent.</span></div><div><b>Thuis of Loods</b><span>Bepaalt de stroomprijs. De teller loopt alleen bij Thuis.</span></div><div><b>Netwerk niet te zien</b><span>Te zwak, verborgen of alleen 5 GHz.</span></div><div class="onlO"><b>Toevoegen of wissen</b><span>Kan alleen in de app in de auto.</span></div><div><b>App openen</b><span>Eigen wifi: <b>http://elettra.local</b><br>Hotspot van de auto: <b>http://192.168.4.1</b></span></div><div><b>Op je beginscherm</b><span>Open in Safari, tik op Deel en kies Zet op beginscherm.</span></div></div></div>
  </details>
  <details class="card sec" data-k="prof"><summary><h3>Profielen</h3></summary>
   <div id="profs"></div>
@@ -479,9 +478,14 @@ html.dark .smeter line[stroke="#e2e4ea"]{stroke:var(--trk)}html.dark .smeter lin
   <button class="b grn wide svAll" style="margin-top:12px">Opslaan</button>
   <button class="b red wide" id="bDef" style="margin-top:10px">Profielen terug naar standaard</button>
  </details>
- <details class="card sec" data-k="vic"><summary><h3>Victron-accumeter</h3></summary>
-  <div class="ph"><p class="reason" id="vMsg" style="margin:4px 0 6px">Laden…</p><button class="info" data-i="vCntI" aria-label="Tellers accumeter" aria-expanded="false">i</button></div>
-  <div class="infoTxt hide" id="vCntI"><p class="note" id="vCnt"></p></div>
+ <details class="card sec" data-k="tel"><summary><h3>Teller en prijzen</h3><span class="sumR" id="mSum"></span></summary>
+  <div class="g2"><div><label>Stroom thuis (€/kWh)</label><input id="mPrice" type="text" inputmode="decimal" autocomplete="off" placeholder="bijv. 0,28"></div><div><label>Stroom loods (€/kWh)</label><input id="gPL" type="text" inputmode="decimal"></div>
+   <div><label>Stroom laadpaal (€/kWh)</label><input id="gPE" type="text" inputmode="decimal"></div><div><label>Benzine (€/liter)</label><input id="gBz" type="text" inputmode="decimal"></div>
+   <div><label>Benzine-Panda: km per liter</label><input id="gKmL" type="text" inputmode="decimal"></div><div><label>CO2 per kWh stroom (kg)</label><input id="gCo2" type="text" inputmode="decimal"></div>
+   <div><label>Thuis laadt hij hooguit (A)</label><input id="mHA" type="number" inputmode="numeric" min="6" max="63"></div></div>
+  <div class="ph"><span></span><button class="info" data-i="telInfo" aria-label="Uitleg thuis" aria-expanded="false">i</button></div>
+  <div class="infoTxt hide" id="telInfo"><div class="il"><div><b>Thuis</b><span>Hij had bij het laden verbinding met je thuiswifi, hoe kort ook.</span></div><div><b>Geen verbinding</b><span>Dan telt binnen 100 m van huis ook, als de netspanning bij thuis past. Twijfelt hij, dan vraagt de app het.</span></div><div><b>Sneller dan thuis kan</b><span>Dan is het altijd een laadpaal.</span></div><div><b>Welk netwerk thuis is</b><span>Kies je bij Wifi-netwerken.</span></div></div></div>
+  <button class="b grn wide" id="bMSave" style="margin-top:12px">Opslaan</button>
  </details>
  <details class="card sec" data-k="lv"><summary><h3>12 V-accu</h3></summary>
   <p class="reason" id="lvMsg" style="margin:4px 0 6px">Laden…</p>
@@ -494,40 +498,6 @@ html.dark .smeter line[stroke="#e2e4ea"]{stroke:var(--trk)}html.dark .smeter lin
   <div class="ph"><span></span><button class="info" data-i="lvSetInfo" aria-label="Uitleg 12 V-meting" aria-expanded="false">i</button></div>
   <div class="infoTxt hide" id="lvSetInfo"><div class="il"><div><b>Aansluiten</b><span>100 kΩ van de plus (na de zekering) naar GPIO1, en 20 kΩ van GPIO1 naar GND. Dat is factor 6,0.</span></div><div><b>Storing op de meting</b><span>Zet 100 nF naast de 20 kΩ.</span></div><div><b>Kalibreren</b><span>Meet met een multimeter op de voedingsklem, vul die waarde in en tik op Opslaan.</span></div><div><b>Let op</b><span>De gekozen pin kan dan niets anders meer meten.</span></div><div><b>Laden</b><span>Telt ook met de kabel erin en 230 V, tijdens het rijden of met het contact aan.</span></div><div><b>Ondergrens</b><span>De LTO-accu mag nooit onder 10,8 V.</span></div></div></div>
   <button class="b grn wide" id="bLvSave" style="margin-top:12px">Opslaan</button>
- </details>
- <details class="card sec" data-k="sens"><summary><h3>Sensoren</h3></summary>
-  <p class="reason" id="snMsg" style="margin:4px 0 6px">Laden…</p>
-  <div class="g2"><div><label>Temperatuursensoren (DS18B20) op</label><select id="snDs"></select></div>
-  <div><label>Optocoupler lint op</label><select id="snOpt"></select></div></div>
-  <label>Optocoupler: lint aan als de ingang</label><select id="snOptLow"><option value="1">laag is (meestal)</option><option value="0">hoog is</option></select>
-  <div class="sws"><label class="sw"><span>Netmeter PZEM-016 op de RS485-klemmen</span><input type="checkbox" id="snPz"></label></div>
-  <label>Adres van de netmeter</label><select id="snPzAddr"><option value="1">1 (fabriek)</option><option value="248">248 (algemeen adres)</option></select>
-  <table id="snT" style="margin-top:12px"></table>
-  <div class="ph"><span></span><button class="info" data-i="snInfo" aria-label="Uitleg sensoren" aria-expanded="false">i</button></div>
-  <div class="infoTxt hide" id="snInfo"><div class="il"><div><b>Alleen meten</b><span>Het laden stopt niet op deze temperatuur.</span></div><div><b>Pinnen</b><span>Kijk naar de opdruk bij de stekker en kies hier hetzelfde nummer.</span></div><div><b>Temperatuur</b><span>DS18B20: rood 3V3, zwart GND, geel data, met 4,7 kΩ van data naar 3V3. Nooit op een accupool of strip.</span></div><div><b>Lint</b><span>Optocoupler parallel aan het lint, na de clixon. Uitgang naar de gekozen pin.</span></div><div><b>Netmeter</b><span>A naar A+, B naar B−. Geen antwoord met 230 V erop: draai A en B om.</span></div></div></div>
-  <div class="btns" style="margin-top:12px"><button class="b grn" id="bSnSave">Opslaan</button><button class="b" id="bSnSearch">Opnieuw zoeken</button></div>
- </details>
- <details class="card sec" data-k="park"><summary><h3>Parkeerstand (stroom sparen)</h3></summary>
-  <p class="reason" id="pkMsg" style="margin:4px 0 6px"></p>
-  <div class="sws"><label class="sw"><span>Zuinig als de auto stilstaat (geen rit, geen laadkabel, 10 min, niemand in de app)</span><input type="checkbox" id="pkOn"></label>
-  <label class="sw"><span>Hotspot dan uit zolang de auto op je eigen wifi zit</span><input type="checkbox" id="pkAp"></label></div>
-  <div class="ph"><span></span><button class="info" data-i="pkInfo" aria-label="Uitleg parkeerstand" aria-expanded="false">i</button></div>
-  <div class="infoTxt hide" id="pkInfo"><div class="il"><div><b>Spaart stroom</b><span>Wifi zoekt nog maar elke 10 min.</span></div><div><b>Stopt vanzelf</b><span>Bij rijden, de laadkabel, stroom of als je de app opent.</span></div><div><b>Hotspot uit</b><span>Open de app thuis via <b>http://elettra.local</b>. Rijd je weg, dan gaat de hotspot weer aan.</span></div></div></div>
-  <button class="b grn wide" id="bPkSave" style="margin-top:12px">Opslaan</button>
- </details>
- <details class="card sec" data-k="tel"><summary><h3>Teller en prijzen</h3><span class="sumR" id="mSum"></span></summary>
-  <p class="note" style="margin:4px 0 6px">Telt alleen als de auto thuis laadt. Thuis = op je thuiswifi.</p>
-  <p class="note">Welk netwerk thuis is, kies je bij <b>Wifi-netwerken</b>.</p>
-  <div class="sws"><label class="sw"><span>Ook tellen als het thuisnetwerk alleen in de buurt is</span><input type="checkbox" id="mSeen"></label></div>
-  <div class="g2"><div><label>Stroom thuis (€/kWh)</label><input id="mPrice" type="text" inputmode="decimal" autocomplete="off" placeholder="bijv. 0,28"></div><div><label>Stroom loods (€/kWh)</label><input id="gPL" type="text" inputmode="decimal"></div>
-   <div><label>Stroom laadpaal (€/kWh)</label><input id="gPE" type="text" inputmode="decimal"></div><div><label>Benzine (€/liter)</label><input id="gBz" type="text" inputmode="decimal"></div>
-   <div><label>Benzine-Panda: km per liter</label><input id="gKmL" type="text" inputmode="decimal"></div><div><label>CO2 per kWh stroom (kg)</label><input id="gCo2" type="text" inputmode="decimal"></div></div>
-  <button class="b grn wide" id="bMSave" style="margin-top:12px">Opslaan</button>
- </details>
- <details class="card sec" data-k="disp"><summary><h3>Weergave</h3><span class="sumR" id="dkSum"></span></summary>
-  <label>Donkere modus</label><select id="dkMode"><option value="auto">Automatisch: tijdens het rijden als het donker is</option><option value="on">Altijd donker</option><option value="off">Nooit</option></select>
-  <label>Laadbeurt na het laden laten staan (uur, 0 = niet)</label><input id="lsH" type="number" inputmode="numeric" min="0" max="24">   <!-- v1.52 -->
-  <p class="note">Automatisch: donker als je rijdt en de zon onder is. 2 minuten na de rit weer licht.</p>
  </details>
  <details class="card sec" data-k="g4"><summary><h3>4G, gps en meldingen</h3><span class="sumR" id="gSum"></span></summary>
   <p class="reason" id="gMsg" style="margin:4px 0 6px"></p>
@@ -552,6 +522,46 @@ html.dark .smeter line[stroke="#e2e4ea"]{stroke:var(--trk)}html.dark .smeter lin
   <p class="note">Link voor de online app op je telefoon (bevat de sleutel voor de plek, deel hem niet):</p>
   <p class="note noOnl" style="overflow-wrap:anywhere"><b id="gLink" style="user-select:text;-webkit-user-select:text">–</b></p>
   <p class="note onlO">De link en de sleutel zie je alleen in de app in de auto.</p><div class="g2 noOnl"><button class="b" id="bGCopy">Link kopiëren</button><button class="b noOnl" id="bGKey">Nieuwe sleutel</button></div>
+ </details>
+ <details class="card sec" id="lbCard" data-k="lb"><summary><h3>Logboek delen</h3><span class="sumR" id="lbSum"></span></summary>
+  <p class="reason" id="lbMsg" role="status" style="margin:4px 0 10px"></p>
+  <button class="b grn wide hide" id="bLb">Nu versturen</button>
+  <details class="dg ghd noOnl" id="lbKeyD"><summary>Sleutel van GitHub <span class="mut" id="lbHas"></span></summary>
+   <p class="note">Een andere sleutel dan die van de update. Maak de sleutel op github.com: je foto &gt; Settings &gt; Developer settings &gt; Personal access tokens &gt; Fine-grained tokens &gt; Generate new token.<br>Repository access: alleen <b>elettra-logboek</b><br>Permissions: Contents, <b>Read and write</b><br>Deel hem met niemand.</p>
+   <input type="password" id="lbTok" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="github_pat_…">
+   <div class="g2" style="margin-top:10px"><button class="b grn" id="bLbTok">Opslaan</button><button class="b" id="bLbDel">Wissen</button></div></details>
+  <div class="ph"><span></span><button class="info" data-i="lbInfo" aria-label="Uitleg logboek delen" aria-expanded="false">i</button></div>
+  <div class="infoTxt hide" id="lbInfo"><div class="il"><div><b>Waarvoor</b><span>Zo kan Claude het logboek lezen.</span></div><div><b>Wanneer</b><span>Na een rit of laadbeurt en elke ochtend na 07:15, via wifi. De app moet een minuut dicht zijn.</span></div><div><b>Wel erin</b><span>Tijden, ritten, laadbeurten en meldingen</span></div><div><b>Niet erin</b><span>Gps-plekken, wifi-namen en CAN-berichten</span></div><div><b>Waarheen</b><span>Je eigen privé-map elettra-logboek op GitHub. Is die niet privé, dan verstuurt hij niets.</span></div><div><b>Uitzetten</b><span>Wis de sleutel.</span></div></div></div>
+ </details>
+ <details class="card sec" data-k="disp"><summary><h3>Weergave</h3><span class="sumR" id="dkSum"></span></summary>
+  <label>Donkere modus</label><select id="dkMode"><option value="auto">Automatisch: tijdens het rijden als het donker is</option><option value="on">Altijd donker</option><option value="off">Nooit</option></select>
+  <label>Laadbeurt na het laden laten staan (uur, 0 = niet)</label><input id="lsH" type="number" inputmode="numeric" min="0" max="24">   <!-- v1.52 -->
+  <p class="note">Automatisch: donker als je rijdt en de zon onder is. 2 minuten na de rit weer licht.</p>
+ </details>
+ <details class="card sec" data-k="alg"><summary><h3>Algemeen</h3></summary>
+  <label style="margin-top:4px">Standaardprofiel bij insteken</label><select id="defaultProfile"></select>
+  <div class="sws">
+   <label class="sw"><span>Automatisch laden zodra de stekker erin gaat</span><input type="checkbox" id="autoStart"></label>
+   <label class="sw"><span>Na CP-onderbreking (BMS of temperatuur, de paal schakelt af) niet vanzelf herstarten</span><input type="checkbox" id="latchOnCpLoss"></label>
+   <label class="sw"><span>Balanceren eerder stoppen als de stroom 20 min gelijk blijft (proef)</span><input type="checkbox" id="balStable"></label>
+  </div>
+  <div class="g2"><div><label>Bruikbare capaciteit (Ah)</label><input id="capacityAh" type="number"></div>
+  <div><label>Opslagdoel SOC (%)</label><input id="socTarget" type="number"></div>
+  <div><label>Opslag zonder Victron en SOC: Ah bijladen</label><input id="storageDefaultAh" type="number" step="0.5"></div>
+  <div><label>Netspanning als er niets geschat is (V)</label><input id="acVoltage" type="number"></div>
+  <div><label>Rendement lader (%)</label><input id="effPct" type="number" min="50" max="100" step="1"></div></div>
+  <div class="sws"><label class="sw"><span>Netspanning per paal zelf schatten tijdens het laden</span><input type="checkbox" id="vacAuto"></label></div>
+  <div class="ph"><span></span><button class="info" data-i="algInfo" aria-label="Uitleg algemeen" aria-expanded="false">i</button></div>
+  <div class="infoTxt hide" id="algInfo"><div class="il"><div><b>Balanceren eerder stoppen</b><span>Werkt met de Victron, na minstens 30 minuten. Of alle cellen gelijk zijn is dan niet zeker.</span></div></div><div class="il" id="effNote"></div></div>
+  <button class="b grn wide svAll" style="margin-top:12px">Opslaan</button>
+ </details>
+ <details class="card sec" data-k="park"><summary><h3>Parkeerstand (stroom sparen)</h3></summary>
+  <p class="reason" id="pkMsg" style="margin:4px 0 6px"></p>
+  <div class="sws"><label class="sw"><span>Zuinig als de auto stilstaat (geen rit, geen laadkabel, 10 min, niemand in de app)</span><input type="checkbox" id="pkOn"></label>
+  <label class="sw"><span>Hotspot dan uit zolang de auto op je eigen wifi zit</span><input type="checkbox" id="pkAp"></label></div>
+  <div class="ph"><span></span><button class="info" data-i="pkInfo" aria-label="Uitleg parkeerstand" aria-expanded="false">i</button></div>
+  <div class="infoTxt hide" id="pkInfo"><div class="il"><div><b>Spaart stroom</b><span>Wifi zoekt nog maar elke 10 min.</span></div><div><b>Stopt vanzelf</b><span>Bij rijden, de laadkabel, stroom of als je de app opent.</span></div><div><b>Hotspot uit</b><span>Open de app thuis via <b>http://elettra.local</b>. Rijd je weg, dan gaat de hotspot weer aan.</span></div></div></div>
+  <button class="b grn wide" id="bPkSave" style="margin-top:12px">Opslaan</button>
  </details>
  <details class="card sec" data-k="slp"><summary><h3>Diepe slaap en 4G-modem</h3><span class="sumR" id="slSum"></span></summary>
   <p class="reason" id="slMsg" style="margin:4px 0 6px"></p>
@@ -585,28 +595,23 @@ html.dark .smeter line[stroke="#e2e4ea"]{stroke:var(--trk)}html.dark .smeter lin
   <div class="infoTxt hide" id="mqInfo"><div class="il"><div><b>Stand</b><span>Elke 5 minuten, of live als de online app open is</span></div><div><b>Laadgrens en profiel</b><span>Blijven klaarstaan tot de auto verbinding heeft</span></div><div><b>Start, pauze en stop</b><span>Vervallen na 5 minuten</span></div><div><b>Inloggen</b><span>Geef de auto een eigen gebruiker, niet die van je telefoon.</span></div><div><b>Server</b><span>EMQX of HiveMQ Cloud, poort 8883</span></div></div></div>
   <button class="b grn wide" id="bMqSave" style="margin-top:12px">Opslaan</button>
  </details>
- <details class="card sec" data-k="net"><summary><h3>Wifi-netwerken</h3></summary>
-  <table id="netL" class="netL"><tr><td>Laden…</td></tr></table>
-  <p class="note" id="netN"></p>
-  <button class="b wide noOnl" id="bNetAdd">Netwerk toevoegen</button>
-  <div class="hide noOnl" id="netF"><label>Naam</label><input id="nfS" maxlength="32" autocapitalize="off" autocorrect="off" spellcheck="false" list="nfL"><datalist id="nfL"></datalist>
-   <label>Wachtwoord</label><input id="nfP" type="password" maxlength="63" autocomplete="off" autocapitalize="off"><label>Waar is dit?</label><select id="nfPl"><option value="0">Anders</option><option value="1">Thuis</option><option value="2">Loods</option></select>
-   <div class="g2" style="margin-top:12px"><button class="b grn" id="bNfS">Bewaren</button><button class="b" id="bNfX">Annuleren</button></div></div>
-  <p class="note onlO">Toevoegen, wissen en wachtwoorden wijzigen kan alleen in de app in de auto.</p>
-  <div class="ph"><span></span><button class="info" data-i="netInfo" aria-label="Uitleg wifi" aria-expanded="false">i</button></div>
-  <div class="infoTxt hide" id="netInfo"><div class="il"><div><b>Netwerk toevoegen</b><span>Naam precies overnemen, ook hoofdletters. Alleen 2,4 GHz.</span></div><div><b>Wachtwoord wijzigen</b><span>Tik op de naam.</span></div><div><b>Meer netwerken</b><span>Hij kiest het sterkste.</span></div><div><b>Thuis of Loods</b><span>Bepaalt de stroomprijs. De teller loopt alleen bij Thuis.</span></div><div><b>App openen</b><span>Eigen wifi: <b>http://elettra.local</b><br>Hotspot van de auto: <b>http://192.168.4.1</b></span></div><div><b>Op je beginscherm</b><span>Open in Safari, tik op Deel en kies Zet op beginscherm.</span></div></div></div>
-  <div class="noOnl"><h4 style="margin:18px 0 0">Hotspot van de auto</h4>
-  <div class="g2"><div><label>Naam</label><input id="apSsid"></div><div><label>Wachtwoord (min. 8)</label><input id="apPass" type="password" placeholder="ongewijzigd"></div></div>
-  <p class="note">Een andere naam werkt pas na een herstart.</p>
-  <button class="b grn wide svAll" style="margin-top:12px">Opslaan</button></div>
- </details>
- <details class="card sec" data-k="wst"><summary><h3>Wifi-status</h3></summary>
-  <table id="wifiT" style="margin-top:4px"><tr><td>Laden…</td><td></td></tr></table>
-  <label>Netwerken die de auto nu ziet (tik om in te vullen)</label><table id="wifiN"></table>
-  <button class="b" id="bScan" style="margin-top:12px;width:100%">Nu zoeken</button>
-  <p class="note">Netwerk niet in de lijst? Dan is het te zwak, verborgen of alleen 5 GHz.</p>
- </details>
  <details class="card sec onlO" data-k="ph"><summary><h3>Deze telefoon</h3></summary><p class="note" style="margin-top:4px">Inloggen op het prikbord en de sleutel van de auto. Deze staan alleen op dit toestel.</p><button class="b wide" onclick="ELNET.phone()">Openen</button></details>
+ <details class="card sec" data-k="vic"><summary><h3>Victron-accumeter</h3></summary>
+  <div class="ph"><p class="reason" id="vMsg" style="margin:4px 0 6px">Laden…</p><button class="info" data-i="vCntI" aria-label="Tellers accumeter" aria-expanded="false">i</button></div>
+  <div class="infoTxt hide" id="vCntI"><p class="note" id="vCnt"></p></div>
+ </details>
+ <details class="card sec" data-k="sens"><summary><h3>Sensoren</h3></summary>
+  <p class="reason" id="snMsg" style="margin:4px 0 6px">Laden…</p>
+  <div class="g2"><div><label>Temperatuursensoren (DS18B20) op</label><select id="snDs"></select></div>
+  <div><label>Optocoupler lint op</label><select id="snOpt"></select></div></div>
+  <label>Optocoupler: lint aan als de ingang</label><select id="snOptLow"><option value="1">laag is (meestal)</option><option value="0">hoog is</option></select>
+  <div class="sws"><label class="sw"><span>Netmeter PZEM-016 op de RS485-klemmen</span><input type="checkbox" id="snPz"></label></div>
+  <label>Adres van de netmeter</label><select id="snPzAddr"><option value="1">1 (fabriek)</option><option value="248">248 (algemeen adres)</option></select>
+  <table id="snT" style="margin-top:12px"></table>
+  <div class="ph"><span></span><button class="info" data-i="snInfo" aria-label="Uitleg sensoren" aria-expanded="false">i</button></div>
+  <div class="infoTxt hide" id="snInfo"><div class="il"><div><b>Alleen meten</b><span>Het laden stopt niet op deze temperatuur.</span></div><div><b>Pinnen</b><span>Kijk naar de opdruk bij de stekker en kies hier hetzelfde nummer.</span></div><div><b>Temperatuur</b><span>DS18B20: rood 3V3, zwart GND, geel data, met 4,7 kΩ van data naar 3V3. Nooit op een accupool of strip.</span></div><div><b>Lint</b><span>Optocoupler parallel aan het lint, na de clixon. Uitgang naar de gekozen pin.</span></div><div><b>Netmeter</b><span>A naar A+, B naar B−. Geen antwoord met 230 V erop: draai A en B om.</span></div></div></div>
+  <div class="btns" style="margin-top:12px"><button class="b grn" id="bSnSave">Opslaan</button><button class="b" id="bSnSearch">Opnieuw zoeken</button></div>
+ </details>
  <details class="card sec" data-k="can"><summary><h3>CAN</h3></summary>
   <div class="sws" style="margin-top:4px">
    <label class="sw" style="padding-top:0"><span>Alleen uitlezen, geen commando's sturen (voor testen)</span><input type="checkbox" id="listenOnly"></label>
@@ -753,7 +758,7 @@ setInterval(()=>{const now=Date.now(),gap=now-beat;beat=now;if(document.visibili
 pullRefresh(async()=>{if(updBusy)return{t:'Even wachten, de update loopt nog',bad:true};const t0=Date.now();resAt=0;resume();   // v1.65
  while(POK<t0&&Date.now()-t0<9000)await sleep(100);
  return POK>=t0?{t:'Stand van '+clock(POK)}:{t:'Geen nieuwe stand, auto niet bereikbaar'+stand(),bad:true}});
-const PAGE_FW='1.80';   // v1.20: door tools_make_ui.py ingevuld met de firmwareversie
+const PAGE_FW='1.81';   // v1.20: door tools_make_ui.py ingevuld met de firmwareversie
 function render(){const s=ST,c=s.chg;if(fwNew(s.fw)){let t=0;try{t=+sessionStorage.getItem('fwReload')||0}catch(e){}if(Date.now()-t>60000){try{sessionStorage.setItem('fwReload',Date.now())}catch(e){}location.reload();return}}{const fw=$('flashWarn'),bad=s.flash&&!s.flash.ok;fw.classList.toggle('hide',!bad);$('fwSum').textContent=s.fw?'versie '+s.fw:'';if(bad&&!fw.dataset.op){fw.dataset.op=1;$('fwCard').open=true}if(bad)fw.textContent=`Het bord is geflasht met ${s.flash.mb} MB flash en ${Math.round(s.flash.app/1024)} MB programmaruimte. Zet bij de volgende upload via USB in Arduino: Tools, Flash Size 16MB en Partition Scheme "16M Flash (3MB APP/9.9MB FATFS)".`}$('state').textContent=s.stateName;$('state').className='state '+((s.pw||s.tw)?'warn':STATE_COL[s.state])+(s.state==1&&!s.pw&&!s.tw?' hide':'');   // v1.52: zonder kabel geen titel
  if(!cutShow(s.reason,s.state,s.sens&&s.sens.tmin!=null?s.sens.tmin:null,s.vic&&s.vic.ok?s.vic.soc:null,true))$('reason').textContent=/^Lader online$|^Geen berichten van lader$|^Stekker eruit/.test(s.reason||'')?'':whyT(s.reason).replace(/\s*\([\d.,]+ Ah, [\d.,]+ kWh\)/,'').replace(/^Geen 230 V: /,'');   // v1.25: Ah/kWh staan onderin bij de sessie   // v1.25: zegt weinig
  const noAc=c.online&&c.cc==2&&c.input==3;   // v1.59: zonder 230 V meldt de lader 0,0 V: dat zegt niets over de accu
@@ -783,7 +788,7 @@ function render(){const s=ST,c=s.chg;if(fwNew(s.fw)){let t=0;try{t=+sessionStora
  const E=eta(s),waiting=!!(s.pw||s.tw),charging=s.state==2&&!waiting,held=chgHold(charging,c.a,c.online,s.state),meterOn=charging||!!held;   // v1.57
  {const g=s.rng,h=$('mapHm');if(h){const on=g&&g.home!=null&&!(s.home);h.classList.toggle('hide',!on);if(on)h.innerHTML=`<b>Naar huis ${f(g.home,0)} km</b> · actieradius ± ${Math.round(g.km)} km${homeTxt(g)}`}}   // v1.51   // v1.22: wachten op paal/temperatuur telt niet als laden
  const noSoc=sd==null&&vok;$('socBlk').classList.toggle('hide',sd==null&&!noSoc);   // v1.59: accumeter meet wel, maar weet de accustand niet
- if(sd!=null){$('socLab').textContent=est?'SOC geschat':'SOC accu';$('sBig').textContent=f(sd,est||sd>=99.95?0:1);$('sUnit').textContent='%';
+ if(sd!=null){$('socLab').innerHTML=socCap(est,charging||!!held||!!(s.trip&&s.trip.on)?null:s.vic);$('sBig').textContent=f(sd,est||sd>=99.95?0:1);$('sUnit').textContent='%';
   const col=charging&&sd<99.95?CHG_COL:socColor(sd);   // v1.22: op 100 % groen, ook tijdens laden (de streepjes blijven bewegen)
  const low=!charging&&sd<5;$('sBig').classList.toggle('lowb',low);   // v1.51: onder 5 % knippert het getal en het lege deel
  $('socLab').style.color=$('sBig').style.color=low?'var(--bad)':charging&&sd<99.95?col:socTxt(sd);meterVal={p:sd,col:low?'#e5484d':col,run:charging,low}}
@@ -858,6 +863,7 @@ function drawMeter(force){const g=$('sMeter');g.classList.toggle('hide',!meterVa
 // Uit de logboeken: na de vaste stroom duurt het stuk tot de eindspanning ongeveer een half uur (en ongeveer 6 Ah).
 const END_S=1800,END_AH=6;
 // v1.59: geen accustand = geen eindtijd en geen voortgang (22 dec: "nog 20 min" terwijl het nog anderhalf uur duurde)
+function socCap(est,v){return(est?'SOC geschat':'SOC accu')+(v&&v.ok&&v.v>50?`<span style="color:var(--mut);font-weight:500"> · ${f(v.v,1)} V</span>`:'')}   // v1.81: spanning van de accu bij stilstand
 function socNone(){$('socLab').textContent='Accustand onbekend';$('socLab').style.color=$('sBig').style.color='';$('sBig').innerHTML='<span class="noSoc">Eerst vol laden</span>';$('sUnit').textContent=''}
 function eta(s){if(!S||s.state!=2||s.vwait||s.pw||s.tw)return null;const est=!(s.vic&&s.vic.ok&&s.vic.soc>=0)&&s.socE!=null;if(s.phase!=2&&!est&&!(s.vic&&s.vic.ok&&s.vic.soc>=0))return null;const c=s.chg,p=S.profiles[s.profile];if(!p||!c.online)return null;
  const vc=s.vic,soc=vc&&vc.ok&&vc.soc>=0?vc.soc:null,cap=s.capAh||S.capacityAh||160,L=s.lim>0&&s.lim<100&&soc!=null?s.lim:0;   // v1.37: laadgrens
@@ -896,7 +902,13 @@ function rdyAsk(t){return new Promise(ok=>{const loc=d=>new Date(d-d.getTimezone
  b[0].onclick=()=>{const v=new Date(i.value).getTime();if(!(v>Date.now()+6e4)){$('askP').textContent='Die tijd is al voorbij, kies een latere.';return}if(v>Date.now()+6048e5){$('askP').textContent='Kies een tijd binnen een week.';return}end(Math.round(v/1000))};
  b[1].onclick=()=>end(0);b[2].onclick=()=>end(null);e.onclick=x=>{if(x.target==e)end(null)};document.addEventListener('keydown',key);document.body.appendChild(e)})}
 $('rdyB').onclick=async()=>{const t=await rdyAsk(ST&&ST.rdy?ST.rdy.t:0);if(t==null)return;await doe('/api/ready',{p:t},t?'Klaar om '+dayS(t*1000):'Laadt zo snel mogelijk');poll()};
-function limRender(s){$('rdyB').textContent=rdyText(s.rdy);{const n=rdyNote(s.rdy,s.state==2&&!s.pw&&!s.tw);$('rdyN').innerHTML=n;$('rdyN').classList.toggle('hide',!n)}const plug=s.chg&&s.chg.online&&s.chg.cc==2;$('limBox').classList.toggle('hide',!(plug||s.state==2||s.state==3||s.state==4));   // v1.39: alleen met de laadkabel erin
+// v1.81: twee vragen: geen maximum ingesteld (één keer per laadbeurt) en "was dit thuis?" (dichtbij geladen, zonder bewijs)
+let qHid='';
+function askRender(s){const m=!!s.mq&&qHid!='m',a=s.aq&&qHid!='a'+s.aq[0]?s.aq:null;if(!s.mq&&qHid=='m')qHid='';$('maxQ').classList.toggle('hide',!m);$('asQ').classList.toggle('hide',!a);
+ if(a)$('asQt').textContent=`${dayS(a[0]*1000)}, ${f(a[1],1)} kWh. Dicht bij huis geladen, maar niet op je thuiswifi.`}
+document.querySelectorAll('[data-mx]').forEach(b=>b.onclick=async()=>{const v=b.dataset.mx;if(!await doe('/api/speed',v?{ac:v}:{ok:1},v?`Hooguit ${v} A uit het net`:'Vol vermogen'))return;qHid='m';$('maxQ').classList.add('hide');if(v){if(S)S.acMaxA=+v;$('ac').value=v;spdLabel()}});
+document.querySelectorAll('[data-as]').forEach(b=>b.onclick=async()=>{const q=ST&&ST.aq;if(!q)return;const v=b.dataset.as;if(!await doe('/api/gps',{chgT:q[0],chgP:v},v=='1'?'Telt mee bij thuis':'Staat bij laadpaal'))return;qHid='a'+q[0];$('asQ').classList.add('hide')});
+function limRender(s){askRender(s);$('rdyB').textContent=rdyText(s.rdy);{const n=rdyNote(s.rdy,s.state==2&&!s.pw&&!s.tw);$('rdyN').innerHTML=n;$('rdyN').classList.toggle('hide',!n)}const plug=s.chg&&s.chg.online&&s.chg.cc==2;$('limBox').classList.toggle('hide',!(plug||s.state==2||s.state==3||s.state==4));   // v1.39: alleen met de laadkabel erin
  if(!limDrag){LIM=s.lim||100;$('lim').value=LIM;$('limL').textContent=limText(LIM)}
  const days=s.vFullAgo>=0?Math.floor(s.vFullAgo/86400):-1;let t='';
  if(!s.vic)t='Werkt alleen als de Victron meeleest (Instellingen, Victron-accumeter).';
@@ -939,13 +951,19 @@ async function saveAll(){const d={};
  S.profiles.forEach((p,k)=>['cellV','maxA','taperCellV','taperEndCellV','taperA','tailA','holdMin'].forEach(x=>d[`p${k}_${x}`]=$(`p${k}_${x}`).value));
  if(await doe('/api/settings',d,'Opgeslagen')){$('apPass').value='';await loadSettings();fillSettings();wifi()}}
 document.querySelectorAll('.svAll').forEach(b=>b.onclick=saveAll);
+let updBusy=false;
 // v1.31: welke delen van Instellingen open staan, onthouden op deze telefoon
+// v1.81: twee uur niets aangeraakt: alles weer ingeklapt, ook als de app intussen dicht was
+const SEC_H=72e5;let secT=0,secW=0;try{secT=+localStorage.getItem('secT')||0}catch(e){}
+function secTap(){const n=Date.now();secT=n;if(n-secW>30000){secW=n;try{localStorage.setItem('secT',n)}catch(e){}}}
+function secFold(){if(updBusy||Date.now()-secT<SEC_H)return;document.querySelectorAll('details.sec').forEach(d=>{try{localStorage.setItem('sec_'+d.dataset.k,'0')}catch(e){}d.open=false})}
+if(Date.now()-secT>=SEC_H)document.querySelectorAll('details.sec').forEach(d=>{try{localStorage.setItem('sec_'+d.dataset.k,'0')}catch(e){}});
+['pointerdown','keydown'].forEach(k=>document.addEventListener(k,()=>{secFold();secTap()},{capture:true,passive:true}));setInterval(secFold,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)secFold()});
 document.querySelectorAll('details.sec').forEach(d=>{const k='sec_'+d.dataset.k;try{if(localStorage.getItem(k)=='1')d.open=true}catch(e){}
  d.addEventListener('toggle',()=>{if(d.id=='fwCard'&&!d.open&&updBusy){d.open=true;return}   // v1.32: open houden tijdens het uploaden
   try{localStorage.setItem(k,d.open?'1':'0')}catch(e){}})});
 // ---------- v1.31: firmware bijwerken met voortgang en de echte foutmelding ----------
 function updShow(pct,txt,cls){$('updBox').classList.remove('hide');const b=$('updBar');b.style.width=pct+'%';b.parentNode.className='bar upd'+(cls?' '+cls:'');$('updMsg').textContent=txt}
-let updBusy=false;
 // v1.32: in stukjes van 32 kB; valt de verbinding weg, dan zelf verder vanaf waar de regelaar is (eigenaar 25 nov)
 const UPD_CH=32768,sleep=ms=>new Promise(r=>setTimeout(r,ms));
 // v1.64: de tijdslimiet geldt ook voor de inhoud. Viel de verbinding weg na de eerste regel van het antwoord, dan bleef de app tot 1.63 voor altijd wachten
@@ -1011,7 +1029,7 @@ $('bGh').onclick=async()=>{if(updBusy)return;ghText('Kijken op GitHub…');ghBtn
 // v1.77: laadbalk met wat hij doet (wens eigenaar 29 dec). In de auto telt hij de bytes; online is hij een schatting uit hoe
 // lang het ophalen de vorige keer duurde. GH_T: seconden voor kijken op GitHub en voor herstarten (uit het logboek: 10 updates, 31-85 s ophalen).
 const GH_ST=['Opdracht versturen','Kijken op GitHub','Versie ophalen','Herstarten','Klaar'],GH_T=[8,ONL?18:14];let GHD=50;
-// v1.78: geen resterende tijd meer in tekst; de balk leert: het ophalen (gemiddelde uit de auto) en hier hoe lang herstarten duurt
+// v1.81: percentage en resterende tijd naast de balk (eigenaar 30 dec; vervangt 1.78). De balk leert: het ophalen (gemiddelde uit de auto) en hier hoe lang herstarten duurt
 const GH_RS=ONL?'el.rsO':'el.rsA';try{const x=+localStorage.getItem(GH_RS);if(x>4&&x<120)GH_T[1]=x}catch(e){}
 function ghLearn(at){const s=(Date.now()-at)/1000;if(at&&s>4&&s<120)try{localStorage.setItem(GH_RS,Math.round((GH_T[1]*2+s)/3*10)/10)}catch(e){}}
 function ghDur(v){if(v&&v.dur>0)GHD=Math.max(20,Math.min(300,v.dur))}
@@ -1023,11 +1041,12 @@ function ghEst(g,now,dur){const [P,Q]=GH_T,T=P+dur+Q,el=k=>g.at[k]?(now-g.at[k])
  else if(k==2){const fr=g.size?g.off/g.size:0,dt=(g.tl-g.t0)/1000,rate=dt>=4&&g.off>g.o0?(g.off-g.o0)/dt:0;done=P+dur*fr;left=(rate?(g.size-g.off)/rate:dur*(1-fr))+Q}
  else if(k==3){const e=el(3);done=P+dur+e;left=Q-e}
  return{k,pct:Math.max(2,Math.min(97,done/T*100)),left}}
+function ghLeft(e,p){if(e.k==4)return'100 %';if(e.left<-120)return'';const l=e.left,t=l<4?'bijna klaar':l>=90?`nog ca. ${Math.round(l/60)} min`:`nog ca. ${Math.max(5,Math.round(l/5)*5)} s`;return Math.round(Math.min(p,97))+' % · '+t}
 function ghDraw(){const g=ghI;if(!g)return;const e=ghEst(g,Date.now(),GHD),b=$('ghBar');g.pct=Math.max(g.pct||0,e.pct);
  const W=b.clientWidth||300,N=Math.max(12,Math.floor((W-10)/11)),on=Math.min(N,Math.max(1,Math.round(g.pct/100*N))),dx=(W-12)/(N-1);let o='';
  for(let i=0;i<N;i++){const x=6+i*dx;o+=`<line class="${i<on?'a':''}${i==on-1&&e.k<4?' nx':''}" x1="${(x-4.2).toFixed(1)}" y1="19.5" x2="${(x+4.2).toFixed(1)}" y2="6.5"/>`}
  if(g.svg!=o){g.svg=o;b.setAttribute('viewBox',`0 0 ${W} 26`);b.innerHTML=o}b.classList.toggle('done',e.k==4);b.setAttribute('aria-valuenow',Math.round(g.pct));
- const t=e.k==1&&g.stopping?'Laden stoppen':e.k==2&&g.ver?`Versie ${g.ver} ophalen`:GH_ST[e.k];$('ghSt').textContent=t+(e.k==2&&!g.onl&&g.size?` · ${Math.round(g.off/g.size*100)} %`:'');
+ const t=e.k==1&&g.stopping?'Laden stoppen':e.k==2&&g.ver?`Versie ${g.ver} ophalen`:GH_ST[e.k];$('ghSt').textContent=t;$('ghLf').textContent=ghLeft(e,g.pct);
  $('ghIn').textContent=g.txt}
 function ghStep(k,txt){const g=ghI;for(let i=g.st+1;i<=k;i++)g.at[i]=Date.now();g.st=k;g.txt=txt;ghDraw()}
 function ghEnd(msg,bad){ghI=null;updBusy=false;$('ghI').classList.add('hide');$('updBox').classList.add('hide');ghBtns(false);ghText(msg,bad);if(bad)$('ghNew').classList.toggle('hide',!$('ghV').textContent);if(ONL)ELNET.hold(0)}
@@ -1248,7 +1267,7 @@ async function charges(){try{const C=await(await fetchT('/api/charges',{},12000)
  if(!C.months.some(m=>m.n[0]+m.n[1]+m.n[2])){$('cT').innerHTML='<tr><td>Nog geen laadbeurten geteld</td></tr>';return}
  $('cT').innerHTML='<tr><td>Maand</td>'+N.map(n=>`<td>${n}</td>`).join('')+'</tr>'+C.months.filter(m=>m.n[0]+m.n[1]+m.n[2]).map(m=>`<tr><td>${new Date(Math.floor(m.ym/100),m.ym%100-1).toLocaleDateString('nl-NL',{month:'short',year:'2-digit'})}</td>`+[1,2,0].map(i=>`<td>${m.n[i]?f(m.kwh[i],1)+' <span class="u">kWh</span><br><small>'+(m.nop&&m.nop[i]>=m.kwh[i]-.05?'geen prijs':m.nop&&m.eur[i]==0?'gratis':'€ '+f(m.eur[i],2))+'</small>':'–'}</td>`).join('')+'</tr>').join('');
  const LS=C.last||[];$('cLastD').classList.toggle('hide',!LS.length);   // v1.56: plek per laadbeurt met de hand wijzigen
- $('cLast').innerHTML=LS.map(x=>`<tr><td>${x.t?new Date(x.t*1000).toLocaleDateString('nl-NL',{day:'numeric',month:'short'}):'?'}<br><small>${f(x.kwh,1)} kWh</small></td><td><select data-t="${x.t}">${[1,2,0].map(p=>`<option value="${p}"${p==x.p?' selected':''}>${['Laadpaal','Thuis','Loods'][p]}</option>`).join('')}</select></td></tr>`).join('');
+ $('cLast').innerHTML=LS.map(x=>`<tr><td>${x.t?new Date(x.t*1000).toLocaleDateString('nl-NL',{day:'numeric',month:'short'}):'?'}<br><small>${f(x.kwh,1)} kWh${x.eur>0?' · € '+f(x.eur,2):''}${x.f&4?' · Monta':x.f&2?' · <span class="warn">thuis?</span>':''}</small></td><td><select data-t="${x.t}">${[1,2,0].map(p=>`<option value="${p}"${p==x.p?' selected':''}>${['Laadpaal','Thuis','Loods'][p]}</option>`).join('')}</select></td></tr>`).join('');
  $('cLast').querySelectorAll('select').forEach(e=>e.onchange=async()=>{await doe('/api/gps',{chgT:e.dataset.t,chgP:e.value},'Plek gewijzigd');setTimeout(charges,600)})}catch(e){}}
 // ---------- v1.40: op afstand (prikbord/MQTT) ----------
 async function mqSet(fill){if($('set').classList.contains('hide'))return;try{const v=await(await fetchT('/api/mqtt',{},12000)).json();
@@ -1733,33 +1752,56 @@ $('bCanRaw').onclick=async()=>{if(canBusy)return;canBusy=true;const m=+$('canPer
 $('bCanMark').onclick=async()=>{if(await doe('/api/cmd',{c:'mark'},'Moment gemarkeerd'))loadLog()};
 $('bCanClr').onclick=async()=>{if(confirm('Het hele CAN-logboek wissen?'))if(await doe('/api/cmd',{c:'canclear'},'Gewist')){$('canPre').classList.add('hide');$('canMsg').textContent='';canStat()}};
 function sig(r){return r>=-60?'<span class="ok">sterk</span>':r>=-72?'<span class="ok">goed</span>':r>=-80?'<span class="warn">zwak</span>':'<span class="bad">te zwak</span>'}
-async function wifi(){if($('set').classList.contains('hide'))return;try{const w=await(await fetchT('/api/wifi',{},12000)).json();
+// v1.81: wifi-menu zoals op een telefoon (ontwerp akkoord 30 dec): verbonden, mijn netwerken, andere netwerken; panelen voor wachtwoord en plek
+let W=null,NETS=[],NMAX=30,wfScan=false,wfGo=0,wfH='',wfFar=false,wfName='';
+const LOCK='<svg class="lk" viewBox="0 0 12 16" aria-label="met wachtwoord"><path d="M3 7V4.8a3 3 0 0 1 6 0V7" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="1" y="7" width="10" height="8" rx="1.8" fill="currentColor"/></svg>',
+ NPL=['Anders','Thuis','Loods'],wBars=r=>r>=-60?4:r>=-70?3:r>=-80?2:1,wTxt=r=>r>=-60?'sterk signaal':r>=-72?'goed signaal':r>=-80?'zwak signaal':'te zwak signaal';
+$('netC').addEventListener('toggle',()=>{if($('netC').open){wfScan=true;if(!wfGo)wfSay('');wifi()}});
+async function wifi(){if($('set').classList.contains('hide')||!$('netC').open&&W)return;try{W=await(await fetchT('/api/wifi',{},12000)).json();const v=await(await fetchT('/api/nets',{},12000)).json();NETS=v.nets;NMAX=v.max;wfDraw()}catch(e){return}
+ if(wfScan&&$('netC').open){wfScan=false;if(!ONL&&W.phase!=1&&(W.scanAge<0||W.scanAge>45))wfLook()}}
+async function wfLook(){try{await post('/api/cmd',{c:'wifiscan'})}catch(e){}setTimeout(wifi,1200)}
+function wfRow(x){const n=x.n,i=n?`<button class="wfI" data-i="${n.i}" aria-label="Meer over ${esc(x.s)}">i</button>`:'',lk=x.o?'':LOCK;
+ return `<div class="wfR"><button class="wfB" data-w="${esc(x.s)}"${ONL&&!n?' disabled':''}><i class="wfV">${x.on?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':''}</i><span><b>${esc(x.s)}</b>${x.t?`<small>${x.t}</small>`:''}</span>${lk}${x.r?sigBars(wBars(x.r)):''}</button>${i}</div>`}
+function wfDraw(){const w=W,G=(t,r)=>`${t}<div class="wfG">${r}</div>`,see={};for(const x of w.nets)see[x.s]=x;
+ const cur=w.conn?w.ssid:'',cn=NETS.find(n=>n.s==cur),pl=n=>n&&n.pl?NPL[n.pl]:'',near=NETS.filter(n=>n.s!=cur&&see[n.s]).sort((a,b)=>see[b.s].r-see[a.s].r),far=NETS.filter(n=>n.s!=cur&&!see[n.s]).sort((a,b)=>a.s.localeCompare(b.s)),
+  oth=w.nets.filter(x=>x.s!=cur&&!NETS.some(n=>n.s==x.s)).sort((a,b)=>b.r-a.r);let h='';
+ $('netSum').textContent=w.conn?w.ssid:w.phase==2?'verbindt…':'niet verbonden';
+ if(w.conn)h+=G('<p class="wfH">Verbonden</p>',wfRow({s:cur,on:1,n:cn,o:cn?!cn.pw:see[cur]&&see[cur].o,r:w.rssi,t:[pl(cn),wTxt(w.rssi)].filter(Boolean).join(' · ')}));
+ if(near.length||far.length)h+=G('<p class="wfH">Mijn netwerken</p>',near.map(n=>wfRow({s:n.s,n,o:!n.pw,r:see[n.s].r,t:(w.phase==2&&w.try==n.s?'verbindt…':[pl(n),'in de buurt'].filter(Boolean).join(' · '))})).join('')+
+  (far.length?`<div class="wfR"><button class="wfB" id="wfFar" aria-expanded="${wfFar}"><i class="wfV"></i><span><b>Niet in de buurt</b></span><em>${far.length}</em><i class="wfC${wfFar?' o':''}"></i></button></div>`+(wfFar?far.map(n=>wfRow({s:n.s,n,o:!n.pw,t:pl(n)})).join(''):''):''));
+ h+=G(`<button class="wfH" id="wfLk" aria-label="Opnieuw zoeken">Andere netwerken ${w.phase==1?'<i class="sp" aria-hidden="true"></i>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.3-5.4"/><path d="M19.5 3.5v4.4h-4.4"/></svg>'}</button>`,
+  oth.map(x=>wfRow({s:x.s,o:x.o,r:x.r,t:x.o?'open netwerk':''})).join('')+(oth.length||w.phase==1?'':`<p class="wfE">${w.scanAge<0?'Nog niet gezocht':'Geen andere netwerken gevonden'}</p>`)+(ONL?'':'<div class="wfR"><button class="wfB" id="wfNew"><i class="wfV"></i><span><b class="lnk">Ander netwerk…</b></span></button></div>'))+'<p class="note" style="margin:8px 0 14px">Alleen 2,4 GHz.</p>';
+ if(h!=wfH){wfH=h;$('wfL').innerHTML=h;
+  $('wfL').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>wfTap(b.dataset.w));$('wfL').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>wfInfo(+b.dataset.i));
+  if($('wfFar'))$('wfFar').onclick=()=>{wfFar=!wfFar;wfDraw()};$('wfLk').onclick=wfLook;if($('wfNew'))$('wfNew').onclick=()=>wfPass('')}
+ if(wfGo&&!w.go){wfGo=0;const ok=w.conn&&w.ssid==wfName;wfSay(ok?'Verbonden met '+wfName:'Niet gelukt. '+(w.goMsg||'Geen verbinding met '+wfName)+(w.conn?`. Terug op ${w.ssid}.`:''),!ok);if(ok)setTimeout(()=>{if(!wfGo)wfSay('')},6000)}
  const ph=['wacht'+(w.next>0?` (zoekt over ${w.next} s)`:''),'zoekt netwerken…',`verbindt met ${esc(w.try)}…`,'<span class="ok">verbonden</span>'][w.phase];
- $('wifiT').innerHTML=[['Jij bekijkt dit',w.via=='ap'?'via de hotspot van de auto':'via je wifi-netwerk'],
-  ['Auto op wifi',w.known?ph:'<span class="mut">geen netwerk ingesteld</span>'],
-  ...(w.conn?[['Netwerk',esc(w.ssid)],['IP-adres auto',`<a href="http://${w.ip}">${w.ip}</a>`],['Signaal',`${sig(w.rssi)} (${w.rssi} dBm)`],['Router',w.gw],['Kanaal',w.ch]]:[]),
+ $('wifiT').innerHTML=[['Jij bekijkt dit',ONL?'via internet':w.via=='ap'?'via de hotspot van de auto':'via je wifi-netwerk'],['Auto op wifi',w.known?ph:'<span class="mut">geen netwerk ingesteld</span>'],
+  ...(w.conn?[['IP-adres auto',`<a href="http://${w.ip}">${w.ip}</a>`],['Signaal',`${sig(w.rssi)} (${w.rssi} dBm)`],['Router',w.gw],['Kanaal',w.ch]]:[]),
   ...(!w.conn&&w.fail?[['Laatste poging',`<span class="warn">${esc(w.fail)}</span>`]]:[]),
-  ['Hotspot',`${esc(w.ap)} (${w.apIp})`],['Telefoons op hotspot',w.apN],['Laatst gezocht',w.scanAge<0?'nog niet':(w.scanAge<90?w.scanAge+' s':Math.round(w.scanAge/60)+' min')+' geleden']
- ].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
- $('wifiN').innerHTML=w.nets.sort((a,b)=>b.r-a.r).map(n=>`<tr data-s="${esc(n.s)}"><td style="color:var(--fg)">${esc(n.s)}${n.k>=0?' <span class="ok">ingesteld</span>':''}</td><td>${sig(n.r)} ${n.r} dBm</td></tr>`).join('')||'<tr><td>Nog niet gezocht – tik op Nu zoeken</td><td></td></tr>';
- document.querySelectorAll('#wifiN tr[data-s]').forEach(r=>r.onclick=()=>{if(ONL)return;netForm(r.dataset.s)});
- $('nfL').innerHTML=w.nets.map(n=>`<option value="${esc(n.s)}">`).join('');netGet();
- }catch(e){}}
-// ---------- v1.55: lijst met wifi-netwerken ----------
-let netJ='',NETS=[];
-async function netGet(force){try{const t=await(await fetchT('/api/nets',{},12000)).text();if(t==netJ&&!force)return;if(!force&&$('netL').contains(document.activeElement))return;netJ=t;const v=JSON.parse(t);NETS=v.nets;
- $('netL').innerHTML=v.nets.map(n=>`<tr data-i="${n.i}"><td><b>${esc(n.s)}</b><small>${n.on?'<span class="ok">verbonden</span>':n.r?'in de buurt':'niet in de buurt'}${n.pw?'':' · geen wachtwoord'}</small></td><td><select aria-label="Waar is ${esc(n.s)}">${['Anders','Thuis','Loods'].map((x,k)=>`<option value="${k}"${k==n.pl?' selected':''}>${x}</option>`).join('')}</select></td><td class="noOnl"><button class="nx" aria-label="${esc(n.s)} wissen">✕</button></td></tr>`).join('')||'<tr><td class="mut">Nog geen netwerken</td></tr>';
- $('netN').textContent=v.nets.length>=v.max-5?`${v.nets.length} van de ${v.max} plekken gebruikt.`:'';$('bNetAdd').disabled=v.nets.length>=v.max;
- $('netL').querySelectorAll('tr[data-i]').forEach(r=>{const n=NETS.find(x=>x.i==r.dataset.i);r.querySelector('b').onclick=()=>{if(!ONL)netForm(n.s)};
-  r.querySelector('select').onchange=async e=>{if(await netPost({c:'place',i:n.i,pl:e.target.value}))toast('Opgeslagen');e.target.blur();netGet(true)};
-  r.querySelector('.nx').onclick=async()=>{if(confirm('Netwerk "'+n.s+'" wissen?'+(n.on?' De auto is er nu mee verbonden.':''))&&await netPost({c:'del',i:n.i})){toast('Gewist');netGet(true)}}})}catch(e){}}
-async function netPost(d){try{const j=await postJ('/api/nets',d);if(!j.ok)toast(j.msg);return j.ok}catch(e){toast('Geen verbinding met de auto');return false}}
-function netForm(name){const n=NETS.find(x=>x.s==name),d=$('netF').closest('details');d.open=true;$('netF').classList.remove('hide');$('bNetAdd').classList.add('hide');$('nfS').value=name||'';$('nfP').value='';$('nfP').placeholder=n?'ongewijzigd':'leeg = open netwerk';$('nfPl').value=n?n.pl:0;
- $('netF').scrollIntoView({block:'center',behavior:RM.matches?'auto':'smooth'});(name?$('nfP'):$('nfS')).focus({preventScroll:true})}
-function netShut(){$('netF').classList.add('hide');$('bNetAdd').classList.remove('hide');$('nfP').value=''}
-$('bNetAdd').onclick=()=>netForm('');$('bNfX').onclick=netShut;
-$('bNfS').onclick=async()=>{if(await netPost({c:'set',s:$('nfS').value.trim(),pw:$('nfP').value,pl:$('nfPl').value})){toast('Bewaard');netShut();netGet(true)}};
-$('bScan').onclick=async()=>{if(await doe('/api/cmd',{c:'wifiscan'},'Zoeken gestart'))setTimeout(wifi,1500)};setInterval(wifi,3000);
+  ['Hotspot',`${esc(w.ap)} (${w.apIp})`],['Telefoons op hotspot',w.apN],['Laatst gezocht',w.scanAge<0?'nog niet':ago(w.scanAge)+' geleden'],['Bewaard',`${NETS.length} van ${NMAX}`]].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}
+function wfSay(t,bad){const e=$('wfMsg');e.textContent=t;e.className='wfM'+(t?'':' hide')+(bad?' warn':'')}
+async function netPost(d){try{const j=await postJ('/api/nets',d);if(!j.ok)toast(j.msg,3500);return j.ok}catch(e){toast('Geen verbinding met de auto',3500);return false}}
+async function wfJoin(name,d){if(!await netPost(d))return false;wfName=name;wfGo=Date.now();$('netC').scrollIntoView({behavior:RM.matches?'auto':'smooth'});wfSay(`Verbinden met ${name}…`+(W&&W.via!='ap'&&W.conn?' Zit je telefoon op het oude netwerk, dan valt deze app even weg.':''));
+ const t=setInterval(()=>{if(!wfGo||Date.now()-wfGo>40000){clearInterval(t);if(wfGo){wfGo=0;wfSay('Geen antwoord van de auto. Hij zit nu waarschijnlijk op een ander netwerk dan je telefoon.',true)}return}wifi()},1500);return true}
+function wfTap(name){const n=NETS.find(x=>x.s==name);if(ONL||W.conn&&W.ssid==name){if(n)wfInfo(n.i);return}
+ const x=W.nets.find(q=>q.s==name);if(n){if(x)wfJoin(name,{c:'go',i:n.i});else wfInfo(n.i);return}wfPass(name,x)}
+// paneel van onderen
+function sheet(title,back,html,on){const d=document.createElement('div');d.className='askB shB';d.innerHTML=`<div class="sh" role="dialog" aria-modal="true" aria-label="${esc(title)}"><div class="shT"><button class="lnk">${back}</button><b>${esc(title)}</b><span></span></div>${html}</div>`;
+ const end=()=>{document.removeEventListener('keydown',key);d.remove()},key=e=>{if(e.key=='Escape')end()};document.addEventListener('keydown',key);d.querySelector('.shT button').onclick=end;d.onclick=e=>{if(e.target==d)end()};document.body.appendChild(d);on(d,end);return end}
+const segH=v=>`<label id="sgL">Waar is dit?</label><div class="seg" role="radiogroup" aria-labelledby="sgL">${NPL.map((x,k)=>`<button role="radio" aria-checked="${k==v}" data-p="${k}">${x}</button>`).join('')}</div>`;
+function segOn(d,f){d.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{d.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-checked',x==b));if(f)f(+b.dataset.p)});return()=>+d.querySelector('.seg [aria-checked=true]').dataset.p}
+function wfPass(name,x){const n=NETS.find(q=>q.s==name),open=!!(x&&x.o),near=!n||!!W.nets.find(q=>q.s==name),pwI='<label>Wachtwoord</label><input type="password" class="wfP" maxlength="63" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">';
+ sheet(name||'Ander netwerk','Annuleer',(name?'':'<label>Naam (precies, ook hoofdletters)</label><input class="wfS" maxlength="32" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">')+(open?'':pwI)+(n?'':segH(0))+`<button class="b grn wide wfK">${near?'Verbind':'Bewaren'}</button><p class="note">${n?'':open?'Dit netwerk heeft geen wachtwoord. ':name?'':'Geen wachtwoord? Laat het vak leeg. '}De auto onthoudt dit netwerk.</p>`,(d,end)=>{
+  const P=d.querySelector('.wfP'),N=d.querySelector('.wfS'),K=d.querySelector('.wfK'),pl=n?()=>n.pl:segOn(d),chk=()=>{const l=P?P.value.length:0;K.disabled=N?!N.value.trim()||l>0&&l<8:!!P&&l<8};chk();[P,N].forEach(e=>{if(e){e.oninput=chk;e.onkeydown=q=>{if(q.key=='Enter'&&!K.disabled)K.click()}}});(N||P||K).focus({preventScroll:true});
+  K.onclick=async()=>{const s=name||N.value.trim(),q={c:'set',s,pw:P?P.value:'',pl:pl()};if(!P||!P.value)q.open=1;K.disabled=true;let ok;if(near){q.go=1;ok=await wfJoin(s,q)}else{ok=await netPost(q);if(ok)toast('Bewaard')}if(ok){end();wifi()}else chk()}})}
+function wfInfo(i){const n=NETS.find(x=>x.i==i);if(!n)return;const on=W.conn&&W.ssid==n.s,x=W.nets.find(q=>q.s==n.s),r=on?W.rssi:x?x.r:0;
+ sheet(n.s,'Terug',`<p class="shS">${on?'<span class="ok">Verbonden</span> · ':x?'':'Niet in de buurt'}${r?wTxt(r):''}</p>`+segH(n.pl)+(ONL?'<p class="note">Wachtwoord wijzigen of vergeten kan alleen in de app in de auto.</p>':`${x&&!on?'<button class="wfX wfJ lnk">Verbind</button>':''}<button class="wfX wfW">Wachtwoord wijzigen<i class="wfC"></i></button><button class="wfX wfF bad">Vergeet dit netwerk</button>`),(d,end)=>{
+  segOn(d,async p=>{if(await netPost({c:'place',i,pl:p})){toast(p?'Dit is '+(p==1?'thuis':'de loods'):'Opgeslagen');wifi()}});if(ONL)return;
+  if(d.querySelector('.wfJ'))d.querySelector('.wfJ').onclick=()=>{end();wfJoin(n.s,{c:'go',i})};
+  d.querySelector('.wfW').onclick=()=>{end();wfPass(n.s)};
+  d.querySelector('.wfF').onclick=async()=>{if(await ask('Netwerk vergeten?',`De auto verbindt dan niet meer vanzelf met ${esc(n.s)}.${on?' Hij is er nu mee verbonden.':''}`,'Vergeet')&&await netPost({c:'del',i})){toast('Gewist');end();wifi()}}})}
+setInterval(wifi,3000);
 // ---------- Victron ----------
 async function vicSet(fill){if($('set').classList.contains('hide'))return;try{const v=await(await fetchT('/api/victron',{},12000)).json();$('vMsg').textContent=v.msg;$('vCnt').textContent=v.vd?`Kabel: ${v.vdOk} blokken goed, ${v.vdBad} afgekeurd sinds het opstarten.`:`Bluetooth: ${v.n} berichten ontvangen sinds het opstarten.`;   // v1.36: tellers achter de i
  $('pkMsg').textContent=v.park===undefined?'':v.parked?('Nu in de parkeerstand'+(v.apOff?', hotspot uit':'')+'.'):(v.park?'Nu niet in de parkeerstand (iemand kijkt in de app, of de auto rijdt/laadt).':'Uitgezet.');
@@ -1771,12 +1813,13 @@ let M=null,mDirty=false;
 const eur=x=>Number(x).toFixed(2).replace('.',','),ago=s=>s<90?s+' s':Math.round(s/60)+' min';
 function day(t){const d=new Date(t*1000);return d.toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long',year:d.getFullYear()!=new Date().getFullYear()?'numeric':undefined})+', '+clock(t*1000)}
 async function meter(){if($('tel').classList.contains('hide')&&$('set').classList.contains('hide'))return;try{M=await(await fetchT('/api/meter',{},12000)).json();renderMeter()}catch(e){}}
-function renderMeter(){const m=M,ss=esc(m.ssid),how=m.homeConn?`Verbonden met ${ss}.`:`${ss} is in de buurt (${m.seenRssi} dBm, ${ago(m.seenAgo)} geleden gezien).`;
+const PLW=['','Op je thuiswifi','Dicht bij huis en de netspanning past bij thuis','Dicht bij huis, maar niet zeker thuis. Na het laden vraagt de app het','Hij laadt sneller dan thuis kan','Bij de loods'];
+function renderMeter(){const m=M,ss=esc(m.ssid),how=m.homeConn?`Verbonden met ${ss}.`:m.why==1?`Eerder op ${ss} geweest.`:m.why>1?PLW[m.why]+'.':'Zijn plek is thuis.';
  let cls='',txt;
  if(!m.ssid)txt='Geen thuisnetwerk gekozen: de teller staat uit.';
  else if(m.counting){cls='on';txt='Telt mee. '+how}
  else if(m.home){cls='idle';txt='Thuis, maar de auto laadt nu niet. '+how}
- else txt='Telt niet: niet thuis. '+(m.conn?'De auto is met een ander netwerk verbonden.':!m.countSeen?`Alleen verbonden telt, en de auto is niet verbonden met ${ss}.`:m.seenAgo>=0?`${ss} het laatst gezien ${ago(m.seenAgo)} geleden.`:`${ss} nog niet gezien.`);
+ else txt='Telt niet: niet thuis. '+(m.why>1?PLW[m.why]+'.':m.conn?'De auto is met een ander netwerk verbonden.':m.seenAgo>=0?`${ss} het laatst gezien ${ago(m.seenAgo)} geleden.`:'');
  $('mSt').className='mst '+cls;$('mSt').innerHTML='<i></i><span>'+txt+'</span>';
  $('mKwh').textContent=f(m.kwh,m.kwh<100?2:1);$('mSum').textContent=m.ssid?(m.counting?'telt mee':'aan'):'uit';
  $('mEur').innerHTML=m.price===0?'Gratis':m.price>0?`€ ${eur(m.kwh*m.price)} <small>bij € ${eur(m.price)} per kWh</small>`:'<small>Vul bij Instellingen &gt; Teller en prijzen je stroomprijs in, dan staat hier het bedrag.</small>';
@@ -1785,13 +1828,13 @@ function renderMeter(){const m=M,ss=esc(m.ssid),how=m.homeConn?`Verbonden met ${
  $('mHist').innerHTML=m.hist.map(h=>`<tr><td>${h.t?new Date(h.t*1000).toLocaleDateString('nl-NL',{day:'numeric',month:'short',year:'numeric'})+', '+clock(h.t*1000):'onbekende datum'}</td><td>${f(h.kwh,2)} kWh${h.p>0?'<br><span class="mut">€ '+eur(h.kwh*h.p)+'</span>':''}</td></tr>`).join('')||'<tr><td class="mut">Nog niet afgerekend</td><td></td></tr>';
  $('mNote').innerHTML=iL([['Berekend',`stroom naar de accu, gedeeld door ${Math.round(m.eff*100)} % rendement`],['Telt niet mee','stand-by van de lader'],['Rendement aanpassen','Instellingen &gt; Algemeen']]);
  if(!mDirty){const nets=m.nets.slice();if(m.ssid&&!nets.includes(m.ssid))nets.unshift(m.ssid);
-  $('mPrice').value=m.price>=0?eur(m.price):'';$('mSeen').checked=m.countSeen}}
-['mPrice','mSeen','gPL','gPE','gBz','gKmL','gCo2'].forEach(k=>$(k).addEventListener('input',()=>mDirty=true));
+  $('mPrice').value=m.price>=0?eur(m.price):'';$('mHA').value=m.homeA||16}}
+['mPrice','mHA','gPL','gPE','gBz','gKmL','gCo2'].forEach(k=>$(k).addEventListener('input',()=>mDirty=true));
 // v1.63: leeg = geen prijs, 0 = gratis; bij een andere prijs vragen of de eerdere laadbeurten mee moeten
 const prc=id=>{const t=$(id).value.trim().replace(',','.');return /^\d*\.?\d+$/.test(t)?+t:''};
 $('bMSave').onclick=async()=>{const dif=(id,v)=>{const n=prc(id);return n===''?v>=0:Math.abs(n-v)>.004};let re=0;
  if(M&&G&&G.re&&(dif('mPrice',M.price)||dif('gPL',G.pL)||dif('gPE',G.pE)))re=confirm('Andere stroomprijs. De eerdere laadbeurten ook met de nieuwe prijzen omrekenen?\n\nOK: alles omrekenen.\nAnnuleer: alleen vanaf nu.')?1:0;
- if(await doe('/api/meter',{c:'set',price:prc('mPrice'),countSeen:$('mSeen').checked?1:0},'Opgeslagen')&&await doe('/api/gps',{pL:prc('gPL'),pE:prc('gPE'),bz:num($('gBz').value)||0,kmL:num($('gKmL').value)||17,co2k:num($('gCo2').value)||0,re},'Opgeslagen')){mDirty=false;meter();gSet(true)}};   // v1.47: teller en alle prijzen op één plek
+ if(await doe('/api/meter',{c:'set',price:prc('mPrice'),homeA:$('mHA').value||16},'Opgeslagen')&&await doe('/api/gps',{pL:prc('gPL'),pE:prc('gPE'),bz:num($('gBz').value)||0,kmL:num($('gKmL').value)||17,co2k:num($('gCo2').value)||0,re},'Opgeslagen')){mDirty=false;meter();gSet(true)}};   // v1.47: teller en alle prijzen op één plek
 $('bSettle').onclick=async()=>{if(!M)return;const k=f(M.kwh,2)+' kWh'+(M.price>0?` = € ${eur(M.kwh*M.price)}`:'');
  if(confirm(`Afrekenen: ${k}.\n\nDe teller gaat naar nul. Deze stand blijft bewaard onder "Eerder afgerekend".`))if(await doe('/api/meter',{c:'settle',t:Math.floor(Date.now()/1000)},'Afgerekend, teller op nul'))meter()};
 setInterval(meter,3000);
