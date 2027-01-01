@@ -335,7 +335,7 @@ html.dark .smeter line[stroke="#e2e4ea"]{stroke:var(--trk)}html.dark .smeter lin
   <div class="ph"><span id="phase"></span><button class="info" data-i="mainInfo" aria-label="Uitleg" aria-expanded="false">i</button></div>
   <div class="infoTxt hide" id="mainInfo"><div class="il" id="tgt"></div><div class="il" id="etaNote"></div><div class="il" id="netNote"></div></div>
  </div>
- <div class="card hide" id="maxQ"><h3 style="margin:0">Geen maximum ingesteld, klopt dat?</h3><p class="note">Hij neemt nu alles wat de laadpaal geeft.</p><button class="b grn wide" data-mx="">Ja, vol vermogen</button><div class="btns" style="margin-top:10px"><button class="b" data-mx="10">10 A</button><button class="b" data-mx="16">16 A</button></div></div>   <!-- v1.81 -->
+ <div class="card hide" id="maxQ"><h3 style="margin:0" id="maxQt"></h3><p class="note">De laadpaal kan meer geven.</p><div class="btns" style="margin-top:12px"><button class="b" id="mxOk">Ja, zo laten</button><button class="b" id="mxFull">Vol vermogen</button></div></div>   <!-- v1.85 -->
  <div class="card hide" id="asQ"><h3 style="margin:0">Was dit thuis?</h3><p class="note" id="asQt"></p><div class="btns" style="margin-top:12px"><button class="b" data-as="1">Ja, thuis</button><button class="b" data-as="0">Nee, laadpaal</button></div></div>
  <div class="card hide" id="ctlTop"><h3 style="margin:0 0 2px">Laden bedienen</h3></div>   <!-- v1.48: Start/Pauze/Stop bovenaan zolang de kabel erin zit -->
  <div class="card hide" id="card2"><div id="slotB"><div id="vicBlk" class="hide">
@@ -472,6 +472,16 @@ html.dark .smeter line[stroke="#e2e4ea"]{stroke:var(--trk)}html.dark .smeter lin
   <div class="ph"><span></span><button class="info" data-i="netInfo" aria-label="Uitleg wifi" aria-expanded="false">i</button></div>
   <div class="infoTxt hide" id="netInfo"><div class="il"><div><b>Meer netwerken in de buurt</b><span>Hij kiest het sterkste dat hij kent.</span></div><div><b>Thuis of Loods</b><span>Bepaalt de stroomprijs. De teller loopt alleen bij Thuis.</span></div><div><b>Netwerk niet te zien</b><span>Te zwak, verborgen of alleen 5 GHz.</span></div><div class="onlO"><b>Toevoegen of wissen</b><span>Kan alleen in de app in de auto.</span></div><div><b>App openen</b><span>Eigen wifi: <b>http://elettra.local</b><br>Hotspot van de auto: <b>http://192.168.4.1</b></span></div><div><b>Op je beginscherm</b><span>Open in Safari, tik op Deel en kies Zet op beginscherm.</span></div></div></div>
  </details>
+ <details class="card sec" id="lbCard" data-k="lb"><summary><h3>Logboek delen</h3><span class="sumR" id="lbSum"></span></summary>
+  <p class="reason" id="lbMsg" role="status" style="margin:4px 0 10px"></p>
+  <button class="b grn wide hide" id="bLb">Nu versturen</button>
+  <details class="dg ghd noOnl" id="lbKeyD"><summary>Sleutel van GitHub <span class="mut" id="lbHas"></span></summary>
+   <p class="note">Een andere sleutel dan die van de update. Maak de sleutel op github.com: je foto &gt; Settings &gt; Developer settings &gt; Personal access tokens &gt; Fine-grained tokens &gt; Generate new token.<br>Repository access: alleen <b>elettra-logboek</b><br>Permissions: Contents, <b>Read and write</b><br>Deel hem met niemand.</p>
+   <input type="password" id="lbTok" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="github_pat_…">
+   <div class="g2" style="margin-top:10px"><button class="b grn" id="bLbTok">Opslaan</button><button class="b" id="bLbDel">Wissen</button></div></details>
+  <div class="ph"><span></span><button class="info" data-i="lbInfo" aria-label="Uitleg logboek delen" aria-expanded="false">i</button></div>
+  <div class="infoTxt hide" id="lbInfo"><div class="il"><div><b>Waarvoor</b><span>Zo kan Claude het logboek lezen.</span></div><div><b>Wanneer</b><span>Na een rit of laadbeurt, elk uur tijdens het laden en elke ochtend na 07:15, via wifi. De app moet een minuut dicht zijn.</span></div><div><b>Tijdens het versturen</b><span>De online app staat dan even stil. Het laden gaat door.</span></div><div><b>Wel erin</b><span>Tijden, ritten, laadbeurten en meldingen</span></div><div><b>Niet erin</b><span>Gps-plekken, wifi-namen en CAN-berichten</span></div><div><b>Waarheen</b><span>Je eigen privé-map elettra-logboek op GitHub. Is die niet privé, dan verstuurt hij niets.</span></div><div><b>Uitzetten</b><span>Wis de sleutel.</span></div></div></div>
+ </details>
  <details class="card sec" data-k="prof"><summary><h3>Profielen</h3></summary>
   <div id="profs"></div>
   <div class="g2"><div><label>Stroom tijdens vasthouden (A, 0 = geen grens)</label><input id="holdA" type="number" step="0.1" min="0" max="5"></div></div>
@@ -524,16 +534,6 @@ html.dark .smeter line[stroke="#e2e4ea"]{stroke:var(--trk)}html.dark .smeter lin
   <p class="note">Link voor de online app op je telefoon (bevat de sleutel voor de plek, deel hem niet):</p>
   <p class="note noOnl" style="overflow-wrap:anywhere"><b id="gLink" style="user-select:text;-webkit-user-select:text">–</b></p>
   <p class="note onlO">De link en de sleutel zie je alleen in de app in de auto.</p><div class="g2 noOnl"><button class="b" id="bGCopy">Link kopiëren</button><button class="b noOnl" id="bGKey">Nieuwe sleutel</button></div>
- </details>
- <details class="card sec" id="lbCard" data-k="lb"><summary><h3>Logboek delen</h3><span class="sumR" id="lbSum"></span></summary>
-  <p class="reason" id="lbMsg" role="status" style="margin:4px 0 10px"></p>
-  <button class="b grn wide hide" id="bLb">Nu versturen</button>
-  <details class="dg ghd noOnl" id="lbKeyD"><summary>Sleutel van GitHub <span class="mut" id="lbHas"></span></summary>
-   <p class="note">Een andere sleutel dan die van de update. Maak de sleutel op github.com: je foto &gt; Settings &gt; Developer settings &gt; Personal access tokens &gt; Fine-grained tokens &gt; Generate new token.<br>Repository access: alleen <b>elettra-logboek</b><br>Permissions: Contents, <b>Read and write</b><br>Deel hem met niemand.</p>
-   <input type="password" id="lbTok" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="github_pat_…">
-   <div class="g2" style="margin-top:10px"><button class="b grn" id="bLbTok">Opslaan</button><button class="b" id="bLbDel">Wissen</button></div></details>
-  <div class="ph"><span></span><button class="info" data-i="lbInfo" aria-label="Uitleg logboek delen" aria-expanded="false">i</button></div>
-  <div class="infoTxt hide" id="lbInfo"><div class="il"><div><b>Waarvoor</b><span>Zo kan Claude het logboek lezen.</span></div><div><b>Wanneer</b><span>Na een rit of laadbeurt en elke ochtend na 07:15, via wifi. De app moet een minuut dicht zijn.</span></div><div><b>Wel erin</b><span>Tijden, ritten, laadbeurten en meldingen</span></div><div><b>Niet erin</b><span>Gps-plekken, wifi-namen en CAN-berichten</span></div><div><b>Waarheen</b><span>Je eigen privé-map elettra-logboek op GitHub. Is die niet privé, dan verstuurt hij niets.</span></div><div><b>Uitzetten</b><span>Wis de sleutel.</span></div></div></div>
  </details>
  <details class="card sec" data-k="disp"><summary><h3>Weergave</h3><span class="sumR" id="dkSum"></span></summary>
   <label>Donkere modus</label><select id="dkMode"><option value="auto">Automatisch: tijdens het rijden als het donker is</option><option value="on">Altijd donker</option><option value="off">Nooit</option></select>
@@ -760,7 +760,7 @@ setInterval(()=>{const now=Date.now(),gap=now-beat;beat=now;if(document.visibili
 pullRefresh(async()=>{if(updBusy)return{t:'Even wachten, de update loopt nog',bad:true};const t0=Date.now();resAt=0;resume();   // v1.65
  while(POK<t0&&Date.now()-t0<9000)await sleep(100);
  return POK>=t0?{t:'Stand van '+clock(POK)}:{t:'Geen nieuwe stand, auto niet bereikbaar'+stand(),bad:true}});
-const PAGE_FW='1.84';   // v1.20: door tools_make_ui.py ingevuld met de firmwareversie
+const PAGE_FW='1.85';   // v1.20: door tools_make_ui.py ingevuld met de firmwareversie
 function render(){const s=ST,c=s.chg;if(fwNew(s.fw)){let t=0;try{t=+sessionStorage.getItem('fwReload')||0}catch(e){}if(Date.now()-t>60000){try{sessionStorage.setItem('fwReload',Date.now())}catch(e){}location.reload();return}}{const fw=$('flashWarn'),bad=s.flash&&!s.flash.ok;fw.classList.toggle('hide',!bad);$('fwSum').textContent=s.fw?'versie '+s.fw:'';if(bad&&!fw.dataset.op){fw.dataset.op=1;$('fwCard').open=true}if(bad)fw.textContent=`Het bord is geflasht met ${s.flash.mb} MB flash en ${Math.round(s.flash.app/1024)} MB programmaruimte. Zet bij de volgende upload via USB in Arduino: Tools, Flash Size 16MB en Partition Scheme "16M Flash (3MB APP/9.9MB FATFS)".`}$('state').textContent=s.stateName;$('state').className='state '+((s.pw||s.tw)?'warn':STATE_COL[s.state])+(s.state==1&&!s.pw&&!s.tw?' hide':'');   // v1.52: zonder kabel geen titel
  if(!cutShow(s.reason,s.state,s.sens&&s.sens.tmin!=null?s.sens.tmin:null,s.vic&&s.vic.ok?s.vic.soc:null,true))$('reason').textContent=/^Lader online$|^Geen berichten van lader$|^Stekker eruit/.test(s.reason||'')?'':whyT(s.reason).replace(/\s*\([\d.,]+ Ah, [\d.,]+ kWh\)/,'').replace(/^Geen 230 V: /,'');   // v1.25: Ah/kWh staan onderin bij de sessie   // v1.25: zegt weinig
  const noAc=c.online&&c.cc==2&&c.input==3;   // v1.59: zonder 230 V meldt de lader 0,0 V: dat zegt niets over de accu
@@ -897,7 +897,7 @@ function rngL(g){return g?iL([['Actieradius tot leeg',`${Math.round(g.lo)}–${M
 function limText(v){return v>=100?'Vol (100 %)':v+' %'}
 // v1.78: klaar om (beide apps). r = wat de auto meldt: t tijd, a grens in A, late lukt niet, eta op zijn vroegst, ns geen accustand, v vol en aan het balanceren (v1.83)
 function rdyText(r){return r&&r.t?dayS(r.t*1000):'zo snel mogelijk'}
-function rdyNote(r,ch){return !r||!r.t||!ch?'':r.v?'Vol. Balanceert door zolang de stekker erin zit.':r.ns?'De accustand is niet bekend, dus hij laadt gewoon door.':r.late?`<span class="warn">Lukt niet, op zijn vroegst ${dayS(r.eta*1000)}.</span>`:r.a>0?'Laadt rustig, op tijd klaar.':'Laadt zo snel als kan, dan is hij op tijd.'}
+function rdyNote(r,ch){return !r||!r.t||!ch?'':r.v?'':r.ns?'De accustand is niet bekend, dus hij laadt gewoon door.':r.late?`<span class="warn">Lukt niet, op zijn vroegst ${dayS(r.eta*1000)}.</span>`:''}
 // vraagt dag en tijd; geeft unix-tijd, 0 = zo snel mogelijk, null = niets veranderen
 function rdyAsk(t){return new Promise(ok=>{const loc=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,16),n=new Date();let d=t*1000>Date.now()?new Date(t*1000):new Date(n.getFullYear(),n.getMonth(),n.getDate()+(n.getHours()<5?0:1),7);
  const e=document.createElement('div');e.className='askB';e.innerHTML=`<div class="ask" role="dialog" aria-modal="true" aria-labelledby="askT"><h3 id="askT">Klaar om</h3><p class="note" id="askP">Wanneer moet hij klaar zijn met laden?</p><input type="datetime-local" aria-label="Dag en tijd" min="${loc(n)}" max="${loc(new Date(+n+6048e5))}" value="${loc(d)}"><button class="b grn wide">Instellen</button><button class="b wide">Zo snel mogelijk</button><button class="b wide">Annuleren</button></div>`;
@@ -905,11 +905,13 @@ function rdyAsk(t){return new Promise(ok=>{const loc=d=>new Date(d-d.getTimezone
  b[0].onclick=()=>{const v=new Date(i.value).getTime();if(!(v>Date.now()+6e4)){$('askP').textContent='Die tijd is al voorbij, kies een latere.';return}if(v>Date.now()+6048e5){$('askP').textContent='Kies een tijd binnen een week.';return}end(Math.round(v/1000))};
  b[1].onclick=()=>end(0);b[2].onclick=()=>end(null);e.onclick=x=>{if(x.target==e)end(null)};document.addEventListener('keydown',key);document.body.appendChild(e)})}
 $('rdyB').onclick=async()=>{const t=await rdyAsk(ST&&ST.rdy?ST.rdy.t:0);if(t==null)return;await doe('/api/ready',{p:t},t?'Klaar om '+dayS(t*1000):'Laadt zo snel mogelijk');poll()};
-// v1.81: twee vragen: geen maximum ingesteld (één keer per laadbeurt) en "was dit thuis?" (dichtbij geladen, zonder bewijs)
+// v1.85: twee vragen: een maximum houdt hem lager dan de paal kan (één keer per laadbeurt) en "was dit thuis?" (dichtbij geladen, zonder bewijs)
 let qHid='';
-function askRender(s){const m=!!s.mq&&qHid!='m',a=s.aq&&qHid!='a'+s.aq[0]?s.aq:null;if(!s.mq&&qHid=='m')qHid='';$('maxQ').classList.toggle('hide',!m);$('asQ').classList.toggle('hide',!a);
+function askRender(s){const q=s.mxq,m=!!q&&qHid!='m',a=s.aq&&qHid!='a'+s.aq[0]?s.aq:null;if(!q&&qHid=='m')qHid='';if(m)$('maxQt').textContent=q[0]>0?`Maximum staat op ${f(q[0],q[0]%1?1:0)} A, klopt dat?`:`Laadstroom staat op hooguit ${f(q[1],q[1]%1?1:0)} A, klopt dat?`;$('maxQ').classList.toggle('hide',!m);$('asQ').classList.toggle('hide',!a);
  if(a)$('asQt').textContent=`${dayS(a[0]*1000)}, ${f(a[1],1)} kWh. Dicht bij huis geladen, maar niet op je thuiswifi.`}
-document.querySelectorAll('[data-mx]').forEach(b=>b.onclick=async()=>{const v=b.dataset.mx;if(!await doe('/api/speed',v?{ac:v}:{ok:1},v?`Hooguit ${v} A uit het net`:'Vol vermogen'))return;qHid='m';$('maxQ').classList.add('hide');if(v){if(S)S.acMaxA=+v;$('ac').value=v;spdLabel()}});
+async function mxSet(full){const q=ST&&ST.mxq;if(!q)return;const d=full?{...(q[0]>0?{ac:0}:{}),...(q[1]>0?{a:60}:{})}:{ok:1};if(!await doe('/api/speed',d,full?'Vol vermogen':'Blijft zo'))return;qHid='m';$('maxQ').classList.add('hide');
+ if(full){if(S){if('ac'in d)S.acMaxA=0;if('a'in d)S.speedMaxA=60}if('ac'in d)$('ac').value=0;if('a'in d)$('spd').value=60;spdLabel()}}
+$('mxOk').onclick=()=>mxSet(false);$('mxFull').onclick=()=>mxSet(true);
 document.querySelectorAll('[data-as]').forEach(b=>b.onclick=async()=>{const q=ST&&ST.aq;if(!q)return;const v=b.dataset.as;if(!await doe('/api/gps',{chgT:q[0],chgP:v},v=='1'?'Telt mee bij thuis':'Staat bij laadpaal'))return;qHid='a'+q[0];$('asQ').classList.add('hide')});
 function limRender(s){askRender(s);$('rdyB').textContent=rdyText(s.rdy);{const n=rdyNote(s.rdy,s.state==2&&!s.pw&&!s.tw);$('rdyN').innerHTML=n;$('rdyN').classList.toggle('hide',!n)}const plug=s.chg&&s.chg.online&&s.chg.cc==2;$('limBox').classList.toggle('hide',!(plug||s.state==2||s.state==3||s.state==4));   // v1.39: alleen met de laadkabel erin
  if(!limDrag){LIM=s.lim||100;$('lim').value=LIM;$('limL').textContent=limText(LIM)}
